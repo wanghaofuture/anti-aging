@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medik8 · 全产品线与循证分析报告 | 全球抗衰老护肤循证报告</title>
+<style>
+  /*
+   * STRICT 100% OFFICIAL NYU BRAND GUIDELINES COLOR PALETTE ONLY
+   * Primary:   #57068C (NYU Violet), #8900E1 (Ultra Violet - hairline only), #000000 (Black)
+   * Secondary: #330662 (Deep Violet), #702B9D (Med Violet 1), #7B5AA6 (Med Violet 2), #AB82C5 (Light Violet 1), #EEE6F3 (Light Violet 2)
+   * Neutrals:  #404040 (Dark Gray - body copy), #6D6D6D (Med Gray 1), #B8B8B8 (Med Gray 2), #D6D6D6 (Med Gray 3), #F2F2F2 (Light Gray), #FFFFFF (White)
+   * Accent:    #009B8A (Teal - single approved accent used sparingly)
+   * Fonts:     Modern Sans-Serif ONLY (zero Songti / serif)
+   */
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
+    --nyu-violet: #57068C;
+    --nyu-ultra: #8900E1;
+    --nyu-black: #000000;
+    --nyu-deep: #330662;
+    --nyu-med1: #702B9D;
+    --nyu-med2: #7B5AA6;
+    --nyu-light1: #AB82C5;
+    --nyu-light2: #EEE6F3;
+    --g-dark: #404040;
+    --g-med1: #6D6D6D;
+    --g-med2: #B8B8B8;
+    --g-med3: #D6D6D6;
+    --g-light: #F2F2F2;
+    --white: #FFFFFF;
+    --teal: #009B8A;
+  }
+
+  * { box-sizing: border-box; font-family: var(--font-sans); }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--g-dark);
+    font-size: 14.5px;
+    line-height: 1.66;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--nyu-violet); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* 1. NYU Utility Bar */
+  .util-bar {
+    background: var(--g-light);
+    border-bottom: 1px solid var(--g-med3);
+    font-size: 12px;
+  }
+  .util-in {
+    max-width: 1260px; margin: 0 auto; padding: 7px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .crumbs { display: flex; align-items: center; gap: 8px; color: var(--g-med1); }
+  .crumbs a { color: var(--g-dark); font-weight: 500; }
+  .crumbs a:hover { color: var(--nyu-violet); }
+  .util-actions { display: flex; align-items: center; gap: 16px; }
+  .util-actions a { color: var(--nyu-violet); font-weight: 700; }
+
+  /* 2. NYU Institutional Primary Header */
+  .site-head {
+    background: var(--white);
+    border-bottom: 1px solid var(--g-med3);
+    position: sticky; top: 0; z-index: 60;
+  }
+  .sh-in {
+    max-width: 1260px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; }
+  .lockup-box {
+    width: 34px; height: 34px; background: var(--nyu-violet); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.04em; flex-shrink: 0;
+  }
+  .lockup-text strong { display: block; font-size: 16px; color: var(--nyu-black); line-height: 1.15; }
+  .lockup-text span { display: block; font-size: 11.5px; color: var(--g-med1); }
+  .sh-actions { display: flex; align-items: center; gap: 10px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; background: var(--nyu-violet); color: var(--white);
+    font-size: 12.5px; font-weight: 700; border: 1px solid var(--nyu-violet);
+  }
+  .btn-primary:hover { background: var(--nyu-deep); border-color: var(--nyu-deep); text-decoration: none; }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; background: var(--white); color: var(--nyu-violet);
+    font-size: 12.5px; font-weight: 700; border: 1px solid var(--g-med2);
+  }
+  .btn-outline:hover { background: var(--nyu-light2); border-color: var(--nyu-violet); text-decoration: none; }
+
+  /* 3. NYU Editorial Shell: Left Sidebar + Right Content Area */
+  .shell {
+    max-width: 1260px; margin: 0 auto; padding: 36px 24px 64px;
+    display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 44px; align-items: start;
+  }
+
+  /* Persistent Left Sidebar Navigation (NYU Brand Guidelines Web Pattern) */
+  .sidebar { position: sticky; top: 86px; }
+  .sb-group { margin-bottom: 28px; }
+  .sb-title {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--g-med1); padding-bottom: 8px; border-bottom: 2px solid var(--nyu-violet); margin-bottom: 6px;
+  }
+  .sb-nav { display: flex; flex-direction: column; }
+  .sb-nav a {
+    padding: 9px 10px; font-size: 13.5px; color: var(--g-dark);
+    border-bottom: 1px solid var(--g-med3); border-left: 3px solid transparent;
+    transition: background .15s ease, color .15s ease;
+  }
+  .sb-nav a:hover { background: var(--g-light); color: var(--nyu-violet); text-decoration: none; }
+  .sb-nav a.is-active {
+    background: var(--nyu-light2); border-left-color: var(--nyu-violet);
+    color: var(--nyu-violet); font-weight: 700;
+  }
+  .sb-brands { display: flex; flex-direction: column; }
+  .sb-link {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 10px; font-size: 13px; color: var(--g-dark);
+    border-bottom: 1px solid var(--g-med3); border-left: 3px solid transparent;
+  }
+  .sb-link span { font-size: 11px; color: var(--g-med1); }
+  .sb-link:hover { background: var(--g-light); color: var(--nyu-violet); text-decoration: none; }
+  .sb-link.is-cur {
+    background: var(--nyu-light2); border-left-color: var(--nyu-violet);
+    color: var(--nyu-violet); font-weight: 700;
+  }
+
+  /* Main Content Column */
+  .content { min-width: 0; }
+
+  /* Hero + Signature NYU "Jump to" Bar + Ultra Violet Hairline */
+  .hero-block { padding-bottom: 24px; margin-bottom: 32px; border-bottom: 2px solid var(--nyu-ultra); }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--nyu-violet); margin-bottom: 8px;
+  }
+  .hero-block h1 {
+    margin: 0 0 10px; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.18;
+    color: var(--nyu-black); font-weight: 800; letter-spacing: -0.02em;
+  }
+  .hero-sub { margin: 0 0 20px; font-size: 15.5px; color: var(--g-dark); max-width: 760px; }
+
+  .jump-bar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: var(--g-light); border-left: 3px solid var(--nyu-violet);
+    padding: 10px 14px; font-size: 13px; margin-bottom: 22px;
+  }
+  .jump-bar strong { color: var(--nyu-black); }
+  .jump-bar a { color: var(--nyu-violet); font-weight: 600; }
+  .jump-bar span { color: var(--g-med2); }
+
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--g-med3); border-left: 1px solid var(--g-med3);
+  }
+  .hk {
+    padding: 14px 16px; background: var(--white);
+    border-right: 1px solid var(--g-med3); border-bottom: 1px solid var(--g-med3);
+  }
+  .hk span { display: block; font-size: 11.5px; color: var(--g-med1); margin-bottom: 4px; }
+  .hk strong { font-size: 21px; font-weight: 800; color: var(--nyu-black); font-variant-numeric: tabular-nums; }
+
+  /* Section Rhythm (NYU Brand Guidelines clear hierarchy) */
+  .section { margin-bottom: 42px; scroll-margin-top: 90px; }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 8px; border-bottom: 2px solid var(--nyu-black); margin-bottom: 18px;
+  }
+  .sec-head h2 { margin: 0; font-size: 20px; color: var(--nyu-black); font-weight: 800; }
+  .sec-idx { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--nyu-violet); text-transform: uppercase; }
+
+  .ov-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: start; }
+  .ov-text { margin: 0; font-size: 15px; color: var(--g-dark); }
+  .rd-box { background: var(--g-light); border-left: 4px solid var(--nyu-violet); padding: 16px 18px; }
+  .rd-box h3 { margin: 0 0 6px; font-size: 13.5px; color: var(--nyu-black); font-weight: 700; }
+  .rd-box p { margin: 0; font-size: 13.5px; color: var(--g-dark); }
+
+  /* Flagship Product Tabs */
+  .panel-wrap { border: 1px solid var(--g-med3); background: var(--white); padding: 22px 24px; }
+  .p-tabs { display: flex; gap: 22px; flex-wrap: wrap; border-bottom: 1px solid var(--g-med3); margin-bottom: 20px; }
+  .p-tab {
+    padding: 9px 2px; border: none; border-bottom: 3px solid transparent;
+    background: transparent; color: var(--g-med1); font-size: 14px; font-weight: 600;
+    cursor: pointer; margin-bottom: -1px;
+  }
+  .p-tab:hover { color: var(--nyu-black); }
+  .p-tab.is-active { color: var(--nyu-violet); border-bottom-color: var(--nyu-violet); font-weight: 800; }
+  .p-panel { display: none; animation: fadeIn .2s ease; }
+  .p-panel.is-active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .p-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; align-items: start; }
+  .meta-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 6px; }
+  .meta-tag { color: var(--nyu-violet); font-weight: 700; }
+  .meta-sep { color: var(--g-med2); }
+  .meta-plain { color: var(--g-med1); }
+  .p-title { margin: 0; font-size: 22px; color: var(--nyu-black); font-weight: 800; }
+  .p-full { font-size: 13px; color: var(--g-med1); margin: 2px 0 14px; }
+
+  .spec-dl { margin: 0; border-top: 1px solid var(--g-med3); }
+  .spec-dl > div { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--g-med3); font-size: 14px; }
+  .spec-dl dt { color: var(--nyu-black); font-weight: 700; font-size: 13px; }
+  .spec-dl dd { margin: 0; color: var(--g-dark); }
+
+  .verdict-box { margin-top: 16px; padding: 13px 16px; background: var(--nyu-light2); border-left: 4px solid var(--nyu-violet); }
+  .vb-k { display: block; font-size: 11.5px; font-weight: 800; color: var(--nyu-violet); letter-spacing: 0.06em; margin-bottom: 3px; }
+  .verdict-box p { margin: 0; font-size: 13.5px; color: var(--nyu-black); }
+
+  .price-panel { background: var(--g-light); border-top: 3px solid var(--nyu-violet); padding: 15px 18px; margin-bottom: 12px; }
+  .pp-label { font-size: 11.5px; color: var(--g-med1); margin-bottom: 4px; }
+  .pp-val { font-size: 28px; font-weight: 800; color: var(--nyu-black); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .pp-val span { font-size: 13.5px; font-weight: 600; color: var(--g-med1); margin-left: 3px; }
+  .pp-spec { margin-top: 8px; font-size: 12.5px; color: var(--g-dark); border-top: 1px solid var(--g-med3); padding-top: 8px; }
+  .mini-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .mk { background: var(--g-light); padding: 10px 14px; border-left: 2px solid var(--nyu-med2); }
+  .mk span { display: block; font-size: 11.5px; color: var(--g-med1); }
+  .mk strong { font-size: 21px; color: var(--nyu-black); font-variant-numeric: tabular-nums; }
+  .chart-box { border: 1px solid var(--g-med3); padding: 14px 16px; background: var(--white); }
+  .cb-ttl { font-size: 12px; font-weight: 700; color: var(--nyu-black); margin-bottom: 10px; }
+
+  /* Full Product-Line Matrix */
+  .lf-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .lf-btn {
+    padding: 6px 12px; border: 1px solid var(--g-med2); background: var(--white);
+    color: var(--g-dark); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .lf-btn:hover { background: var(--g-light); border-color: var(--nyu-violet); }
+  .lf-btn.is-active { background: var(--nyu-violet); border-color: var(--nyu-violet); color: var(--white); }
+
+  .line-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .line-tbl th {
+    text-align: left; padding: 10px 12px; background: var(--g-light);
+    border-top: 2px solid var(--nyu-black); border-bottom: 1px solid var(--g-med2);
+    font-size: 12px; font-weight: 800; color: var(--nyu-black);
+  }
+  .line-tbl td { padding: 11px 12px; border-bottom: 1px solid var(--g-med3); color: var(--g-dark); vertical-align: top; }
+  .line-tbl tbody tr:nth-child(even) td { background: var(--g-light); }
+  .line-tbl tr.is-hidden { display: none; }
+  .td-s { font-weight: 700; color: var(--nyu-violet); white-space: nowrap; }
+  .td-n { font-weight: 700; color: var(--nyu-black); }
+  .st-badge { display: inline-block; padding: 2px 8px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .st-core { background: var(--teal); color: var(--white); }
+  .st-ext { background: var(--white); color: var(--g-med1); border: 1px solid var(--g-med2); }
+
+  /* Strengths / Limits */
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .sl-card { background: var(--white); border: 1px solid var(--g-med3); border-top: 4px solid var(--teal); padding: 20px 22px; }
+  .sl-card.lim { border-top-color: var(--nyu-med2); }
+  .sl-card h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--nyu-black); }
+  .sl-card ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--g-dark); }
+  .sl-card li { margin-bottom: 8px; }
+
+  /* FAQ Accordion */
+  .faq-item { background: var(--white); border: 1px solid var(--g-med3); margin-bottom: 8px; }
+  .faq-item summary {
+    cursor: pointer; padding: 14px 18px; font-size: 14.5px; font-weight: 700; color: var(--nyu-black);
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  .faq-item summary::after { content: "+"; font-size: 18px; color: var(--nyu-violet); }
+  .faq-item[open] summary { background: var(--nyu-light2); }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p { margin: 0; padding: 12px 18px 16px; font-size: 14px; color: var(--g-dark); border-top: 1px solid var(--g-med3); }
+
+  .note-bar { margin-top: 16px; padding: 11px 15px; background: var(--g-light); border-left: 3px solid var(--g-med1); font-size: 12.5px; color: var(--g-dark); }
+  .back-top { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--nyu-violet); }
+
+  /* Official NYU Deep Violet Footer */
+  .foot { background: var(--nyu-deep); color: var(--white); padding: 30px 24px; border-top: 3px solid var(--nyu-ultra); }
+  .foot-in { max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; }
+  .foot-in span { color: var(--nyu-light2); }
+  .foot-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px;
+    background: var(--white); color: var(--nyu-deep); font-weight: 800; font-size: 13px;
+  }
+  .foot-btn:hover { background: var(--nyu-light2); text-decoration: none; }
+
+  @media (max-width: 980px) {
+    .shell { grid-template-columns: 1fr; gap: 28px; padding: 24px 20px 48px; }
+    .sidebar { position: static; }
+    .sb-brands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .sb-link { border: 1px solid var(--g-med3); }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .ov-grid, .p-grid, .sl-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .sb-brands { grid-template-columns: repeat(2, 1fr); }
+    .spec-dl > div { grid-template-columns: 1fr; gap: 4px; }
+    .panel-wrap { padding: 16px 14px; }
+    .line-tbl thead { display: none; }
+    .line-tbl tr { display: block; border-bottom: 1px solid var(--g-med2); padding: 10px 0; }
+    .line-tbl td { display: block; border: none; padding: 3px 0; }
+    .line-tbl tbody tr:nth-child(even) td { background: transparent; }
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- 1. NYU Utility Bar -->
+<div class="util-bar">
+  <div class="util-in">
+    <div class="crumbs">
+      <a href="./anti_aging_report_v6.html">全球抗衰老护肤循证报告</a>
+      <span>/</span>
+      <a href="./anti_aging_report_v6.html#brandReports">品牌全产品线档案</a>
+      <span>/</span>
+      <span>Medik8</span>
+    </div>
+    <div class="util-actions">
+      <a href="./anti_aging_atlas_v6.html">查看总览图谱</a>
+    </div>
+  </div>
+</div>
+
+<!-- 2. NYU Institutional Primary Header -->
+<header class="site-head">
+  <div class="sh-in">
+    <div class="brand-lockup">
+      <div class="lockup-box" aria-hidden="true">ME</div>
+      <div class="lockup-text">
+        <strong>Medik8</strong>
+        <span>院线医美 · 英国 · 伦敦 · 创立于 2009</span>
+      </div>
+    </div>
+    <div class="sh-actions">
+      <a class="btn-outline" href="./anti_aging_atlas_v6.html">总览图谱</a>
+      <a class="btn-primary" href="./anti_aging_report_v6.html">← 返回交互式研报</a>
+    </div>
+  </div>
+</header>
+
+<!-- 3. NYU Two-Column Editorial Layout (Left Sidebar + Right Content) -->
+<div class="shell">
+  <aside class="sidebar" aria-label="页面与品牌导航">
+    <div class="sb-group">
+      <div class="sb-title">本页章节导航</div>
+      <nav class="sb-nav" id="sideNav">
+        <a href="#overview" class="is-active">01 品牌定位与科研概览</a>
+        <a href="#products">02 主研报入围旗舰解析</a>
+        <a href="#fullline">03 全核心产品线矩阵</a>
+        <a href="#evaluation">04 综合优势与循证局限</a>
+        <a href="#faq">05 决策常见疑问</a>
+      </nav>
+    </div>
+    <div class="sb-group">
+      <div class="sb-title">全部 9 大品牌档案</div>
+      <div class="sb-brands"><a class="sb-link is-cur" href="./brand_medik8.html">Medik8<span>院线</span></a><a class="sb-link " href="./brand_skinceuticals.html">修丽可<span>院线</span></a><a class="sb-link " href="./brand_skinbetter.html">SkinBetter<span>院线</span></a><a class="sb-link " href="./brand_proya.html">珀莱雅<span>国货</span></a><a class="sb-link " href="./brand_hr.html">赫莲娜 HR<span>顶奢</span></a><a class="sb-link " href="./brand_ab.html">AB 丰盈霜<span>顶奢</span></a><a class="sb-link " href="./brand_pola.html">POLA<span>顶奢</span></a><a class="sb-link " href="./brand_esteelauder.html">雅诗兰黛<span>顶奢</span></a><a class="sb-link " href="./brand_lamer.html">海蓝之谜<span>顶奢</span></a></div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <section class="hero-block">
+      <div class="eyebrow">品牌全产品线循证报告 · 院线医美</div>
+      <h1>Medik8</h1>
+      <p class="hero-sub">CSA 抗老体系代表品牌 · 微囊视黄醛阶梯化标杆</p>
+      <div class="jump-bar">
+        <strong>Jump to：</strong>
+        <a href="#overview">概览</a><span>·</span>
+        <a href="#products">旗舰评分</a><span>·</span>
+        <a href="#fullline">全产品线 (10)</a><span>·</span>
+        <a href="#evaluation">优缺点</a><span>·</span>
+        <a href="#faq">常见疑问</a>
+      </div>
+      <div class="kpi-strip">
+        <div class="hk"><span>全产品线收录</span><strong>10 项</strong></div>
+        <div class="hk"><span>主研报核心评分</span><strong>2 款</strong></div>
+        <div class="hk"><span>最高性价比指数</span><strong>100.0</strong></div>
+        <div class="hk"><span>创立年份</span><strong>2009</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="sec-head">
+        <h2>品牌定位与科研概览</h2>
+        <span class="sec-idx">01 · Overview</span>
+      </div>
+      <div class="ov-grid">
+        <p class="ov-text">源自英国伦敦的皮肤科学品牌，以经典的 CSA 理念（日间维 C + 防晒，夜间维 A）为核心框架。其标志性的 Crystal Retinal（视黄醛）系列采用专利微囊包裹技术与清晰的浓度阶梯（CR1→CR24），在保持高转化效率的同时显著降低刺激，是本研报性价比指数（100.0）的基准锚点品牌。</p>
+        <div class="rd-box">
+          <h3>核心研发聚焦</h3>
+          <p>专利微囊包裹视黄醛（Crystal Encapsulation）、pH 稳定体系、阶梯耐受管理。</p>
+        </div>
+      </div>
+      <a class="back-top" href="#top">^ Back to Top</a>
+    </section>
+
+    <section class="section" id="products">
+      <div class="sec-head">
+        <h2>主研报入围旗舰深度解析与评分</h2>
+        <span class="sec-idx">02 · Benchmarked Flagships</span>
+      </div>
+      <div class="panel-wrap">
+        <div class="p-tabs"><button type="button" class="p-tab is-active" data-idx="0">Medik8 CR24</button><button type="button" class="p-tab " data-idx="1">Medik8 CR10</button></div>
+        
+        <div class="p-panel is-active" data-panel="0">
+          <div class="p-grid">
+            <div class="p-main">
+              <div class="meta-row">
+                <span class="meta-tag">维 A 类（高阶夜间）</span>
+                <span class="meta-sep">/</span>
+                <span class="meta-plain">院线医美级</span>
+              </div>
+              <h3 class="p-title">Medik8 CR24</h3>
+              <div class="p-full">Crystal Retinal 24</div>
+              <dl class="spec-dl">
+                <div><dt>核心活性</dt><dd>0.24% 微囊视黄醛（Retinaldehyde）</dd></div>
+                <div><dt>适用人群</dt><dd>深纹粗糙、已建立高阶维 A 耐受人群</dd></div>
+                <div><dt>使用建议</dt><dd>晚间洁面后取 2 泵避开眼周，初期每周 2 次逐步递进；日间严格搭配广谱防晒。</dd></div>
+              </dl>
+              <div class="verdict-box">
+                <span class="vb-k">研报裁定</span>
+                <p>夜间维 A 基准锚点，兼具高浓度透明标注与可控单价，性价比指数设定 100.0。</p>
+              </div>
+            </div>
+            <div class="p-side">
+              <div class="price-panel">
+                <div class="pp-label">每 10ml 折算单价（非整瓶价）</div>
+                <div class="pp-val">¥311<span>/10ml</span></div>
+                <div class="pp-spec">官方整瓶参考：<strong>£109 / 30ml</strong></div>
+              </div>
+              <div class="mini-kpis">
+                <div class="mk"><span>效能总分</span><strong>9.2</strong></div>
+                <div class="mk"><span>性价比指数</span><strong>100.0</strong></div>
+              </div>
+              <div class="chart-box">
+                <div class="cb-ttl">四维循证评分明细（满分 10.0）</div>
+                <svg viewBox="0 0 432 138" role="img" aria-label="四维循证效能评分图" style="width:100%;max-width:500px;height:auto;display:block;"><text x="0" y="25" font-size="12" font-weight="600" fill="#404040">路径文献 (40%)</text><rect x="122" y="14" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="14" width="254.8" height="10" fill="#57068C" rx="0"/><text x="394" y="25" font-size="12" font-weight="700" fill="#000000">9.8</text><text x="0" y="55" font-size="12" font-weight="600" fill="#404040">临床终点 (30%)</text><rect x="122" y="44" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="44" width="213.2" height="10" fill="#702B9D" rx="0"/><text x="394" y="55" font-size="12" font-weight="700" fill="#000000">8.2</text><text x="0" y="85" font-size="12" font-weight="600" fill="#404040">浓度核验 (20%)</text><rect x="122" y="74" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="74" width="254.8" height="10" fill="#7B5AA6" rx="0"/><text x="394" y="85" font-size="12" font-weight="700" fill="#000000">9.8</text><text x="0" y="115" font-size="12" font-weight="600" fill="#404040">耐受依从 (10%)</text><rect x="122" y="104" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="104" width="223.6" height="10" fill="#AB82C5" rx="0"/><text x="394" y="115" font-size="12" font-weight="700" fill="#000000">8.6</text></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p-panel " data-panel="1">
+          <div class="p-grid">
+            <div class="p-main">
+              <div class="meta-row">
+                <span class="meta-tag">维 A 类（进阶夜间）</span>
+                <span class="meta-sep">/</span>
+                <span class="meta-plain">院线医美级</span>
+              </div>
+              <h3 class="p-title">Medik8 CR10</h3>
+              <div class="p-full">Crystal Retinal 10</div>
+              <dl class="spec-dl">
+                <div><dt>核心活性</dt><dd>0.10% 微囊视黄醛（Retinaldehyde）</dd></div>
+                <div><dt>适用人群</dt><dd>初老细纹、已适应低阶视黄醇的进阶玩家</dd></div>
+                <div><dt>使用建议</dt><dd>晚间 2 泵薄涂全脸，干敏期可先以基础神经酰胺乳霜打底缓冲。</dd></div>
+              </dl>
+              <div class="verdict-box">
+                <span class="vb-k">研报裁定</span>
+                <p>在效价与温和度之间取得极佳平衡，是多数进阶用户的长期稳态主力。</p>
+              </div>
+            </div>
+            <div class="p-side">
+              <div class="price-panel">
+                <div class="pp-label">每 10ml 折算单价（非整瓶价）</div>
+                <div class="pp-val">¥254<span>/10ml</span></div>
+                <div class="pp-spec">官方整瓶参考：<strong>£89 / 30ml</strong></div>
+              </div>
+              <div class="mini-kpis">
+                <div class="mk"><span>效能总分</span><strong>8.7</strong></div>
+                <div class="mk"><span>性价比指数</span><strong>97.8</strong></div>
+              </div>
+              <div class="chart-box">
+                <div class="cb-ttl">四维循证评分明细（满分 10.0）</div>
+                <svg viewBox="0 0 432 138" role="img" aria-label="四维循证效能评分图" style="width:100%;max-width:500px;height:auto;display:block;"><text x="0" y="25" font-size="12" font-weight="600" fill="#404040">路径文献 (40%)</text><rect x="122" y="14" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="14" width="247.0" height="10" fill="#57068C" rx="0"/><text x="394" y="25" font-size="12" font-weight="700" fill="#000000">9.5</text><text x="0" y="55" font-size="12" font-weight="600" fill="#404040">临床终点 (30%)</text><rect x="122" y="44" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="44" width="208.0" height="10" fill="#702B9D" rx="0"/><text x="394" y="55" font-size="12" font-weight="700" fill="#000000">8.0</text><text x="0" y="85" font-size="12" font-weight="600" fill="#404040">浓度核验 (20%)</text><rect x="122" y="74" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="74" width="249.6" height="10" fill="#7B5AA6" rx="0"/><text x="394" y="85" font-size="12" font-weight="700" fill="#000000">9.6</text><text x="0" y="115" font-size="12" font-weight="600" fill="#404040">耐受依从 (10%)</text><rect x="122" y="104" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="104" width="228.8" height="10" fill="#AB82C5" rx="0"/><text x="394" y="115" font-size="12" font-weight="700" fill="#000000">8.8</text></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note-bar">
+          <strong>价格口径说明（防误解）：</strong>本页单价均为按官方建议零售价与规格折算后的<strong>每 10ml / 10g 统一单价</strong>，非整瓶零售价。英国官方 MSRP 参考（£89–£109 / 30ml），按 2026-12 参考汇率 1 GBP ≈ 8.56 CNY 折算。（2026-12 参考汇率：1 USD≈6.71 · 1 GBP≈8.56 · 1 CHF≈7.70 · 100 JPY≈4.15 CNY）。
+        </div>
+      </div>
+      <a class="back-top" href="#top">^ Back to Top</a>
+    </section>
+
+    <section class="section" id="fullline">
+      <div class="sec-head">
+        <h2>Medik8 全核心产品线矩阵（4 大系列 / 10 项）</h2>
+        <span class="sec-idx">03 · Full Product Line</span>
+      </div>
+      <div class="panel-wrap">
+        <div class="lf-row" id="lfRow"><button type="button" class="lf-btn is-active" data-s="all">全部 (10)</button><button type="button" class="lf-btn" data-s="维 A 阶梯">维 A 阶梯 (3)</button><button type="button" class="lf-btn" data-s="日间维 C">日间维 C (3)</button><button type="button" class="lf-btn" data-s="胜肽修护">胜肽修护 (2)</button><button type="button" class="lf-btn" data-s="刷酸与洁面">刷酸与洁面 (2)</button></div>
+        <table class="line-tbl" id="lineTbl">
+          <thead>
+            <tr>
+              <th>所属系列</th>
+              <th>代表单品 / 产品线</th>
+              <th>核心活性 / 技术路线</th>
+              <th>主要诉求与适用肤质</th>
+              <th>研报状态</th>
+            </tr>
+          </thead>
+          <tbody><tr data-series="维 A 阶梯"><td class="td-s">维 A 阶梯</td><td class="td-n">Crystal Retinal 1/3/6/10/20/24</td><td>微囊视黄醛（0.01%–0.24%）</td><td>夜间抗老、细纹深纹、渐进耐受</td><td><span class="st-badge st-core">核心评分</span></td></tr><tr data-series="维 A 阶梯"><td class="td-s">维 A 阶梯</td><td class="td-n">r-Retinoate / r-Retinoate Intense</td><td>视黄酰视黄酸酯 + 视黄醛复配</td><td>高阶温和日夜维 A</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="维 A 阶梯"><td class="td-s">维 A 阶梯</td><td class="td-n">Intelligent Retinol 3TR/6TR/10TR</td><td>微囊视黄醇 + 爬山虎提取</td><td>入门至进阶性价比维 A</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="日间维 C"><td class="td-s">日间维 C</td><td class="td-n">C-Tetra / C-Tetra Luxe</td><td>脂溶性 THD 维 C（7%/14%）</td><td>温和提亮抗氧、敏肌入门</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="日间维 C"><td class="td-s">日间维 C</td><td class="td-n">Super C Ferulic</td><td>30% 乙基维 C + 阿魏酸</td><td>高强度提亮与淡斑抗氧</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="日间维 C"><td class="td-s">日间维 C</td><td class="td-n">Daily Radiance Vitamin C</td><td>THD 维 C + SPF30 广谱防晒</td><td>精简晨间防晒抗氧合一</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="胜肽修护"><td class="td-s">胜肽修护</td><td class="td-n">Liquid Peptides</td><td>30% 多重胜肽复合物</td><td>动态纹舒缓、百搭抗老打底</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="胜肽修护"><td class="td-s">胜肽修护</td><td class="td-n">Advanced Night Restore</td><td>神经酰胺 + 多肽晚霜</td><td>维 A 后屏障修护封层</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="刷酸与洁面"><td class="td-s">刷酸与洁面</td><td class="td-n">Press & Glow</td><td>5.5% 葡萄糖酸内酯（PHA）</td><td>温和代谢角质、协同维 A</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="刷酸与洁面"><td class="td-s">刷酸与洁面</td><td class="td-n">Surface Radiance Cleanse</td><td>AHA/BHA 复合洁面</td><td>油皮毛孔调理</td><td><span class="st-badge st-ext">线内延伸</span></td></tr></tbody>
+        </table>
+        <div class="note-bar">
+          <strong>收录说明：</strong>标记为「核心评分」的单品已纳入主研报统一价格归一化与四维量化评分；「线内延伸」用于完整呈现该品牌护肤产品矩阵与协同逻辑（不同地区在售规格以品牌官网为准）。
+        </div>
+      </div>
+      <a class="back-top" href="#top">^ Back to Top</a>
+    </section>
+
+    <section class="section" id="evaluation">
+      <div class="sec-head">
+        <h2>综合优势与循证局限</h2>
+        <span class="sec-idx">04 · Evaluation</span>
+      </div>
+      <div class="sl-grid">
+        <div class="sl-card">
+          <h3>核心优势</h3>
+          <ul><li>浓度阶梯透明清晰（0.01% 至 0.24%），便于科学建立耐受。</li><li>视黄醛仅需 1 步转化为维 A 酸，理论转化效率高于传统视黄醇。</li><li>每 10ml 折算单价位于 ¥254–311 区间，在院线维 A 中极具竞争力。</li></ul>
+        </div>
+        <div class="sl-card lim">
+          <h3>局限与注意事项</h3>
+          <ul><li>品牌临床数据多为小样本内部测评，独立大型头对头 RCT 相对有限。</li><li>高阶 CR24 对干敏肌或屏障受损期仍有脱皮、泛红风险。</li><li>官方直邮/代购渠道价格差异较大，需注意防伪与保存温度。</li></ul>
+        </div>
+      </div>
+      <a class="back-top" href="#top">^ Back to Top</a>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="sec-head">
+        <h2>决策常见疑问</h2>
+        <span class="sec-idx">05 · Practical FAQ</span>
+      </div>
+      <details class="faq-item" open><summary>CR10 和 CR24 怎么选？</summary><p>未接触过视黄醛或偏敏肌建议从 CR3/CR6 起步，已有稳定视黄醇经验选 CR10（¥254/10ml），耐受极佳且追求高强度抗老再升级 CR24（¥311/10ml）。</p></details><details class="faq-item" ><summary>微囊视黄醛会染黄枕套吗？</summary><p>视黄醛本身呈亮黄色，待产品完全吸收（约 3–5 分钟）后再入睡或叠涂透明面霜封层，可显著减少染色。</p></details><details class="faq-item" ><summary>孕期或备孕期可用吗？</summary><p>不可。所有维 A 衍生物（含视黄醛）在孕期及备孕期均列为红线禁用，请切换温和胜肽与物理广谱防晒。</p></details>
+      <a class="back-top" href="#top">^ Back to Top</a>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>色彩 100% 遵循 NYU 官方色彩体系（#57068C · #330662 · #8900E1 · #702B9D · #7B5AA6 · #AB82C5 · #EEE6F3 · #009B8A 及官方中性灰白黑）· 无衬线字体 · 本报告不构成医疗诊断。</span>
+    <a class="foot-btn" href="./anti_aging_report_v6.html">← 返回全球抗衰老护肤循证报告 · 交互式研报</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 1. Flagship Tabs
+  var tabs = document.querySelectorAll('.p-tab');
+  var panels = document.querySelectorAll('.p-panel');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var id = t.getAttribute('data-idx');
+      tabs.forEach(function (x) { x.classList.toggle('is-active', x === t); });
+      panels.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-panel') === id); });
+    });
+  });
+
+  // 2. Full Product-Line Filter
+  var lfBtns = document.querySelectorAll('#lfRow .lf-btn');
+  var rows = document.querySelectorAll('#lineTbl tbody tr');
+  lfBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var s = btn.getAttribute('data-s');
+      lfBtns.forEach(function (x) { x.classList.toggle('is-active', x === btn); });
+      rows.forEach(function (r) {
+        var match = (s === 'all') || (r.getAttribute('data-series') === s);
+        r.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  // 3. Left Sidebar Scroll-Spy
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#sideNav a'));
+  var sections = navLinks.map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  function updateActiveNav() {
+    var y = window.scrollY + 130;
+    var cur = sections[0];
+    sections.forEach(function (s) {
+      if (s.offsetTop <= y) cur = s;
+    });
+    if (cur) {
+      var id = '#' + cur.id;
+      navLinks.forEach(function (a) {
+        a.classList.toggle('is-active', a.getAttribute('href') === id);
+      });
+    }
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+})();
+</script>
+</body>
+</html>

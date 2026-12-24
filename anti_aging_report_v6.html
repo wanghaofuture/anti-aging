@@ -755,6 +755,64 @@ th { font-size: 11.5px; }
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { min-width: 340px !important; }
 }
+
+/* Brand Report Cards Hover & Motion */
+.br-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 22px;
+  column-gap: 16px;
+}
+.br-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px;
+  background: #FFFFFF;
+  border: 1px solid #E4E0EA;
+  border-top: 3px solid #57068C;
+  text-decoration: none;
+  color: #1F1C24;
+  position: relative;
+  transition: transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+}
+.br-card.is-lux {
+  border-top-color: #7B5AA6;
+}
+.br-card:hover,
+.br-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: #AB82C5;
+  border-top-color: #57068C;
+  background: #F6F2FA;
+  box-shadow: 0 10px 26px rgba(87, 6, 140, 0.10);
+  outline: none;
+}
+.br-card .br-cta {
+  margin-top: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #57068C;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform .2s ease, color .2s ease;
+}
+.br-card .br-arrow {
+  display: inline-block;
+  transition: transform .2s ease;
+}
+.br-card:hover .br-arrow,
+.br-card:focus-visible .br-arrow {
+  transform: translate(3px, -2px);
+}
+@media (max-width: 900px) {
+  .br-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .br-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body class="mode-desktop">
@@ -767,6 +825,7 @@ th { font-size: 11.5px; }
       <a href="#verdict">核心裁定</a>
       <a href="#routes">六大路线</a>
       <a href="#value">性价比榜</a>
+      <a href="#brandReports">品牌报告</a>
       <a href="#budgets">预算配置</a>
       <a href="#profiles">肤质档案</a>
       <a href="#routine">昼夜实操</a>
@@ -837,7 +896,7 @@ th { font-size: 11.5px; }
       <article class="v-card rv" data-spot>
         <div class="v-tag">Verdict 02</div>
         <h3>透明浓度的院线单品显著优于高溢价日化</h3>
-        <p>同为高浓度玻色因路线，修丽可 A.G.E.（¥258）单价仅为 HR 黑绷带（¥580）的约 45%；剂量透明是规避溢价的核心尺度。</p>
+        <p>同为高浓度玻色因路线，修丽可 A.G.E.（¥258/10ml，整瓶 $185/48ml）单价仅为 HR 黑绷带（¥580/10ml，整瓶 ¥2,900/50ml）的约 45%；剂量透明是规避溢价的核心尺度。</p>
       </article>
       <article class="v-card rv" data-spot>
         <div class="v-tag">Verdict 03</div>
@@ -893,7 +952,7 @@ th { font-size: 11.5px; }
               <div class="ci-box"><div class="ci-lbl">平均效能分</div><div class="ci-val" id="ciAvgScore">—</div><div class="ci-sub">满分 10.0</div></div>
               <div class="ci-box"><div class="ci-lbl">性价比榜首</div><div class="ci-val" id="ciTopIdx">—</div><div class="ci-sub" id="ciTopName">—</div></div>
             </div>
-            <div class="chart-note" style="margin-top:12px;">指标说明：院线医美级样本普遍具备更高透明度的公开活性剂量，顶级日化侧重肤感与封闭修护体验；性价比指数综合临床终点与统一单位成本计算。</div>
+            <div class="chart-note" style="margin-top:12px;">指标说明：院线医美级样本普遍具备更高透明度的公开活性剂量，顶级日化侧重肤感与封闭修护体验；性价比指数综合临床终点与统一单位成本计算。<br><strong>价格口径说明（防误解）：</strong>本页单价均为按官方建议零售价与规格折算后的<strong>每 10ml / 10g 统一单价</strong>，非整瓶零售价。以 <strong>HR 黑绷带</strong>为例：官方参考价 <strong>¥2,900 / 50ml</strong>，折合 <strong>¥580/10ml</strong>（不含国内专柜税费、促销与渠道差价）。2026-12 参考汇率：1 USD≈6.71 · 1 GBP≈8.56 · 1 CHF≈7.70 · 100 JPY≈4.15 CNY。</div>
           </div>
         </div>
         <div class="panel-card">
@@ -903,7 +962,7 @@ th { font-size: 11.5px; }
                 <tr>
                   <th data-sort="name">单品</th>
                   <th data-sort="ch">渠道</th>
-                  <th data-sort="price">单价 ⇅</th>
+                  <th data-sort="price">每10ml/10g单价 ⇅</th>
                   <th data-sort="score">效能 ⇅</th>
                   <th data-sort="idx">指数 ⇅</th>
                 </tr>
@@ -917,6 +976,20 @@ th { font-size: 11.5px; }
   </div>
 </section>
 
+
+<section class="band band-white" id="brandReports">
+  <div class="band-in sec-grid">
+    <div class="sec-rail rv">
+      <div class="sec-idx">03B · Brand Reports</div>
+      <h2>9 大品牌全产品线分析报告</h2>
+      <p>围绕主研报入围的 12 款单品，延展整理 9 大品牌的核心系列、活性路线与产品协同关系，点击卡片或上方表格即可深入查阅并随时返回。</p>
+    </div>
+    <div class="rv br-grid">
+      <a href="./brand_medik8.html" class="br-card"><div><div style="font-size:11px;font-weight:600;color:#686272;margin-bottom:5px;">院线医美级 · 收录 10 项产品线</div><div style="font-size:15px;font-weight:700;color:#1F1C24;margin-bottom:4px;">Medik8</div><div style="font-size:12px;color:#686272;">主研报：Medik8 CR24 / Medik8 CR10</div></div><div class="br-cta">查看全产品线报告 <span class="br-arrow">↗</span></div></a><a href="./brand_skinceuticals.html" class="br-card"><div><div style="font-size:11px;font-weight:600;color:#686272;margin-bottom:5px;">院线医美级 · 收录 14 项产品线</div><div style="font-size:15px;font-weight:700;color:#1F1C24;margin-bottom:4px;">修丽可</div><div style="font-size:12px;color:#686272;">主研报：修丽可 CEF / 修丽可 2:4:2 / 修丽可 A.G.E.</div></div><div class="br-cta">查看全产品线报告 <span class="br-arrow">↗</span></div></a><a href="./brand_skinbetter.html" class="br-card"><div><div style="font-size:11px;font-weight:600;color:#686272;margin-bottom:5px;">院线医美级 · 收录 12 项产品线</div><div style="font-size:15px;font-weight:700;color:#1F1C24;margin-bottom:4px;">SkinBetter</div><div style="font-size:12px;color:#686272;">主研报：AlphaRet 晚霜</div></div><div class="br-cta">查看全产品线报告 <span class="br-arrow">↗</span></div></a><a href="./brand_proya.html" class="br-card is-lux"><div><div style="font-size:11px;font-weight:600;color:#686272;margin-bottom:5px;">顶级日化（国货） · 收录 9 项产品线</div><div style="font-size:15px;font-weight:700;color:#1F1C24;margin-bottom:4px;">珀莱雅</div><div style="font-size:12px;color:#686272;">主研报：珀莱雅 3.0</div></div><div class="br-cta">查看全产品线报告 <span class="br-arrow">↗</span></div></a><a href="./brand_hr.html" class="br-card is-lux"><div><div style="font-size:11px;font-weight:600;color:#686272;margin-bottom:5px;">顶级日化（顶奢） · 收录 8 项产品线</div><div style="font-size:15px;font-weight:700;color:#1F1C24;margin-bottom:4px;">赫莲娜 HR</div><div style="font-size:12px;color:#686272;">主研报：HR 黑绷带</div></div><div class="br-cta">查看全产品线报告 <span class="br-arrow">↗</span></div></a><a href="./brand_ab.html" class="br-card is-lux"><div><div style="font-size:11px;font-weight:600;color:#686272;margin-bottom:5px;">顶级日化（顶奢） · 收录 9 项产品线</div><div style="font-size:15px;font-weight:700;color:#1F1C24;margin-bottom:4px;">AB 丰盈霜</div><div style="font-size:12px;color:#686272;">主研报：AB 丰盈霜</div></div><div class="br-cta">查看全产品线报告 <span class="br-arrow">↗</span></div></a><a href="./brand_pola.html" class="br-card is-lux"><div><div style="font-size:11px;font-weight:600;color:#686272;margin-bottom:5px;">顶级日化（顶奢） · 收录 9 项产品线</div><div style="font-size:15px;font-weight:700;color:#1F1C24;margin-bottom:4px;">POLA</div><div style="font-size:12px;color:#686272;">主研报：POLA 第7代</div></div><div class="br-cta">查看全产品线报告 <span class="br-arrow">↗</span></div></a><a href="./brand_esteelauder.html" class="br-card is-lux"><div><div style="font-size:11px;font-weight:600;color:#686272;margin-bottom:5px;">顶级日化（顶奢） · 收录 8 项产品线</div><div style="font-size:15px;font-weight:700;color:#1F1C24;margin-bottom:4px;">雅诗兰黛</div><div style="font-size:12px;color:#686272;">主研报：黑神话面霜</div></div><div class="br-cta">查看全产品线报告 <span class="br-arrow">↗</span></div></a><a href="./brand_lamer.html" class="br-card is-lux"><div><div style="font-size:11px;font-weight:600;color:#686272;margin-bottom:5px;">顶级日化（顶奢） · 收录 8 项产品线</div><div style="font-size:15px;font-weight:700;color:#1F1C24;margin-bottom:4px;">海蓝之谜</div><div style="font-size:12px;color:#686272;">主研报：奇迹晚霜</div></div><div class="br-cta">查看全产品线报告 <span class="br-arrow">↗</span></div></a>
+    </div>
+  </div>
+</section>
+
 <section class="band band-white" id="budgets">
   <div class="band-in sec-grid">
     <div class="sec-rail rv">
@@ -925,8 +998,8 @@ th { font-size: 11.5px; }
       <p>覆盖基础精简、院线核心与顶奢体验三套周期配置，按预算上限匹配最优活性组合。</p>
     </div>
     <div class="b-grid rv"><article class="budget-card" data-spot><span class="chip">基础精简</span><h3>高性价比实战档</h3><div class="b-price">¥550–850 / 周期</div><p class="b-desc">以最小预算锁定防晒、抗氧化与维 A 黄金主轴。</p><ul><li>日间：稳定维 C 精华 + 足量广谱防晒（约 1g/次）</li><li>夜间：入门视黄醛/维 A 逐步建立耐受</li><li>屏障：温和洁面 + 基础神经酰胺保湿霜</li></ul></article>
-<article class="budget-card is-featured" data-spot><span class="chip chip-light">黄金平衡</span><h3>院线核心主力档</h3><div class="b-price">¥1,100–1,600 / 周期</div><p class="b-desc">集中预算在浓度透明、临床路径清晰的院线旗舰。</p><ul><li>日间：修丽可 CEF（¥414）+ 广谱防晒</li><li>晚间：Medik8 CR10/CR24（¥254–311）或 AlphaRet（¥324）</li><li>封层：修丽可 A.G.E.（¥258）或 2:4:2（¥217）</li></ul></article>
-<article class="budget-card" data-spot><span class="chip">顶奢体验</span><h3>不计预算旗舰档</h3><div class="b-price">¥2,200+ / 周期</div><p class="b-desc">保留院线硬核主动抗老，叠加顶级日化封闭肤感体验。</p><ul><li>日间：修丽可 CEF + 高倍润色广谱防晒</li><li>晚间：Medik8 CR24 搭 Alastin 三肽或 TNS+</li><li>封层：HR 黑绷带（¥580）或 AB 丰盈霜（¥422）</li></ul></article></div>
+<article class="budget-card is-featured" data-spot><span class="chip chip-light">黄金平衡</span><h3>院线核心主力档</h3><div class="b-price">¥1,100–1,600 / 周期</div><p class="b-desc">集中预算在浓度透明、临床路径清晰的院线旗舰。</p><ul><li>日间：修丽可 CEF（¥414/10ml，整瓶 $185/30ml）+ 广谱防晒</li><li>晚间：Medik8 CR10/CR24（¥254–311/10ml，£89–109/30ml）或 AlphaRet（¥324/10ml，$145/30ml）</li><li>封层：修丽可 A.G.E.（¥258/10ml，$185/48ml）或 2:4:2（¥217/10ml，$155/48ml）</li></ul></article>
+<article class="budget-card" data-spot><span class="chip">顶奢体验</span><h3>不计预算旗舰档</h3><div class="b-price">¥2,200+ / 周期</div><p class="b-desc">保留院线硬核主动抗老，叠加顶级日化封闭肤感体验。</p><ul><li>日间：修丽可 CEF + 高倍润色广谱防晒</li><li>晚间：Medik8 CR24 搭 Alastin 三肽或 TNS+</li><li>封层：HR 黑绷带（¥580/10ml，整瓶 ¥2,900/50ml）或 AB 丰盈霜（¥422/10ml，$315/50ml）</li></ul></article></div>
   </div>
 </section>
 
@@ -1031,6 +1104,7 @@ th { font-size: 11.5px; }
       <a class="m-item" href="#verdict">01 · 核心裁定<span>→</span></a>
       <a class="m-item" href="#routes">02 · 六大路线<span>→</span></a>
       <a class="m-item" href="#value">03 · 性价比榜<span>→</span></a>
+      <a class="m-item" href="#brandReports">03B · 9 大品牌报告<span>→</span></a>
       <a class="m-item" href="#budgets">04 · 预算配置<span>→</span></a>
       <a class="m-item" href="#profiles">05 · 肤质档案<span>→</span></a>
       <a class="m-item" href="#routine">06 · 昼夜实操<span>→</span></a>
@@ -1042,8 +1116,8 @@ th { font-size: 11.5px; }
 
 <script>
 (function () {
-  var ROUTES = [{"num": "01", "grade": "S 级证据", "window": "12–24 周", "name": "维 A 类", "sub": "视黄醇 / 视黄醛 / HPR", "verdict": "夜间抗老核心锚点，细胞更新与胶原合成证据最扎实", "med": "Medik8 CR10/CR24、AlphaRet 晚霜", "lux": "高端线多以低浓度复配为主", "note": "从低频次逐步建立耐受，孕期/哺乳期禁用；白天必须足量广谱防晒。"}, {"num": "02", "grade": "A+ 级证据", "window": "8–16 周", "name": "抗氧化", "sub": "15% 左旋 C + VE + 阿魏酸", "verdict": "日间自由基防线，与防晒叠加显著提升光老化阻断效率", "med": "修丽可 CEF", "lux": "多数日化为稳定衍生物", "note": "开封后避光保存，轻微淡黄可正常使用；明显深褐氧化建议更换。"}, {"num": "03", "grade": "A 级证据", "window": "8–12 周", "name": "胜肽 / 生长因子", "sub": "信号肽 / 神经递质肽 / GF 复合物", "verdict": "温和稳固肤质与弹性，适合敏感肌与高阶叠加辅助", "med": "Alastin 三肽、SkinMedica TNS+", "lux": "珀莱雅 3.0", "note": "可与维 A 错开或温和叠加，作为耐受期屏障与真皮支撑伙伴。"}, {"num": "04", "grade": "A- 级证据", "window": "8–16 周", "name": "玻色因", "sub": "羟丙基四氢吡喃三醇 (Pro-Xylane)", "verdict": "改善真皮充盈度与屏障锁水，高浓度院线性价比显著优于顶奢", "med": "修丽可 A.G.E.", "lux": "HR 黑绷带", "note": "修丽可 A.G.E. (¥258) 与黑绷带 (¥580) 价差超过一倍，建议先看活性透明与耐受度。"}, {"num": "05", "grade": "B+ 级证据", "window": "4–12 周", "name": "抗糖 / 屏障修护", "sub": "2:4:2 生理脂质 / 肌肽 / 烟酰胺", "verdict": "修复角质层结构与经皮失水，是高强度活性抗老的地基", "med": "修丽可 2:4:2", "lux": "POLA 第7代、奇迹晚霜", "note": "屏障不稳定期间优先降频维 A，先用生理脂质回稳 2–4 周。"}, {"num": "06", "grade": "B 级观察", "window": "12–24 周", "name": "长寿 / 外泌体", "sub": "细胞自噬 / 植物外泌体 / 线粒体概念", "verdict": "前沿研发叙事活跃，长期硬终点人体对照仍弱于防晒与维 A", "med": "尚处院线探索阶段", "lux": "AB 丰盈霜、黑神话面霜", "note": "适合预算充足者体验肤感与辅助维稳，不宜替代防晒 / 左旋 C / 维 A 主轴。"}];
-  var PRODUCTS = [{"name": "Medik8 CR24", "cat": "维A类", "ch": "med", "chLbl": "院线医美", "price": 311, "score": 9.2, "idx": 100.0}, {"name": "珀莱雅 3.0", "cat": "胜肽 / GF", "ch": "lux", "chLbl": "顶级日化", "price": 80, "score": 7.2, "idx": 98.6}, {"name": "Medik8 CR10", "cat": "维A类", "ch": "med", "chLbl": "院线医美", "price": 254, "score": 8.7, "idx": 97.8}, {"name": "修丽可 CEF", "cat": "抗氧化", "ch": "med", "chLbl": "院线医美", "price": 414, "score": 9.4, "idx": 97.6}, {"name": "AlphaRet 晚霜", "cat": "维A类", "ch": "med", "chLbl": "院线医美", "price": 324, "score": 9.0, "idx": 97.2}, {"name": "修丽可 2:4:2", "cat": "屏障修护", "ch": "med", "chLbl": "院线医美", "price": 217, "score": 8.2, "idx": 94.6}, {"name": "修丽可 A.G.E.", "cat": "玻色因", "ch": "med", "chLbl": "院线医美", "price": 258, "score": 8.3, "idx": 93.0}, {"name": "HR 黑绷带", "cat": "玻色因", "ch": "lux", "chLbl": "顶级日化", "price": 580, "score": 8.5, "idx": 83.8}, {"name": "AB 丰盈霜", "cat": "长寿 / 外泌体", "ch": "lux", "chLbl": "顶级日化", "price": 422, "score": 7.7, "idx": 79.7}, {"name": "POLA 第7代", "cat": "抗糖 / 屏障", "ch": "lux", "chLbl": "顶级日化", "price": 532, "score": 7.5, "idx": 74.9}, {"name": "黑神话面霜", "cat": "长寿 / 外泌体", "ch": "lux", "chLbl": "顶级日化", "price": 469, "score": 7.3, "idx": 74.3}, {"name": "奇迹晚霜", "cat": "抗糖 / 屏障", "ch": "lux", "chLbl": "顶级日化", "price": 503, "score": 7.0, "idx": 70.5}];
+  var ROUTES = [{"num": "01", "grade": "S 级证据", "window": "12–24 周", "name": "维 A 类", "sub": "视黄醇 / 视黄醛 / HPR", "verdict": "夜间抗老核心锚点，细胞更新与胶原合成证据最扎实", "med": "Medik8 CR10/CR24、AlphaRet 晚霜", "lux": "高端线多以低浓度复配为主", "note": "从低频次逐步建立耐受，孕期/哺乳期禁用；白天必须足量广谱防晒。"}, {"num": "02", "grade": "A+ 级证据", "window": "8–16 周", "name": "抗氧化", "sub": "15% 左旋 C + VE + 阿魏酸", "verdict": "日间自由基防线，与防晒叠加显著提升光老化阻断效率", "med": "修丽可 CEF", "lux": "多数日化为稳定衍生物", "note": "开封后避光保存，轻微淡黄可正常使用；明显深褐氧化建议更换。"}, {"num": "03", "grade": "A 级证据", "window": "8–12 周", "name": "胜肽 / 生长因子", "sub": "信号肽 / 神经递质肽 / GF 复合物", "verdict": "温和稳固肤质与弹性，适合敏感肌与高阶叠加辅助", "med": "Alastin 三肽、SkinMedica TNS+", "lux": "珀莱雅 3.0", "note": "可与维 A 错开或温和叠加，作为耐受期屏障与真皮支撑伙伴。"}, {"num": "04", "grade": "A- 级证据", "window": "8–16 周", "name": "玻色因", "sub": "羟丙基四氢吡喃三醇 (Pro-Xylane)", "verdict": "改善真皮充盈度与屏障锁水，高浓度院线性价比显著优于顶奢", "med": "修丽可 A.G.E.", "lux": "HR 黑绷带", "note": "修丽可 A.G.E. (¥258/10ml，整瓶 $185/48ml) 与黑绷带 (¥580/10ml，整瓶 ¥2,900/50ml) 价差超过一倍，建议先看活性透明与耐受度。"}, {"num": "05", "grade": "B+ 级证据", "window": "4–12 周", "name": "抗糖 / 屏障修护", "sub": "2:4:2 生理脂质 / 肌肽 / 烟酰胺", "verdict": "修复角质层结构与经皮失水，是高强度活性抗老的地基", "med": "修丽可 2:4:2", "lux": "POLA 第7代、奇迹晚霜", "note": "屏障不稳定期间优先降频维 A，先用生理脂质回稳 2–4 周。"}, {"num": "06", "grade": "B 级观察", "window": "12–24 周", "name": "长寿 / 外泌体", "sub": "细胞自噬 / 植物外泌体 / 线粒体概念", "verdict": "前沿研发叙事活跃，长期硬终点人体对照仍弱于防晒与维 A", "med": "尚处院线探索阶段", "lux": "AB 丰盈霜、黑神话面霜", "note": "适合预算充足者体验肤感与辅助维稳，不宜替代防晒 / 左旋 C / 维 A 主轴。"}];
+  var PRODUCTS = [{"name": "Medik8 CR24", "cat": "维A类", "ch": "med", "chLbl": "院线医美", "price": 311, "score": 9.2, "idx": 100.0, "u": "/10ml", "spec": "£109 / 30ml", "brandSlug": "medik8"}, {"name": "珀莱雅 3.0", "cat": "胜肽 / GF", "ch": "lux", "chLbl": "顶级日化", "price": 80, "score": 7.2, "idx": 98.6, "u": "/10g", "spec": "¥400 / 50g", "brandSlug": "proya"}, {"name": "Medik8 CR10", "cat": "维A类", "ch": "med", "chLbl": "院线医美", "price": 254, "score": 8.7, "idx": 97.8, "u": "/10ml", "spec": "£89 / 30ml", "brandSlug": "medik8"}, {"name": "修丽可 CEF", "cat": "抗氧化", "ch": "med", "chLbl": "院线医美", "price": 414, "score": 9.4, "idx": 97.6, "u": "/10ml", "spec": "$185 / 30ml", "brandSlug": "skinceuticals"}, {"name": "AlphaRet 晚霜", "cat": "维A类", "ch": "med", "chLbl": "院线医美", "price": 324, "score": 9.0, "idx": 97.2, "u": "/10ml", "spec": "$145 / 30ml", "brandSlug": "skinbetter"}, {"name": "修丽可 2:4:2", "cat": "屏障修护", "ch": "med", "chLbl": "院线医美", "price": 217, "score": 8.2, "idx": 94.6, "u": "/10ml", "spec": "$155 / 48ml", "brandSlug": "skinceuticals"}, {"name": "修丽可 A.G.E.", "cat": "玻色因", "ch": "med", "chLbl": "院线医美", "price": 258, "score": 8.3, "idx": 93.0, "u": "/10ml", "spec": "$185 / 48ml", "brandSlug": "skinceuticals"}, {"name": "HR 黑绷带", "cat": "玻色因", "ch": "lux", "chLbl": "顶级日化", "price": 580, "score": 8.5, "idx": 83.8, "u": "/10ml", "spec": "¥2,900 / 50ml", "brandSlug": "hr"}, {"name": "AB 丰盈霜", "cat": "长寿 / 外泌体", "ch": "lux", "chLbl": "顶级日化", "price": 422, "score": 7.7, "idx": 79.7, "u": "/10ml", "spec": "$315 / 50ml", "brandSlug": "ab"}, {"name": "POLA 第7代", "cat": "抗糖 / 屏障", "ch": "lux", "chLbl": "顶级日化", "price": 532, "score": 7.5, "idx": 74.9, "u": "/10g", "spec": "JPY 38,500 / 30g", "brandSlug": "pola"}, {"name": "黑神话面霜", "cat": "长寿 / 外泌体", "ch": "lux", "chLbl": "顶级日化", "price": 469, "score": 7.3, "idx": 74.3, "u": "/10ml", "spec": "$350 / 50ml", "brandSlug": "esteelauder"}, {"name": "奇迹晚霜", "cat": "抗糖 / 屏障", "ch": "lux", "chLbl": "顶级日化", "price": 503, "score": 7.0, "idx": 70.5, "u": "/10ml", "spec": "$450 / 60ml", "brandSlug": "lamer"}];
 
   /* 1. Entry Load + Number Count-Up */
   function runCountUp() {
@@ -1139,9 +1213,9 @@ th { font-size: 11.5px; }
     });
     tbody.innerHTML = list.map(function (it) {
       return '<tr>' +
-        '<td><div class="prod-name">' + it.name + '</div><div class="prod-cat">' + it.cat + '</div></td>' +
+        '<td><div class="prod-name"><a href="./brand_' + it.brandSlug + '.html" style="color:#330662;text-decoration:none;border-bottom:1px dashed #8900E1;" title="打开该品牌深度分析报告">' + it.name + ' ↗</a></div><div class="prod-cat">' + it.cat + '</div></td>' +
         '<td><span class="ch-tag ' + it.ch + '">' + it.chLbl + '</span></td>' +
-        '<td class="num">¥' + it.price + '</td>' +
+        '<td class="num" style="white-space:nowrap;">¥' + it.price + '<span style="font-size:11px;color:#6E6778;font-weight:500;">' + (it.u || '/10ml') + '</span><div class="prod-cat">整瓶 ' + (it.spec || '') + '</div></td>' +
         '<td class="num">' + it.score.toFixed(1) + '</td>' +
         '<td class="idx-num">' + it.idx.toFixed(1) + '</td>' +
       '</tr>';
@@ -1158,7 +1232,7 @@ th { font-size: 11.5px; }
       } else {
         var sumP = 0, sumS = 0, top = list[0];
         list.forEach(function (x) { sumP += x.price; sumS += x.score; if (x.idx > top.idx) top = x; });
-        pEl.textContent = '¥' + Math.round(sumP / list.length);
+        pEl.textContent = '¥' + Math.round(sumP / list.length) + '/10ml';
         document.getElementById('ciCount').textContent = '当前 ' + list.length + ' 款样本';
         document.getElementById('ciAvgScore').textContent = (sumS / list.length).toFixed(1);
         document.getElementById('ciTopIdx').textContent = top.idx.toFixed(1);

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赫莲娜 HR · 全产品线与循证分析报告 | 全球抗衰老护肤循证报告</title>
+<style>
+  /*
+   * STRICT 100% OFFICIAL NYU BRAND GUIDELINES COLOR PALETTE ONLY
+   * Primary:   #57068C (NYU Violet), #8900E1 (Ultra Violet - hairline only), #000000 (Black)
+   * Secondary: #330662 (Deep Violet), #702B9D (Med Violet 1), #7B5AA6 (Med Violet 2), #AB82C5 (Light Violet 1), #EEE6F3 (Light Violet 2)
+   * Neutrals:  #404040 (Dark Gray - body copy), #6D6D6D (Med Gray 1), #B8B8B8 (Med Gray 2), #D6D6D6 (Med Gray 3), #F2F2F2 (Light Gray), #FFFFFF (White)
+   * Accent:    #009B8A (Teal - single approved accent used sparingly)
+   * Fonts:     Modern Sans-Serif ONLY (zero Songti / serif)
+   */
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
+    --nyu-violet: #57068C;
+    --nyu-ultra: #8900E1;
+    --nyu-black: #000000;
+    --nyu-deep: #330662;
+    --nyu-med1: #702B9D;
+    --nyu-med2: #7B5AA6;
+    --nyu-light1: #AB82C5;
+    --nyu-light2: #EEE6F3;
+    --g-dark: #404040;
+    --g-med1: #6D6D6D;
+    --g-med2: #B8B8B8;
+    --g-med3: #D6D6D6;
+    --g-light: #F2F2F2;
+    --white: #FFFFFF;
+    --teal: #009B8A;
+  }
+
+  * { box-sizing: border-box; font-family: var(--font-sans); }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--g-dark);
+    font-size: 14.5px;
+    line-height: 1.66;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--nyu-violet); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* 1. NYU Utility Bar */
+  .util-bar {
+    background: var(--g-light);
+    border-bottom: 1px solid var(--g-med3);
+    font-size: 12px;
+  }
+  .util-in {
+    max-width: 1260px; margin: 0 auto; padding: 7px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .crumbs { display: flex; align-items: center; gap: 8px; color: var(--g-med1); }
+  .crumbs a { color: var(--g-dark); font-weight: 500; }
+  .crumbs a:hover { color: var(--nyu-violet); }
+  .util-actions { display: flex; align-items: center; gap: 16px; }
+  .util-actions a { color: var(--nyu-violet); font-weight: 700; }
+
+  /* 2. NYU Institutional Primary Header */
+  .site-head {
+    background: var(--white);
+    border-bottom: 1px solid var(--g-med3);
+    position: sticky; top: 0; z-index: 60;
+  }
+  .sh-in {
+    max-width: 1260px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; }
+  .lockup-box {
+    width: 34px; height: 34px; background: var(--nyu-violet); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.04em; flex-shrink: 0;
+  }
+  .lockup-text strong { display: block; font-size: 16px; color: var(--nyu-black); line-height: 1.15; }
+  .lockup-text span { display: block; font-size: 11.5px; color: var(--g-med1); }
+  .sh-actions { display: flex; align-items: center; gap: 10px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; background: var(--nyu-violet); color: var(--white);
+    font-size: 12.5px; font-weight: 700; border: 1px solid var(--nyu-violet);
+  }
+  .btn-primary:hover { background: var(--nyu-deep); border-color: var(--nyu-deep); text-decoration: none; }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; background: var(--white); color: var(--nyu-violet);
+    font-size: 12.5px; font-weight: 700; border: 1px solid var(--g-med2);
+  }
+  .btn-outline:hover { background: var(--nyu-light2); border-color: var(--nyu-violet); text-decoration: none; }
+
+  /* 3. NYU Editorial Shell: Left Sidebar + Right Content Area */
+  .shell {
+    max-width: 1260px; margin: 0 auto; padding: 36px 24px 64px;
+    display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 44px; align-items: start;
+  }
+
+  /* Persistent Left Sidebar Navigation (NYU Brand Guidelines Web Pattern) */
+  .sidebar { position: sticky; top: 86px; }
+  .sb-group { margin-bottom: 28px; }
+  .sb-title {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--g-med1); padding-bottom: 8px; border-bottom: 2px solid var(--nyu-violet); margin-bottom: 6px;
+  }
+  .sb-nav { display: flex; flex-direction: column; }
+  .sb-nav a {
+    padding: 9px 10px; font-size: 13.5px; color: var(--g-dark);
+    border-bottom: 1px solid var(--g-med3); border-left: 3px solid transparent;
+    transition: background .15s ease, color .15s ease;
+  }
+  .sb-nav a:hover { background: var(--g-light); color: var(--nyu-violet); text-decoration: none; }
+  .sb-nav a.is-active {
+    background: var(--nyu-light2); border-left-color: var(--nyu-violet);
+    color: var(--nyu-violet); font-weight: 700;
+  }
+  .sb-brands { display: flex; flex-direction: column; }
+  .sb-link {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 10px; font-size: 13px; color: var(--g-dark);
+    border-bottom: 1px solid var(--g-med3); border-left: 3px solid transparent;
+  }
+  .sb-link span { font-size: 11px; color: var(--g-med1); }
+  .sb-link:hover { background: var(--g-light); color: var(--nyu-violet); text-decoration: none; }
+  .sb-link.is-cur {
+    background: var(--nyu-light2); border-left-color: var(--nyu-violet);
+    color: var(--nyu-violet); font-weight: 700;
+  }
+
+  /* Main Content Column */
+  .content { min-width: 0; }
+
+  /* Hero + Signature NYU "Jump to" Bar + Ultra Violet Hairline */
+  .hero-block { padding-bottom: 24px; margin-bottom: 32px; border-bottom: 2px solid var(--nyu-ultra); }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--nyu-violet); margin-bottom: 8px;
+  }
+  .hero-block h1 {
+    margin: 0 0 10px; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.18;
+    color: var(--nyu-black); font-weight: 800; letter-spacing: -0.02em;
+  }
+  .hero-sub { margin: 0 0 20px; font-size: 15.5px; color: var(--g-dark); max-width: 760px; }
+
+  .jump-bar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: var(--g-light); border-left: 3px solid var(--nyu-violet);
+    padding: 10px 14px; font-size: 13px; margin-bottom: 22px;
+  }
+  .jump-bar strong { color: var(--nyu-black); }
+  .jump-bar a { color: var(--nyu-violet); font-weight: 600; }
+  .jump-bar span { color: var(--g-med2); }
+
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--g-med3); border-left: 1px solid var(--g-med3);
+  }
+  .hk {
+    padding: 14px 16px; background: var(--white);
+    border-right: 1px solid var(--g-med3); border-bottom: 1px solid var(--g-med3);
+  }
+  .hk span { display: block; font-size: 11.5px; color: var(--g-med1); margin-bottom: 4px; }
+  .hk strong { font-size: 21px; font-weight: 800; color: var(--nyu-black); font-variant-numeric: tabular-nums; }
+
+  /* Section Rhythm (NYU Brand Guidelines clear hierarchy) */
+  .section { margin-bottom: 42px; scroll-margin-top: 90px; }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 8px; border-bottom: 2px solid var(--nyu-black); margin-bottom: 18px;
+  }
+  .sec-head h2 { margin: 0; font-size: 20px; color: var(--nyu-black); font-weight: 800; }
+  .sec-idx { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--nyu-violet); text-transform: uppercase; }
+
+  .ov-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: start; }
+  .ov-text { margin: 0; font-size: 15px; color: var(--g-dark); }
+  .rd-box { background: var(--g-light); border-left: 4px solid var(--nyu-violet); padding: 16px 18px; }
+  .rd-box h3 { margin: 0 0 6px; font-size: 13.5px; color: var(--nyu-black); font-weight: 700; }
+  .rd-box p { margin: 0; font-size: 13.5px; color: var(--g-dark); }
+
+  /* Flagship Product Tabs */
+  .panel-wrap { border: 1px solid var(--g-med3); background: var(--white); padding: 22px 24px; }
+  .p-tabs { display: flex; gap: 22px; flex-wrap: wrap; border-bottom: 1px solid var(--g-med3); margin-bottom: 20px; }
+  .p-tab {
+    padding: 9px 2px; border: none; border-bottom: 3px solid transparent;
+    background: transparent; color: var(--g-med1); font-size: 14px; font-weight: 600;
+    cursor: pointer; margin-bottom: -1px;
+  }
+  .p-tab:hover { color: var(--nyu-black); }
+  .p-tab.is-active { color: var(--nyu-violet); border-bottom-color: var(--nyu-violet); font-weight: 800; }
+  .p-panel { display: none; animation: fadeIn .2s ease; }
+  .p-panel.is-active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .p-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; align-items: start; }
+  .meta-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 6px; }
+  .meta-tag { color: var(--nyu-violet); font-weight: 700; }
+  .meta-sep { color: var(--g-med2); }
+  .meta-plain { color: var(--g-med1); }
+  .p-title { margin: 0; font-size: 22px; color: var(--nyu-black); font-weight: 800; }
+  .p-full { font-size: 13px; color: var(--g-med1); margin: 2px 0 14px; }
+
+  .spec-dl { margin: 0; border-top: 1px solid var(--g-med3); }
+  .spec-dl > div { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--g-med3); font-size: 14px; }
+  .spec-dl dt { color: var(--nyu-black); font-weight: 700; font-size: 13px; }
+  .spec-dl dd { margin: 0; color: var(--g-dark); }
+
+  .verdict-box { margin-top: 16px; padding: 13px 16px; background: var(--nyu-light2); border-left: 4px solid var(--nyu-violet); }
+  .vb-k { display: block; font-size: 11.5px; font-weight: 800; color: var(--nyu-violet); letter-spacing: 0.06em; margin-bottom: 3px; }
+  .verdict-box p { margin: 0; font-size: 13.5px; color: var(--nyu-black); }
+
+  .price-panel { background: var(--g-light); border-top: 3px solid var(--nyu-violet); padding: 15px 18px; margin-bottom: 12px; }
+  .pp-label { font-size: 11.5px; color: var(--g-med1); margin-bottom: 4px; }
+  .pp-val { font-size: 28px; font-weight: 800; color: var(--nyu-black); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .pp-val span { font-size: 13.5px; font-weight: 600; color: var(--g-med1); margin-left: 3px; }
+  .pp-spec { margin-top: 8px; font-size: 12.5px; color: var(--g-dark); border-top: 1px solid var(--g-med3); padding-top: 8px; }
+  .mini-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .mk { background: var(--g-light); padding: 10px 14px; border-left: 2px solid var(--nyu-med2); }
+  .mk span { display: block; font-size: 11.5px; color: var(--g-med1); }
+  .mk strong { font-size: 21px; color: var(--nyu-black); font-variant-numeric: tabular-nums; }
+  .chart-box { border: 1px solid var(--g-med3); padding: 14px 16px; background: var(--white); }
+  .cb-ttl { font-size: 12px; font-weight: 700; color: var(--nyu-black); margin-bottom: 10px; }
+
+  /* Full Product-Line Matrix */
+  .lf-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .lf-btn {
+    padding: 6px 12px; border: 1px solid var(--g-med2); background: var(--white);
+    color: var(--g-dark); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .lf-btn:hover { background: var(--g-light); border-color: var(--nyu-violet); }
+  .lf-btn.is-active { background: var(--nyu-violet); border-color: var(--nyu-violet); color: var(--white); }
+
+  .line-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .line-tbl th {
+    text-align: left; padding: 10px 12px; background: var(--g-light);
+    border-top: 2px solid var(--nyu-black); border-bottom: 1px solid var(--g-med2);
+    font-size: 12px; font-weight: 800; color: var(--nyu-black);
+  }
+  .line-tbl td { padding: 11px 12px; border-bottom: 1px solid var(--g-med3); color: var(--g-dark); vertical-align: top; }
+  .line-tbl tbody tr:nth-child(even) td { background: var(--g-light); }
+  .line-tbl tr.is-hidden { display: none; }
+  .td-s { font-weight: 700; color: var(--nyu-violet); white-space: nowrap; }
+  .td-n { font-weight: 700; color: var(--nyu-black); }
+  .st-badge { display: inline-block; padding: 2px 8px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .st-core { background: var(--teal); color: var(--white); }
+  .st-ext { background: var(--white); color: var(--g-med1); border: 1px solid var(--g-med2); }
+
+  /* Strengths / Limits */
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .sl-card { background: var(--white); border: 1px solid var(--g-med3); border-top: 4px solid var(--teal); padding: 20px 22px; }
+  .sl-card.lim { border-top-color: var(--nyu-med2); }
+  .sl-card h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--nyu-black); }
+  .sl-card ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--g-dark); }
+  .sl-card li { margin-bottom: 8px; }
+
+  /* FAQ Accordion */
+  .faq-item { background: var(--white); border: 1px solid var(--g-med3); margin-bottom: 8px; }
+  .faq-item summary {
+    cursor: pointer; padding: 14px 18px; font-size: 14.5px; font-weight: 700; color: var(--nyu-black);
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  .faq-item summary::after { content: "+"; font-size: 18px; color: var(--nyu-violet); }
+  .faq-item[open] summary { background: var(--nyu-light2); }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p { margin: 0; padding: 12px 18px 16px; font-size: 14px; color: var(--g-dark); border-top: 1px solid var(--g-med3); }
+
+  .note-bar { margin-top: 16px; padding: 11px 15px; background: var(--g-light); border-left: 3px solid var(--g-med1); font-size: 12.5px; color: var(--g-dark); }
+  .back-top { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--nyu-violet); }
+
+  /* Official NYU Deep Violet Footer */
+  .foot { background: var(--nyu-deep); color: var(--white); padding: 30px 24px; border-top: 3px solid var(--nyu-ultra); }
+  .foot-in { max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; }
+  .foot-in span { color: var(--nyu-light2); }
+  .foot-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px;
+    background: var(--white); color: var(--nyu-deep); font-weight: 800; font-size: 13px;
+  }
+  .foot-btn:hover { background: var(--nyu-light2); text-decoration: none; }
+
+  @media (max-width: 980px) {
+    .shell { grid-template-columns: 1fr; gap: 28px; padding: 24px 20px 48px; }
+    .sidebar { position: static; }
+    .sb-brands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .sb-link { border: 1px solid var(--g-med3); }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .ov-grid, .p-grid, .sl-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .sb-brands { grid-template-columns: repeat(2, 1fr); }
+    .spec-dl > div { grid-template-columns: 1fr; gap: 4px; }
+    .panel-wrap { padding: 16px 14px; }
+    .line-tbl thead { display: none; }
+    .line-tbl tr { display: block; border-bottom: 1px solid var(--g-med2); padding: 10px 0; }
+    .line-tbl td { display: block; border: none; padding: 3px 0; }
+    .line-tbl tbody tr:nth-child(even) td { background: transparent; }
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- 1. NYU Utility Bar -->
+<div class="util-bar">
+  <div class="util-in">
+    <div class="crumbs">
+      <a href="./anti_aging_report_v6.html">全球抗衰老护肤循证报告</a>
+      <span>/</span>
+      <a href="./anti_aging_report_v6.html#brandReports">品牌全产品线档案</a>
+      <span>/</span>
+      <span>赫莲娜 HR</span>
+    </div>
+    <div class="util-actions">
+      <a href="./anti_aging_atlas_v6.html">查看总览图谱</a>
+    </div>
+  </div>
+</div>
+
+<!-- 2. NYU Institutional Primary Header -->
+<header class="site-head">
+  <div class="sh-in">
+    <div class="brand-lockup">
+      <div class="lockup-box" aria-hidden="true">HR</div>
+      <div class="lockup-text">
+        <strong>赫莲娜 Helena Rubinstein</strong>
+        <span>顶奢 · 法国 · 巴黎 · 创立于 1902</span>
+      </div>
+    </div>
+    <div class="sh-actions">
+      <a class="btn-outline" href="./anti_aging_atlas_v6.html">总览图谱</a>
+      <a class="btn-primary" href="./anti_aging_report_v6.html">← 返回交互式研报</a>
+    </div>
+  </div>
+</header>
+
+<!-- 3. NYU Two-Column Editorial Layout (Left Sidebar + Right Content) -->
+<div class="shell">
+  <aside class="sidebar" aria-label="页面与品牌导航">
+    <div class="sb-group">
+      <div class="sb-title">本页章节导航</div>
+      <nav class="sb-nav" id="sideNav">
+        <a href="#overview" class="is-active">01 品牌定位与科研概览</a>
+        <a href="#products">02 主研报入围旗舰解析</a>
+        <a href="#fullline">03 全核心产品线矩阵</a>
+        <a href="#evaluation">04 综合优势与循证局限</a>
+        <a href="#faq">05 决策常见疑问</a>
+      </nav>
+    </div>
+    <div class="sb-group">
+      <div class="sb-title">全部 9 大品牌档案</div>
+      <div class="sb-brands"><a class="sb-link " href="./brand_medik8.html">Medik8<span>院线</span></a><a class="sb-link " href="./brand_skinceuticals.html">修丽可<span>院线</span></a><a class="sb-link " href="./brand_skinbetter.html">SkinBetter<span>院线</span></a><a class="sb-link " href="./brand_proya.html">珀莱雅<span>国货</span></a><a class="sb-link is-cur" href="./brand_hr.html">赫莲娜 HR<span>顶奢</span></a><a class="sb-link " href="./brand_ab.html">AB 丰盈霜<span>顶奢</span></a><a class="sb-link " href="./brand_pola.html">POLA<span>顶奢</span></a><a class="sb-link " href="./brand_esteelauder.html">雅诗兰黛<span>顶奢</span></a><a class="sb-link " href="./brand_lamer.html">海蓝之谜<span>顶奢</span></a></div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <section class="hero-block">
+      <div class="eyebrow">品牌全产品线循证报告 · 顶奢</div>
+      <h1>赫莲娜 Helena Rubinstein</h1>
+      <p class="hero-sub">顶奢玻色因与术后舒缓标杆 · 封闭肤感体验天花板</p>
+      <div class="jump-bar">
+        <strong>Jump to：</strong>
+        <a href="#overview">概览</a><span>·</span>
+        <a href="#products">旗舰评分</a><span>·</span>
+        <a href="#fullline">全产品线 (8)</a><span>·</span>
+        <a href="#evaluation">优缺点</a><span>·</span>
+        <a href="#faq">常见疑问</a>
+      </div>
+      <div class="kpi-strip">
+        <div class="hk"><span>全产品线收录</span><strong>8 项</strong></div>
+        <div class="hk"><span>主研报核心评分</span><strong>1 款</strong></div>
+        <div class="hk"><span>顶奢最高效能分</span><strong>8.5</strong></div>
+        <div class="hk"><span>创立年份</span><strong>1902</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="sec-head">
+        <h2>品牌定位与科研概览</h2>
+        <span class="sec-idx">01 · Overview</span>
+      </div>
+      <div class="ov-grid">
+        <p class="ov-text">欧莱雅集团旗下顶级奢华护肤品牌。黑绷带晚霜以高浓度 30% 玻色因溶液（Pro-Xylane Solution）结合积雪草精粹与独有绷带封闭乳化工艺著称，在光电/医美术后安抚、屏障封闭修护与使用肤感上口碑卓著，是本次 5 款顶级日化中效能分最高（8.5）的产品。</p>
+        <div class="rd-box">
+          <h3>核心研发聚焦</h3>
+          <p>30% 玻色因溶液微乳绷带工艺、医美术后屏障安抚、顶奢哑光丝绒肤感。</p>
+        </div>
+      </div>
+      <a class="back-top" href="#top">^ Back to Top</a>
+    </section>
+
+    <section class="section" id="products">
+      <div class="sec-head">
+        <h2>主研报入围旗舰深度解析与评分</h2>
+        <span class="sec-idx">02 · Benchmarked Flagships</span>
+      </div>
+      <div class="panel-wrap">
+        
+        
+        <div class="p-panel is-active" data-panel="0">
+          <div class="p-grid">
+            <div class="p-main">
+              <div class="meta-row">
+                <span class="meta-tag">玻色因 / 术后修护</span>
+                <span class="meta-sep">/</span>
+                <span class="meta-plain">顶级日化（顶奢）</span>
+              </div>
+              <h3 class="p-title">HR 黑绷带</h3>
+              <div class="p-full">Re-Plasty Age Recovery Night Cream</div>
+              <dl class="spec-dl">
+                <div><dt>核心活性</dt><dd>30% 玻色因溶液 + 积雪草提取 + 封闭乳化体系</dd></div>
+                <div><dt>适用人群</dt><dd>医美术后即刻修护、干敏泛红、预算充足追求饱满紧实</dd></div>
+                <div><dt>使用建议</dt><dd>晚间取珍珠大小于掌心温热乳化至透明后按压上脸；偏干或术后脆弱区可局部加厚。</dd></div>
+              </dl>
+              <div class="verdict-box">
+                <span class="vb-k">研报裁定</span>
+                <p>顶奢效能分最高（8.5），耐受分达 9.4；但整瓶 ¥2,900/50ml 折合 ¥580/10ml 溢价明显。</p>
+              </div>
+            </div>
+            <div class="p-side">
+              <div class="price-panel">
+                <div class="pp-label">每 10ml 折算单价（非整瓶价）</div>
+                <div class="pp-val">¥580<span>/10ml</span></div>
+                <div class="pp-spec">官方整瓶参考：<strong>¥2,900 / 50ml</strong></div>
+              </div>
+              <div class="mini-kpis">
+                <div class="mk"><span>效能总分</span><strong>8.5</strong></div>
+                <div class="mk"><span>性价比指数</span><strong>83.8</strong></div>
+              </div>
+              <div class="chart-box">
+                <div class="cb-ttl">四维循证评分明细（满分 10.0）</div>
+                <svg viewBox="0 0 432 138" role="img" aria-label="四维循证效能评分图" style="width:100%;max-width:500px;height:auto;display:block;"><text x="0" y="25" font-size="12" font-weight="600" fill="#404040">路径文献 (40%)</text><rect x="122" y="14" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="14" width="218.4" height="10" fill="#57068C" rx="0"/><text x="394" y="25" font-size="12" font-weight="700" fill="#000000">8.4</text><text x="0" y="55" font-size="12" font-weight="600" fill="#404040">临床终点 (30%)</text><rect x="122" y="44" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="44" width="208.0" height="10" fill="#702B9D" rx="0"/><text x="394" y="55" font-size="12" font-weight="700" fill="#000000">8.0</text><text x="0" y="85" font-size="12" font-weight="600" fill="#404040">浓度核验 (20%)</text><rect x="122" y="74" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="74" width="234.0" height="10" fill="#7B5AA6" rx="0"/><text x="394" y="85" font-size="12" font-weight="700" fill="#000000">9.0</text><text x="0" y="115" font-size="12" font-weight="600" fill="#404040">耐受依从 (10%)</text><rect x="122" y="104" width="260" height="10" fill="#EEE6F3" rx="0"/><rect x="122" y="104" width="244.4" height="10" fill="#AB82C5" rx="0"/><text x="394" y="115" font-size="12" font-weight="700" fill="#000000">9.4</text></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note-bar">
+          <strong>价格口径说明（防误解）：</strong>本页单价均为按官方建议零售价与规格折算后的<strong>每 10ml / 10g 统一单价</strong>，非整瓶零售价。官方参考价 ¥2,900 / 50ml（未含渠道折扣与税费差价），统一折算为 ¥580/10ml。（2026-12 参考汇率：1 USD≈6.71 · 1 GBP≈8.56 · 1 CHF≈7.70 · 100 JPY≈4.15 CNY）。
+        </div>
+      </div>
+      <a class="back-top" href="#top">^ Back to Top</a>
+    </section>
+
+    <section class="section" id="fullline">
+      <div class="sec-head">
+        <h2>赫莲娜 HR 全核心产品线矩阵（4 大系列 / 8 项）</h2>
+        <span class="sec-idx">03 · Full Product Line</span>
+      </div>
+      <div class="panel-wrap">
+        <div class="lf-row" id="lfRow"><button type="button" class="lf-btn is-active" data-s="all">全部 (8)</button><button type="button" class="lf-btn" data-s="绷带修护">绷带修护 (4)</button><button type="button" class="lf-btn" data-s="绿宝瓶线">绿宝瓶线 (2)</button><button type="button" class="lf-btn" data-s="至美琉光">至美琉光 (1)</button><button type="button" class="lf-btn" data-s="镭射淡斑">镭射淡斑 (1)</button></div>
+        <table class="line-tbl" id="lineTbl">
+          <thead>
+            <tr>
+              <th>所属系列</th>
+              <th>代表单品 / 产品线</th>
+              <th>核心活性 / 技术路线</th>
+              <th>主要诉求与适用肤质</th>
+              <th>研报状态</th>
+            </tr>
+          </thead>
+          <tbody><tr data-series="绷带修护"><td class="td-s">绷带修护</td><td class="td-n">黑绷带晚霜（Re-Plasty Night）</td><td>30% 玻色因溶液 + 积雪草</td><td>术后修护、夜间饱满紧实</td><td><span class="st-badge st-core">核心评分</span></td></tr><tr data-series="绷带修护"><td class="td-s">绷带修护</td><td class="td-n">白绷带日霜（Re-Plasty Day）</td><td>玻色因溶液 + 舒缓修护因子</td><td>日间敏感泛红与屏障防护</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="绷带修护"><td class="td-s">绷带修护</td><td class="td-n">黑绷带眼霜</td><td>高比例玻色因眼周配方</td><td>眼周松弛与脆弱修护</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="绷带修护"><td class="td-s">绷带修护</td><td class="td-n">玻色因精华（Re-Plasty Pro Filler）</td><td>玻色因 + 透明质酸微球</td><td>局部皱纹丰盈支撑</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="绿宝瓶线"><td class="td-s">绿宝瓶线</td><td class="td-n">绿宝瓶精华 Pro（Powercell）</td><td>海茴香愈伤组织精粹</td><td>强韧屏障、维稳细腻</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="绿宝瓶线"><td class="td-s">绿宝瓶线</td><td class="td-n">绿宝瓶悦活蓄能新肌水 / 眼霜</td><td>海茴香 + 益生元复合物</td><td>油混肌维稳与初抗老</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="至美琉光"><td class="td-s">至美琉光</td><td class="td-n">至美琉光高光精华 / 面霜</td><td>高山雪绒花精粹</td><td>熟龄暗沉焕亮与紧致</td><td><span class="st-badge st-ext">线内延伸</span></td></tr><tr data-series="镭射淡斑"><td class="td-s">镭射淡斑</td><td class="td-n">臻白淡斑精华</td><td>烟酰胺 + 维 C 衍生物</td><td>肤色不均与淡化色斑</td><td><span class="st-badge st-ext">线内延伸</span></td></tr></tbody>
+        </table>
+        <div class="note-bar">
+          <strong>收录说明：</strong>标记为「核心评分」的单品已纳入主研报统一价格归一化与四维量化评分；「线内延伸」用于完整呈现该品牌护肤产品矩阵与协同逻辑（不同地区在售规格以品牌官网为准）。
+        </div>
+      </div>
+      <a class="back-top" href="#top">^ Back to Top</a>
+    </section>
+
+    <section class="section" id="evaluation">
+      <div class="sec-head">
+        <h2>综合优势与循证局限</h2>
+        <span class="sec-idx">04 · Evaluation</span>
+      </div>
+      <div class="sl-grid">
+        <div class="sl-card">
+          <h3>核心优势</h3>
+          <ul><li>顶奢阵营中效能总分最高（8.5）且耐受依从分出色（9.4）。</li><li>哑光不闷的绷带封闭质感，对泛红、光电项目后修护体感极佳。</li><li>明确标注整瓶 50ml 官方参考价 ¥2,900（折合 ¥580/10ml），对比透明。</li></ul>
+        </div>
+        <div class="sl-card lim">
+          <h3>局限与注意事项</h3>
+          <ul><li>须区分「30% 玻色因溶液」与「纯原料含量」口径，避免被营销表述误导。</li><li>折合 ¥580/10ml 为修丽可 A.G.E.（¥258/10ml）的 2.25 倍，纯性价比偏弱。</li><li>缺乏独立大样本、与维 A 类头对头的长期抗光老化 RCT 证据。</li></ul>
+        </div>
+      </div>
+      <a class="back-top" href="#top">^ Back to Top</a>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="sec-head">
+        <h2>决策常见疑问</h2>
+        <span class="sec-idx">05 · Practical FAQ</span>
+      </div>
+      <details class="faq-item" open><summary>为什么网页里写 ¥580，不是两三千一瓶吗？</summary><p>¥580 是统一归一化后的「每 10ml 单价」，而非整瓶售价。HR 黑绷带 50ml 官方参考价为 ¥2,900，计算式为 ¥2,900 ÷ 5 = ¥580/10ml。</p></details><details class="faq-item" ><summary>黑绷带可以代替防晒和维 A 吗？</summary><p>不能。黑绷带强在舒缓封闭与丰盈修护，仍需配合日间广谱防晒与夜间适度维 A/抗氧化形成主动抗老闭环。</p></details>
+      <a class="back-top" href="#top">^ Back to Top</a>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>色彩 100% 遵循 NYU 官方色彩体系（#57068C · #330662 · #8900E1 · #702B9D · #7B5AA6 · #AB82C5 · #EEE6F3 · #009B8A 及官方中性灰白黑）· 无衬线字体 · 本报告不构成医疗诊断。</span>
+    <a class="foot-btn" href="./anti_aging_report_v6.html">← 返回全球抗衰老护肤循证报告 · 交互式研报</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 1. Flagship Tabs
+  var tabs = document.querySelectorAll('.p-tab');
+  var panels = document.querySelectorAll('.p-panel');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var id = t.getAttribute('data-idx');
+      tabs.forEach(function (x) { x.classList.toggle('is-active', x === t); });
+      panels.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-panel') === id); });
+    });
+  });
+
+  // 2. Full Product-Line Filter
+  var lfBtns = document.querySelectorAll('#lfRow .lf-btn');
+  var rows = document.querySelectorAll('#lineTbl tbody tr');
+  lfBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var s = btn.getAttribute('data-s');
+      lfBtns.forEach(function (x) { x.classList.toggle('is-active', x === btn); });
+      rows.forEach(function (r) {
+        var match = (s === 'all') || (r.getAttribute('data-series') === s);
+        r.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  // 3. Left Sidebar Scroll-Spy
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#sideNav a'));
+  var sections = navLinks.map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  function updateActiveNav() {
+    var y = window.scrollY + 130;
+    var cur = sections[0];
+    sections.forEach(function (s) {
+      if (s.offsetTop <= y) cur = s;
+    });
+    if (cur) {
+      var id = '#' + cur.id;
+      navLinks.forEach(function (a) {
+        a.classList.toggle('is-active', a.getAttribute('href') === id);
+      });
+    }
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+})();
+</script>
+</body>
+</html>
