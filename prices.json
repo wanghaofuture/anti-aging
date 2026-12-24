@@ -1,0 +1,114 @@
+{
+  "updated_at": "2026-12-24",
+  "note": "基准单位价格快照（人民币）；可直接修改本文件用于 GitHub Pages 维护",
+  "items": [
+    {
+      "name": "Medik8 CR24",
+      "cat": "维A类",
+      "ch": "med",
+      "chLbl": "院线医美",
+      "price": 311,
+      "score": 9.2,
+      "idx": 100.0
+    },
+    {
+      "name": "珀莱雅 3.0",
+      "cat": "胜肽 / GF",
+      "ch": "lux",
+      "chLbl": "顶级日化",
+      "price": 80,
+      "score": 7.2,
+      "idx": 98.6
+    },
+    {
+      "name": "Medik8 CR10",
+      "cat": "维A类",
+      "ch": "med",
+      "chLbl": "院线医美",
+      "price": 254,
+      "score": 8.7,
+      "idx": 97.8
+    },
+    {
+      "name": "修丽可 CEF",
+      "cat": "抗氧化",
+      "ch": "med",
+      "chLbl": "院线医美",
+      "price": 414,
+      "score": 9.4,
+      "idx": 97.6
+    },
+    {
+      "name": "AlphaRet 晚霜",
+      "cat": "维A类",
+      "ch": "med",
+      "chLbl": "院线医美",
+      "price": 324,
+      "score": 9.0,
+      "idx": 97.2
+    },
+    {
+      "name": "修丽可 2:4:2",
+      "cat": "屏障修护",
+      "ch": "med",
+      "chLbl": "院线医美",
+      "price": 217,
+      "score": 8.2,
+      "idx": 94.6
+    },
+    {
+      "name": "修丽可 A.G.E.",
+      "cat": "玻色因",
+      "ch": "med",
+      "chLbl": "院线医美",
+      "price": 258,
+      "score": 8.3,
+      "idx": 93.0
+    },
+    {
+      "name": "HR 黑绷带",
+      "cat": "玻色因",
+      "ch": "lux",
+      "chLbl": "顶级日化",
+      "price": 580,
+      "score": 8.5,
+      "idx": 83.8
+    },
+    {
+      "name": "AB 丰盈霜",
+      "cat": "长寿 / 外泌体",
+      "ch": "lux",
+      "chLbl": "顶级日化",
+      "price": 422,
+      "score": 7.7,
+      "idx": 79.7
+    },
+    {
+      "name": "POLA 第7代",
+      "cat": "抗糖 / 屏障",
+      "ch": "lux",
+      "chLbl": "顶级日化",
+      "price": 532,
+      "score": 7.5,
+      "idx": 74.9
+    },
+    {
+      "name": "黑神话面霜",
+      "cat": "长寿 / 外泌体",
+      "ch": "lux",
+      "chLbl": "顶级日化",
+      "price": 469,
+      "score": 7.3,
+      "idx": 74.3
+    },
+    {
+      "name": "奇迹晚霜",
+      "cat": "抗糖 / 屏障",
+      "ch": "lux",
+      "chLbl": "顶级日化",
+      "price": 503,
+      "score": 7.0,
+      "idx": 70.5
+    }
+  ]
+}

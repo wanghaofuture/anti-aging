@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>全球抗衰老护肤循证报告 · 交互式研报</title>
+<style>
+:root {
+  --v-deep: #330662;
+  --v-main: #57068C;
+  --v-mid1: #702B9D;
+  --v-mid2: #7B5AA6;
+  --v-bar2: #9B78BF;
+  --v-light1: #AB82C5;
+  --v-border: #D9CEE6;
+  --v-wash: #EEE6F3;
+  --v-tint: #F6F3F9;
+  --v-ultra: #8900E1;
+  --bg: #FFFFFF;
+  --bg-alt: #F7F6F9;
+  --bg-gray: #F2F2F2;
+  --ink: #1A1720;
+  --body: #404040;
+  --muted: #6D6D6D;
+  --line: #E0DCE6;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-sm: 0 1px 3px rgba(51, 6, 98, 0.05), 0 4px 14px rgba(51, 6, 98, 0.04);
+  --shadow-lg: 0 16px 40px rgba(51, 6, 98, 0.11), 0 2px 8px rgba(51, 6, 98, 0.05);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-top: 66px;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* Reading progress hairline */
+.progress-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 2.5px; z-index: 200;
+  background: linear-gradient(90deg, var(--v-deep), var(--v-main) 48%, var(--v-ultra));
+  transform: scaleX(0); transform-origin: left center; pointer-events: none;
+  will-change: transform;
+}
+
+/* Airy Sticky Header */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  height: 66px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 260ms var(--ease), border-color 260ms var(--ease), background-color 260ms var(--ease);
+}
+.topbar.is-scrolled {
+  box-shadow: 0 8px 28px rgba(51, 6, 98, 0.07);
+  border-bottom-color: var(--v-border);
+}
+.top-in {
+  max-width: 1320px; height: 100%; margin: 0 auto; padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.site-id {
+  display: inline-flex; align-items: center; gap: 11px; font-weight: 700;
+  font-size: 14.5px; color: var(--ink); letter-spacing: 0.01em; white-space: nowrap;
+}
+.site-monogram {
+  width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--v-main); color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: 0.06em;
+  transition: background-color 220ms ease, transform 260ms var(--ease);
+}
+.site-id:hover .site-monogram { background: var(--v-deep); transform: scale(1.04); }
+
+.top-nav { display: flex; align-items: center; gap: 22px; }
+.top-nav a {
+  position: relative; font-size: 13.5px; font-weight: 600; color: var(--muted);
+  padding: 6px 0; white-space: nowrap; transition: color 180ms ease;
+}
+.top-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+  background: var(--v-ultra); transform: scaleX(0); transform-origin: right center;
+  transition: transform 260ms var(--ease);
+}
+.top-nav a:hover, .top-nav a.is-active { color: var(--v-main); }
+.top-nav a:hover::after, .top-nav a.is-active::after { transform: scaleX(1); transform-origin: left center; }
+
+.top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.act-btn {
+  height: 36px; padding: 0 13px; border: 1px solid var(--v-border); background: #FFFFFF;
+  color: var(--v-deep); font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, transform 220ms var(--ease);
+}
+.act-btn:hover { border-color: var(--v-main); background: var(--v-tint); transform: translateY(-1px); }
+.act-btn.primary {
+  background: var(--v-main); border-color: var(--v-main); color: #FFFFFF;
+}
+.act-btn.primary:hover { background: var(--v-deep); border-color: var(--v-deep); }
+.refresh-ico { display: inline-block; transition: transform 520ms var(--ease); }
+.is-spinning .refresh-ico { transform: rotate(360deg); }
+
+/* Calm, Airy Editorial Hero (zero harsh dark glare!) */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F6F9 100%);
+  border-bottom: 1px solid var(--line);
+}
+.hero-bg-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+  will-change: transform;
+}
+.hero-wrap {
+  position: relative; z-index: 1;
+  max-width: 1320px; margin: 0 auto; padding: 72px 28px 64px;
+  display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: 56px; align-items: center;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--v-mid1); margin-bottom: 20px;
+}
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--v-ultra); }
+.hero h1 {
+  margin: 0 0 22px;
+  font-size: clamp(32px, 4.3vw, 56px);
+  line-height: 1.12; letter-spacing: -0.028em; font-weight: 800; color: var(--ink);
+}
+.hero h1 span { color: var(--v-main); }
+.hero-lead {
+  margin: 0 0 32px; max-width: 600px;
+  font-size: 16.5px; line-height: 1.72; color: var(--body);
+}
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta {
+  height: 46px; padding: 0 22px; font-size: 14px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+.cta-solid { background: var(--v-main); color: #FFFFFF; border: 1px solid var(--v-main); }
+.cta-solid:hover { background: var(--v-deep); border-color: var(--v-deep); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(51, 6, 98, 0.18); }
+.cta-ghost { background: #FFFFFF; color: var(--v-deep); border: 1px solid var(--v-border); }
+.cta-ghost:hover { border-color: var(--v-ultra); background: var(--v-tint); transform: translateY(-2px); }
+.cta .arrow { display: inline-block; transition: transform 240ms var(--ease); }
+.cta:hover .arrow { transform: translateX(4px); }
+
+/* Calm, refined 80% focal metric card (no glaring dark purple!) */
+.hero-metric {
+  position: relative; overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--v-border);
+  border-top: 4px solid var(--v-main);
+  padding: 36px 32px 32px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 320ms var(--ease), box-shadow 320ms var(--ease);
+}
+.hero-metric:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.hm-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--v-mid2); margin-bottom: 10px; }
+.hm-num {
+  font-size: clamp(48px, 5vw, 68px); line-height: 1; font-weight: 800;
+  color: var(--v-deep); letter-spacing: -0.03em; margin-bottom: 14px;
+}
+.hm-num em { font-style: normal; color: var(--v-ultra); font-weight: 700; font-size: 0.78em; margin-right: 2px; }
+.hm-bar { height: 6px; background: var(--v-wash); margin-bottom: 16px; overflow: hidden; }
+.hm-bar i {
+  display: block; height: 100%; width: 80%;
+  background: linear-gradient(90deg, var(--v-main), var(--v-light1));
+  transform-origin: left center; transform: scaleX(0);
+  transition: transform 1.1s var(--ease) 280ms;
+}
+.loaded .hm-bar i { transform: scaleX(1); }
+.hm-desc { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.hm-src { font-size: 12.5px; color: var(--muted); }
+
+/* KPI Band */
+.kpi-band { background: #FFFFFF; border-bottom: 1px solid var(--line); }
+.kpi-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.kpi-cell {
+  position: relative; padding: 28px 28px;
+  border-right: 1px solid var(--line);
+  transition: background-color 240ms ease;
+}
+.kpi-cell:last-child { border-right: none; }
+.kpi-cell::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: var(--v-ultra); transform: scaleX(0); transform-origin: left center;
+  transition: transform 300ms var(--ease);
+}
+.kpi-cell:hover { background: var(--v-tint); }
+.kpi-cell:hover::after { transform: scaleX(1); }
+.kpi-n {
+  font-size: 38px; font-weight: 800; line-height: 1.05; letter-spacing: -0.025em;
+  color: var(--v-deep); margin-bottom: 6px; font-variant-numeric: tabular-nums;
+}
+.kpi-cell:nth-child(2) .kpi-n { color: var(--v-main); }
+.kpi-cell:nth-child(3) .kpi-n { color: var(--v-mid1); }
+.kpi-cell:nth-child(4) .kpi-n { color: var(--v-mid2); }
+.kpi-l { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+/* Asymmetric Editorial Sections with Chapter Rail */
+.band { padding: 76px 28px; border-bottom: 1px solid var(--line); }
+.band-alt { background: var(--bg-alt); }
+.band-tint { background: var(--v-tint); }
+.band-white { background: #FFFFFF; }
+.band-in { max-width: 1320px; margin: 0 auto; }
+.sec-grid {
+  display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start;
+}
+.sec-rail { position: sticky; top: 96px; }
+.sec-idx {
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--v-mid1);
+  text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+}
+.sec-idx::before { content: ""; width: 16px; height: 2px; background: var(--v-ultra); }
+.sec-rail h2 {
+  margin: 0 0 12px; font-size: 27px; line-height: 1.24; letter-spacing: -0.02em;
+  color: var(--ink); font-weight: 800;
+}
+.sec-rail p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* Spotlight sheen hover for cards */
+[data-spot] {
+  position: relative; overflow: hidden;
+  --mx: 50%; --my: 50%;
+}
+[data-spot]::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(137, 0, 225, 0.065), transparent 62%);
+  transition: opacity 280ms ease;
+}
+[data-spot]:hover::before { opacity: 1; }
+[data-spot] > * { position: relative; z-index: 1; }
+
+/* Verdict Cards — pure harmonious violet tiers */
+.v-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.v-card {
+  background: #FFFFFF; border: 1px solid var(--line); border-top: 3px solid var(--v-deep);
+  padding: 28px 24px; box-shadow: var(--shadow-sm);
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease), border-color 220ms ease;
+}
+.v-card:nth-child(2) { border-top-color: var(--v-main); }
+.v-card:nth-child(3) { border-top-color: var(--v-light1); }
+.v-card::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--v-ultra); transform: scaleX(0); transform-origin: left center;
+  transition: transform 320ms var(--ease);
+}
+.v-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--v-border); }
+.v-card:hover::after { transform: scaleX(1); }
+.v-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--v-mid1); text-transform: uppercase; margin-bottom: 12px; }
+.v-card h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.35; color: var(--ink); }
+.v-card p { margin: 0; font-size: 14px; color: var(--body); line-height: 1.68; }
+
+/* Route Explorer */
+.tab-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px;
+  border-bottom: 1px solid var(--line); padding-bottom: 12px;
+}
+.pill-tab {
+  height: 36px; padding: 0 14px; border: 1px solid transparent; background: transparent;
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 200ms var(--ease);
+}
+.pill-tab:hover { color: var(--v-main); background: var(--v-tint); transform: translateY(-1px); }
+.pill-tab.is-active {
+  color: #FFFFFF; background: var(--v-main); border-color: var(--v-main);
+  box-shadow: 0 4px 12px rgba(87, 6, 140, 0.18);
+}
+.route-panel {
+  background: var(--bg-alt); border: 1px solid var(--line); border-left: 4px solid var(--v-main);
+  padding: 32px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 32px;
+}
+.panel-enter { animation: riseFade 380ms var(--ease) both; }
+@keyframes riseFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.chip {
+  display: inline-flex; align-items: center; padding: 4px 10px;
+  font-size: 11.5px; font-weight: 700; background: var(--v-wash); color: var(--v-deep);
+  margin-right: 8px; margin-bottom: 12px; letter-spacing: 0.02em;
+}
+.chip.alt { background: #ECEAF0; color: var(--v-mid1); }
+.chip-light { background: rgba(255,255,255,0.18); color: #FFFFFF; }
+.route-panel h3 { margin: 0 0 6px; font-size: 26px; color: var(--ink); letter-spacing: -0.02em; }
+.route-sub { font-size: 13.5px; color: var(--v-mid2); font-weight: 600; margin-bottom: 16px; }
+.route-verdict {
+  background: #FFFFFF; border-left: 3px solid var(--v-ultra);
+  padding: 13px 16px; font-size: 14.5px; font-weight: 700; color: var(--v-deep); margin-bottom: 14px;
+}
+.route-note { margin: 0; font-size: 13.5px; color: var(--body); line-height: 1.65; }
+.route-picks { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.pick-box {
+  background: #FFFFFF; border: 1px solid var(--line); border-top: 3px solid var(--v-main);
+  padding: 18px 20px; transition: transform 240ms var(--ease), box-shadow 240ms var(--ease);
+}
+.pick-box:hover { transform: translateX(4px); box-shadow: var(--shadow-sm); }
+.pick-box.sec { border-top-color: var(--v-bar2); }
+.pick-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 6px; }
+.pick-val { font-size: 15px; font-weight: 700; color: var(--ink); }
+
+/* Value Index Controls + Chart + Table */
+.toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; margin-bottom: 20px;
+}
+.search-box {
+  height: 38px; min-width: 220px; padding: 0 14px; border: 1px solid var(--v-border);
+  background: #FFFFFF; color: var(--ink); font-size: 13.5px; outline: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.search-box:focus { border-color: var(--v-main); box-shadow: 0 0 0 3px rgba(87, 6, 140, 0.12); }
+.value-grid {
+  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 20px; align-items: start;
+}
+.panel-card {
+  background: #FFFFFF; border: 1px solid var(--line); padding: 24px;
+  min-width: 0; max-width: 100%; box-shadow: var(--shadow-sm);
+}
+.legend { display: flex; gap: 20px; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; vertical-align: middle; }
+#svgChartHost, .table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; }
+#svgChartHost svg { width: 100%; max-width: 100%; height: auto; display: block; }
+.bar-fill {
+  transform-box: fill-box; transform-origin: left center;
+  animation: barIn 680ms var(--ease) both;
+  transition: opacity 180ms ease;
+}
+.bar-fill:hover { opacity: 0.82; }
+@keyframes barIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 400px; }
+th {
+  text-align: left; padding: 11px 10px; font-size: 12px; font-weight: 700;
+  color: var(--v-deep); background: var(--v-tint); border-bottom: 2px solid var(--v-border);
+  white-space: nowrap; user-select: none; cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+th:hover { background: var(--v-wash); color: var(--v-ultra); }
+td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr { transition: background-color 180ms ease; }
+tbody tr:hover td { background: var(--v-tint); }
+.prod-name { font-weight: 700; color: var(--ink); }
+.prod-cat { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.ch-tag { display: inline-block; padding: 2px 8px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.ch-tag.med { background: var(--v-wash); color: var(--v-main); }
+.ch-tag.lux { background: #ECEAF0; color: var(--v-mid2); }
+.num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.idx-num { font-weight: 800; color: var(--v-deep); font-variant-numeric: tabular-nums; }
+
+/* Budgets — ZERO blue, 3 cohesive violet/neutral tiers */
+.b-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.budget-card {
+  background: var(--bg-alt); border: 1px solid var(--line); border-top: 3px solid var(--v-light1);
+  padding: 28px 24px;
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+.budget-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.budget-card.is-featured {
+  background: var(--v-deep); border-color: var(--v-deep); border-top: 3px solid var(--v-ultra); color: #FFFFFF;
+}
+.budget-card h3 { margin: 0 0 6px; font-size: 20px; color: var(--ink); }
+.budget-card.is-featured h3 { color: #FFFFFF; }
+.b-price { font-size: 22px; font-weight: 800; color: var(--v-main); margin-bottom: 12px; letter-spacing: -0.02em; }
+.budget-card.is-featured .b-price { color: #E2CEF5; }
+.b-desc { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
+.budget-card.is-featured .b-desc { color: #E6DCEF; }
+.budget-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.78; }
+.budget-card li { margin-bottom: 6px; }
+
+/* Skin Profiles */
+.p-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.prof-card {
+  background: #FFFFFF; border: 1px solid var(--line); border-top: 3px solid var(--v-mid2);
+  padding: 22px 20px;
+  transition: transform 280ms var(--ease), box-shadow 280ms var(--ease), border-color 220ms ease;
+}
+.prof-card:nth-child(3n+1) { border-top-color: var(--v-main); }
+.prof-card:nth-child(3n+3) { border-top-color: var(--v-light1); }
+.prof-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--v-border); }
+.prof-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.prof-num { font-size: 12px; font-weight: 800; color: var(--v-mid1); letter-spacing: 0.08em; }
+.prof-focus { font-size: 11.5px; color: var(--muted); background: var(--bg-alt); padding: 2px 8px; }
+.prof-card h3 { margin: 0 0 14px; font-size: 17px; color: var(--ink); }
+.prof-row {
+  display: flex; justify-content: space-between; gap: 10px; padding: 7px 0;
+  border-top: 1px solid var(--line); font-size: 13px;
+}
+.prof-row span { color: var(--muted); flex-shrink: 0; }
+.prof-row strong { color: var(--ink); text-align: right; font-weight: 600; }
+
+/* Routine AM / PM */
+.rt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.rt-col {
+  background: #FFFFFF; border: 1px solid var(--line); border-top: 4px solid var(--v-bar2);
+  padding: 28px; box-shadow: var(--shadow-sm);
+  transition: transform 280ms var(--ease), box-shadow 280ms var(--ease);
+}
+.rt-col.pm { border-top-color: var(--v-main); }
+.rt-col:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.rt-col h3 { margin: 0 0 18px; font-size: 20px; color: var(--ink); }
+.step { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.step-n {
+  width: 28px; height: 28px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--v-wash); color: var(--v-deep); font-size: 12px; font-weight: 800;
+}
+.step strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 2px; }
+.step span { font-size: 13px; color: var(--muted); }
+
+/* References Grid */
+.refs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ref-card {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  background: #FFFFFF; border: 1px solid var(--line);
+  transition: border-color 200ms ease, background-color 200ms ease, transform 220ms var(--ease);
+}
+.ref-card:hover { border-color: var(--v-main); background: var(--v-tint); transform: translateX(3px); }
+.ref-idx { font-size: 12px; font-weight: 800; color: var(--v-mid1); width: 22px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.ref-body { min-width: 0; flex: 1; }
+.ref-title { display: block; font-size: 13px; font-weight: 700; color: var(--ink); }
+.ref-url { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ref-arrow { color: var(--v-mid2); font-weight: 700; transition: transform 200ms var(--ease), color 200ms ease; }
+.ref-card:hover .ref-arrow { transform: translate(2px, -2px); color: var(--v-ultra); }
+
+/* Footer */
+footer {
+  background: #FFFFFF; border-top: 1px solid var(--line); padding: 36px 28px;
+  font-size: 13px; color: var(--muted);
+}
+.foot-in {
+  max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap;
+  justify-content: space-between; align-items: center; gap: 12px;
+}
+.foot-link {
+  color: var(--v-main); font-weight: 700; border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+.foot-link:hover { color: var(--v-ultra); border-bottom-color: var(--v-ultra); }
+
+/* Menu Overlay with flush #8900E1 bottom hairline */
+.menu-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(255, 255, 255, 0.98);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 260ms var(--ease), visibility 260ms ease;
+  overflow-y: auto;
+}
+.menu-overlay.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+.menu-in { max-width: 1080px; margin: 0 auto; padding: 36px 28px 60px; }
+.menu-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 28px;
+}
+.menu-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--v-mid1); }
+.menu-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; }
+.m-item {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 8px; border-bottom: 1px solid var(--line);
+  font-size: 20px; font-weight: 700; color: var(--ink);
+  background-clip: padding-box;
+  transition: color 180ms ease, padding-left 220ms var(--ease);
+}
+.m-item::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+  background: var(--v-ultra); background-clip: padding-box;
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform 260ms var(--ease);
+}
+.m-item:hover { color: var(--v-main); padding-left: 14px; }
+.m-item:hover::before { transform: scaleX(1); transform-origin: left center; }
+.m-item span { color: var(--v-ultra); transition: transform 220ms var(--ease); }
+.m-item:hover span { transform: translateX(4px); }
+
+/* Reveal Animations */
+.reveal-ready .rv {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 640ms var(--ease), transform 640ms var(--ease);
+}
+.reveal-ready .rv.is-in { opacity: 1; transform: translateY(0); }
+
+/* Hero load stagger */
+.hero-copy > * { opacity: 0; transform: translateY(16px); transition: opacity 620ms var(--ease), transform 620ms var(--ease); }
+.hero-metric { opacity: 0; transform: translateY(22px) scale(0.985); transition: opacity 720ms var(--ease) 160ms, transform 720ms var(--ease) 160ms, box-shadow 300ms var(--ease); }
+.loaded .hero-copy > *, .loaded .hero-metric { opacity: 1; transform: translateY(0) scale(1); }
+.loaded .hero-copy .eyebrow { transition-delay: 40ms; }
+.loaded .hero-copy h1 { transition-delay: 110ms; }
+.loaded .hero-copy .hero-lead { transition-delay: 190ms; }
+.loaded .hero-copy .hero-ctas { transition-delay: 260ms; }
+
+@media (max-width: 1080px) {
+  .top-nav { display: none; }
+  .hero-wrap { grid-template-columns: 1fr; gap: 36px; padding: 48px 22px 44px; }
+  .sec-grid { grid-template-columns: 1fr; gap: 24px; }
+  .sec-rail { position: static; }
+  .value-grid, .route-panel { grid-template-columns: 1fr; }
+  .v-grid, .b-grid, .p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .top-in { padding: 0 16px; }
+  .act-btn { height: 34px; padding: 0 10px; font-size: 12px; }
+  .band { padding: 48px 16px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell:nth-child(2) { border-right: none; }
+  .kpi-cell { border-bottom: 1px solid var(--line); padding: 20px 18px; }
+  .v-grid, .b-grid, .p-grid, .rt-grid, .refs-grid, .menu-list { grid-template-columns: 1fr; }
+  .route-panel { padding: 22px 18px; }
+  .panel-card { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+.tile.tile-deep h3, .tile.tile-deep .t-meta, .tile.tile-deep .t-meta span { color: #FFFFFF !important; }
+/* === v5 View Switcher (阅读 / 桌面) & Rich Bidirectional Motion === */
+.view-toggle {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--v-border); background: #FFFFFF; padding: 2px; gap: 2px;
+}
+.vt-btn {
+  height: 30px; padding: 0 9px; border: 0; background: transparent;
+  font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 180ms var(--ease);
+}
+.vt-btn:hover { color: var(--v-main); }
+.vt-btn.is-active { background: var(--v-main); color: #FFFFFF; }
+
+/* Desktop Preview Stage scaling on narrow devices */
+#pageStageWrap { width: 100%; overflow: hidden; }
+#pageStage { width: 100%; transform-origin: top left; transition: transform 320ms var(--ease); }
+body.mode-desktop #pageStageWrap { background: #EFEBF4; padding: 14px 0 24px; }
+body.mode-desktop #pageStage {
+  width: 1280px !important;
+  background: #FFFFFF;
+  box-shadow: 0 18px 50px rgba(51, 6, 98, 0.14);
+}
+body.mode-desktop #pageStage .topbar { position: relative !important; top: auto !important; }
+
+/* Force TRUE multi-column Desktop Composition inside scaled Desktop Original Stage on narrow screens */
+body.mode-desktop #pageStage .hero-wrap {
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr) !important;
+  gap: 48px !important; padding: 64px 28px 56px !important;
+}
+body.mode-desktop #pageStage .hero-in {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr) !important;
+  gap: 36px !important; padding: 52px 24px 48px !important;
+}
+body.mode-desktop #pageStage .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+body.mode-desktop #pageStage .kpi-cell { border-bottom: none !important; border-right: 1px solid var(--line) !important; }
+body.mode-desktop #pageStage .kpi-cell:last-child { border-right: none !important; }
+body.mode-desktop #pageStage .sec-grid { grid-template-columns: 220px minmax(0, 1fr) !important; gap: 40px !important; }
+body.mode-desktop #pageStage .v-grid,
+body.mode-desktop #pageStage .b-grid,
+body.mode-desktop #pageStage .p-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+body.mode-desktop #pageStage .value-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr) !important; }
+body.mode-desktop #pageStage .route-panel { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important; padding: 32px !important; }
+body.mode-desktop #pageStage .rt-grid,
+body.mode-desktop #pageStage .refs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+body.mode-desktop #pageStage .bento .span-4 { grid-column: span 4 !important; }
+body.mode-desktop #pageStage .bento .span-12 { grid-column: span 12 !important; }
+
+/* Ensure mobile header fits comfortably inside 390px with zero squeeze */
+@media (max-width: 440px) {
+  .site-id span:last-child, .nav-id span:last-child { display: none; }
+  .top-in { padding: 0 12px !important; gap: 8px !important; }
+  .top-actions { gap: 5px !important; }
+  .act-btn, .btn { height: 32px !important; padding: 0 9px !important; font-size: 12px !important; }
+  .vt-btn { height: 28px !important; padding: 0 8px !important; font-size: 11.5px !important; }
+}
+
+
+/* Live reading percentage pill */
+.pct-pill {
+  font-size: 11.5px; font-weight: 800; color: var(--v-main);
+  background: var(--v-tint); border: 1px solid var(--v-border);
+  padding: 0 9px; height: 30px; display: inline-flex; align-items: center;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+/* Status Toast */
+.fx-toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 400;
+  transform: translate(-50%, 18px) scale(0.96);
+  opacity: 0; pointer-events: none;
+  background: var(--v-deep); color: #FFFFFF;
+  padding: 10px 18px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+  border-top: 2px solid var(--v-ultra);
+  box-shadow: 0 12px 32px rgba(51, 6, 98, 0.28);
+  transition: opacity 260ms var(--ease), transform 320ms var(--ease);
+}
+.fx-toast.is-show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+/* Button click ripple */
+.ripple-dot {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: rgba(137, 0, 225, 0.24);
+  transform: scale(0); opacity: 0.85;
+  animation: rippleOut 520ms var(--ease) forwards;
+}
+@keyframes rippleOut {
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+/* Unmistakable Hero SVG kinetic line draw */
+.hero-bg-svg path, .hero-svg path {
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 0;
+  animation: v5PathDraw 1.5s var(--ease) both;
+}
+@keyframes v5PathDraw {
+  from { stroke-dashoffset: 1800; opacity: 0.2; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* Calm ambient pulse dot beside eyebrow */
+.pulse-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--v-ultra);
+  display: inline-block; position: relative; flex-shrink: 0;
+}
+.pulse-dot::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  border: 1.5px solid var(--v-ultra); opacity: 0;
+  animation: v5Pulse 2.4s ease-out infinite;
+}
+@keyframes v5Pulse {
+  0% { transform: scale(0.5); opacity: 0.7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* Richer, clearly perceptible bidirectional scroll reveal */
+.reveal-ready .rv {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.972);
+  transition: opacity 640ms var(--ease), transform 680ms var(--ease);
+  will-change: transform, opacity;
+}
+.reveal-ready .rv.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Elevated, tactile card hover */
+.v-card:hover, .budget-card:hover, .prof-card:hover, .rt-col:hover, .tile:hover {
+  transform: translate3d(0, -7px, 0);
+  box-shadow: 0 20px 44px rgba(51, 6, 98, 0.14), 0 4px 12px rgba(137, 0, 225, 0.08);
+}
+
+/* Stronger spotlight sheen */
+[data-spot]::before {
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(137, 0, 225, 0.105), transparent 60%);
+}
+
+/* Smooth chapter rail progress accent */
+.sec-rail.is-active .sec-idx { color: var(--v-ultra); }
+.sec-rail.is-active h2 { color: var(--v-deep); }
+
+/* Floating Top Button */
+.back-top {
+  position: fixed; right: 20px; bottom: 26px; z-index: 250;
+  width: 42px; height: 42px; border: 1px solid var(--v-border);
+  background: #FFFFFF; color: var(--v-deep); font-size: 16px; font-weight: 800;
+  box-shadow: 0 8px 24px rgba(51, 6, 98, 0.12);
+  opacity: 0; transform: translateY(14px) scale(0.9); pointer-events: none;
+  transition: opacity 240ms var(--ease), transform 280ms var(--ease), background-color 200ms ease, color 200ms ease;
+}
+.back-top.is-show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.back-top:hover { background: var(--v-main); color: #FFFFFF; border-color: var(--v-main); }
+
+@media (max-width: 680px) {
+  .pct-pill { display: none; }
+  .view-toggle { padding: 1px; }
+  .vt-btn { height: 28px; padding: 0 7px; font-size: 11px; }
+  .top-actions { gap: 5px; }
+  .act-btn, .btn { height: 32px; padding: 0 8px; font-size: 11.5px; }
+  .back-top { right: 14px; bottom: 18px; width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after, .hero-bg-svg path, .hero-svg path { animation: none !important; }
+}
+
+/* === v6 Bulletproof Fixed Topbar & Balanced Chart Card === */
+.topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 180 !important;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+body.mode-desktop #pageStage .topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+html, body { overflow-x: clip; }
+.value-grid { align-items: stretch !important; }
+.chart-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
+}
+.chart-insights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.ci-box {
+  background: var(--v-tint);
+  border-top: 2px solid var(--v-mid2);
+  padding: 12px 10px;
+  transition: transform 220ms var(--ease), background-color 200ms ease;
+}
+.ci-box:nth-child(1) { border-top-color: var(--v-deep); }
+.ci-box:nth-child(2) { border-top-color: var(--v-main); }
+.ci-box:nth-child(3) { border-top-color: var(--v-bar2); }
+.ci-box:hover { transform: translateY(-2px); background: var(--v-wash); }
+.ci-lbl { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.ci-val { font-size: 16.5px; font-weight: 800; color: var(--v-deep); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ci-sub { font-size: 11px; color: var(--v-mid2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chart-note {
+  background: var(--bg-alt);
+  border-left: 3px solid var(--v-light1);
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="top-in">
+    <a class="site-id" href="#top"><span class="site-monogram">EA</span><span>抗衰循证研究</span></a>
+    <nav class="top-nav" aria-label="章节导航">
+      <a href="#verdict">核心裁定</a>
+      <a href="#routes">六大路线</a>
+      <a href="#value">性价比榜</a>
+      <a href="#budgets">预算配置</a>
+      <a href="#profiles">肤质档案</a>
+      <a href="#routine">昼夜实操</a>
+      <a href="#refs">参考文献</a>
+    </nav>
+    <div class="top-actions">
+      <span class="pct-pill" id="pctPill">0%</span>
+      <div class="view-toggle" role="group" aria-label="视图切换"><button type="button" class="vt-btn is-active" data-mode="reading">阅读</button><button type="button" class="vt-btn" data-mode="desktop">桌面</button></div>
+      <button type="button" class="act-btn" id="refreshBtn" aria-label="刷新并重播动画"><span class="refresh-ico">↻</span><span>刷新</span></button>
+      <a class="act-btn" href="./anti_aging_atlas_v6.html">图谱</a>
+      <button type="button" class="act-btn primary" id="menuBtn" aria-controls="menuOverlay">目录</button>
+    </div>
+  </div>
+</header>
+
+<div id="pageStageWrap"><div id="pageStage">
+<section class="hero" id="top">
+  <svg class="hero-bg-svg" id="heroBgSvg" viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#E5DCEE" stroke-width="1">
+      <path d="M980 0 V520 M1120 0 V520 M1260 0 V520 M1400 0 V520"/>
+      <path d="M840 120 H1440 M840 260 H1440 M840 400 H1440"/>
+    </g>
+    <path d="M860 520 L1020 260 L1260 260 L1440 90" fill="none" stroke="#AB82C5" stroke-width="2" stroke-opacity="0.45"/>
+    <path d="M1120 0 V180 L1260 320 H1440" fill="none" stroke="#8900E1" stroke-width="1.5" stroke-opacity="0.32"/>
+  </svg>
+  <div class="hero-wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Evidence-Based Skincare Research</div>
+      <h1>全球抗衰老护肤<br><span>循证评级与配置报告</span></h1>
+      <p class="hero-lead">横跨 6 大技术路线、21 款深度标定样本与 16 款核心旗舰单品（院线医美级 × 顶级日化），以公开活性剂量、临床终点与统一单位成本穿透品牌溢价，呈现清晰克制的交互式抗老指南。</p>
+      <div class="hero-ctas">
+        <a class="cta cta-solid" href="#value"><span>探索性价比榜单</span><span class="arrow">→</span></a>
+        <a class="cta cta-ghost" href="./anti_aging_atlas_v6.html"><span>打开交互式图谱</span><span class="arrow">→</span></a>
+      </div>
+    </div>
+    <aside class="hero-metric" data-spot>
+      <div class="hm-kicker">Key Evidence Metric</div>
+      <div class="hm-num"><em>≈</em><span class="count-num" data-target="80">80</span>%</div>
+      <div class="hm-bar"><i></i></div>
+      <div class="hm-desc">外源性光老化来自紫外线暴露</div>
+      <div class="hm-src">观察性评分 · Flament 2013（高加索女性队列）</div>
+    </aside>
+  </div>
+</section>
+
+<div class="kpi-band">
+  <div class="kpi-grid">
+    <div class="kpi-cell"><div class="kpi-n"><span class="count-num" data-target="6" data-pad="2">06</span></div><div class="kpi-l">核心抗老技术路线</div></div>
+    <div class="kpi-cell"><div class="kpi-n"><span class="count-num" data-target="21" data-pad="2">21</span></div><div class="kpi-l">矩阵深度标定单品</div></div>
+    <div class="kpi-cell"><div class="kpi-n"><span class="count-num" data-target="16" data-pad="2">16</span></div><div class="kpi-l">核心旗舰主榜入选</div></div>
+    <div class="kpi-cell"><div class="kpi-n"><span class="count-num" data-target="30" data-pad="2">30</span></div><div class="kpi-l">可溯源公开文献档案</div></div>
+  </div>
+</div>
+
+<section class="band band-alt" id="verdict">
+  <div class="band-in sec-grid">
+    <div class="sec-rail rv">
+      <div class="sec-idx">01 · Verdict</div>
+      <h2>三大核心裁定</h2>
+      <p>先用广谱防晒稳住地基，再将预算集中于剂量透明、终点清晰的活性分子。</p>
+    </div>
+    <div class="v-grid">
+      <article class="v-card rv" data-spot>
+        <div class="v-tag">Verdict 01</div>
+        <h3>防晒 + 维 A / 左旋 C 构成黄金铁三角</h3>
+        <p>日间足量广谱防晒（约 1g/次）搭配抗氧化左旋 C，夜间以视黄醇/视黄醛建立耐受，证据等级显著领先其他单一路线。</p>
+      </article>
+      <article class="v-card rv" data-spot>
+        <div class="v-tag">Verdict 02</div>
+        <h3>透明浓度的院线单品显著优于高溢价日化</h3>
+        <p>同为高浓度玻色因路线，修丽可 A.G.E.（¥258）单价仅为 HR 黑绷带（¥580）的约 45%；剂量透明是规避溢价的核心尺度。</p>
+      </article>
+      <article class="v-card rv" data-spot>
+        <div class="v-tag">Verdict 03</div>
+        <h3>高封闭面霜属辅助锁水，不能替代主动抗老</h3>
+        <p>厚重封闭膏体擅长维稳与修护肤感，但无法替代防晒、维 A 与左旋 C 对光老化与胶原流失的阻断路径。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band-white" id="routes">
+  <div class="band-in sec-grid">
+    <div class="sec-rail rv">
+      <div class="sec-idx">02 · Pathways</div>
+      <h2>六大抗老路线</h2>
+      <p>点击标签切换不同技术路线，查看证据分级、评估周期与院线/日化代表单品。</p>
+    </div>
+    <div class="rv">
+      <div class="tab-bar" id="routeTabs" role="tablist"></div>
+      <div class="route-panel" id="routePanel"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-tint" id="value">
+  <div class="band-in sec-grid">
+    <div class="sec-rail rv">
+      <div class="sec-idx">03 · Value Index</div>
+      <h2>12 款效能与性价比榜</h2>
+      <p>按渠道筛选、关键词搜索或点击表头排序，左侧条形图与样本统计指标同步更新。</p>
+    </div>
+    <div class="rv">
+      <div class="toolbar">
+        <div class="tab-bar" style="margin:0;border:0;padding:0;" id="channelTabs">
+          <button type="button" class="pill-tab is-active" data-ch="all">全部 12 款</button>
+          <button type="button" class="pill-tab" data-ch="med">院线医美 Top 6</button>
+          <button type="button" class="pill-tab" data-ch="lux">顶级日化 Top 6</button>
+        </div>
+        <input type="search" class="search-box" id="prodSearch" placeholder="搜索单品或路线…">
+      </div>
+      <div class="value-grid">
+        <div class="panel-card chart-panel" data-spot>
+          <div>
+            <div class="legend">
+              <span><i style="background:#57068C"></i>院线医美级</span>
+              <span><i style="background:#9B78BF"></i>顶级日化</span>
+            </div>
+            <div id="svgChartHost"></div>
+          </div>
+          <div>
+            <div class="chart-insights" id="chartInsights">
+              <div class="ci-box"><div class="ci-lbl">样本均价</div><div class="ci-val" id="ciAvgPrice">—</div><div class="ci-sub" id="ciCount">当前 12 款</div></div>
+              <div class="ci-box"><div class="ci-lbl">平均效能分</div><div class="ci-val" id="ciAvgScore">—</div><div class="ci-sub">满分 10.0</div></div>
+              <div class="ci-box"><div class="ci-lbl">性价比榜首</div><div class="ci-val" id="ciTopIdx">—</div><div class="ci-sub" id="ciTopName">—</div></div>
+            </div>
+            <div class="chart-note" style="margin-top:12px;">指标说明：院线医美级样本普遍具备更高透明度的公开活性剂量，顶级日化侧重肤感与封闭修护体验；性价比指数综合临床终点与统一单位成本计算。</div>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-sort="name">单品</th>
+                  <th data-sort="ch">渠道</th>
+                  <th data-sort="price">单价 ⇅</th>
+                  <th data-sort="score">效能 ⇅</th>
+                  <th data-sort="idx">指数 ⇅</th>
+                </tr>
+              </thead>
+              <tbody id="prodTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-white" id="budgets">
+  <div class="band-in sec-grid">
+    <div class="sec-rail rv">
+      <div class="sec-idx">04 · Budgets</div>
+      <h2>三档预算配置</h2>
+      <p>覆盖基础精简、院线核心与顶奢体验三套周期配置，按预算上限匹配最优活性组合。</p>
+    </div>
+    <div class="b-grid rv"><article class="budget-card" data-spot><span class="chip">基础精简</span><h3>高性价比实战档</h3><div class="b-price">¥550–850 / 周期</div><p class="b-desc">以最小预算锁定防晒、抗氧化与维 A 黄金主轴。</p><ul><li>日间：稳定维 C 精华 + 足量广谱防晒（约 1g/次）</li><li>夜间：入门视黄醛/维 A 逐步建立耐受</li><li>屏障：温和洁面 + 基础神经酰胺保湿霜</li></ul></article>
+<article class="budget-card is-featured" data-spot><span class="chip chip-light">黄金平衡</span><h3>院线核心主力档</h3><div class="b-price">¥1,100–1,600 / 周期</div><p class="b-desc">集中预算在浓度透明、临床路径清晰的院线旗舰。</p><ul><li>日间：修丽可 CEF（¥414）+ 广谱防晒</li><li>晚间：Medik8 CR10/CR24（¥254–311）或 AlphaRet（¥324）</li><li>封层：修丽可 A.G.E.（¥258）或 2:4:2（¥217）</li></ul></article>
+<article class="budget-card" data-spot><span class="chip">顶奢体验</span><h3>不计预算旗舰档</h3><div class="b-price">¥2,200+ / 周期</div><p class="b-desc">保留院线硬核主动抗老，叠加顶级日化封闭肤感体验。</p><ul><li>日间：修丽可 CEF + 高倍润色广谱防晒</li><li>晚间：Medik8 CR24 搭 Alastin 三肽或 TNS+</li><li>封层：HR 黑绷带（¥580）或 AB 丰盈霜（¥422）</li></ul></article></div>
+  </div>
+</section>
+
+<section class="band band-alt" id="profiles">
+  <div class="band-in sec-grid">
+    <div class="sec-rail rv">
+      <div class="sec-idx">05 · Skin Profiles</div>
+      <h2>六大肤质速查档案</h2>
+      <p>按耐受度与核心诉求快速匹配早晚组合与进阶节奏。</p>
+    </div>
+    <div class="p-grid rv"><article class="prof-card" data-spot><div class="prof-top"><span class="prof-num">01</span><span class="prof-focus">控油抗老 + 低封闭</span></div><h3>油痘耐受肌</h3><div class="prof-row"><span>日间</span><strong>清爽版 CEF + 无油防晒</strong></div><div class="prof-row"><span>夜间</span><strong>Medik8 CR10/CR24 轻乳</strong></div></article>
+<article class="prof-card" data-spot><div class="prof-top"><span class="prof-num">02</span><span class="prof-focus">真皮丰盈 + 脂质回补</span></div><h3>干性熟龄肌</h3><div class="prof-row"><span>日间</span><strong>CEF + 保湿广谱防晒</strong></div><div class="prof-row"><span>夜间</span><strong>AlphaRet + 修丽可 2:4:2</strong></div></article>
+<article class="prof-card" data-spot><div class="prof-top"><span class="prof-num">03</span><span class="prof-focus">先稳屏障 + 温和胜肽</span></div><h3>敏感泛红肌</h3><div class="prof-row"><span>日间</span><strong>温和抗氧化 + 纯物理防晒</strong></div><div class="prof-row"><span>夜间</span><strong>珀莱雅 3.0 / 三肽打底</strong></div></article>
+<article class="prof-card" data-spot><div class="prof-top"><span class="prof-num">04</span><span class="prof-focus">阻断光氧化 + 匀亮</span></div><h3>色沉暗黄肌</h3><div class="prof-row"><span>日间</span><strong>高浓度左旋 C + 铁氧化物防晒</strong></div><div class="prof-row"><span>夜间</span><strong>维 A 类隔夜递增</strong></div></article>
+<article class="prof-card" data-spot><div class="prof-top"><span class="prof-num">05</span><span class="prof-focus">少而精 + 长期主义</span></div><h3>初抗老精简党</h3><div class="prof-row"><span>日间</span><strong>防晒（约 1g/次）</strong></div><div class="prof-row"><span>夜间</span><strong>低阶视黄醛 + 温和保湿</strong></div></article>
+<article class="prof-card" data-spot><div class="prof-top"><span class="prof-num">06</span><span class="prof-focus">协同矩阵 + 节奏轮替</span></div><h3>高阶耐受玩家</h3><div class="prof-row"><span>日间</span><strong>CEF + 广谱防晒 + 胜肽</strong></div><div class="prof-row"><span>夜间</span><strong>CR24 与 A.G.E. 轮换</strong></div></article></div>
+  </div>
+</section>
+
+<section class="band band-white" id="routine">
+  <div class="band-in sec-grid">
+    <div class="sec-rail rv">
+      <div class="sec-idx">06 · Protocol</div>
+      <h2>昼夜实操流程</h2>
+      <p>日间重防护阻断，夜间重修复更新，严格遵循低频起始与屏障优先原则。</p>
+    </div>
+    <div class="rt-grid rv">
+      <div class="rt-col" data-spot>
+        <h3>日间 AM · 防御矩阵</h3>
+        <div class="step"><span class="step-n">1</span><div><strong>温和洁面</strong><span>晨间清水或低刺激洁面，避免过度脱脂。</span></div></div>
+        <div class="step"><span class="step-n">2</span><div><strong>左旋 C 抗氧化</strong><span>避光保存，全脸按压吸收后等待 1 分钟。</span></div></div>
+        <div class="step"><span class="step-n">3</span><div><strong>轻量保湿打底</strong><span>干敏肌叠涂神经酰胺乳液稳固角质层。</span></div></div>
+        <div class="step"><span class="step-n">4</span><div><strong>足量广谱防晒</strong><span>面部约 1g/次（约一元硬币大小），户外及时补涂。</span></div></div>
+      </div>
+      <div class="rt-col pm" data-spot>
+        <h3>夜间 PM · 更新与修护</h3>
+        <div class="step"><span class="step-n">1</span><div><strong>彻底卸除防晒</strong><span>温和洁净无残留，保持后续活性渗透。</span></div></div>
+        <div class="step"><span class="step-n">2</span><div><strong>维 A 类核心介入</strong><span>初期每周 2–3 次，耐受后逐步提高频次。</span></div></div>
+        <div class="step"><span class="step-n">3</span><div><strong>胜肽 / 玻色因协同</strong><span>支持弹性与真皮含水量，缓解干燥紧绷。</span></div></div>
+        <div class="step"><span class="step-n">4</span><div><strong>生理脂质封层</strong><span>按 2:4:2 或保湿霜锁水，泛红期主动降频回稳。</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="refs">
+  <div class="band-in sec-grid">
+    <div class="sec-rail rv">
+      <div class="sec-idx">07 · References</div>
+      <h2>参考文献档案</h2>
+      <p>完整保留 30 条可追溯外部公开研究与文献入口，点击新窗口打开。</p>
+    </div>
+    <div class="refs-grid rv"><a class="ref-card" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3790843/" target="_blank" rel="noopener noreferrer"><span class="ref-idx">01</span><span class="ref-body"><span class="ref-title">PMC3790843</span><span class="ref-url">https://pmc.ncbi.nlm.nih.gov/articles/PMC3790843/</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://pubmed.ncbi.nlm.nih.gov/24101874/" target="_blank" rel="noopener noreferrer"><span class="ref-idx">02</span><span class="ref-body"><span class="ref-title">PMID 24101874</span><span class="ref-url">https://pubmed.ncbi.nlm.nih.gov/24101874/</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6047276/" target="_blank" rel="noopener noreferrer"><span class="ref-idx">03</span><span class="ref-body"><span class="ref-title">pmc.ncbi.nlm.nih.gov/articles/PMC6047276/</span><span class="ref-url">https://pmc.ncbi.nlm.nih.gov/articles/PMC6047276/</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://pubmed.ncbi.nlm.nih.gov/28762645/" target="_blank" rel="noopener noreferrer"><span class="ref-idx">04</span><span class="ref-body"><span class="ref-title">pubmed.ncbi.nlm.nih.gov/28762645/</span><span class="ref-url">https://pubmed.ncbi.nlm.nih.gov/28762645/</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://pubmed.ncbi.nlm.nih.gov/1220811/" target="_blank" rel="noopener noreferrer"><span class="ref-idx">05</span><span class="ref-body"><span class="ref-title">PMID 1220811</span><span class="ref-url">https://pubmed.ncbi.nlm.nih.gov/1220811/</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://pubmed.ncbi.nlm.nih.gov/3120067/" target="_blank" rel="noopener noreferrer"><span class="ref-idx">06</span><span class="ref-body"><span class="ref-title">PMID 3120067</span><span class="ref-url">https://pubmed.ncbi.nlm.nih.gov/3120067/</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://pubmed.ncbi.nlm.nih.gov/16185284/" target="_blank" rel="noopener noreferrer"><span class="ref-idx">07</span><span class="ref-body"><span class="ref-title">PMID 16185284</span><span class="ref-url">https://pubmed.ncbi.nlm.nih.gov/16185284/</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.skinceuticals.com/skincare/vitamin-c-serums/c-e-ferulic-with-15-l-ascorbic-acid/S17.html" target="_blank" rel="noopener noreferrer"><span class="ref-idx">08</span><span class="ref-body"><span class="ref-title">skinceuticals.com · C E Ferulic® (15% VC / 1% VE / 0.5% FA)</span><span class="ref-url">https://www.skinceuticals.com/skincare/vitamin-c-serums/c-e-ferulic-with-15-l-ascorbic-acid/S17.html</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.medik8.com/pages/new-strength-formula-crystal-retinal-24" target="_blank" rel="noopener noreferrer"><span class="ref-idx">09</span><span class="ref-body"><span class="ref-title">medik8.com/pages/new-strength-formula-crystal-retinal-24</span><span class="ref-url">https://www.medik8.com/pages/new-strength-formula-crystal-retinal-24</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.laclinic.ch/en/beaute-cosmetiques/helena-rubinstein/cosmetics-re-plasty/" target="_blank" rel="noopener noreferrer"><span class="ref-idx">10</span><span class="ref-body"><span class="ref-title">laclinic.ch · Re-Plasty</span><span class="ref-url">https://www.laclinic.ch/en/beaute-cosmetiques/helena-rubinstein/cosmetics-re-plasty/</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.cremedelamer.com/product/5834/130879/face/moisturizers/the-new-rejuvenating-night-cream" target="_blank" rel="noopener noreferrer"><span class="ref-idx">11</span><span class="ref-body"><span class="ref-title">cremedelamer.com · Rejuvenating Night</span><span class="ref-url">https://www.cremedelamer.com/product/5834/130879/face/moisturizers/the-new-rejuvenating-night-cream</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.esteelauder.com/blog-article-skin-longevity-what-is-sirtivity-lp" target="_blank" rel="noopener noreferrer"><span class="ref-idx">12</span><span class="ref-body"><span class="ref-title">esteelauder.com · Skin Longevity &amp;amp; SIRTIVITY-LP™</span><span class="ref-url">https://www.esteelauder.com/blog-article-skin-longevity-what-is-sirtivity-lp</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.laprairie.com/en-int/products/haute-rejuvenation-cream-95790-01318-28" target="_blank" rel="noopener noreferrer"><span class="ref-idx">13</span><span class="ref-body"><span class="ref-title">laprairie.com · Platinum Rare</span><span class="ref-url">https://www.laprairie.com/en-int/products/haute-rejuvenation-cream-95790-01318-28</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.pola.co.jp/ec/products/g-1239/" target="_blank" rel="noopener noreferrer"><span class="ref-idx">14</span><span class="ref-body"><span class="ref-title">pola.co.jp/ec/products/g-1239</span><span class="ref-url">https://www.pola.co.jp/ec/products/g-1239/</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.skinceuticals.com/skincare/anti-aging-creams/triple-lipid-restore-2-4-2/S09.html" target="_blank" rel="noopener noreferrer"><span class="ref-idx">15</span><span class="ref-body"><span class="ref-title">2:4:2</span><span class="ref-url">https://www.skinceuticals.com/skincare/anti-aging-creams/triple-lipid-restore-2-4-2/S09.html</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.skinceuticals.com/skincare/anti-aging-creams/a.g.e.-interrupter-advanced/S117.html" target="_blank" rel="noopener noreferrer"><span class="ref-idx">16</span><span class="ref-body"><span class="ref-title">A.G.E. Advanced</span><span class="ref-url">https://www.skinceuticals.com/skincare/anti-aging-creams/a.g.e.-interrupter-advanced/S117.html</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://skinwellness.com/product-brand/skinbetter/" target="_blank" rel="noopener noreferrer"><span class="ref-idx">17</span><span class="ref-body"><span class="ref-title">skinwellness.com/product-brand/skinbetter</span><span class="ref-url">https://skinwellness.com/product-brand/skinbetter/</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.skinstation.co.uk/products/medik8-crystal-retinal-10-30ml" target="_blank" rel="noopener noreferrer"><span class="ref-idx">18</span><span class="ref-body"><span class="ref-title">CR10</span><span class="ref-url">https://www.skinstation.co.uk/products/medik8-crystal-retinal-10-30ml</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://shop.cosmeticalondon.co.uk/products/medik8-crystal-retinal-24-30ml" target="_blank" rel="noopener noreferrer"><span class="ref-idx">19</span><span class="ref-body"><span class="ref-title">CR24</span><span class="ref-url">https://shop.cosmeticalondon.co.uk/products/medik8-crystal-retinal-24-30ml</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://alastin.com/products/restorative-skin-complex-with-trihex-plus" target="_blank" rel="noopener noreferrer"><span class="ref-idx">20</span><span class="ref-body"><span class="ref-title">alastin.com</span><span class="ref-url">https://alastin.com/products/restorative-skin-complex-with-trihex-plus</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://platedskinscience.com/products/intense-serum" target="_blank" rel="noopener noreferrer"><span class="ref-idx">21</span><span class="ref-body"><span class="ref-title">platedskinscience.com</span><span class="ref-url">https://platedskinscience.com/products/intense-serum</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://eu.cellcosmet.com/en/products/en-celllift-cream" target="_blank" rel="noopener noreferrer"><span class="ref-idx">22</span><span class="ref-body"><span class="ref-title">eu.cellcosmet.com</span><span class="ref-url">https://eu.cellcosmet.com/en/products/en-celllift-cream</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.cledepeaubeaute.com/la-cr%C3%A8me/9990000000300.html" target="_blank" rel="noopener noreferrer"><span class="ref-idx">23</span><span class="ref-body"><span class="ref-title">CPB</span><span class="ref-url">https://www.cledepeaubeaute.com/la-cr%C3%A8me/9990000000300.html</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.harrods.com/en-us/p/la-prairie-platinum-rare-haute-rejuvenation-cream-50ml-000000000006742152" target="_blank" rel="noopener noreferrer"><span class="ref-idx">24</span><span class="ref-body"><span class="ref-title">La Prairie</span><span class="ref-url">https://www.harrods.com/en-us/p/la-prairie-platinum-rare-haute-rejuvenation-cream-50ml-000000000006742152</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.esteelauder.com/product/677/122945/product-catalog/re-nutriv/re-nutriv-moisturizer/re-nutriv/ultimate-diamond-transformative-brilliance-skin-longevity-moisturizer" target="_blank" rel="noopener noreferrer"><span class="ref-idx">25</span><span class="ref-body"><span class="ref-title">黑神话</span><span class="ref-url">https://www.esteelauder.com/product/677/122945/product-catalog/re-nutriv/re-nutriv-moisturizer/re-nutriv/ultimate-diamond-transformative-brilliance-skin-longevity-moisturizer</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.proya-group.com/local_upload/20250428/1916677184807374848.pdf" target="_blank" rel="noopener noreferrer"><span class="ref-idx">26</span><span class="ref-body"><span class="ref-title">珀莱雅 3.0</span><span class="ref-url">https://www.proya-group.com/local_upload/20250428/1916677184807374848.pdf</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.helenarubinstein.com.tw/en/products/62eb749f04043f001f165d2a" target="_blank" rel="noopener noreferrer"><span class="ref-idx">27</span><span class="ref-body"><span class="ref-title">HR 黑绷带</span><span class="ref-url">https://www.helenarubinstein.com.tw/en/products/62eb749f04043f001f165d2a</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://augustinusbader.com/en-uk/products/the-rich-cream" target="_blank" rel="noopener noreferrer"><span class="ref-idx">28</span><span class="ref-body"><span class="ref-title">AB 丰盈霜</span><span class="ref-url">https://augustinusbader.com/en-uk/products/the-rich-cream</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://www.skinmedica.com/us/skin-concern/fine-line-and-wrinkles/20086513.html" target="_blank" rel="noopener noreferrer"><span class="ref-idx">29</span><span class="ref-body"><span class="ref-title">TNS+</span><span class="ref-url">https://www.skinmedica.com/us/skin-concern/fine-line-and-wrinkles/20086513.html</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a>
+<a class="ref-card" href="https://ultraceuticals.com/products/ultra-a-perfecting-serum" target="_blank" rel="noopener noreferrer"><span class="ref-idx">30</span><span class="ref-body"><span class="ref-title">Ultra A</span><span class="ref-url">https://ultraceuticals.com/products/ultra-a-perfecting-serum</span></span><span class="ref-arrow" aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <div>全球抗衰老护肤循证报告 · 基于公开活性剂量、临床终点与统一单位成本整理</div>
+    <a class="foot-link" href="./anti_aging_atlas_v6.html">前往配套交互式图谱 →</a>
+  </div>
+</footer>
+
+</div></div>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <div class="menu-in">
+    <div class="menu-head">
+      <span class="menu-kicker">REPORT NAVIGATION</span>
+      <button type="button" class="act-btn" id="menuClose">关闭 ESC</button>
+    </div>
+    <div class="menu-list">
+      <a class="m-item" href="#verdict">01 · 核心裁定<span>→</span></a>
+      <a class="m-item" href="#routes">02 · 六大路线<span>→</span></a>
+      <a class="m-item" href="#value">03 · 性价比榜<span>→</span></a>
+      <a class="m-item" href="#budgets">04 · 预算配置<span>→</span></a>
+      <a class="m-item" href="#profiles">05 · 肤质档案<span>→</span></a>
+      <a class="m-item" href="#routine">06 · 昼夜实操<span>→</span></a>
+      <a class="m-item" href="#refs">07 · 参考文献<span>→</span></a>
+      <a class="m-item" href="./anti_aging_atlas_v6.html">打开交互式图谱<span>↗</span></a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ROUTES = [{"num": "01", "grade": "S 级证据", "window": "12–24 周", "name": "维 A 类", "sub": "视黄醇 / 视黄醛 / HPR", "verdict": "夜间抗老核心锚点，细胞更新与胶原合成证据最扎实", "med": "Medik8 CR10/CR24、AlphaRet 晚霜", "lux": "高端线多以低浓度复配为主", "note": "从低频次逐步建立耐受，孕期/哺乳期禁用；白天必须足量广谱防晒。"}, {"num": "02", "grade": "A+ 级证据", "window": "8–16 周", "name": "抗氧化", "sub": "15% 左旋 C + VE + 阿魏酸", "verdict": "日间自由基防线，与防晒叠加显著提升光老化阻断效率", "med": "修丽可 CEF", "lux": "多数日化为稳定衍生物", "note": "开封后避光保存，轻微淡黄可正常使用；明显深褐氧化建议更换。"}, {"num": "03", "grade": "A 级证据", "window": "8–12 周", "name": "胜肽 / 生长因子", "sub": "信号肽 / 神经递质肽 / GF 复合物", "verdict": "温和稳固肤质与弹性，适合敏感肌与高阶叠加辅助", "med": "Alastin 三肽、SkinMedica TNS+", "lux": "珀莱雅 3.0", "note": "可与维 A 错开或温和叠加，作为耐受期屏障与真皮支撑伙伴。"}, {"num": "04", "grade": "A- 级证据", "window": "8–16 周", "name": "玻色因", "sub": "羟丙基四氢吡喃三醇 (Pro-Xylane)", "verdict": "改善真皮充盈度与屏障锁水，高浓度院线性价比显著优于顶奢", "med": "修丽可 A.G.E.", "lux": "HR 黑绷带", "note": "修丽可 A.G.E. (¥258) 与黑绷带 (¥580) 价差超过一倍，建议先看活性透明与耐受度。"}, {"num": "05", "grade": "B+ 级证据", "window": "4–12 周", "name": "抗糖 / 屏障修护", "sub": "2:4:2 生理脂质 / 肌肽 / 烟酰胺", "verdict": "修复角质层结构与经皮失水，是高强度活性抗老的地基", "med": "修丽可 2:4:2", "lux": "POLA 第7代、奇迹晚霜", "note": "屏障不稳定期间优先降频维 A，先用生理脂质回稳 2–4 周。"}, {"num": "06", "grade": "B 级观察", "window": "12–24 周", "name": "长寿 / 外泌体", "sub": "细胞自噬 / 植物外泌体 / 线粒体概念", "verdict": "前沿研发叙事活跃，长期硬终点人体对照仍弱于防晒与维 A", "med": "尚处院线探索阶段", "lux": "AB 丰盈霜、黑神话面霜", "note": "适合预算充足者体验肤感与辅助维稳，不宜替代防晒 / 左旋 C / 维 A 主轴。"}];
+  var PRODUCTS = [{"name": "Medik8 CR24", "cat": "维A类", "ch": "med", "chLbl": "院线医美", "price": 311, "score": 9.2, "idx": 100.0}, {"name": "珀莱雅 3.0", "cat": "胜肽 / GF", "ch": "lux", "chLbl": "顶级日化", "price": 80, "score": 7.2, "idx": 98.6}, {"name": "Medik8 CR10", "cat": "维A类", "ch": "med", "chLbl": "院线医美", "price": 254, "score": 8.7, "idx": 97.8}, {"name": "修丽可 CEF", "cat": "抗氧化", "ch": "med", "chLbl": "院线医美", "price": 414, "score": 9.4, "idx": 97.6}, {"name": "AlphaRet 晚霜", "cat": "维A类", "ch": "med", "chLbl": "院线医美", "price": 324, "score": 9.0, "idx": 97.2}, {"name": "修丽可 2:4:2", "cat": "屏障修护", "ch": "med", "chLbl": "院线医美", "price": 217, "score": 8.2, "idx": 94.6}, {"name": "修丽可 A.G.E.", "cat": "玻色因", "ch": "med", "chLbl": "院线医美", "price": 258, "score": 8.3, "idx": 93.0}, {"name": "HR 黑绷带", "cat": "玻色因", "ch": "lux", "chLbl": "顶级日化", "price": 580, "score": 8.5, "idx": 83.8}, {"name": "AB 丰盈霜", "cat": "长寿 / 外泌体", "ch": "lux", "chLbl": "顶级日化", "price": 422, "score": 7.7, "idx": 79.7}, {"name": "POLA 第7代", "cat": "抗糖 / 屏障", "ch": "lux", "chLbl": "顶级日化", "price": 532, "score": 7.5, "idx": 74.9}, {"name": "黑神话面霜", "cat": "长寿 / 外泌体", "ch": "lux", "chLbl": "顶级日化", "price": 469, "score": 7.3, "idx": 74.3}, {"name": "奇迹晚霜", "cat": "抗糖 / 屏障", "ch": "lux", "chLbl": "顶级日化", "price": 503, "score": 7.0, "idx": 70.5}];
+
+  /* 1. Entry Load + Number Count-Up */
+  function runCountUp() {
+    document.querySelectorAll('.count-num').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-target'), 10);
+      var pad = parseInt(el.getAttribute('data-pad') || '0', 10);
+      var start = performance.now();
+      var dur = 760;
+      function fmt(n) {
+        var s = String(n);
+        while (s.length < pad) s = '0' + s;
+        return s;
+      }
+      function step(now) {
+        var t = Math.min(1, (now - start) / dur);
+        var e = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmt(Math.round(target * e));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  requestAnimationFrame(function () {
+    document.body.classList.add('loaded');
+    runCountUp();
+  });
+
+  /* 2. Route Explorer */
+  var routeTabs = document.getElementById('routeTabs');
+  var routePanel = document.getElementById('routePanel');
+  ROUTES.forEach(function (r, idx) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill-tab' + (idx === 0 ? ' is-active' : '');
+    b.textContent = r.num + ' ' + r.name;
+    b.addEventListener('click', function () { renderRoute(idx); });
+    routeTabs.appendChild(b);
+  });
+  function renderRoute(idx) {
+    var r = ROUTES[idx];
+    routeTabs.querySelectorAll('.pill-tab').forEach(function (b, i) { b.classList.toggle('is-active', i === idx); });
+    routePanel.classList.remove('panel-enter');
+    void routePanel.offsetWidth;
+    routePanel.classList.add('panel-enter');
+    routePanel.innerHTML =
+      '<div>' +
+        '<span class="chip">' + r.num + ' · ' + r.grade + '</span>' +
+        '<span class="chip alt">周期 ' + r.window + '</span>' +
+        '<h3>' + r.name + '</h3>' +
+        '<div class="route-sub">' + r.sub + '</div>' +
+        '<div class="route-verdict">判断结论：' + r.verdict + '</div>' +
+        '<p class="route-note">' + r.note + '</p>' +
+      '</div>' +
+      '<div class="route-picks">' +
+        '<div class="pick-box"><div class="pick-lbl">院线医美代表</div><div class="pick-val">' + r.med + '</div></div>' +
+        '<div class="pick-box sec"><div class="pick-lbl">顶级日化参考</div><div class="pick-val">' + r.lux + '</div></div>' +
+      '</div>';
+  }
+  renderRoute(0);
+
+  /* 3. Value Index Filter / Search / Sort + Dual-Violet SVG Chart */
+  var chFilter = 'all';
+  var qText = '';
+  var sortKey = 'idx';
+  var sortDir = -1;
+  var tbody = document.getElementById('prodTbody');
+  var chartHost = document.getElementById('svgChartHost');
+
+  function drawChart(list) {
+    var w = 560, rowH = 48, padT = 10, padL = 108, padR = 48;
+    var barW = w - padL - padR;
+    var h = Math.max(76, padT + list.length * rowH + 10);
+    var out = '';
+    list.forEach(function (it, i) {
+      var y = padT + i * rowH;
+      var bw = Math.round((it.idx / 100) * barW * 10) / 10;
+      var fill = it.ch === 'med' ? '#57068C' : '#9B78BF';
+      out += '<text x="' + (padL - 10) + '" y="' + (y + 15.5) + '" text-anchor="end" font-size="12" font-weight="600" fill="#1A1720">' + it.name + '</text>';
+      out += '<rect x="' + padL + '" y="' + (y + 5) + '" width="' + barW + '" height="21" rx="2" fill="#EEE6F3"/>';
+      out += '<rect class="bar-fill" style="animation-delay:' + (i * 35) + 'ms" x="' + padL + '" y="' + (y + 5) + '" width="' + bw + '" height="21" rx="2" fill="' + fill + '"/>';
+      out += '<text x="' + (padL + barW + 8) + '" y="' + (y + 15.5) + '" font-size="11.5" font-weight="700" fill="#330662">' + it.idx.toFixed(1) + '</text>';
+    });
+    chartHost.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="性价比指数条形图">' + out + '</svg>';
+  }
+  function renderProducts() {
+    var list = PRODUCTS.filter(function (it) {
+      if (chFilter !== 'all' && it.ch !== chFilter) return false;
+      if (qText && (it.name + ' ' + it.cat + ' ' + it.chLbl).toLowerCase().indexOf(qText) === -1) return false;
+      return true;
+    }).slice().sort(function (a, b) {
+      if (typeof a[sortKey] === 'string') return a[sortKey].localeCompare(b[sortKey], 'zh-CN') * sortDir;
+      return (a[sortKey] - b[sortKey]) * sortDir;
+    });
+    tbody.innerHTML = list.map(function (it) {
+      return '<tr>' +
+        '<td><div class="prod-name">' + it.name + '</div><div class="prod-cat">' + it.cat + '</div></td>' +
+        '<td><span class="ch-tag ' + it.ch + '">' + it.chLbl + '</span></td>' +
+        '<td class="num">¥' + it.price + '</td>' +
+        '<td class="num">' + it.score.toFixed(1) + '</td>' +
+        '<td class="idx-num">' + it.idx.toFixed(1) + '</td>' +
+      '</tr>';
+    }).join('');
+    drawChart(list);
+    var pEl = document.getElementById('ciAvgPrice');
+    if (pEl) {
+      if (list.length === 0) {
+        pEl.textContent = '—';
+        document.getElementById('ciCount').textContent = '无匹配样本';
+        document.getElementById('ciAvgScore').textContent = '—';
+        document.getElementById('ciTopIdx').textContent = '—';
+        document.getElementById('ciTopName').textContent = '—';
+      } else {
+        var sumP = 0, sumS = 0, top = list[0];
+        list.forEach(function (x) { sumP += x.price; sumS += x.score; if (x.idx > top.idx) top = x; });
+        pEl.textContent = '¥' + Math.round(sumP / list.length);
+        document.getElementById('ciCount').textContent = '当前 ' + list.length + ' 款样本';
+        document.getElementById('ciAvgScore').textContent = (sumS / list.length).toFixed(1);
+        document.getElementById('ciTopIdx').textContent = top.idx.toFixed(1);
+        document.getElementById('ciTopName').textContent = top.name;
+      }
+    }
+  }
+  document.querySelectorAll('#channelTabs .pill-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chFilter = btn.getAttribute('data-ch');
+      document.querySelectorAll('#channelTabs .pill-tab').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      renderProducts();
+    });
+  });
+  document.getElementById('prodSearch').addEventListener('input', function (e) {
+    qText = e.target.value.trim().toLowerCase();
+    renderProducts();
+  });
+  document.querySelectorAll('th[data-sort]').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var k = th.getAttribute('data-sort');
+      if (sortKey === k) sortDir *= -1;
+      else { sortKey = k; sortDir = (k === 'name' || k === 'ch') ? 1 : -1; }
+      renderProducts();
+    });
+  });
+  renderProducts();
+
+  /* Auto-load ./prices.json when hosted on GitHub Pages / HTTP(S); silent fallback offline */
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    fetch('./prices.json?v=' + Date.now())
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.items) || !data.items.length) return;
+        var map = {};
+        data.items.forEach(function (it) { if (it && it.name) map[it.name] = it; });
+        PRODUCTS.forEach(function (p) {
+          var u = map[p.name];
+          if (!u) return;
+          if (typeof u.price === 'number' && u.price > 0) p.price = u.price;
+          if (typeof u.score === 'number' && u.score > 0) p.score = u.score;
+          if (typeof u.idx === 'number' && u.idx > 0) p.idx = u.idx;
+        });
+        renderProducts();
+        if (data.updated_at) {
+          var foot = document.querySelector('footer .foot-in > div');
+          if (foot && foot.textContent.indexOf('价格更新') === -1) {
+            foot.textContent = foot.textContent + ' ｜ 价格更新：' + data.updated_at;
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
+  /* 4. Menu Drawer */
+  var menuBtn = document.getElementById('menuBtn');
+  var menuOverlay = document.getElementById('menuOverlay');
+  var menuClose = document.getElementById('menuClose');
+  function setMenu(open) {
+    menuOverlay.classList.toggle('is-open', open);
+    menuOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(true); });
+  menuClose.addEventListener('click', function () { setMenu(false); });
+  menuOverlay.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  /* 5. Scroll Progress, Parallax, Active Section, Header Shadow */
+  var prog = document.getElementById('progressBar');
+  var topbar = document.getElementById('topbar');
+  var heroSvg = document.getElementById('heroBgSvg');
+  var navLinks = Array.from(document.querySelectorAll('.top-nav a'));
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      var h = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      prog.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / h)).toFixed(4) + ')';
+      topbar.classList.toggle('is-scrolled', y > 18);
+      if (heroSvg && y < 700) heroSvg.style.transform = 'translate3d(0,' + (y * 0.14).toFixed(1) + 'px,0)';
+      var cur = 0;
+      sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= 160) cur = i; });
+      navLinks.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 6. Scroll Reveal Observer */
+  var rvEls = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-ready');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    rvEls.forEach(function (el, idx) {
+      el.style.transitionDelay = ((idx % 3) * 60) + 'ms';
+      if (el.getBoundingClientRect().top < window.innerHeight + 40) el.classList.add('is-in');
+      else io.observe(el);
+    });
+    setTimeout(function () { rvEls.forEach(function (el) { el.classList.add('is-in'); }); }, 1200);
+  }
+
+  /* 7. Cursor Spotlight Sheen (desktop pointers) */
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('[data-spot]').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* 8. Refresh / Replay Button */
+  var refreshBtn = document.getElementById('refreshBtn');
+  refreshBtn.addEventListener('click', function () {
+    refreshBtn.classList.remove('is-spinning');
+    void refreshBtn.offsetWidth;
+    refreshBtn.classList.add('is-spinning');
+    setMenu(false);
+    chFilter = 'all'; qText = ''; sortKey = 'idx'; sortDir = -1;
+    document.getElementById('prodSearch').value = '';
+    document.querySelectorAll('#channelTabs .pill-tab').forEach(function (b, i) { b.classList.toggle('is-active', i === 0); });
+    renderRoute(0);
+    renderProducts();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.body.classList.remove('loaded');
+    rvEls.forEach(function (el) { el.classList.remove('is-in'); });
+    setTimeout(function () {
+      document.body.classList.add('loaded');
+      runCountUp();
+      rvEls.forEach(function (el) { el.classList.add('is-in'); });
+    }, 80);
+  });
+})();
+</script>
+<script>
+(function () {
+  /* Toast helper */
+  var toastEl = document.createElement('div');
+  toastEl.className = 'fx-toast';
+  toastEl.setAttribute('role', 'status');
+  document.body.appendChild(toastEl);
+  var toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 1800);
+  }
+
+  /* Back-to-top floating button */
+  var backTop = document.createElement('button');
+  backTop.type = 'button';
+  backTop.className = 'back-top';
+  backTop.setAttribute('aria-label', '回到顶部');
+  backTop.textContent = '↑';
+  backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.body.appendChild(backTop);
+
+  /* Reading / Desktop View Switcher with exact scaled-height sync */
+  var stageWrap = document.getElementById('pageStageWrap');
+  var stage = document.getElementById('pageStage');
+  var viewMode = 'reading';
+
+  function syncStageScale() {
+    if (!stage || !stageWrap) return;
+    if (viewMode === 'desktop') {
+      document.body.classList.add('mode-desktop');
+      var vw = window.innerWidth;
+      var targetW = 1280;
+      var scale = vw < targetW ? (vw / targetW) : 1;
+      var offsetX = vw > targetW ? (vw - targetW) / 2 : 0;
+      stage.style.transform = 'translate3d(' + offsetX.toFixed(1) + 'px, 0, 0) scale(' + scale.toFixed(4) + ')';
+      requestAnimationFrame(function () {
+        var h = stage.scrollHeight;
+        stageWrap.style.height = Math.ceil(h * scale + 38) + 'px';
+      });
+    } else {
+      document.body.classList.remove('mode-desktop');
+      stage.style.transform = '';
+      stageWrap.style.height = '';
+    }
+  }
+
+  document.querySelectorAll('.vt-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var m = btn.getAttribute('data-mode');
+      viewMode = m;
+      document.querySelectorAll('.vt-btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      syncStageScale();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(m === 'desktop' ? '已切换至原稿桌面视图' : '已切换至自适应阅读视图');
+    });
+  });
+  window.addEventListener('resize', function () { requestAnimationFrame(syncStageScale); });
+  window.addEventListener('orientationchange', function () { setTimeout(syncStageScale, 160); });
+
+  /* Button click ripple effect */
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target.closest('.cta, .act-btn, .btn, .pill-tab, .f-btn, .vt-btn');
+    if (!t) return;
+    if (getComputedStyle(t).position === 'static') t.style.position = 'relative';
+    t.style.overflow = 'hidden';
+    var r = t.getBoundingClientRect();
+    var dot = document.createElement('span');
+    var sz = Math.max(r.width, r.height) * 0.55;
+    dot.className = 'ripple-dot';
+    dot.style.width = dot.style.height = sz + 'px';
+    dot.style.left = (e.clientX - r.left - sz / 2) + 'px';
+    dot.style.top = (e.clientY - r.top - sz / 2) + 'px';
+    t.appendChild(dot);
+    setTimeout(function () { dot.remove(); }, 560);
+  });
+
+  /* Bidirectional Scroll Reveal (animates smoothly scrolling both DOWN and UP!) */
+  var rvNodes = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var bio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          // Replay chart bars when value section scrolls back into view
+          if (en.target.querySelector && (en.target.querySelector('#svgChartHost') || en.target.id === 'atlasChart' || en.target.getAttribute('data-cat') === 'value')) {
+            var bars = en.target.querySelectorAll('.bar-fill, .pbar');
+            bars.forEach(function (bar) {
+              bar.style.animation = 'none';
+              void bar.getBoundingClientRect();
+              bar.style.animation = '';
+            });
+          }
+        } else {
+          var rect = en.boundingClientRect;
+          // Only reset when well off-screen so elements never flicker at edges
+          if (rect.top > window.innerHeight + 60 || rect.bottom < -60) {
+            en.target.classList.remove('is-in');
+          }
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -10px 0px' });
+    rvNodes.forEach(function (n) { bio.observe(n); });
+  }
+
+  /* Continuous scroll-linked parallax & reading percentage pill */
+  var pctPill = document.getElementById('pctPill');
+  var heroCopy = document.querySelector('.hero-copy');
+  var heroCard = document.querySelector('.hero-metric, .hero-stat');
+  var rails = document.querySelectorAll('.sec-rail');
+  var sTick = false;
+  function onV5Scroll() {
+    if (sTick) return;
+    sTick = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      var h = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var pct = Math.round(Math.min(1, Math.max(0, y / h)) * 100);
+      if (pctPill) pctPill.textContent = pct + '%';
+      backTop.classList.toggle('is-show', y > 360);
+      if (viewMode === 'reading' && y < 650) {
+        if (heroCopy) heroCopy.style.transform = 'translate3d(0,' + (y * 0.06).toFixed(1) + 'px,0)';
+        if (heroCard) heroCard.style.transform = 'translate3d(0,' + (-y * 0.05).toFixed(1) + 'px,0)';
+      } else {
+        if (heroCopy) heroCopy.style.transform = '';
+        if (heroCard) heroCard.style.transform = '';
+      }
+      rails.forEach(function (rail) {
+        var r = rail.getBoundingClientRect();
+        rail.classList.toggle('is-active', r.top < 240 && r.bottom > 40);
+      });
+      sTick = false;
+    });
+  }
+  window.addEventListener('scroll', onV5Scroll, { passive: true });
+  onV5Scroll();
+
+  /* Re-sync height when dynamic tabs/filters change */
+  document.addEventListener('click', function (e) {
+    if (viewMode === 'desktop' && e.target.closest('.pill-tab, .f-btn, th[data-sort], #refreshBtn')) {
+      setTimeout(syncStageScale, 80);
+    }
+    if (e.target.closest('#refreshBtn')) {
+      // Replay hero SVG line draw animation on refresh
+      document.querySelectorAll('.hero-bg-svg path, .hero-svg path').forEach(function (p) {
+        p.style.animation = 'none';
+        void p.getBoundingClientRect();
+        p.style.animation = '';
+      });
+      showToast('已刷新并重播全部动态效果');
+    }
+  });
+})();
+</script>
+</body>
+</html>
