@@ -322,7 +322,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .search-box:focus { border-color: var(--v-main); box-shadow: 0 0 0 3px rgba(87, 6, 140, 0.12); }
 .value-grid {
-  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 20px; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 20px; align-items: start;
 }
 .panel-card {
   background: #FFFFFF; border: 1px solid var(--line); padding: 24px;
@@ -744,6 +744,17 @@ html, body { overflow-x: clip; }
   line-height: 1.55;
 }
 
+
+/* === v6.3 Eliminate Table Horizontal Scrollbar on Laptop/Desktop === */
+.table-wrap { overflow-x: visible; scrollbar-width: thin; }
+table { min-width: 0 !important; width: 100%; font-size: 12.5px; }
+th, td { padding: 10px 7px !important; }
+th { font-size: 11.5px; }
+.ch-tag { padding: 2px 6px; font-size: 11px; }
+@media (max-width: 460px) {
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 340px !important; }
+}
 </style>
 </head>
 <body>
@@ -765,7 +776,7 @@ html, body { overflow-x: clip; }
       <span class="pct-pill" id="pctPill">0%</span>
       <div class="view-toggle" role="group" aria-label="视图切换"><button type="button" class="vt-btn is-active" data-mode="reading">阅读</button><button type="button" class="vt-btn" data-mode="desktop">桌面</button></div>
       <button type="button" class="act-btn" id="refreshBtn" aria-label="刷新并重播动画"><span class="refresh-ico">↻</span><span>刷新</span></button>
-      <a class="act-btn" href="./anti_aging_atlas_v6.html">图谱</a>
+      <a class="act-btn" href="./anti_aging_atlas_v6.html?mode=desktop">图谱</a>
       <button type="button" class="act-btn primary" id="menuBtn" aria-controls="menuOverlay">目录</button>
     </div>
   </div>
@@ -788,7 +799,7 @@ html, body { overflow-x: clip; }
       <p class="hero-lead">横跨 6 大技术路线、21 款深度标定样本与 16 款核心旗舰单品（院线医美级 × 顶级日化），以公开活性剂量、临床终点与统一单位成本穿透品牌溢价，呈现清晰克制的交互式抗老指南。</p>
       <div class="hero-ctas">
         <a class="cta cta-solid" href="#value"><span>探索性价比榜单</span><span class="arrow">→</span></a>
-        <a class="cta cta-ghost" href="./anti_aging_atlas_v6.html"><span>打开交互式图谱</span><span class="arrow">→</span></a>
+        <a class="cta cta-ghost" href="./anti_aging_atlas_v6.html?mode=desktop"><span>打开交互式图谱</span><span class="arrow">→</span></a>
       </div>
     </div>
     <aside class="hero-metric" data-spot>
@@ -1004,7 +1015,7 @@ html, body { overflow-x: clip; }
 <footer>
   <div class="foot-in">
     <div>全球抗衰老护肤循证报告 · 基于公开活性剂量、临床终点与统一单位成本整理</div>
-    <a class="foot-link" href="./anti_aging_atlas_v6.html">前往配套交互式图谱 →</a>
+    <a class="foot-link" href="./anti_aging_atlas_v6.html?mode=desktop">前往配套交互式图谱 →</a>
   </div>
 </footer>
 
@@ -1024,7 +1035,7 @@ html, body { overflow-x: clip; }
       <a class="m-item" href="#profiles">05 · 肤质档案<span>→</span></a>
       <a class="m-item" href="#routine">06 · 昼夜实操<span>→</span></a>
       <a class="m-item" href="#refs">07 · 参考文献<span>→</span></a>
-      <a class="m-item" href="./anti_aging_atlas_v6.html">打开交互式图谱<span>↗</span></a>
+      <a class="m-item" href="./anti_aging_atlas_v6.html?mode=desktop">打开交互式图谱<span>↗</span></a>
     </div>
   </div>
 </div>
