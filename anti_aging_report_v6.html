@@ -565,7 +565,7 @@ body.mode-desktop #pageStage .sec-grid { grid-template-columns: 220px minmax(0, 
 body.mode-desktop #pageStage .v-grid,
 body.mode-desktop #pageStage .b-grid,
 body.mode-desktop #pageStage .p-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-body.mode-desktop #pageStage .value-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr) !important; }
+body.mode-desktop #pageStage .value-grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important; }
 body.mode-desktop #pageStage .route-panel { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important; padding: 32px !important; }
 body.mode-desktop #pageStage .rt-grid,
 body.mode-desktop #pageStage .refs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -757,7 +757,7 @@ th { font-size: 11.5px; }
 }
 </style>
 </head>
-<body>
+<body class="mode-desktop">
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
 <header class="topbar" id="topbar">
@@ -774,7 +774,7 @@ th { font-size: 11.5px; }
     </nav>
     <div class="top-actions">
       <span class="pct-pill" id="pctPill">0%</span>
-      <div class="view-toggle" role="group" aria-label="视图切换"><button type="button" class="vt-btn is-active" data-mode="reading">阅读</button><button type="button" class="vt-btn" data-mode="desktop">桌面</button></div>
+      <div class="view-toggle" role="group" aria-label="视图切换"><button type="button" class="vt-btn" data-mode="reading">阅读</button><button type="button" class="vt-btn is-active" data-mode="desktop">桌面</button></div>
       <button type="button" class="act-btn" id="refreshBtn" aria-label="刷新并重播动画"><span class="refresh-ico">↻</span><span>刷新</span></button>
       <a class="act-btn" href="./anti_aging_atlas_v6.html?mode=desktop">图谱</a>
       <button type="button" class="act-btn primary" id="menuBtn" aria-controls="menuOverlay">目录</button>
@@ -1329,7 +1329,8 @@ th { font-size: 11.5px; }
   /* Reading / Desktop View Switcher with exact scaled-height sync */
   var stageWrap = document.getElementById('pageStageWrap');
   var stage = document.getElementById('pageStage');
-  var viewMode = 'reading';
+  var _initParams = new URLSearchParams(window.location.search);
+  var viewMode = _initParams.get('mode') === 'reading' ? 'reading' : 'desktop';
 
   function syncStageScale() {
     if (!stage || !stageWrap) return;
@@ -1361,6 +1362,9 @@ th { font-size: 11.5px; }
       showToast(m === 'desktop' ? '已切换至原稿桌面视图' : '已切换至自适应阅读视图');
     });
   });
+  document.querySelectorAll('.vt-btn').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-mode') === viewMode); });
+  syncStageScale();
+  window.addEventListener('load', function () { setTimeout(syncStageScale, 120); });
   window.addEventListener('resize', function () { requestAnimationFrame(syncStageScale); });
   window.addEventListener('orientationchange', function () { setTimeout(syncStageScale, 160); });
 
