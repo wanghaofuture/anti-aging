@@ -539,7 +539,7 @@ footer {
 .vt-btn.is-active { background: var(--v-main); color: #FFFFFF; }
 
 /* Desktop Preview Stage scaling on narrow devices */
-#pageStageWrap { width: 100%; overflow: hidden; }
+#pageStageWrap { width: 100%; overflow-x: clip; overflow-y: visible; }
 #pageStage { width: 100%; transform-origin: top left; transition: transform 320ms var(--ease); }
 body.mode-desktop #pageStageWrap { background: #EFEBF4; padding: 14px 0 24px; }
 body.mode-desktop #pageStage {
@@ -813,7 +813,162 @@ th { font-size: 11.5px; }
   .br-grid { grid-template-columns: 1fr; }
 }
 
+
+/* Ecosystem Hub + Global Search + Print CSS */
+.eco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.eco-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 18px 18px; background: #FFFFFF; border: 1px solid #E4E0EA; border-top: 3px solid #57068C;
+  text-decoration: none; color: #1F1C24;
+  transition: transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s ease, border-color .22s ease, background .22s ease;
+}
+.eco-card.t2 { border-top-color: #7B5AA6; }
+.eco-card.t3 { border-top-color: #702B9D; }
+.eco-card:hover { transform: translateY(-4px); border-color: #AB82C5; background: #F6F2FA; box-shadow: 0 10px 26px rgba(87,6,140,.10); text-decoration: none; }
+.eco-card h3 { margin: 6px 0 6px; font-size: 16px; color: #000000; }
+.eco-card p { margin: 0 0 12px; font-size: 12.5px; color: #686272; line-height: 1.55; }
+.eco-card .ec-go { font-size: 12.5px; font-weight: 700; color: #57068C; }
+@media(max-width:960px){ .eco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width:560px){ .eco-grid { grid-template-columns: 1fr; } }
+
+.gsearch-ov {
+  position: fixed; inset: 0; z-index: 500; background: rgba(24,18,32,0.48);
+  display: none; align-items: flex-start; justify-content: center; padding: 72px 16px 24px;
+}
+.gsearch-ov.open { display: flex; }
+.gsearch-box { width: 100%; max-width: 640px; background: #FFFFFF; border: 1px solid #D6D6D6; box-shadow: 0 20px 56px rgba(51,6,98,0.22); }
+.gs-head { display: flex; align-items: center; border-bottom: 2px solid #57068C; padding: 10px 14px; gap: 10px; }
+.gs-head input { flex: 1; border: none; font-size: 15px; outline: none; color: #000000; }
+.gs-list { max-height: 360px; overflow-y: auto; }
+.gs-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #EEE6F3; text-decoration: none; color: #404040; }
+.gs-item:hover { background: #EEE6F3; text-decoration: none; }
+.gs-item strong { color: #000000; font-size: 14px; }
+.gs-item small { display: block; font-size: 12px; color: #6D6D6D; }
+.gs-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; background: #EEE6F3; color: #57068C; white-space: nowrap; }
+
+@media print {
+  .topbar, .menu-overlay, .back-top, .gsearch-ov, .progress-rail, .read-pill { display: none !important; }
+  body { background: #FFFFFF !important; }
+}
+
+
+
+/* === SITEWIDE EDITORIAL HOVER MOTION SYSTEM === */
+:root { --ease-ed: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* 1. Navigation links: animated hairline underline & gentle shift */
+.sh-nav a, .sb-nav a, .top-util a, .nav-links a {
+  position: relative;
+  transition: color 200ms var(--ease-ed), background-color 200ms var(--ease-ed), border-color 200ms var(--ease-ed), transform 200ms var(--ease-ed);
+}
+.sh-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: #57068C;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-ed);
+}
+.sh-nav a:hover::after, .sh-nav a.is-cur::after { transform: scaleX(1); }
+.sb-nav a:hover { transform: translateX(3px); }
+
+/* 2. Buttons: crisp lift, color transition & tactile press */
+a.sh-btn-back, .sh-btn-back,
+.btn-main, a.btn-main, button.btn-main,
+.btn-out, a.btn-out, button.btn-out,
+.btn-primary, a.btn-primary,
+.btn-outline, a.btn-outline,
+.foot-btn, a.foot-btn,
+.lf-btn, .act-btn, .cta, .f-btn, .vt-btn {
+  transition: transform 200ms var(--ease-ed), background-color 200ms var(--ease-ed), border-color 200ms var(--ease-ed), color 200ms var(--ease-ed), box-shadow 220ms var(--ease-ed);
+}
+a.sh-btn-back:hover, .sh-btn-back:hover,
+.btn-main:hover, a.btn-main:hover, button.btn-main:hover,
+.btn-primary:hover, a.btn-primary:hover,
+.act-btn.primary:hover, .cta-solid:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px rgba(51, 6, 98, 0.16);
+}
+.btn-out:hover, a.btn-out:hover, button.btn-out:hover,
+.btn-outline:hover, a.btn-outline:hover,
+.foot-btn:hover, a.foot-btn:hover,
+.lf-btn:hover, .act-btn:hover, .cta-ghost:hover, .f-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(51, 6, 98, 0.08);
+}
+a.sh-btn-back:active, .btn-main:active, .btn-primary:active,
+.btn-out:active, .btn-outline:active, .foot-btn:active, .lf-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(51, 6, 98, 0.10);
+}
+
+/* 3. Cards & panels: subtle editorial elevation & border focus */
+.card, .eco-card, .br-card, .ing-card, .dupe-card, .ev-card,
+.kpi-card, .kpi, .tool-card, .panel, .series-block, .cmp-card,
+.shelf-item, .faq-item, .verdict-card, .atlas-card {
+  transition: transform 260ms var(--ease-ed), border-color 240ms var(--ease-ed), box-shadow 260ms var(--ease-ed), background-color 240ms var(--ease-ed);
+}
+.eco-card:hover, .br-card:hover, .ing-card:hover, .dupe-card:hover,
+.ev-card:hover, .cmp-card:hover, .shelf-item:hover, .atlas-card:hover,
+.kpi-card:hover, .tool-card:hover {
+  transform: translateY(-3px);
+  border-color: #7B5AA6;
+  box-shadow: 0 12px 28px rgba(51, 6, 98, 0.09);
+}
+.faq-item:hover { border-color: #7B5AA6; }
+.faq-item summary { transition: color 180ms var(--ease-ed), background-color 180ms var(--ease-ed); }
+.faq-item summary:hover { color: #57068C; background-color: #F7F5FA; }
+
+/* 4. Arrow nudge inside interactive cards */
+.br-card .br-cta, .eco-card .eco-go, .card-link, .more-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  transition: transform 220ms var(--ease-ed), color 200ms var(--ease-ed);
+}
+.br-card:hover .br-cta, .eco-card:hover .eco-go,
+.card:hover .card-link, .card:hover .more-link {
+  transform: translateX(4px);
+}
+
+/* 5. Matrix cells & interactive pills */
+.m-cell, .mx-cell, td.mx-cell {
+  transition: transform 160ms var(--ease-ed), box-shadow 180ms var(--ease-ed), background-color 180ms var(--ease-ed), border-color 180ms var(--ease-ed);
+}
+.m-cell:hover, .mx-cell:hover, td.mx-cell:hover {
+  transform: scale(1.04);
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 6px 14px rgba(51, 6, 98, 0.14);
+}
+
+/* 6. Data table row scannability highlight */
+tbody tr { transition: background-color 160ms var(--ease-ed); }
+tbody tr:hover { background-color: #F7F5FA; }
+
+/* 7. Filter chips & tags */
+.chip, .tag, .filter-btn, .f-pill, .pill {
+  transition: background-color 180ms var(--ease-ed), color 180ms var(--ease-ed), border-color 180ms var(--ease-ed), transform 180ms var(--ease-ed);
+}
+.chip:hover, .filter-btn:hover, .f-pill:hover { transform: translateY(-1px); }
+
+/* 8. Respect reduced motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 </style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#57068C">
+<meta name="description" content="全球抗衰老护肤循证报告：横向对比 12 款核心产品临床终点、统一每 10ml/10g 单价与月均成本，联动 9 大品牌全产品线与交互决策工具。">
+<meta property="og:title" content="全球抗衰老护肤循证报告 · 交互式研报">
+<meta property="og:description" content="全球抗衰老护肤循证报告：横向对比 12 款核心产品临床终点、统一每 10ml/10g 单价与月均成本，联动 9 大品牌全产品线与交互决策工具。">
+<meta property="og:type" content="website">
 </head>
 <body class="mode-desktop">
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
@@ -826,6 +981,7 @@ th { font-size: 11.5px; }
       <a href="#routes">六大路线</a>
       <a href="#value">性价比榜</a>
       <a href="#brandReports">品牌报告</a>
+      <a href="#ecosystem">扩展工具</a>
       <a href="#budgets">预算配置</a>
       <a href="#profiles">肤质档案</a>
       <a href="#routine">昼夜实操</a>
@@ -836,7 +992,8 @@ th { font-size: 11.5px; }
       <div class="view-toggle" role="group" aria-label="视图切换"><button type="button" class="vt-btn" data-mode="reading">阅读</button><button type="button" class="vt-btn is-active" data-mode="desktop">桌面</button></div>
       <button type="button" class="act-btn" id="refreshBtn" aria-label="刷新并重播动画"><span class="refresh-ico">↻</span><span>刷新</span></button>
       <a class="act-btn" href="./anti_aging_atlas_v6.html?mode=desktop">图谱</a>
-      <button type="button" class="act-btn primary" id="menuBtn" aria-controls="menuOverlay">目录</button>
+      <button type="button" class="act-btn" id="gSearchBtn" title="搜索品牌、产品或成分">搜索</button>
+        <button type="button" class="act-btn primary" id="menuBtn" aria-controls="menuOverlay">目录</button>
     </div>
   </div>
 </header>
@@ -990,6 +1147,47 @@ th { font-size: 11.5px; }
   </div>
 </section>
 
+
+<section class="band band-alt" id="ecosystem">
+  <div class="band-in sec-grid">
+    <div class="sec-rail rv">
+      <div class="sec-idx">03C · Research Hub</div>
+      <h2>扩展专题与交互工具</h2>
+      <p>从主研报出发，可一键进入总览图谱、成分档案、文献证据库及交互式决策工具中心，所有子页面均支持随时返回主研报。</p>
+    </div>
+    <div class="rv eco-grid">
+      <a class="eco-card" href="./anti_aging_atlas_v6.html?mode=desktop">
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">ATLAS</div><h3>核心决策图谱</h3><p>一页式速览六大路线、性价比排行、三档预算与六大肤质方案。</p></div>
+        <span class="ec-go">进入图谱 ↗</span>
+      </a>
+      <a class="eco-card t2" href="./ingredients.html">
+        <div><div style="font-size:11px;font-weight:700;color:#7B5AA6;">LIBRARY</div><h3>活性成分档案库</h3><p>10 大核心成分的靶点、转化路径、浓度口径、搭配禁忌与红线。</p></div>
+        <span class="ec-go">查阅成分 ↗</span>
+      </a>
+      <a class="eco-card t3" href="./evidence.html">
+        <div><div style="font-size:11px;font-weight:700;color:#702B9D;">EVIDENCE</div><h3>文献证据与修订日志</h3><p>全部 30 条原始文献索引、研究局限说明及全站版本更新记录。</p></div>
+        <span class="ec-go">核查文献 ↗</span>
+      </a>
+      <a class="eco-card" href="./tools.html">
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">TOOLS</div><h3>交互式决策工具中心</h3><p>肤质自测向导、多品月均成本对比、12 周耐受日历与术后时间轴。</p></div>
+        <span class="ec-go">打开工具 ↗</span>
+      </a>
+      <a class="eco-card t2" href="./matrix.html">
+        <div><div style="font-size:11px;font-weight:700;color:#7B5AA6;">MATRIX</div><h3>成分冲突速查矩阵</h3><p>8×8 交互表点击即查协同增效、早晚错开或避开叠涂。</p></div>
+        <span class="ec-go">打开矩阵 ↗</span>
+      </a>
+      <a class="eco-card t3" href="./dupes.html">
+        <div><div style="font-size:11px;font-weight:700;color:#702B9D;">TEARDOWN</div><h3>顶奢平替拆解</h3><p>黑绷带/AB/奇迹晚霜 vs 院线平替与版本保鲜核验。</p></div>
+        <span class="ec-go">查看横评 ↗</span>
+      </a>
+      <a class="eco-card" href="./shelf.html">
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">SHELF</div><h3>个人护肤档案</h3><p>纯本地记录开封日期、保鲜提醒与月均总花费测算。</p></div>
+        <span class="ec-go">管理护肤柜 ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="band band-white" id="budgets">
   <div class="band-in sec-grid">
     <div class="sec-rail rv">
@@ -1105,6 +1303,7 @@ th { font-size: 11.5px; }
       <a class="m-item" href="#routes">02 · 六大路线<span>→</span></a>
       <a class="m-item" href="#value">03 · 性价比榜<span>→</span></a>
       <a class="m-item" href="#brandReports">03B · 9 大品牌报告<span>→</span></a>
+      <a class="m-item" href="#ecosystem">03C · 成分/文献/工具中心<span>→</span></a>
       <a class="m-item" href="#budgets">04 · 预算配置<span>→</span></a>
       <a class="m-item" href="#profiles">05 · 肤质档案<span>→</span></a>
       <a class="m-item" href="#routine">06 · 昼夜实操<span>→</span></a>
@@ -1442,6 +1641,27 @@ th { font-size: 11.5px; }
   window.addEventListener('resize', function () { requestAnimationFrame(syncStageScale); });
   window.addEventListener('orientationchange', function () { setTimeout(syncStageScale, 160); });
 
+  /* iPadOS / WebKit safe in-page anchor navigation (prevents scroll-lock inside scaled stage) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    e.preventDefault();
+    if (stageWrap) stageWrap.scrollTop = 0;
+    if (stage) stage.scrollTop = 0;
+    if (href === '#top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var target = document.querySelector(href);
+    if (!target) return;
+    var barH = (topbar ? topbar.getBoundingClientRect().height : 64) + 12;
+    var y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - barH));
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+
+
   /* Button click ripple effect */
   document.addEventListener('pointerdown', function (e) {
     var t = e.target.closest('.cta, .act-btn, .btn, .pill-tab, .f-btn, .vt-btn');
@@ -1536,5 +1756,45 @@ th { font-size: 11.5px; }
   });
 })();
 </script>
+
+<div class="gsearch-ov" id="gSearchOv" aria-hidden="true">
+  <div class="gsearch-box">
+    <div class="gs-head">
+      <input type="search" id="gSearchInp" placeholder="输入品牌、单品或成分名（如：黑绷带、视黄醛、修丽可）…">
+      <button type="button" class="act-btn" id="gSearchClose">ESC</button>
+    </div>
+    <div class="gs-list" id="gSearchList"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var IDX = [{"type": "品牌", "title": "Medik8", "sub": "CSA 抗老体系代表品牌 · 微囊视黄醛阶梯化标杆", "url": "./brand_medik8.html"}, {"type": "品牌", "title": "修丽可 SkinCeuticals", "sub": "学术循证标杆 · 抗氧化、屏障与玻色因三大院线王牌", "url": "./brand_skinceuticals.html"}, {"type": "品牌", "title": "SkinBetter Science", "sub": "诊所直供温和高效系 · 维 A 酯与乳酸双结合专利", "url": "./brand_skinbetter.html"}, {"type": "品牌", "title": "珀莱雅 PROYA", "sub": "大众高能肽类标杆 · 极低单价切入动态纹日常维稳", "url": "./brand_proya.html"}, {"type": "品牌", "title": "赫莲娜 Helena Rubinstein", "sub": "顶奢玻色因与术后舒缓标杆 · 封闭肤感体验天花板", "url": "./brand_hr.html"}, {"type": "品牌", "title": "Augustinus Bader", "sub": "再生医学学者背书 · 全场最高耐受分无香精修护面霜", "url": "./brand_ab.html"}, {"type": "品牌", "title": "POLA 宝丽", "sub": "日系抗糖美学旗舰 · 丝滑润泽体验与糖化暗沉护理", "url": "./brand_pola.html"}, {"type": "品牌", "title": "雅诗兰黛 Estée Lauder", "sub": "细胞长寿概念观察样本 · 奢华黑松露肤感体验", "url": "./brand_esteelauder.html"}, {"type": "品牌", "title": "海蓝之谜 La Mer", "sub": "敏肌屏障安抚观察样本 · 经典发酵修护封闭体系", "url": "./brand_lamer.html"}, {"type": "单品", "title": "Medik8 CR24", "sub": "0.24% 微囊视黄醛 · ¥311/10ml（£109 / 30ml）", "url": "./brand_medik8.html"}, {"type": "单品", "title": "珀莱雅 3.0", "sub": "环肽-161 + 重组 III 胶原 · ¥80/10g（¥400 / 50g）", "url": "./brand_proya.html"}, {"type": "单品", "title": "Medik8 CR10", "sub": "0.10% 微囊视黄醛 · ¥254/10ml（£89 / 30ml）", "url": "./brand_medik8.html"}, {"type": "单品", "title": "修丽可 CEF", "sub": "15% 左旋 C + 1% VE + 0.5% FA · ¥414/10ml（$185 / 30ml）", "url": "./brand_skinceuticals.html"}, {"type": "单品", "title": "AlphaRet 晚霜", "sub": "双结合维 A 酯 + 乳酸 · ¥324/10ml（$145 / 30ml）", "url": "./brand_skinbetter.html"}, {"type": "单品", "title": "修丽可 2:4:2", "sub": "2:4:2 仿生细胞间脂质 · ¥217/10ml（$155 / 48ml）", "url": "./brand_skinceuticals.html"}, {"type": "单品", "title": "修丽可 A.G.E.", "sub": "18% 浓缩玻色因 + 蓝莓 · ¥258/10ml（$185 / 48ml）", "url": "./brand_skinceuticals.html"}, {"type": "单品", "title": "HR 黑绷带", "sub": "30% 玻色因溶液 + 积雪草 · ¥580/10ml（¥2,900 / 50ml）", "url": "./brand_hr.html"}, {"type": "单品", "title": "AB 丰盈霜", "sub": "TFC8® 氨基酸肽复合物 · ¥422/10ml（$315 / 50ml）", "url": "./brand_ab.html"}, {"type": "单品", "title": "POLA 第7代", "sub": "BA Core 植萃 + 抗糖复合 · ¥532/10g（JPY 38,500 / 30g）", "url": "./brand_pola.html"}, {"type": "单品", "title": "黑神话面霜", "sub": "SIRTIVITY-LP™ + 黑松露 · ¥469/10ml（$350 / 50ml）", "url": "./brand_esteelauder.html"}, {"type": "单品", "title": "奇迹晚霜", "sub": "Miracle Broth™ + MRA-3™ · ¥503/10ml（$450 / 60ml）", "url": "./brand_lamer.html"}, {"type": "成分", "title": "视黄醛 (Retinaldehyde)", "sub": "真皮胶原合成 · 角质更新 · 细纹与粗糙", "url": "./ingredients.html"}, {"type": "成分", "title": "双结合维 A 酯 (AlphaRet)", "sub": "细纹纹理 · 光老化色沉 · 温和更新", "url": "./ingredients.html"}, {"type": "成分", "title": "左旋维 C (L-Ascorbic Acid)", "sub": "清除自由基 · 辅助抑制酪氨酸酶 · 协同防晒", "url": "./ingredients.html"}, {"type": "成分", "title": "玻色因 (Pro-Xylane)", "sub": "促进糖胺聚糖（GAGs）合成 · 丰盈支撑 · 术后舒缓", "url": "./ingredients.html"}, {"type": "成分", "title": "2:4:2 仿生细胞间脂质", "sub": "回补角质层脂质屏障 · 缓解干燥与脱皮", "url": "./ingredients.html"}, {"type": "成分", "title": "环肽-161 + 重组 III 胶原", "sub": "动态表情纹舒缓 · 温和日常维稳", "url": "./ingredients.html"}, {"type": "成分", "title": "TFC8® 氨基酸肽复合物", "sub": "优化肌肤自身修护环境 · 极干敏封闭保湿", "url": "./ingredients.html"}, {"type": "成分", "title": "BA Core 抗糖植萃复合物", "sub": "应对糖化暗沉（AGEs）· 丝滑包覆体验", "url": "./ingredients.html"}, {"type": "成分", "title": "SIRTIVITY-LP™ 长寿概念", "sub": "细胞长寿蛋白叙事 · 奢华感官体验", "url": "./ingredients.html"}, {"type": "成分", "title": "Miracle Broth™ + MRA-3™", "sub": "发酵修护 · 夜间高封闭锁水安抚", "url": "./ingredients.html"}, {"type": "工具", "title": "成分冲突与协同速查矩阵", "sub": "8×8 视黄醛/左旋C/玻色因/酸类叠涂判断", "url": "./matrix.html"}, {"type": "专题", "title": "顶奢面霜 vs 院线平替拆解", "sub": "黑绷带/AB/海蓝之谜横评与 PAO 保鲜核验", "url": "./dupes.html"}, {"type": "工具", "title": "个人护肤档案（本地开封与开销管理）", "sub": "氧化提醒、在用清单与月均总成本", "url": "./shelf.html"}, {"type": "工具", "title": "气候自适应方案与 12 周耐受日历", "sub": "肤质自测、多品对比与医美术后时间轴", "url": "./tools.html"}];
+  var ov = document.getElementById('gSearchOv');
+  var inp = document.getElementById('gSearchInp');
+  var list = document.getElementById('gSearchList');
+  var btn = document.getElementById('gSearchBtn');
+  var cls = document.getElementById('gSearchClose');
+  function render(q){
+    q = (q || '').trim().toLowerCase();
+    var hits = IDX.filter(function(x){
+      return !q || (x.title + ' ' + x.sub + ' ' + x.type).toLowerCase().indexOf(q) >= 0;
+    }).slice(0, 12);
+    list.innerHTML = hits.length ? hits.map(function(h){
+      return '<a class="gs-item" href="' + h.url + '"><div><strong>' + h.title + '</strong><small>' + h.sub + '</small></div><span class="gs-tag">' + h.type + '</span></a>';
+    }).join('') : '<div style="padding:18px;text-align:center;color:#6D6D6D;font-size:13px;">未找到匹配项</div>';
+  }
+  function open(v){
+    ov.classList.toggle('open', v);
+    ov.setAttribute('aria-hidden', v ? 'false' : 'true');
+    if (v) { render(inp.value); setTimeout(function(){ inp.focus(); }, 40); }
+  }
+  if (btn) btn.addEventListener('click', function(){ open(true); });
+  if (cls) cls.addEventListener('click', function(){ open(false); });
+  ov.addEventListener('click', function(e){ if (e.target === ov) open(false); });
+  inp.addEventListener('input', function(e){ render(e.target.value); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') open(false); });
+})();
+</script>
+
 </body>
 </html>

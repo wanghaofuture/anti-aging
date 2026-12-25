@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文献证据库与修订日志 | 全球抗衰老护肤循证报告</title>
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
+    --v-main: #57068C;
+    --v-ultra: #8900E1;
+    --v-deep: #330662;
+    --v-med1: #702B9D;
+    --v-med2: #7B5AA6;
+    --v-light1: #AB82C5;
+    --v-light2: #EEE6F3;
+    --g-dark: #404040;
+    --g-med1: #6D6D6D;
+    --g-med2: #B8B8B8;
+    --g-med3: #D6D6D6;
+    --g-light: #F2F2F2;
+    --white: #FFFFFF;
+    --black: #000000;
+    --teal: #702B9D;
+  }
+  * { box-sizing: border-box; font-family: var(--font-sans); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--g-dark); font-size: 14.5px; line-height: 1.66; -webkit-font-smoothing: antialiased; }
+  a { color: var(--v-main); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .util-bar { background: var(--g-light); border-bottom: 1px solid var(--g-med3); font-size: 12px; }
+  .util-in { max-width: 1220px; margin: 0 auto; padding: 7px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .crumbs { display: flex; align-items: center; gap: 8px; color: var(--g-med1); }
+  .crumbs a { color: var(--g-dark); font-weight: 500; }
+  .site-head { background: var(--white); border-bottom: 1px solid var(--g-med3); position: sticky; top: 0; z-index: 60; }
+  .sh-in { max-width: 1220px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .lockup { display: flex; align-items: center; gap: 11px; color: var(--black); }
+  .lockup:hover { text-decoration: none; }
+  .l-box { width: 32px; height: 32px; background: var(--v-main); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+  .l-txt strong { display: block; font-size: 15.5px; color: var(--black); line-height: 1.15; }
+  .l-txt span { display: block; font-size: 11.5px; color: var(--g-med1); }
+  .sh-nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+  .sh-nav a { color: var(--g-dark); padding: 4px 0; border-bottom: 2px solid transparent; }
+  .sh-nav a:hover, .sh-nav a.is-cur { color: var(--v-main); border-bottom-color: var(--v-main); text-decoration: none; }
+  .btn-main { padding: 7px 14px; background: var(--v-main); color: var(--white); font-size: 12.5px; font-weight: 700; border: 1px solid var(--v-main); cursor: pointer; }
+  .btn-main:hover { background: var(--v-deep); text-decoration: none; }
+  .btn-out { padding: 7px 13px; background: var(--white); color: var(--v-main); font-size: 12.5px; font-weight: 700; border: 1px solid var(--g-med2); cursor: pointer; }
+  .btn-out:hover { background: var(--v-light2); border-color: var(--v-main); text-decoration: none; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 34px 24px 64px; }
+  .hero { padding-bottom: 22px; margin-bottom: 28px; border-bottom: 2px solid var(--v-ultra); }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--v-main); text-transform: uppercase; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); color: var(--black); font-weight: 800; letter-spacing: -0.02em; }
+  .hero p { margin: 0; font-size: 15px; color: var(--g-dark); max-width: 780px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--black); padding-bottom: 8px; margin: 32px 0 18px; }
+  .sec-head h2 { margin: 0; font-size: 20px; color: var(--black); font-weight: 800; }
+  .sec-idx { font-size: 11.5px; font-weight: 700; color: var(--v-main); letter-spacing: 0.08em; text-transform: uppercase; }
+  .filt-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+  .f-pill { padding: 6px 12px; border: 1px solid var(--g-med2); background: var(--white); color: var(--g-dark); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .f-pill:hover { background: var(--g-light); border-color: var(--v-main); }
+  .f-pill.is-active { background: var(--v-main); border-color: var(--v-main); color: var(--white); }
+  .search-inp { padding: 7px 12px; border: 1px solid var(--g-med2); font-size: 13px; color: var(--black); min-width: 210px; background: var(--white); }
+  .search-inp:focus { outline: none; border-color: var(--v-main); }
+  .card { background: var(--white); border: 1px solid var(--g-med3); padding: 18px 20px; }
+  .card-hover { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease; }
+  .card-hover:hover { transform: translateY(-3px); border-color: var(--v-light1); background: var(--v-light2); box-shadow: 0 8px 22px rgba(87,6,140,0.09); }
+  .badge { display: inline-block; padding: 2px 8px; font-size: 11.5px; font-weight: 700; background: var(--v-light2); color: var(--v-main); }
+  .badge-teal { background: var(--teal); color: var(--white); }
+  .note { margin-top: 16px; padding: 11px 15px; background: var(--g-light); border-left: 3px solid var(--g-med1); font-size: 12.5px; color: var(--g-dark); }
+  .foot { background: var(--v-deep); color: var(--white); padding: 26px 24px; border-top: 3px solid var(--v-ultra); }
+  .foot-in { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; }
+  .foot-btn { padding: 8px 16px; background: var(--white); color: var(--v-deep); font-weight: 800; font-size: 13px; }
+  .foot-btn:hover { background: var(--v-light2); text-decoration: none; }
+  @media print {
+    .util-bar, .site-head, .foot, .no-print { display: none !important; }
+    body { font-size: 12px; }
+    .wrap { padding: 0; max-width: 100%; }
+    .card { break-inside: avoid; border-color: #B8B8B8; }
+  }
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#57068C">
+<meta name="description" content="循证文献来源、研究边界与全站数据修订日志：收录全部 30 条原始文献与官方定价入口。">
+<meta property="og:title" content="文献证据库与修订日志 | 全球抗衰老护肤循证报告">
+<meta property="og:description" content="循证文献来源、研究边界与全站数据修订日志：收录全部 30 条原始文献与官方定价入口。">
+<meta property="og:type" content="website">
+</head>
+<body id="top">
+<div class="util-bar">
+  <div class="util-in">
+    <div class="crumbs"><a href="./anti_aging_report_v6.html">全球抗衰老护肤循证报告</a><span>/</span><span>文献证据</span></div>
+    <div><a href="./anti_aging_report_v6.html#brandReports">9 大品牌全产品线 →</a></div>
+  </div>
+</div>
+<div class="top-util">
+  <div class="tu-in">
+    <div class="tu-left"><strong>抗衰循证研究</strong><span>/</span><span>文献证据</span></div>
+    <div class="tu-right">
+      <a class="tu-hide-sm" href="./anti_aging_report_v6.html#brandReports">9 大品牌全产品线 →</a>
+      <a href="./anti_aging_atlas_v6.html">总览图谱</a>
+    </div>
+  </div>
+</div>
+<header class="site-head">
+  <div class="sh-top">
+    <a class="lockup" href="./anti_aging_report_v6.html">
+      <div class="l-box" aria-hidden="true">EA</div>
+      <div class="l-txt"><strong>抗衰循证研究</strong><span>循证文献库</span></div>
+    </a>
+    <div class="sh-actions">
+      <a class="sh-btn-back" href="./anti_aging_report_v6.html">← 返回研报</a>
+    </div>
+  </div>
+  <div class="sh-nav-wrap">
+    <nav class="sh-nav" aria-label="全站导航">
+      <a href="./anti_aging_report_v6.html" class="">主研报</a><a href="./anti_aging_atlas_v6.html" class="">总览图谱</a><a href="./ingredients.html" class="">成分档案</a><a href="./matrix.html" class="">冲突矩阵</a><a href="./dupes.html" class="">平替拆解</a><a href="./evidence.html" class="is-cur">文献证据</a><a href="./tools.html" class="">决策工具</a><a href="./shelf.html" class="">护肤档案</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">LITERATURE & METHODOLOGY</div>
+    <h1>循证文献来源、研究边界与修订日志</h1>
+    <p>完整收录全站引用的原始外部文献与官方零售定价入口，标注证据层级与研究局限，并持续记录价格、汇率与数据修订。</p>
+  </section>
+  
+<div class="sec-head" style="margin-top:0;"><h2>关键研究限定与证据分级提示</h2><span class="sec-idx">01 · Evidence Caveats</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:24px;" id="cavGrid">
+  <div class="card"><strong>Flament 2013（光老化占比 ≈80%）</strong><p style="margin:6px 0 0;font-size:13.5px;">n=298 高加索女性观察性专家评分，松弛与下垂主要随增龄变化，作者隶属欧莱雅研发体系。</p></div>
+  <div class="card"><strong>修丽可 CEF Duke 研究（PMID 16185284）</strong><p style="margin:6px 0 0;font-size:13.5px;">经典猪皮离体急性光损伤模型（测红斑/晒伤细胞/二聚体），并非长期面部抗老临床终点。</p></div>
+  <div class="card"><strong>AlphaRet 12 周分脸盲法（n=48）</strong><p style="margin:6px 0 0;font-size:13.5px;">表现接近 0.025% 维 A 酸，但公开摘要未披露预设正式非劣效界值，解读宜保持克制。</p></div>
+  <div class="card"><strong>价格与汇率基准（快照 2026-12-25）</strong><p style="margin:6px 0 0;font-size:13.5px;">统一折算为每 10ml/10g 单价，1 USD≈6.71 · 1 GBP≈8.56 · 1 CHF≈7.70 · 100 JPY≈4.15 CNY。</p></div>
+</div>
+<div class="sec-head"><h2>原始文献与官方定价索引（共 30 条）</h2><span class="sec-idx">02 · Citations</span></div>
+<div class="filt-row no-print">
+  <div id="refPills" style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" class="f-pill is-active" data-c="全部">全部</button><button type="button" class="f-pill " data-c="学术文献">学术文献</button><button type="button" class="f-pill " data-c="官方定价 / 资料">官方定价 / 资料</button><button type="button" class="f-pill " data-c="综合参考">综合参考</button></div>
+  <input id="refSearch" class="search-inp" type="search" placeholder="搜索文献标题或域名…">
+</div>
+<div id="refGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;"><a class="card card-hover ref-item" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3790843/" target="_blank" rel="noopener noreferrer" data-c="学术文献" data-q="PMC3790843 https://pmc.ncbi.nlm.nih.gov/articles/PMC3790843/" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[01]</strong><span class="badge">学术文献</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">PMC3790843</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://pmc.ncbi.nlm.nih.gov/articles/PMC3790843/</div></a><a class="card card-hover ref-item" href="https://pubmed.ncbi.nlm.nih.gov/24101874/" target="_blank" rel="noopener noreferrer" data-c="学术文献" data-q="PMID 24101874 https://pubmed.ncbi.nlm.nih.gov/24101874/" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[02]</strong><span class="badge">学术文献</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">PMID 24101874</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://pubmed.ncbi.nlm.nih.gov/24101874/</div></a><a class="card card-hover ref-item" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6047276/" target="_blank" rel="noopener noreferrer" data-c="学术文献" data-q="pmc.ncbi.nlm.nih.gov/articles/PMC6047276/ https://pmc.ncbi.nlm.nih.gov/articles/PMC6047276/" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[03]</strong><span class="badge">学术文献</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">pmc.ncbi.nlm.nih.gov/articles/PMC6047276/</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://pmc.ncbi.nlm.nih.gov/articles/PMC6047276/</div></a><a class="card card-hover ref-item" href="https://pubmed.ncbi.nlm.nih.gov/28762645/" target="_blank" rel="noopener noreferrer" data-c="学术文献" data-q="pubmed.ncbi.nlm.nih.gov/28762645/ https://pubmed.ncbi.nlm.nih.gov/28762645/" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[04]</strong><span class="badge">学术文献</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">pubmed.ncbi.nlm.nih.gov/28762645/</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://pubmed.ncbi.nlm.nih.gov/28762645/</div></a><a class="card card-hover ref-item" href="https://pubmed.ncbi.nlm.nih.gov/1220811/" target="_blank" rel="noopener noreferrer" data-c="学术文献" data-q="PMID 1220811 https://pubmed.ncbi.nlm.nih.gov/1220811/" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[05]</strong><span class="badge">学术文献</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">PMID 1220811</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://pubmed.ncbi.nlm.nih.gov/1220811/</div></a><a class="card card-hover ref-item" href="https://pubmed.ncbi.nlm.nih.gov/3120067/" target="_blank" rel="noopener noreferrer" data-c="学术文献" data-q="PMID 3120067 https://pubmed.ncbi.nlm.nih.gov/3120067/" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[06]</strong><span class="badge">学术文献</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">PMID 3120067</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://pubmed.ncbi.nlm.nih.gov/3120067/</div></a><a class="card card-hover ref-item" href="https://pubmed.ncbi.nlm.nih.gov/16185284/" target="_blank" rel="noopener noreferrer" data-c="学术文献" data-q="PMID 16185284 https://pubmed.ncbi.nlm.nih.gov/16185284/" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[07]</strong><span class="badge">学术文献</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">PMID 16185284</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://pubmed.ncbi.nlm.nih.gov/16185284/</div></a><a class="card card-hover ref-item" href="https://www.skinceuticals.com/skincare/vitamin-c-serums/c-e-ferulic-with-15-l-ascorbic-acid/S17.html" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="skinceuticals.com · C E Ferulic® (15% VC / 1% VE / 0.5% FA) https://www.skinceuticals.com/skincare/vitamin-c-serums/c-e-ferulic-with-15-l-ascorbic-acid/S17.html" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[08]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">skinceuticals.com · C E Ferulic® (15% VC / 1% VE / 0.5% FA)</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.skinceuticals.com/skincare/vitamin-c-serums/c-e-ferulic-with-15-l-ascorbic-acid/S17.html</div></a><a class="card card-hover ref-item" href="https://www.medik8.com/pages/new-strength-formula-crystal-retinal-24" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="medik8.com/pages/new-strength-formula-crystal-retinal-24 https://www.medik8.com/pages/new-strength-formula-crystal-retinal-24" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[09]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">medik8.com/pages/new-strength-formula-crystal-retinal-24</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.medik8.com/pages/new-strength-formula-crystal-retinal-24</div></a><a class="card card-hover ref-item" href="https://www.laclinic.ch/en/beaute-cosmetiques/helena-rubinstein/cosmetics-re-plasty/" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="laclinic.ch · Re-Plasty https://www.laclinic.ch/en/beaute-cosmetiques/helena-rubinstein/cosmetics-re-plasty/" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[10]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">laclinic.ch · Re-Plasty</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.laclinic.ch/en/beaute-cosmetiques/helena-rubinstein/cosmetics-re-plasty/</div></a><a class="card card-hover ref-item" href="https://www.cremedelamer.com/product/5834/130879/face/moisturizers/the-new-rejuvenating-night-cream" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="cremedelamer.com · Rejuvenating Night https://www.cremedelamer.com/product/5834/130879/face/moisturizers/the-new-rejuvenating-night-cream" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[11]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">cremedelamer.com · Rejuvenating Night</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.cremedelamer.com/product/5834/130879/face/moisturizers/the-new-rejuvenating-night-cream</div></a><a class="card card-hover ref-item" href="https://www.esteelauder.com/blog-article-skin-longevity-what-is-sirtivity-lp" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="esteelauder.com · Skin Longevity & SIRTIVITY-LP™ https://www.esteelauder.com/blog-article-skin-longevity-what-is-sirtivity-lp" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[12]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">esteelauder.com · Skin Longevity & SIRTIVITY-LP™</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.esteelauder.com/blog-article-skin-longevity-what-is-sirtivity-lp</div></a><a class="card card-hover ref-item" href="https://www.laprairie.com/en-int/products/haute-rejuvenation-cream-95790-01318-28" target="_blank" rel="noopener noreferrer" data-c="综合参考" data-q="laprairie.com · Platinum Rare https://www.laprairie.com/en-int/products/haute-rejuvenation-cream-95790-01318-28" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[13]</strong><span class="badge">综合参考</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">laprairie.com · Platinum Rare</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.laprairie.com/en-int/products/haute-rejuvenation-cream-95790-01318-28</div></a><a class="card card-hover ref-item" href="https://www.pola.co.jp/ec/products/g-1239/" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="pola.co.jp/ec/products/g-1239 https://www.pola.co.jp/ec/products/g-1239/" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[14]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">pola.co.jp/ec/products/g-1239</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.pola.co.jp/ec/products/g-1239/</div></a><a class="card card-hover ref-item" href="https://www.skinceuticals.com/skincare/anti-aging-creams/triple-lipid-restore-2-4-2/S09.html" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="2:4:2 https://www.skinceuticals.com/skincare/anti-aging-creams/triple-lipid-restore-2-4-2/S09.html" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[15]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">2:4:2</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.skinceuticals.com/skincare/anti-aging-creams/triple-lipid-restore-2-4-2/S09.html</div></a><a class="card card-hover ref-item" href="https://www.skinceuticals.com/skincare/anti-aging-creams/a.g.e.-interrupter-advanced/S117.html" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="A.G.E. Advanced https://www.skinceuticals.com/skincare/anti-aging-creams/a.g.e.-interrupter-advanced/S117.html" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[16]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">A.G.E. Advanced</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.skinceuticals.com/skincare/anti-aging-creams/a.g.e.-interrupter-advanced/S117.html</div></a><a class="card card-hover ref-item" href="https://skinwellness.com/product-brand/skinbetter/" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="skinwellness.com/product-brand/skinbetter https://skinwellness.com/product-brand/skinbetter/" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[17]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">skinwellness.com/product-brand/skinbetter</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://skinwellness.com/product-brand/skinbetter/</div></a><a class="card card-hover ref-item" href="https://www.skinstation.co.uk/products/medik8-crystal-retinal-10-30ml" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="CR10 https://www.skinstation.co.uk/products/medik8-crystal-retinal-10-30ml" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[18]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">CR10</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.skinstation.co.uk/products/medik8-crystal-retinal-10-30ml</div></a><a class="card card-hover ref-item" href="https://shop.cosmeticalondon.co.uk/products/medik8-crystal-retinal-24-30ml" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="CR24 https://shop.cosmeticalondon.co.uk/products/medik8-crystal-retinal-24-30ml" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[19]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">CR24</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://shop.cosmeticalondon.co.uk/products/medik8-crystal-retinal-24-30ml</div></a><a class="card card-hover ref-item" href="https://alastin.com/products/restorative-skin-complex-with-trihex-plus" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="alastin.com https://alastin.com/products/restorative-skin-complex-with-trihex-plus" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[20]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">alastin.com</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://alastin.com/products/restorative-skin-complex-with-trihex-plus</div></a><a class="card card-hover ref-item" href="https://platedskinscience.com/products/intense-serum" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="platedskinscience.com https://platedskinscience.com/products/intense-serum" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[21]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">platedskinscience.com</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://platedskinscience.com/products/intense-serum</div></a><a class="card card-hover ref-item" href="https://eu.cellcosmet.com/en/products/en-celllift-cream" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="eu.cellcosmet.com https://eu.cellcosmet.com/en/products/en-celllift-cream" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[22]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">eu.cellcosmet.com</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://eu.cellcosmet.com/en/products/en-celllift-cream</div></a><a class="card card-hover ref-item" href="https://www.cledepeaubeaute.com/la-cr%C3%A8me/9990000000300.html" target="_blank" rel="noopener noreferrer" data-c="综合参考" data-q="CPB https://www.cledepeaubeaute.com/la-cr%C3%A8me/9990000000300.html" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[23]</strong><span class="badge">综合参考</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">CPB</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.cledepeaubeaute.com/la-cr%C3%A8me/9990000000300.html</div></a><a class="card card-hover ref-item" href="https://www.harrods.com/en-us/p/la-prairie-platinum-rare-haute-rejuvenation-cream-50ml-000000000006742152" target="_blank" rel="noopener noreferrer" data-c="综合参考" data-q="La Prairie https://www.harrods.com/en-us/p/la-prairie-platinum-rare-haute-rejuvenation-cream-50ml-000000000006742152" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[24]</strong><span class="badge">综合参考</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">La Prairie</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.harrods.com/en-us/p/la-prairie-platinum-rare-haute-rejuvenation-cream-50ml-000000000006742152</div></a><a class="card card-hover ref-item" href="https://www.esteelauder.com/product/677/122945/product-catalog/re-nutriv/re-nutriv-moisturizer/re-nutriv/ultimate-diamond-transformative-brilliance-skin-longevity-moisturizer" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="黑神话 https://www.esteelauder.com/product/677/122945/product-catalog/re-nutriv/re-nutriv-moisturizer/re-nutriv/ultimate-diamond-transformative-brilliance-skin-longevity-moisturizer" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[25]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">黑神话</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.esteelauder.com/product/677/122945/product-catalog/re-nutriv/re-nutriv-moisturizer/re-nutriv/ultimate-diamond-transformative-brilliance-skin-longevity-moisturizer</div></a><a class="card card-hover ref-item" href="https://www.proya-group.com/local_upload/20250428/1916677184807374848.pdf" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="珀莱雅 3.0 https://www.proya-group.com/local_upload/20250428/1916677184807374848.pdf" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[26]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">珀莱雅 3.0</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.proya-group.com/local_upload/20250428/1916677184807374848.pdf</div></a><a class="card card-hover ref-item" href="https://www.helenarubinstein.com.tw/en/products/62eb749f04043f001f165d2a" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="HR 黑绷带 https://www.helenarubinstein.com.tw/en/products/62eb749f04043f001f165d2a" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[27]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">HR 黑绷带</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.helenarubinstein.com.tw/en/products/62eb749f04043f001f165d2a</div></a><a class="card card-hover ref-item" href="https://augustinusbader.com/en-uk/products/the-rich-cream" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="AB 丰盈霜 https://augustinusbader.com/en-uk/products/the-rich-cream" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[28]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">AB 丰盈霜</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://augustinusbader.com/en-uk/products/the-rich-cream</div></a><a class="card card-hover ref-item" href="https://www.skinmedica.com/us/skin-concern/fine-line-and-wrinkles/20086513.html" target="_blank" rel="noopener noreferrer" data-c="官方定价 / 资料" data-q="TNS+ https://www.skinmedica.com/us/skin-concern/fine-line-and-wrinkles/20086513.html" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[29]</strong><span class="badge">官方定价 / 资料</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">TNS+</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://www.skinmedica.com/us/skin-concern/fine-line-and-wrinkles/20086513.html</div></a><a class="card card-hover ref-item" href="https://ultraceuticals.com/products/ultra-a-perfecting-serum" target="_blank" rel="noopener noreferrer" data-c="综合参考" data-q="Ultra A https://ultraceuticals.com/products/ultra-a-perfecting-serum" style="display:block;color:#404040;text-decoration:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#57068C;">[30]</strong><span class="badge">综合参考</span></div><div style="font-weight:700;color:#000000;font-size:14px;margin-bottom:4px;">Ultra A</div><div style="font-size:11.5px;color:#6D6D6D;word-break:break-all;">https://ultraceuticals.com/products/ultra-a-perfecting-serum</div></a></div>
+<div class="sec-head"><h2>研报修订日志（Changelog）</h2><span class="sec-idx">03 · Version History</span></div>
+<div class="card" style="padding:0;">
+  <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+    <thead><tr style="background:#F2F2F2;"><th style="text-align:left;padding:10px 14px;border-bottom:1px solid #B8B8B8;">日期</th><th style="text-align:left;padding:10px 14px;border-bottom:1px solid #B8B8B8;">版本</th><th style="text-align:left;padding:10px 14px;border-bottom:1px solid #B8B8B8;">更新内容</th></tr></thead>
+    <tbody><tr><td style="white-space:nowrap;font-weight:700;color:#57068C;">2026-12-25</td><td style="white-space:nowrap;font-weight:700;color:#000000;">v6.4 全站联动版</td><td>新增「成分档案库」「文献证据卡」「交互式决策工具中心」及全局检索、多品对比栏与打印视图，集中抽离 prices.json 实现单文件改价全站联动。</td></tr><tr><td style="white-space:nowrap;font-weight:700;color:#57068C;">2026-12-24</td><td style="white-space:nowrap;font-weight:700;color:#000000;">v6.3 品牌矩阵版</td><td>补齐 9 大品牌全产品线分析报告（共收录 87 项系列/代表单品），完成无衬线字体统一、卡片悬停动效、目录菜单补全及 iPad 端锚点防锁死修复。</td></tr><tr><td style="white-space:nowrap;font-weight:700;color:#57068C;">2026-12-24</td><td style="white-space:nowrap;font-weight:700;color:#000000;">v6.2 价格纠偏版</td><td>全站所有单价统一明确标注 /10ml 或 /10g 口径，并补齐官方整瓶参考价与规格（如 HR 黑绷带 ¥2,900/50ml → ¥580/10ml）及 2026-12 汇率基准。</td></tr><tr><td style="white-space:nowrap;font-weight:700;color:#57068C;">2026-12-20</td><td style="white-space:nowrap;font-weight:700;color:#000000;">v6.0 基线版</td><td>确立核心决策主研报与总览图谱双文件架构，完成六大抗老路线、12 款核心样本归一化评分及 30 条原始文献链接校验。</td></tr></tbody>
+  </table>
+</div>
+<style>
+  tbody td { padding: 11px 14px; border-bottom: 1px solid #D6D6D6; vertical-align: top; }
+  @media(max-width:860px){ #refGrid, #cavGrid { grid-template-columns: 1fr !important; } }
+
+
+/* === UNIFIED EDITORIAL HEADER & CONTRAST SAFEGUARD === */
+.top-util { background: #F7F5FA; border-bottom: 1px solid #D6D6D6; font-size: 12px; color: #404040; }
+.top-util .tu-in { max-width: 1200px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top-util .tu-left { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-util .tu-left strong { color: #1A1A1A; font-weight: 700; }
+.top-util .tu-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; white-space: nowrap; }
+.top-util a { color: #57068C; font-weight: 600; text-decoration: none; }
+.top-util a:hover { color: #330662; text-decoration: underline; }
+
+.site-head { background: #FFFFFF; border-bottom: 1px solid #D6D6D6; position: sticky; top: 0; z-index: 60; box-shadow: 0 2px 10px rgba(51, 6, 98, 0.04); }
+.sh-top { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; min-width: 0; }
+.lockup:hover { text-decoration: none; }
+.l-box { width: 38px; height: 38px; background: #57068C; color: #FFFFFF; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.l-txt { min-width: 0; }
+.l-txt strong { display: block; font-size: 15.5px; color: #000000; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+.l-txt span { display: block; font-size: 12px; color: #6D6D6D; line-height: 1.3; }
+.sh-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+a.sh-btn-back, .sh-btn-back {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px;
+  background: #57068C !important; color: #FFFFFF !important;
+  border: 1px solid #57068C !important;
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  text-decoration: none !important; cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+a.sh-btn-back:hover, .sh-btn-back:hover {
+  background: #330662 !important; border-color: #330662 !important; color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+.sh-nav-wrap { border-top: 1px solid #EAEAEA; background: #FFFFFF; }
+.sh-nav {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; gap: 22px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.sh-nav::-webkit-scrollbar { display: none; }
+.sh-nav a {
+  display: inline-flex; align-items: center; height: 42px;
+  padding: 0 2px; border-bottom: 2px solid transparent;
+  color: #404040; font-size: 13px; font-weight: 600;
+  white-space: nowrap; flex-shrink: 0; text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.sh-nav a:hover { color: #57068C; border-bottom-color: #AB82C5; text-decoration: none; }
+.sh-nav a.is-cur { color: #57068C; font-weight: 700; border-bottom-color: #57068C; }
+
+/* Explicit high-specificity button contrast guards */
+.btn-main, a.btn-main, button.btn-main, .sh-nav a.btn-main {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 16px; background: #57068C !important; color: #FFFFFF !important;
+  border: 1px solid #57068C !important; font-size: 12.5px; font-weight: 700;
+  text-decoration: none !important; cursor: pointer;
+}
+.btn-main:hover, a.btn-main:hover, button.btn-main:hover {
+  background: #330662 !important; border-color: #330662 !important; color: #FFFFFF !important;
+}
+.btn-out, a.btn-out, button.btn-out {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; background: #FFFFFF !important; color: #57068C !important;
+  border: 1px solid #B8B8B8 !important; font-size: 12.5px; font-weight: 700;
+  text-decoration: none !important; cursor: pointer;
+}
+.btn-out:hover, a.btn-out:hover, button.btn-out:hover {
+  background: #EEE6F3 !important; border-color: #57068C !important; color: #330662 !important;
+}
+.foot-btn, a.foot-btn {
+  background: #FFFFFF !important; color: #330662 !important;
+  border: 1px solid #FFFFFF !important; text-decoration: none !important;
+}
+.foot-btn:hover, a.foot-btn:hover { background: #EEE6F3 !important; color: #330662 !important; }
+
+/* Elevated hero polish */
+.hero, .page-hero {
+  background: #FFFFFF; padding: 38px 0 30px;
+  border-bottom: 2px solid #57068C;
+}
+.hero .eyebrow, .page-hero .eyebrow, .hero-kicker {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #57068C;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.hero h1, .page-hero h1 {
+  font-size: clamp(24px, 3.2vw, 36px); line-height: 1.24; letter-spacing: -0.02em;
+  color: #000000; font-weight: 800; margin: 0 0 12px;
+}
+.hero p, .page-hero p, .hero .lead {
+  font-size: 14.5px; line-height: 1.72; color: #404040; max-width: 780px; margin: 0;
+}
+
+@media (max-width: 680px) {
+  .top-util .tu-in { padding: 7px 14px; font-size: 11.5px; }
+  .top-util .tu-hide-sm { display: none; }
+  .sh-top { padding: 10px 14px; gap: 10px; }
+  .l-box { width: 34px; height: 34px; font-size: 13px; }
+  .l-txt strong { font-size: 14.5px; }
+  .l-txt span { font-size: 11.5px; }
+  a.sh-btn-back, .sh-btn-back { height: 34px; padding: 0 11px; font-size: 12px; }
+  .sh-nav { padding: 0 14px; gap: 18px; }
+  .sh-nav a { height: 40px; font-size: 12.5px; }
+  .hero, .page-hero { padding: 26px 0 22px; }
+  select, input[type="text"], input[type="date"], input[type="number"] { min-height: 40px; }
+}
+
+
+
+/* === SITEWIDE EDITORIAL HOVER MOTION SYSTEM === */
+:root { --ease-ed: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* 1. Navigation links: animated hairline underline & gentle shift */
+.sh-nav a, .sb-nav a, .top-util a, .nav-links a {
+  position: relative;
+  transition: color 200ms var(--ease-ed), background-color 200ms var(--ease-ed), border-color 200ms var(--ease-ed), transform 200ms var(--ease-ed);
+}
+.sh-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: #57068C;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-ed);
+}
+.sh-nav a:hover::after, .sh-nav a.is-cur::after { transform: scaleX(1); }
+.sb-nav a:hover { transform: translateX(3px); }
+
+/* 2. Buttons: crisp lift, color transition & tactile press */
+a.sh-btn-back, .sh-btn-back,
+.btn-main, a.btn-main, button.btn-main,
+.btn-out, a.btn-out, button.btn-out,
+.btn-primary, a.btn-primary,
+.btn-outline, a.btn-outline,
+.foot-btn, a.foot-btn,
+.lf-btn, .act-btn, .cta, .f-btn, .vt-btn {
+  transition: transform 200ms var(--ease-ed), background-color 200ms var(--ease-ed), border-color 200ms var(--ease-ed), color 200ms var(--ease-ed), box-shadow 220ms var(--ease-ed);
+}
+a.sh-btn-back:hover, .sh-btn-back:hover,
+.btn-main:hover, a.btn-main:hover, button.btn-main:hover,
+.btn-primary:hover, a.btn-primary:hover,
+.act-btn.primary:hover, .cta-solid:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px rgba(51, 6, 98, 0.16);
+}
+.btn-out:hover, a.btn-out:hover, button.btn-out:hover,
+.btn-outline:hover, a.btn-outline:hover,
+.foot-btn:hover, a.foot-btn:hover,
+.lf-btn:hover, .act-btn:hover, .cta-ghost:hover, .f-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(51, 6, 98, 0.08);
+}
+a.sh-btn-back:active, .btn-main:active, .btn-primary:active,
+.btn-out:active, .btn-outline:active, .foot-btn:active, .lf-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(51, 6, 98, 0.10);
+}
+
+/* 3. Cards & panels: subtle editorial elevation & border focus */
+.card, .eco-card, .br-card, .ing-card, .dupe-card, .ev-card,
+.kpi-card, .kpi, .tool-card, .panel, .series-block, .cmp-card,
+.shelf-item, .faq-item, .verdict-card, .atlas-card {
+  transition: transform 260ms var(--ease-ed), border-color 240ms var(--ease-ed), box-shadow 260ms var(--ease-ed), background-color 240ms var(--ease-ed);
+}
+.eco-card:hover, .br-card:hover, .ing-card:hover, .dupe-card:hover,
+.ev-card:hover, .cmp-card:hover, .shelf-item:hover, .atlas-card:hover,
+.kpi-card:hover, .tool-card:hover {
+  transform: translateY(-3px);
+  border-color: #7B5AA6;
+  box-shadow: 0 12px 28px rgba(51, 6, 98, 0.09);
+}
+.faq-item:hover { border-color: #7B5AA6; }
+.faq-item summary { transition: color 180ms var(--ease-ed), background-color 180ms var(--ease-ed); }
+.faq-item summary:hover { color: #57068C; background-color: #F7F5FA; }
+
+/* 4. Arrow nudge inside interactive cards */
+.br-card .br-cta, .eco-card .eco-go, .card-link, .more-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  transition: transform 220ms var(--ease-ed), color 200ms var(--ease-ed);
+}
+.br-card:hover .br-cta, .eco-card:hover .eco-go,
+.card:hover .card-link, .card:hover .more-link {
+  transform: translateX(4px);
+}
+
+/* 5. Matrix cells & interactive pills */
+.m-cell, .mx-cell, td.mx-cell {
+  transition: transform 160ms var(--ease-ed), box-shadow 180ms var(--ease-ed), background-color 180ms var(--ease-ed), border-color 180ms var(--ease-ed);
+}
+.m-cell:hover, .mx-cell:hover, td.mx-cell:hover {
+  transform: scale(1.04);
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 6px 14px rgba(51, 6, 98, 0.14);
+}
+
+/* 6. Data table row scannability highlight */
+tbody tr { transition: background-color 160ms var(--ease-ed); }
+tbody tr:hover { background-color: #F7F5FA; }
+
+/* 7. Filter chips & tags */
+.chip, .tag, .filter-btn, .f-pill, .pill {
+  transition: background-color 180ms var(--ease-ed), color 180ms var(--ease-ed), border-color 180ms var(--ease-ed), transform 180ms var(--ease-ed);
+}
+.chip:hover, .filter-btn:hover, .f-pill:hover { transform: translateY(-1px); }
+
+/* 8. Respect reduced motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <span>本页面仅作护肤成分与产品信息循证参考，不构成医疗诊断或处方建议。</span>
+    <a class="foot-btn" href="./anti_aging_report_v6.html">← 返回全球抗衰老护肤循证报告 · 交互式研报</a>
+  </div>
+</footer>
+<script>
+(function(){
+  var c='全部', q='';
+  var pills=document.querySelectorAll('#refPills .f-pill');
+  var items=document.querySelectorAll('.ref-item');
+  function apply(){
+    items.forEach(function(it){
+      var mc=(c==='全部')||(it.getAttribute('data-c')===c);
+      var mq=!q||(it.getAttribute('data-q').toLowerCase().indexOf(q)>=0);
+      it.style.display=(mc&&mq)?'block':'none';
+    });
+  }
+  pills.forEach(function(p){p.addEventListener('click',function(){
+    c=p.getAttribute('data-c');
+    pills.forEach(function(x){x.classList.toggle('is-active',x===p);});
+    apply();
+  });});
+  document.getElementById('refSearch').addEventListener('input',function(e){
+    q=e.target.value.trim().toLowerCase(); apply();
+  });
+})();
+</script>
+</body>
+</html>

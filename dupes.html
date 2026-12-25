@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>顶奢平替拆解与版本核验 | 全球抗衰老护肤循证报告</title>
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
+    --v-main: #57068C;
+    --v-ultra: #8900E1;
+    --v-deep: #330662;
+    --v-med1: #702B9D;
+    --v-med2: #7B5AA6;
+    --v-light1: #AB82C5;
+    --v-light2: #EEE6F3;
+    --g-dark: #404040;
+    --g-med1: #6D6D6D;
+    --g-med2: #B8B8B8;
+    --g-med3: #D6D6D6;
+    --g-light: #F2F2F2;
+    --white: #FFFFFF;
+    --black: #000000;
+  }
+  * { box-sizing: border-box; font-family: var(--font-sans); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--g-dark); font-size: 14.5px; line-height: 1.66; -webkit-font-smoothing: antialiased; }
+  a { color: var(--v-main); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .util-bar { background: var(--g-light); border-bottom: 1px solid var(--g-med3); font-size: 12px; }
+  .util-in { max-width: 1220px; margin: 0 auto; padding: 7px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .crumbs { display: flex; align-items: center; gap: 8px; color: var(--g-med1); }
+  .crumbs a { color: var(--g-dark); font-weight: 500; }
+  .site-head { background: var(--white); border-bottom: 1px solid var(--g-med3); position: sticky; top: 0; z-index: 60; }
+  .sh-in { max-width: 1220px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .lockup { display: flex; align-items: center; gap: 11px; color: var(--black); }
+  .lockup:hover { text-decoration: none; }
+  .l-box { width: 32px; height: 32px; background: var(--v-main); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+  .l-txt strong { display: block; font-size: 15.5px; color: var(--black); line-height: 1.15; }
+  .l-txt span { display: block; font-size: 11.5px; color: var(--g-med1); }
+  .sh-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+  .sh-nav a { color: var(--g-dark); padding: 4px 0; border-bottom: 2px solid transparent; }
+  .sh-nav a:hover, .sh-nav a.is-cur { color: var(--v-main); border-bottom-color: var(--v-main); text-decoration: none; }
+  .btn-main { padding: 7px 14px; background: var(--v-main); color: var(--white); font-size: 12.5px; font-weight: 700; border: 1px solid var(--v-main); cursor: pointer; }
+  .btn-main:hover { background: var(--v-deep); text-decoration: none; }
+  .btn-out { padding: 7px 13px; background: var(--white); color: var(--v-main); font-size: 12.5px; font-weight: 700; border: 1px solid var(--g-med2); cursor: pointer; }
+  .btn-out:hover { background: var(--v-light2); border-color: var(--v-main); text-decoration: none; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 34px 24px 64px; }
+  .hero { padding-bottom: 22px; margin-bottom: 28px; border-bottom: 2px solid var(--v-ultra); }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--v-main); text-transform: uppercase; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); color: var(--black); font-weight: 800; letter-spacing: -0.02em; }
+  .hero p { margin: 0; font-size: 15px; color: var(--g-dark); max-width: 800px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--black); padding-bottom: 8px; margin: 32px 0 18px; }
+  .sec-head h2 { margin: 0; font-size: 20px; color: var(--black); font-weight: 800; }
+  .sec-idx { font-size: 11.5px; font-weight: 700; color: var(--v-main); letter-spacing: 0.08em; text-transform: uppercase; }
+  .card { background: var(--white); border: 1px solid var(--g-med3); padding: 18px 20px; }
+  .badge { display: inline-block; padding: 2px 8px; font-size: 11.5px; font-weight: 700; background: var(--v-light2); color: var(--v-main); }
+  .badge-dark { background: var(--g-dark); color: var(--white); }
+  .badge-main { background: var(--v-main); color: var(--white); }
+  .inp { padding: 7px 11px; border: 1px solid var(--g-med2); font-size: 13.5px; color: var(--black); background: var(--white); }
+  .inp:focus { outline: none; border-color: var(--v-main); }
+  .note { margin-top: 16px; padding: 11px 15px; background: var(--g-light); border-left: 3px solid var(--v-med1); font-size: 12.5px; color: var(--g-dark); }
+  .foot { background: var(--v-deep); color: var(--white); padding: 26px 24px; border-top: 3px solid var(--v-ultra); }
+  .foot-in { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; }
+  .foot-btn { padding: 8px 16px; background: var(--white); color: var(--v-deep); font-weight: 800; font-size: 13px; }
+  .foot-btn:hover { background: var(--v-light2); text-decoration: none; }
+  @media print {
+    .util-bar, .site-head, .foot, .no-print { display: none !important; }
+    .wrap { padding: 0; max-width: 100%; }
+  }
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#57068C">
+<meta name="description" content="奢华面霜与院线标杆配方拆解：以统一单价、活性透明度与屏障耐受度拆解三组代表方案，附地区版本与 PAO 核验。">
+<meta property="og:title" content="顶奢平替拆解与版本核验 | 全球抗衰老护肤循证报告">
+<meta property="og:description" content="奢华面霜与院线标杆配方拆解：以统一单价、活性透明度与屏障耐受度拆解三组代表方案，附地区版本与 PAO 核验。">
+<meta property="og:type" content="website">
+</head>
+<body id="top">
+<div class="util-bar">
+  <div class="util-in">
+    <div class="crumbs"><a href="./anti_aging_report_v6.html">全球抗衰老护肤循证报告</a><span>/</span><span>平替拆解</span></div>
+    <div><a href="./anti_aging_report_v6.html#brandReports">9 大品牌全产品线 →</a></div>
+  </div>
+</div>
+<div class="top-util">
+  <div class="tu-in">
+    <div class="tu-left"><strong>抗衰循证研究</strong><span>/</span><span>平替拆解</span></div>
+    <div class="tu-right">
+      <a class="tu-hide-sm" href="./anti_aging_report_v6.html#brandReports">9 大品牌全产品线 →</a>
+      <a href="./anti_aging_atlas_v6.html">总览图谱</a>
+    </div>
+  </div>
+</div>
+<header class="site-head">
+  <div class="sh-top">
+    <a class="lockup" href="./anti_aging_report_v6.html">
+      <div class="l-box" aria-hidden="true">EA</div>
+      <div class="l-txt"><strong>抗衰循证研究</strong><span>配方价值拆解</span></div>
+    </a>
+    <div class="sh-actions">
+      <a class="sh-btn-back" href="./anti_aging_report_v6.html">← 返回研报</a>
+    </div>
+  </div>
+  <div class="sh-nav-wrap">
+    <nav class="sh-nav" aria-label="全站导航">
+      <a href="./anti_aging_report_v6.html" class="">主研报</a><a href="./anti_aging_atlas_v6.html" class="">总览图谱</a><a href="./ingredients.html" class="">成分档案</a><a href="./matrix.html" class="">冲突矩阵</a><a href="./dupes.html" class="is-cur">平替拆解</a><a href="./evidence.html" class="">文献证据</a><a href="./tools.html" class="">决策工具</a><a href="./shelf.html" class="">护肤档案</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">FORMULATION & VALUE BENCHMARK</div>
+    <h1>奢华面霜与院线标杆配方拆解</h1>
+    <p>以统一每 10ml/10g 单价、活性透明度与屏障耐受度为标尺，拆解三组代表性高价单品与院线方案，并附地区版本与 PAO 核验清单。</p>
+  </section>
+  
+<div class="sec-head" style="margin-top:0;"><h2>三组高频「顶奢 vs 院线平替」深度拆解</h2><span class="sec-idx">01 · Head-to-Head Teardowns</span></div>
+<div style="display:grid;grid-template-columns:1fr;gap:16px;">
+  <article class="card" style="border-top:3px solid #57068C;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:18px;color:#000000;">对决 01 · 玻色因路线：HR 黑绷带 vs 修丽可 A.G.E. Advanced</h3>
+      <span class="badge badge-main">单价差约 2.25 倍</span>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+      <thead><tr style="background:#F2F2F2;"><th style="padding:9px 10px;text-align:left;border-bottom:2px solid #000;">维度</th><th style="padding:9px 10px;text-align:left;border-bottom:2px solid #000;">HR 黑绷带（<a href="./brand_hr.html">品牌报告 ↗</a>）</th><th style="padding:9px 10px;text-align:left;border-bottom:2px solid #000;">修丽可 A.G.E.（<a href="./brand_skinceuticals.html">品牌报告 ↗</a>）</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;font-weight:700;">官方整瓶 / 规格</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">¥2,900 / 50ml</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">$185 / 48ml</td></tr>
+        <tr style="background:#F2F2F2;"><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;font-weight:700;">每 10ml 折算单价</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;"><strong>¥580/10ml</strong>（月均约 ¥928）</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;"><strong>¥258/10ml</strong>（月均约 ¥413）</td></tr>
+        <tr><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;font-weight:700;">核心差异</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">30% 玻色因溶液 + 哑光绷带封闭工艺，术后即刻安抚体感极佳</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">18% 浓缩玻色因 + 蓝莓提取，兼顾抗糖暗黄与更高性价比</td></tr>
+        <tr style="background:#F2F2F2;"><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;font-weight:700;">选品结论</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">预算充裕、看重医美术后封闭与仪式感</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">理性效能首选，指数 93.0 显著高于黑绷带 83.8</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="card" style="border-top:3px solid #7B5AA6;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:18px;color:#000000;">对决 02 · 干敏修护路线：AB 丰盈霜 vs 修丽可 2:4:2</h3>
+      <span class="badge">单价差约 1.94 倍</span>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+      <thead><tr style="background:#F2F2F2;"><th style="padding:9px 10px;text-align:left;border-bottom:2px solid #000;">维度</th><th style="padding:9px 10px;text-align:left;border-bottom:2px solid #000;">AB 丰盈霜（<a href="./brand_ab.html">品牌报告 ↗</a>）</th><th style="padding:9px 10px;text-align:left;border-bottom:2px solid #000;">修丽可 2:4:2（<a href="./brand_skinceuticals.html">品牌报告 ↗</a>）</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;font-weight:700;">每 10ml 单价 / 规格</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;"><strong>¥422/10ml</strong>（$315 / 50ml）</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;"><strong>¥217/10ml</strong>（$155 / 48ml）</td></tr>
+        <tr style="background:#F2F2F2;"><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;font-weight:700;">配方透明度</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">TFC8® 复合配方，无香精，耐受分全场最高 9.6</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">明确 2% 神经酰胺 : 4% 胆固醇 : 2% 脂肪酸黄金脂质比</td></tr>
+        <tr><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;font-weight:700;">选品结论</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">偏好无香精顶奢润泽体验</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">维 A 缓冲与屏障重建性价比最高（指数 94.6）</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="card" style="border-top:3px solid #702B9D;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:18px;color:#000000;">对决 03 · 温和维稳路线：海蓝之谜奇迹晚霜 vs 珀莱雅红宝石 3.0</h3>
+      <span class="badge">单价差约 6.3 倍</span>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+      <thead><tr style="background:#F2F2F2;"><th style="padding:9px 10px;text-align:left;border-bottom:2px solid #000;">维度</th><th style="padding:9px 10px;text-align:left;border-bottom:2px solid #000;">奇迹晚霜（<a href="./brand_lamer.html">品牌报告 ↗</a>）</th><th style="padding:9px 10px;text-align:left;border-bottom:2px solid #000;">珀莱雅 3.0（<a href="./brand_proya.html">品牌报告 ↗</a>）</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;font-weight:700;">每 10ml/10g 单价</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;"><strong>¥503/10ml</strong>（$450 / 60ml）</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;"><strong>¥80/10g</strong>（¥400 / 50g）</td></tr>
+        <tr style="background:#F2F2F2;"><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;font-weight:700;">定位与回报</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">发酵舒缓与奢华封闭体感，指数 70.5</td><td style="padding:9px 10px;border-bottom:1px solid #D6D6D6;">环肽-161 + 重组胶原，低门槛日化维稳，指数 98.6</td></tr>
+      </tbody>
+    </table>
+  </article>
+</div>
+
+<div class="sec-head"><h2>跨地区版本、浓度口径与开封保鲜核验清单</h2><span class="sec-idx">02 · Version &amp; PAO Checklist</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;" id="chkGrid">
+  <div class="card"><h3 style="margin:0 0 8px;font-size:15.5px;color:#000000;">1. 浓度口径核验</h3><p style="margin:0;font-size:13.5px;">区分「溶液百分比」（如 30% 玻色因溶液）与「纯活性原料含量」（如 18% 浓缩口径）；不可直接将两者数值机械相加减。</p></div>
+  <div class="card"><h3 style="margin:0 0 8px;font-size:15.5px;color:#000000;">2. 地区版本与价差</h3><p style="margin:0;font-size:13.5px;">美版/欧版/日版/国行在定价税制与备案名称上可能存在差异（如修丽可、POLA、Medik8）；跨渠道比价请统一折算为每 10ml/10g 单价。</p></div>
+  <div class="card"><h3 style="margin:0 0 8px;font-size:15.5px;color:#000000;">3. 开封保鲜期（PAO）</h3><p style="margin:0;font-size:13.5px;">原型左旋 C 建议避光并在 3–6 个月内用完（明显深褐酸败即停用）；视黄醛建议 6–9 个月内用完；建议在「<a href="./shelf.html">个人护肤档案</a>」记录开封日期。</p></div>
+</div>
+<style>@media(max-width:860px){{ #chkGrid {{ grid-template-columns: 1fr !important; }} }}
+
+/* === UNIFIED EDITORIAL HEADER & CONTRAST SAFEGUARD === */
+.top-util { background: #F7F5FA; border-bottom: 1px solid #D6D6D6; font-size: 12px; color: #404040; }
+.top-util .tu-in { max-width: 1200px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top-util .tu-left { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-util .tu-left strong { color: #1A1A1A; font-weight: 700; }
+.top-util .tu-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; white-space: nowrap; }
+.top-util a { color: #57068C; font-weight: 600; text-decoration: none; }
+.top-util a:hover { color: #330662; text-decoration: underline; }
+
+.site-head { background: #FFFFFF; border-bottom: 1px solid #D6D6D6; position: sticky; top: 0; z-index: 60; box-shadow: 0 2px 10px rgba(51, 6, 98, 0.04); }
+.sh-top { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; min-width: 0; }
+.lockup:hover { text-decoration: none; }
+.l-box { width: 38px; height: 38px; background: #57068C; color: #FFFFFF; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.l-txt { min-width: 0; }
+.l-txt strong { display: block; font-size: 15.5px; color: #000000; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+.l-txt span { display: block; font-size: 12px; color: #6D6D6D; line-height: 1.3; }
+.sh-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+a.sh-btn-back, .sh-btn-back {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px;
+  background: #57068C !important; color: #FFFFFF !important;
+  border: 1px solid #57068C !important;
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  text-decoration: none !important; cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+a.sh-btn-back:hover, .sh-btn-back:hover {
+  background: #330662 !important; border-color: #330662 !important; color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+.sh-nav-wrap { border-top: 1px solid #EAEAEA; background: #FFFFFF; }
+.sh-nav {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; gap: 22px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.sh-nav::-webkit-scrollbar { display: none; }
+.sh-nav a {
+  display: inline-flex; align-items: center; height: 42px;
+  padding: 0 2px; border-bottom: 2px solid transparent;
+  color: #404040; font-size: 13px; font-weight: 600;
+  white-space: nowrap; flex-shrink: 0; text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.sh-nav a:hover { color: #57068C; border-bottom-color: #AB82C5; text-decoration: none; }
+.sh-nav a.is-cur { color: #57068C; font-weight: 700; border-bottom-color: #57068C; }
+
+/* Explicit high-specificity button contrast guards */
+.btn-main, a.btn-main, button.btn-main, .sh-nav a.btn-main {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 16px; background: #57068C !important; color: #FFFFFF !important;
+  border: 1px solid #57068C !important; font-size: 12.5px; font-weight: 700;
+  text-decoration: none !important; cursor: pointer;
+}
+.btn-main:hover, a.btn-main:hover, button.btn-main:hover {
+  background: #330662 !important; border-color: #330662 !important; color: #FFFFFF !important;
+}
+.btn-out, a.btn-out, button.btn-out {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; background: #FFFFFF !important; color: #57068C !important;
+  border: 1px solid #B8B8B8 !important; font-size: 12.5px; font-weight: 700;
+  text-decoration: none !important; cursor: pointer;
+}
+.btn-out:hover, a.btn-out:hover, button.btn-out:hover {
+  background: #EEE6F3 !important; border-color: #57068C !important; color: #330662 !important;
+}
+.foot-btn, a.foot-btn {
+  background: #FFFFFF !important; color: #330662 !important;
+  border: 1px solid #FFFFFF !important; text-decoration: none !important;
+}
+.foot-btn:hover, a.foot-btn:hover { background: #EEE6F3 !important; color: #330662 !important; }
+
+/* Elevated hero polish */
+.hero, .page-hero {
+  background: #FFFFFF; padding: 38px 0 30px;
+  border-bottom: 2px solid #57068C;
+}
+.hero .eyebrow, .page-hero .eyebrow, .hero-kicker {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #57068C;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.hero h1, .page-hero h1 {
+  font-size: clamp(24px, 3.2vw, 36px); line-height: 1.24; letter-spacing: -0.02em;
+  color: #000000; font-weight: 800; margin: 0 0 12px;
+}
+.hero p, .page-hero p, .hero .lead {
+  font-size: 14.5px; line-height: 1.72; color: #404040; max-width: 780px; margin: 0;
+}
+
+@media (max-width: 680px) {
+  .top-util .tu-in { padding: 7px 14px; font-size: 11.5px; }
+  .top-util .tu-hide-sm { display: none; }
+  .sh-top { padding: 10px 14px; gap: 10px; }
+  .l-box { width: 34px; height: 34px; font-size: 13px; }
+  .l-txt strong { font-size: 14.5px; }
+  .l-txt span { font-size: 11.5px; }
+  a.sh-btn-back, .sh-btn-back { height: 34px; padding: 0 11px; font-size: 12px; }
+  .sh-nav { padding: 0 14px; gap: 18px; }
+  .sh-nav a { height: 40px; font-size: 12.5px; }
+  .hero, .page-hero { padding: 26px 0 22px; }
+  select, input[type="text"], input[type="date"], input[type="number"] { min-height: 40px; }
+}
+
+
+
+/* === SITEWIDE EDITORIAL HOVER MOTION SYSTEM === */
+:root { --ease-ed: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* 1. Navigation links: animated hairline underline & gentle shift */
+.sh-nav a, .sb-nav a, .top-util a, .nav-links a {
+  position: relative;
+  transition: color 200ms var(--ease-ed), background-color 200ms var(--ease-ed), border-color 200ms var(--ease-ed), transform 200ms var(--ease-ed);
+}
+.sh-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: #57068C;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-ed);
+}
+.sh-nav a:hover::after, .sh-nav a.is-cur::after { transform: scaleX(1); }
+.sb-nav a:hover { transform: translateX(3px); }
+
+/* 2. Buttons: crisp lift, color transition & tactile press */
+a.sh-btn-back, .sh-btn-back,
+.btn-main, a.btn-main, button.btn-main,
+.btn-out, a.btn-out, button.btn-out,
+.btn-primary, a.btn-primary,
+.btn-outline, a.btn-outline,
+.foot-btn, a.foot-btn,
+.lf-btn, .act-btn, .cta, .f-btn, .vt-btn {
+  transition: transform 200ms var(--ease-ed), background-color 200ms var(--ease-ed), border-color 200ms var(--ease-ed), color 200ms var(--ease-ed), box-shadow 220ms var(--ease-ed);
+}
+a.sh-btn-back:hover, .sh-btn-back:hover,
+.btn-main:hover, a.btn-main:hover, button.btn-main:hover,
+.btn-primary:hover, a.btn-primary:hover,
+.act-btn.primary:hover, .cta-solid:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px rgba(51, 6, 98, 0.16);
+}
+.btn-out:hover, a.btn-out:hover, button.btn-out:hover,
+.btn-outline:hover, a.btn-outline:hover,
+.foot-btn:hover, a.foot-btn:hover,
+.lf-btn:hover, .act-btn:hover, .cta-ghost:hover, .f-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(51, 6, 98, 0.08);
+}
+a.sh-btn-back:active, .btn-main:active, .btn-primary:active,
+.btn-out:active, .btn-outline:active, .foot-btn:active, .lf-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(51, 6, 98, 0.10);
+}
+
+/* 3. Cards & panels: subtle editorial elevation & border focus */
+.card, .eco-card, .br-card, .ing-card, .dupe-card, .ev-card,
+.kpi-card, .kpi, .tool-card, .panel, .series-block, .cmp-card,
+.shelf-item, .faq-item, .verdict-card, .atlas-card {
+  transition: transform 260ms var(--ease-ed), border-color 240ms var(--ease-ed), box-shadow 260ms var(--ease-ed), background-color 240ms var(--ease-ed);
+}
+.eco-card:hover, .br-card:hover, .ing-card:hover, .dupe-card:hover,
+.ev-card:hover, .cmp-card:hover, .shelf-item:hover, .atlas-card:hover,
+.kpi-card:hover, .tool-card:hover {
+  transform: translateY(-3px);
+  border-color: #7B5AA6;
+  box-shadow: 0 12px 28px rgba(51, 6, 98, 0.09);
+}
+.faq-item:hover { border-color: #7B5AA6; }
+.faq-item summary { transition: color 180ms var(--ease-ed), background-color 180ms var(--ease-ed); }
+.faq-item summary:hover { color: #57068C; background-color: #F7F5FA; }
+
+/* 4. Arrow nudge inside interactive cards */
+.br-card .br-cta, .eco-card .eco-go, .card-link, .more-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  transition: transform 220ms var(--ease-ed), color 200ms var(--ease-ed);
+}
+.br-card:hover .br-cta, .eco-card:hover .eco-go,
+.card:hover .card-link, .card:hover .more-link {
+  transform: translateX(4px);
+}
+
+/* 5. Matrix cells & interactive pills */
+.m-cell, .mx-cell, td.mx-cell {
+  transition: transform 160ms var(--ease-ed), box-shadow 180ms var(--ease-ed), background-color 180ms var(--ease-ed), border-color 180ms var(--ease-ed);
+}
+.m-cell:hover, .mx-cell:hover, td.mx-cell:hover {
+  transform: scale(1.04);
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 6px 14px rgba(51, 6, 98, 0.14);
+}
+
+/* 6. Data table row scannability highlight */
+tbody tr { transition: background-color 160ms var(--ease-ed); }
+tbody tr:hover { background-color: #F7F5FA; }
+
+/* 7. Filter chips & tags */
+.chip, .tag, .filter-btn, .f-pill, .pill {
+  transition: background-color 180ms var(--ease-ed), color 180ms var(--ease-ed), border-color 180ms var(--ease-ed), transform 180ms var(--ease-ed);
+}
+.chip:hover, .filter-btn:hover, .f-pill:hover { transform: translateY(-1px); }
+
+/* 8. Respect reduced motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <span>本页面仅作护肤成分与产品信息循证参考，不构成医疗诊断或处方建议。</span>
+    <a class="foot-btn" href="./anti_aging_report_v6.html">← 返回全球抗衰老护肤循证报告 · 交互式研报</a>
+  </div>
+</footer>
+
+</body>
+</html>

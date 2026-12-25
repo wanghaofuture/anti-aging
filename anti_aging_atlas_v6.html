@@ -487,7 +487,134 @@ body.mode-desktop #pageStage .bento-sec { grid-column: span 12 !important; }
   display: block;
   margin: 0 auto;
 }
+
+
+/* === SITEWIDE EDITORIAL HOVER MOTION SYSTEM === */
+:root { --ease-ed: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* 1. Navigation links: animated hairline underline & gentle shift */
+.sh-nav a, .sb-nav a, .top-util a, .nav-links a {
+  position: relative;
+  transition: color 200ms var(--ease-ed), background-color 200ms var(--ease-ed), border-color 200ms var(--ease-ed), transform 200ms var(--ease-ed);
+}
+.sh-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: #57068C;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-ed);
+}
+.sh-nav a:hover::after, .sh-nav a.is-cur::after { transform: scaleX(1); }
+.sb-nav a:hover { transform: translateX(3px); }
+
+/* 2. Buttons: crisp lift, color transition & tactile press */
+a.sh-btn-back, .sh-btn-back,
+.btn-main, a.btn-main, button.btn-main,
+.btn-out, a.btn-out, button.btn-out,
+.btn-primary, a.btn-primary,
+.btn-outline, a.btn-outline,
+.foot-btn, a.foot-btn,
+.lf-btn, .act-btn, .cta, .f-btn, .vt-btn {
+  transition: transform 200ms var(--ease-ed), background-color 200ms var(--ease-ed), border-color 200ms var(--ease-ed), color 200ms var(--ease-ed), box-shadow 220ms var(--ease-ed);
+}
+a.sh-btn-back:hover, .sh-btn-back:hover,
+.btn-main:hover, a.btn-main:hover, button.btn-main:hover,
+.btn-primary:hover, a.btn-primary:hover,
+.act-btn.primary:hover, .cta-solid:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px rgba(51, 6, 98, 0.16);
+}
+.btn-out:hover, a.btn-out:hover, button.btn-out:hover,
+.btn-outline:hover, a.btn-outline:hover,
+.foot-btn:hover, a.foot-btn:hover,
+.lf-btn:hover, .act-btn:hover, .cta-ghost:hover, .f-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(51, 6, 98, 0.08);
+}
+a.sh-btn-back:active, .btn-main:active, .btn-primary:active,
+.btn-out:active, .btn-outline:active, .foot-btn:active, .lf-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(51, 6, 98, 0.10);
+}
+
+/* 3. Cards & panels: subtle editorial elevation & border focus */
+.card, .eco-card, .br-card, .ing-card, .dupe-card, .ev-card,
+.kpi-card, .kpi, .tool-card, .panel, .series-block, .cmp-card,
+.shelf-item, .faq-item, .verdict-card, .atlas-card {
+  transition: transform 260ms var(--ease-ed), border-color 240ms var(--ease-ed), box-shadow 260ms var(--ease-ed), background-color 240ms var(--ease-ed);
+}
+.eco-card:hover, .br-card:hover, .ing-card:hover, .dupe-card:hover,
+.ev-card:hover, .cmp-card:hover, .shelf-item:hover, .atlas-card:hover,
+.kpi-card:hover, .tool-card:hover {
+  transform: translateY(-3px);
+  border-color: #7B5AA6;
+  box-shadow: 0 12px 28px rgba(51, 6, 98, 0.09);
+}
+.faq-item:hover { border-color: #7B5AA6; }
+.faq-item summary { transition: color 180ms var(--ease-ed), background-color 180ms var(--ease-ed); }
+.faq-item summary:hover { color: #57068C; background-color: #F7F5FA; }
+
+/* 4. Arrow nudge inside interactive cards */
+.br-card .br-cta, .eco-card .eco-go, .card-link, .more-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  transition: transform 220ms var(--ease-ed), color 200ms var(--ease-ed);
+}
+.br-card:hover .br-cta, .eco-card:hover .eco-go,
+.card:hover .card-link, .card:hover .more-link {
+  transform: translateX(4px);
+}
+
+/* 5. Matrix cells & interactive pills */
+.m-cell, .mx-cell, td.mx-cell {
+  transition: transform 160ms var(--ease-ed), box-shadow 180ms var(--ease-ed), background-color 180ms var(--ease-ed), border-color 180ms var(--ease-ed);
+}
+.m-cell:hover, .mx-cell:hover, td.mx-cell:hover {
+  transform: scale(1.04);
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 6px 14px rgba(51, 6, 98, 0.14);
+}
+
+/* 6. Data table row scannability highlight */
+tbody tr { transition: background-color 160ms var(--ease-ed); }
+tbody tr:hover { background-color: #F7F5FA; }
+
+/* 7. Filter chips & tags */
+.chip, .tag, .filter-btn, .f-pill, .pill {
+  transition: background-color 180ms var(--ease-ed), color 180ms var(--ease-ed), border-color 180ms var(--ease-ed), transform 180ms var(--ease-ed);
+}
+.chip:hover, .filter-btn:hover, .f-pill:hover { transform: translateY(-1px); }
+
+/* 8. Respect reduced motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+@media print {
+  .top-util, .sh-actions, .sh-nav-wrap, .back-top, .menu-overlay, .gsearch-ov, .no-print { display: none !important; }
+  .site-head { position: static !important; box-shadow: none !important; border-bottom: 2px solid #57068C !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; }
+  a { color: #000000 !important; text-decoration: none !important; }
+  .card, .panel, .series-block, .ing-card, .ev-card, .dupe-card, table { break-inside: avoid; page-break-inside: avoid; }
+}
+
 </style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#57068C">
+<meta name="description" content="全球抗衰老循证图谱：可视化呈现功效-成本四象限、耐受分级、统一单位单价与 9 大品牌矩阵总览。">
+<meta property="og:title" content="全球抗衰老循证图谱 · 核心决策速览">
+<meta property="og:description" content="全球抗衰老循证图谱：可视化呈现功效-成本四象限、耐受分级、统一单位单价与 9 大品牌矩阵总览。">
+<meta property="og:type" content="website">
 </head>
 <body>
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
@@ -543,7 +670,7 @@ body.mode-desktop #pageStage .bento-sec { grid-column: span 12 !important; }
     <article class="tile span-4 tile-v2 rv" data-cat="verdict" data-spot>
       <div class="t-meta"><span>Verdict 02</span></div>
       <h3>透明院线显著占优</h3>
-      <p class="t-body">修丽可 A.G.E.（¥258）单价仅为 HR 黑绷带（¥580）的约 45%；浓度透明是避开溢价的核心尺度。</p>
+      <p class="t-body">修丽可 A.G.E.（¥258/10ml，整瓶 $185/48ml）单价仅为 HR 黑绷带（¥580/10ml，整瓶 ¥2,900/50ml）的约 45%；浓度透明是避开溢价的核心尺度。</p>
     </article>
     <article class="tile span-4 tile-v3 rv" data-cat="verdict" data-spot>
       <div class="t-meta"><span>Verdict 03</span></div>
@@ -563,6 +690,7 @@ body.mode-desktop #pageStage .bento-sec { grid-column: span 12 !important; }
         </div>
       </div>
       <div class="chart-wrap" id="atlasChart"><svg viewBox="0 0 850 368" role="img" aria-label="12款代表单品性价比指数图"><text x="120" y="24.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">Medik8 CR24</text><rect x="132" y="14" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:0ms" x="132" y="14" width="650.0" height="13" rx="2" fill="#57068C"/><text x="794" y="24.5" font-size="12.5" font-weight="700" fill="#330662">100.0</text><text x="120" y="53.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">珀莱雅 3.0</text><rect x="132" y="43" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:38ms" x="132" y="43" width="640.9" height="13" rx="2" fill="#9B78BF"/><text x="794" y="53.5" font-size="12.5" font-weight="700" fill="#330662">98.6</text><text x="120" y="82.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">Medik8 CR10</text><rect x="132" y="72" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:76ms" x="132" y="72" width="635.7" height="13" rx="2" fill="#57068C"/><text x="794" y="82.5" font-size="12.5" font-weight="700" fill="#330662">97.8</text><text x="120" y="111.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">修丽可 CEF</text><rect x="132" y="101" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:114ms" x="132" y="101" width="634.4" height="13" rx="2" fill="#57068C"/><text x="794" y="111.5" font-size="12.5" font-weight="700" fill="#330662">97.6</text><text x="120" y="140.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">AlphaRet 晚霜</text><rect x="132" y="130" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:152ms" x="132" y="130" width="631.8" height="13" rx="2" fill="#57068C"/><text x="794" y="140.5" font-size="12.5" font-weight="700" fill="#330662">97.2</text><text x="120" y="169.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">修丽可 2:4:2</text><rect x="132" y="159" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:190ms" x="132" y="159" width="614.9" height="13" rx="2" fill="#57068C"/><text x="794" y="169.5" font-size="12.5" font-weight="700" fill="#330662">94.6</text><text x="120" y="198.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">修丽可 A.G.E.</text><rect x="132" y="188" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:228ms" x="132" y="188" width="604.5" height="13" rx="2" fill="#57068C"/><text x="794" y="198.5" font-size="12.5" font-weight="700" fill="#330662">93.0</text><text x="120" y="227.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">HR 黑绷带</text><rect x="132" y="217" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:266ms" x="132" y="217" width="544.7" height="13" rx="2" fill="#9B78BF"/><text x="794" y="227.5" font-size="12.5" font-weight="700" fill="#330662">83.8</text><text x="120" y="256.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">AB 丰盈霜</text><rect x="132" y="246" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:304ms" x="132" y="246" width="518.1" height="13" rx="2" fill="#9B78BF"/><text x="794" y="256.5" font-size="12.5" font-weight="700" fill="#330662">79.7</text><text x="120" y="285.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">POLA 第7代</text><rect x="132" y="275" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:342ms" x="132" y="275" width="486.9" height="13" rx="2" fill="#9B78BF"/><text x="794" y="285.5" font-size="12.5" font-weight="700" fill="#330662">74.9</text><text x="120" y="314.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">黑神话面霜</text><rect x="132" y="304" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:380ms" x="132" y="304" width="482.9" height="13" rx="2" fill="#9B78BF"/><text x="794" y="314.5" font-size="12.5" font-weight="700" fill="#330662">74.3</text><text x="120" y="343.5" text-anchor="end" font-size="13" font-weight="600" fill="#1A1720">奇迹晚霜</text><rect x="132" y="333" width="650" height="13" rx="2" fill="#EEE6F3"/><rect class="pbar" style="animation-delay:418ms" x="132" y="333" width="458.2" height="13" rx="2" fill="#9B78BF"/><text x="794" y="343.5" font-size="12.5" font-weight="700" fill="#330662">70.5</text></svg></div>
+    <div style="margin-top:10px;padding:8px 12px;background:#F4F0F9;border-left:3px solid #57068C;font-size:12px;line-height:1.6;color:#3B3447;"><strong>价格口径说明（防误解）：</strong>本图谱单价均为折算后的<strong>每 10ml / 10g 统一单价</strong>（非整瓶售价）。以 <strong>HR 黑绷带</strong>为例：<strong>¥2,900 / 50ml → ¥580/10ml</strong>。2026-12 参考汇率：1 USD≈6.71 · 1 GBP≈8.56 · 1 CHF≈7.70 · 100 JPY≈4.15 CNY。</div>
     </article>
 
     <div class="bento-sec" data-cat="route"><div class="bs-left"><span class="bs-idx">02 · Pathways</span><h2>六大抗老技术路线</h2></div><span class="bs-sub">色阶深浅对应证据强度与临床成熟度</span></div>
