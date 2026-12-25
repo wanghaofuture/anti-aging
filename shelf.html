@@ -89,8 +89,7 @@
     <div class="tu-left"><strong>抗衰循证研究</strong><span>/</span><span>护肤档案</span></div>
     <div class="tu-right">
       <a class="tu-hide-sm" href="./anti_aging_report_v6.html#brandReports">9 大品牌全产品线 →</a>
-      <a href="./anti_aging_atlas_v6.html">总览图谱</a>
-    </div>
+      </div>
   </div>
 </div>
 <header class="site-head">
@@ -104,9 +103,7 @@
     </div>
   </div>
   <div class="sh-nav-wrap">
-    <nav class="sh-nav" aria-label="全站导航">
-      <a href="./anti_aging_report_v6.html" class="">主研报</a><a href="./anti_aging_atlas_v6.html" class="">总览图谱</a><a href="./ingredients.html" class="">成分档案</a><a href="./matrix.html" class="">冲突矩阵</a><a href="./dupes.html" class="">平替拆解</a><a href="./evidence.html" class="">文献证据</a><a href="./tools.html" class="">决策工具</a><a href="./shelf.html" class="is-cur">护肤档案</a>
-    </nav>
+    <nav class="sh-nav" aria-label="全站导航"><a href="./anti_aging_atlas_v6.html" class="">总览图谱</a><a href="./catalog.html" class="">全品搭配</a><a href="./ingredients.html" class="">成分档案</a><a href="./matrix.html" class="">冲突矩阵</a><a href="./dupes.html" class="">平替拆解</a><a href="./evidence.html" class="">文献证据</a><a href="./tools.html" class="">决策工具</a><a href="./shelf.html" class="is-cur">护肤档案</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -114,7 +111,8 @@
     <div class="eyebrow">PERSONAL REGIMEN LEDGER</div>
     <h1>个人护肤档案：周期追踪与月度成本</h1>
     <p>纯本地记录在用单品的早晚时段与开封日期，自动汇总月均护理开销，并在活性氧化风险期前提示检查质地与效期。</p>
-  </section>
+  <div class="fx-status-pill" id="fxStatusBadge">汇率同步中… · 官价基于公开参考价</div>
+</section>
   
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px;" id="shelfKpi">
   <div class="card"><span style="font-size:12px;color:#6D6D6D;">在用单品数</span><div id="skCount" style="font-size:28px;font-weight:800;color:#000000;">0</div></div>
@@ -369,6 +367,9 @@ tbody tr:hover { background-color: #F7F5FA; }
   }
 }
 
+
+.fx-status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;margin-top:10px;border:1px solid #D6D6D6;background:#F7F5FA;color:#404040;font-size:11.5px;font-weight:600;}.fx-status-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#57068C;flex-shrink:0;}
+@media print{.fx-status-pill{display:none!important;}}
 </style>
 
 </main>
@@ -450,5 +451,6 @@ tbody tr:hover { background-color: #F7F5FA; }
   render();
 })();
 </script>
+<script src="./live_fx.js" defer></script>
 </body>
 </html>

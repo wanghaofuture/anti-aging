@@ -26,7 +26,11 @@
       "ev": "A+ (阶梯微囊)",
       "core": "0.24% 微囊视黄醛",
       "months": 4.0,
-      "monthly_cost": 233
+      "monthly_cost": 233,
+      "orig_currency": "GBP",
+      "orig_price": 109,
+      "size_val": 30,
+      "size_unit": "ml"
     },
     {
       "name": "珀莱雅 3.0",
@@ -46,7 +50,11 @@
       "ev": "B+ (温和维稳)",
       "core": "环肽-161 + 重组 III 胶原",
       "months": 3.1,
-      "monthly_cost": 128
+      "monthly_cost": 128,
+      "orig_currency": "CNY",
+      "orig_price": 400,
+      "size_val": 50,
+      "size_unit": "g"
     },
     {
       "name": "Medik8 CR10",
@@ -66,7 +74,11 @@
       "ev": "A+ (阶梯微囊)",
       "core": "0.10% 微囊视黄醛",
       "months": 4.0,
-      "monthly_cost": 190
+      "monthly_cost": 190,
+      "orig_currency": "GBP",
+      "orig_price": 89,
+      "size_val": 30,
+      "size_unit": "ml"
     },
     {
       "name": "修丽可 CEF",
@@ -86,7 +98,11 @@
       "ev": "S- (Duke 经典)",
       "core": "15% 左旋 C + 1% VE + 0.5% FA",
       "months": 4.0,
-      "monthly_cost": 310
+      "monthly_cost": 310,
+      "orig_currency": "USD",
+      "orig_price": 185,
+      "size_val": 30,
+      "size_unit": "ml"
     },
     {
       "name": "AlphaRet 晚霜",
@@ -106,7 +122,11 @@
       "ev": "A+ (分脸盲法)",
       "core": "双结合维 A 酯 + 乳酸",
       "months": 4.0,
-      "monthly_cost": 243
+      "monthly_cost": 243,
+      "orig_currency": "USD",
+      "orig_price": 145,
+      "size_val": 30,
+      "size_unit": "ml"
     },
     {
       "name": "修丽可 2:4:2",
@@ -126,7 +146,11 @@
       "ev": "A- (屏障脂质)",
       "core": "2:4:2 仿生细胞间脂质",
       "months": 3.0,
-      "monthly_cost": 347
+      "monthly_cost": 347,
+      "orig_currency": "USD",
+      "orig_price": 155,
+      "size_val": 48,
+      "size_unit": "ml"
     },
     {
       "name": "修丽可 A.G.E.",
@@ -146,7 +170,11 @@
       "ev": "A- (高比例)",
       "core": "18% 浓缩玻色因 + 蓝莓",
       "months": 3.0,
-      "monthly_cost": 413
+      "monthly_cost": 413,
+      "orig_currency": "USD",
+      "orig_price": 185,
+      "size_val": 48,
+      "size_unit": "ml"
     },
     {
       "name": "HR 黑绷带",
@@ -166,7 +194,11 @@
       "ev": "A- (术后修护)",
       "core": "30% 玻色因溶液 + 积雪草",
       "months": 3.1,
-      "monthly_cost": 928
+      "monthly_cost": 928,
+      "orig_currency": "CNY",
+      "orig_price": 2900,
+      "size_val": 50,
+      "size_unit": "ml"
     },
     {
       "name": "AB 丰盈霜",
@@ -186,7 +218,11 @@
       "ev": "B+ (耐受标杆)",
       "core": "TFC8® 氨基酸肽复合物",
       "months": 3.1,
-      "monthly_cost": 675
+      "monthly_cost": 675,
+      "orig_currency": "USD",
+      "orig_price": 315,
+      "size_val": 50,
+      "size_unit": "ml"
     },
     {
       "name": "POLA 第7代",
@@ -206,7 +242,11 @@
       "ev": "B (体感/抗糖)",
       "core": "BA Core 植萃 + 抗糖复合",
       "months": 2.5,
-      "monthly_cost": 638
+      "monthly_cost": 638,
+      "orig_currency": "JPY",
+      "orig_price": 38500,
+      "size_val": 30,
+      "size_unit": "g"
     },
     {
       "name": "黑神话面霜",
@@ -226,7 +266,11 @@
       "ev": "B- (概念观察)",
       "core": "SIRTIVITY-LP™ + 黑松露",
       "months": 3.1,
-      "monthly_cost": 750
+      "monthly_cost": 750,
+      "orig_currency": "USD",
+      "orig_price": 350,
+      "size_val": 50,
+      "size_unit": "ml"
     },
     {
       "name": "奇迹晚霜",
@@ -246,7 +290,11 @@
       "ev": "B- (敏肌观察)",
       "core": "Miracle Broth™ + MRA-3™",
       "months": 3.8,
-      "monthly_cost": 805
+      "monthly_cost": 805,
+      "orig_currency": "USD",
+      "orig_price": 450,
+      "size_val": 60,
+      "size_unit": "ml"
     }
   ]
 }

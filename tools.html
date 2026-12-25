@@ -70,12 +70,7 @@
   .foot-in { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; }
   .foot-btn { padding: 8px 16px; background: var(--white); color: var(--v-deep); font-weight: 800; font-size: 13px; }
   .foot-btn:hover { background: var(--v-light2); text-decoration: none; }
-  @media print {
-    .util-bar, .site-head, .foot, .no-print { display: none !important; }
-    body { font-size: 12px; }
-    .wrap { padding: 0; max-width: 100%; }
-    .card { break-inside: avoid; border-color: #B8B8B8; }
-  }
+  
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
@@ -97,8 +92,7 @@
     <div class="tu-left"><strong>抗衰循证研究</strong><span>/</span><span>决策工具</span></div>
     <div class="tu-right">
       <a class="tu-hide-sm" href="./anti_aging_report_v6.html#brandReports">9 大品牌全产品线 →</a>
-      <a href="./anti_aging_atlas_v6.html">总览图谱</a>
-    </div>
+      </div>
   </div>
 </div>
 <header class="site-head">
@@ -112,17 +106,17 @@
     </div>
   </div>
   <div class="sh-nav-wrap">
-    <nav class="sh-nav" aria-label="全站导航">
-      <a href="./anti_aging_report_v6.html" class="">主研报</a><a href="./anti_aging_atlas_v6.html" class="">总览图谱</a><a href="./ingredients.html" class="">成分档案</a><a href="./matrix.html" class="">冲突矩阵</a><a href="./dupes.html" class="">平替拆解</a><a href="./evidence.html" class="">文献证据</a><a href="./tools.html" class="is-cur">决策工具</a><a href="./shelf.html" class="">护肤档案</a>
-    </nav>
+    <nav class="sh-nav" aria-label="全站导航"><a href="./anti_aging_atlas_v6.html" class="">总览图谱</a><a href="./catalog.html" class="">全品搭配</a><a href="./ingredients.html" class="">成分档案</a><a href="./matrix.html" class="">冲突矩阵</a><a href="./dupes.html" class="">平替拆解</a><a href="./evidence.html" class="">文献证据</a><a href="./tools.html" class="is-cur">决策工具</a><a href="./shelf.html" class="">护肤档案</a></nav>
   </div>
 </header>
+<div class="print-only-head"><h1>个人抗衰老护肤决策方案（A4 打印版）</h1><p>来源：全球抗衰老护肤循证报告 · 交互式决策工具中心</p></div>
 <main class="wrap">
   <section class="hero">
     <div class="eyebrow">DECISION & PROTOCOL CENTER</div>
     <h1>肤质适配、多品测算与耐受周期</h1>
     <p>结合肤质、气候场景与屏障红线生成适配方案，支持最多 3 款单品并排测算可用月数与月均成本，并附 12 周维 A 爬坡与术后恢复轴。</p>
-  </section>
+  <div class="fx-status-pill" id="fxStatusBadge">汇率同步中… · 官价基于公开参考价</div>
+</section>
   
 <div class="sec-head" style="margin-top:0;"><h2>01 · 肤质与红线自测向导</h2><span class="sec-idx">Routine Matcher</span></div>
 <div class="card">
@@ -407,6 +401,68 @@ tbody tr:hover { background-color: #F7F5FA; }
   }
 }
 
+
+
+/* === REFINED A4 PRINT LAYOUT (TOOLS.HTML) === */
+.print-only-head { display: none; }
+@page { size: A4 portrait; margin: 12mm 14mm; }
+@media print {
+  * { box-shadow: none !important; }
+  html, body {
+    background: #FFFFFF !important; color: #000000 !important;
+    font-size: 9.5pt !important; line-height: 1.48 !important;
+    width: auto !important; margin: 0 !important; padding: 0 !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .top-util, .site-head, .sh-nav-wrap, .sh-actions, .hero, .foot, .site-foot, .no-print, button {
+    display: none !important;
+  }
+  .print-only-head {
+    display: block !important;
+    border-bottom: 2px solid #57068C;
+    padding-bottom: 7pt; margin-bottom: 12pt;
+  }
+  .print-only-head h1 { margin: 0 0 3pt; font-size: 16pt; color: #000000; font-weight: 800; }
+  .print-only-head p { margin: 0; font-size: 8.5pt; color: #404040; }
+  .wrap, main {
+    max-width: 100% !important; width: 100% !important;
+    margin: 0 !important; padding: 0 !important;
+  }
+  .sec-head {
+    margin: 12pt 0 6pt !important; padding-bottom: 3pt !important;
+    border-bottom: 1.5px solid #000000 !important;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .sec-head h2 { font-size: 12pt !important; margin: 0 !important; }
+  .sec-idx { font-size: 8pt !important; }
+  .card {
+    border: 1px solid #B8B8B8 !important; background: #FFFFFF !important;
+    padding: 9pt 11pt !important; margin-bottom: 9pt !important;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  /* Keep quiz & compare grids cleanly fitted inside 182mm A4 width */
+  .quiz-grid, .form-grid, .cmp-grid, .tl-grid, .grid-3, .grid-2, .controls {
+    display: grid !important; gap: 7pt !important;
+  }
+  .quiz-grid, .form-grid, .controls { grid-template-columns: repeat(2, 1fr) !important; }
+  .cmp-grid, .tl-grid, .grid-3 { grid-template-columns: repeat(3, 1fr) !important; }
+  select, input {
+    border: 0 !important; border-bottom: 1px solid #999999 !important;
+    background: transparent !important; color: #000000 !important;
+    font-size: 9pt !important; font-weight: 700 !important;
+    padding: 2pt 0 !important; height: auto !important; min-height: 0 !important;
+    -webkit-appearance: none !important; appearance: none !important;
+  }
+  table { width: 100% !important; border-collapse: collapse !important; font-size: 8.5pt !important; }
+  th, td { padding: 4pt 5pt !important; border: 1px solid #D6D6D6 !important; word-break: break-word; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  .cal-grid, .week-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 5pt !important; }
+  .week-card, .cal-item { padding: 5pt !important; border: 1px solid #D6D6D6 !important; font-size: 8pt !important; break-inside: avoid; }
+}
+
+
+.fx-status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;margin-top:10px;border:1px solid #D6D6D6;background:#F7F5FA;color:#404040;font-size:11.5px;font-weight:600;}.fx-status-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#57068C;flex-shrink:0;}
+@media print{.fx-status-pill{display:none!important;}}
 </style>
 
 </main>
@@ -517,5 +573,6 @@ tbody tr:hover { background-color: #F7F5FA; }
   showW('1');
 })();
 </script>
+<script src="./live_fx.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球抗老单品库与自由搭配工作台 | 全球抗衰老护肤循证报告</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#57068C">
+<meta name="description" content="汇总 9 大知名品牌共 87 款完整产品线单品，支持按品牌、早晚时段、活性成分自由筛选与早晚搭配，自动检测冲突、核算月均成本并一键 A4 打印方案。">
+<meta property="og:title" content="全球抗老单品库与自由搭配工作台 | 全球抗衰老护肤循证报告">
+<meta property="og:description" content="汇总 9 大品牌 87 款产品线，自由组合早晚方案并自动提示配伍冲突。">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --v-main: #57068C; --v-deep: #330662; --v-med: #702B9D; --v-soft: #7B5AA6;
+    --v-tint: #AB82C5; --v-light2: #EEE6F3; --v-wash: #F7F5FA;
+    --g-dark: #404040; --g-med1: #6D6D6D; --g-med2: #B8B8B8; --g-border: #D6D6D6; --g-light: #F2F2F2;
+    --white: #FFFFFF; --black: #000000;
+    --ease-ed: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--v-wash); color: #1A1A1A;
+    font-family: var(--font-sans); line-height: 1.6;
+  }
+  a { color: var(--v-main); text-decoration: none; }
+  a:hover { color: var(--v-deep); text-decoration: underline; }
+
+  /* Top util & header */
+  .top-util { background: #F7F5FA; border-bottom: 1px solid #D6D6D6; font-size: 12px; color: #404040; }
+  .top-util .tu-in { max-width: 1280px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .top-util .tu-left { display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-util .tu-left strong { color: #1A1A1A; font-weight: 700; }
+  .top-util .tu-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; white-space: nowrap; }
+  .top-util a { color: #57068C; font-weight: 600; }
+
+  .site-head { background: #FFFFFF; border-bottom: 1px solid #D6D6D6; position: sticky; top: 0; z-index: 60; box-shadow: 0 2px 10px rgba(51, 6, 98, 0.04); }
+  .sh-top { max-width: 1280px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; min-width: 0; }
+  .lockup:hover { text-decoration: none; }
+  .l-box { width: 38px; height: 38px; background: #57068C; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .l-txt strong { display: block; font-size: 15.5px; color: #000000; font-weight: 800; line-height: 1.25; }
+  .l-txt span { display: block; font-size: 12px; color: #6D6D6D; line-height: 1.3; }
+  a.sh-btn-back {
+    display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px;
+    background: #57068C !important; color: #FFFFFF !important; border: 1px solid #57068C !important;
+    font-size: 12.5px; font-weight: 700; white-space: nowrap; text-decoration: none !important;
+    transition: transform 200ms var(--ease-ed), background-color 200ms var(--ease-ed), box-shadow 200ms var(--ease-ed);
+  }
+  a.sh-btn-back:hover { background: #330662 !important; transform: translateY(-1.5px); box-shadow: 0 8px 20px rgba(51,6,98,0.16); }
+  .sh-nav-wrap { border-top: 1px solid #EAEAEA; background: #FFFFFF; }
+  .sh-nav {
+    max-width: 1280px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 22px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .sh-nav::-webkit-scrollbar { display: none; }
+  .sh-nav a {
+    position: relative; display: inline-flex; align-items: center; height: 42px; padding: 0 2px;
+    border-bottom: 2px solid transparent; color: #404040; font-size: 13px; font-weight: 600;
+    white-space: nowrap; flex-shrink: 0; text-decoration: none;
+    transition: color 180ms var(--ease-ed);
+  }
+  .sh-nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+    background: #57068C; transform: scaleX(0); transform-origin: left;
+    transition: transform 240ms var(--ease-ed);
+  }
+  .sh-nav a:hover { color: #57068C; }
+  .sh-nav a:hover::after, .sh-nav a.is-cur::after { transform: scaleX(1); }
+  .sh-nav a.is-cur { color: #57068C; font-weight: 700; }
+
+  /* Hero */
+  .hero { background: #FFFFFF; border-bottom: 2px solid #57068C; padding: 34px 20px 26px; }
+  .hero-in { max-width: 1280px; margin: 0 auto; }
+  .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #57068C; text-transform: uppercase; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 10px; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.24; letter-spacing: -0.02em; color: #000000; font-weight: 800; }
+  .hero p { margin: 0; font-size: 14.5px; line-height: 1.72; color: #404040; max-width: 820px; }
+  .hero-stats { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #404040; }
+  .hero-stats strong { color: #57068C; font-weight: 800; }
+
+  /* Main workbench layout */
+  .wb-wrap { max-width: 1280px; margin: 0 auto; padding: 26px 20px 56px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .filters {
+    background: #FFFFFF; border: 1px solid var(--g-border); padding: 16px; margin-bottom: 18px;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px;
+  }
+  .fg label { display: block; font-size: 11.5px; font-weight: 700; color: var(--g-med1); margin-bottom: 5px; letter-spacing: 0.04em; }
+  .fg input, .fg select {
+    width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--g-med2);
+    background: #FFFFFF; color: #1A1A1A; font-family: inherit; font-size: 13px;
+  }
+  .fg input:focus, .fg select:focus { outline: none; border-color: var(--v-main); }
+  .result-bar { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--g-med1); margin-bottom: 12px; }
+
+  /* Product cards grid */
+  .p-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .p-card {
+    background: #FFFFFF; border: 1px solid var(--g-border); padding: 16px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    transition: transform 240ms var(--ease-ed), border-color 220ms var(--ease-ed), box-shadow 240ms var(--ease-ed);
+  }
+  .p-card:hover { transform: translateY(-3px); border-color: var(--v-soft); box-shadow: 0 12px 26px rgba(51, 6, 98, 0.08); }
+  .pc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; }
+  .pc-brand { font-weight: 800; color: var(--v-main); }
+  .pc-series { color: var(--g-med1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc-name { font-size: 15px; font-weight: 800; color: #000000; line-height: 1.35; margin: 2px 0 4px; }
+  .pc-actives { font-size: 12.5px; color: #404040; line-height: 1.5; }
+  .pc-use { font-size: 12px; color: var(--g-med1); line-height: 1.5; margin-top: 2px; }
+  .pc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 7px; background: var(--v-light2); color: var(--v-deep); }
+  .tag-slot { background: #F2F2F2; color: #404040; }
+  .pc-price { font-size: 12px; color: #404040; padding-top: 8px; border-top: 1px dashed #E4E4E4; }
+  .pc-price strong { color: var(--v-main); }
+  .pc-actions { display: flex; gap: 8px; margin-top: 4px; }
+  .btn-add {
+    flex: 1; height: 32px; border: 1px solid var(--v-main); background: #FFFFFF; color: var(--v-main);
+    font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: background-color 180ms var(--ease-ed), color 180ms var(--ease-ed), transform 180ms var(--ease-ed);
+  }
+  .btn-add:hover { background: var(--v-main); color: #FFFFFF; transform: translateY(-1px); }
+  .btn-add.is-in { background: var(--v-main); color: #FFFFFF; }
+  .btn-add.is-in:hover { background: var(--v-deep); }
+
+  /* Sticky Routine Builder Panel */
+  .builder {
+    position: sticky; top: 120px; background: #FFFFFF; border: 1px solid var(--g-border);
+    border-top: 3px solid var(--v-main); padding: 18px;
+  }
+  .builder h2 { margin: 0 0 4px; font-size: 16px; color: #000000; font-weight: 800; }
+  .builder .b-sub { font-size: 12px; color: var(--g-med1); margin-bottom: 14px; }
+  .slot-box { margin-bottom: 14px; }
+  .slot-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 800; color: var(--v-deep); padding-bottom: 5px; border-bottom: 1px solid #EAEAEA; margin-bottom: 8px; }
+  .slot-list { display: flex; flex-direction: column; gap: 6px; min-height: 28px; }
+  .slot-empty { font-size: 12px; color: var(--g-med1); padding: 6px 0; }
+  .s-item {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    padding: 7px 9px; background: var(--v-wash); border: 1px solid #E5E0EC; font-size: 12px;
+  }
+  .s-item strong { display: block; color: #000000; font-weight: 700; line-height: 1.3; }
+  .s-item span { color: var(--g-med1); font-size: 11px; }
+  .s-del {
+    background: none; border: 0; color: var(--g-med1); font-size: 14px; cursor: pointer;
+    line-height: 1; padding: 0 2px;
+  }
+  .s-del:hover { color: var(--v-main); }
+  .conflict-box {
+    margin: 12px 0; padding: 10px 12px; border: 1px solid var(--v-soft); background: var(--v-light2);
+    font-size: 12px; line-height: 1.55; color: var(--v-deep);
+  }
+  .conflict-box strong { display: block; margin-bottom: 2px; color: var(--v-main); }
+  .b-sum {
+    display: flex; align-items: baseline; justify-content: space-between; padding: 12px 0;
+    border-top: 1px solid #EAEAEA; margin-top: 8px; font-size: 12.5px; color: #404040;
+  }
+  .b-sum strong { font-size: 20px; color: var(--v-main); font-weight: 800; }
+  .b-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .btn-main {
+    height: 38px; background: #57068C !important; color: #FFFFFF !important; border: 1px solid #57068C !important;
+    font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: transform 200ms var(--ease-ed), background-color 200ms var(--ease-ed);
+  }
+  .btn-main:hover { background: #330662 !important; transform: translateY(-1px); }
+  .btn-out {
+    height: 38px; background: #FFFFFF !important; color: #57068C !important; border: 1px solid #B8B8B8 !important;
+    font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: transform 200ms var(--ease-ed), background-color 200ms var(--ease-ed);
+  }
+  .btn-out:hover { background: #EEE6F3 !important; border-color: #57068C !important; transform: translateY(-1px); }
+  .b-note { margin-top: 10px; font-size: 11.5px; color: var(--g-med1); line-height: 1.5; }
+
+  /* Footer */
+  .site-foot { background: var(--v-deep); color: #FFFFFF; padding: 26px 20px; font-size: 12.5px; }
+  .sf-in { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  a.foot-btn { padding: 8px 16px; background: #FFFFFF !important; color: #330662 !important; font-weight: 700; text-decoration: none !important; }
+  a.foot-btn:hover { background: #EEE6F3 !important; }
+
+  /* Print-only header */
+  .print-head { display: none; }
+
+  @media (max-width: 1020px) {
+    .wb-wrap { grid-template-columns: 1fr; }
+    .builder { position: static; order: -1; }
+  }
+  @media (max-width: 720px) {
+    .filters { grid-template-columns: 1fr 1fr; }
+    .p-grid { grid-template-columns: 1fr; }
+    .top-util .tu-hide-sm { display: none; }
+    .sh-top { padding: 10px 14px; }
+    .sh-nav { padding: 0 14px; gap: 16px; }
+    .wb-wrap { padding: 18px 14px 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  /* Dedicated A4 Print Layout */
+  @page { size: A4 portrait; margin: 14mm; }
+  @media print {
+    body { background: #FFFFFF !important; color: #000000 !important; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .top-util, .site-head, .hero, .filters, .result-bar, .p-grid, .site-foot, .b-btns, .s-del, .no-print { display: none !important; }
+    .print-head { display: block !important; border-bottom: 2px solid #57068C; padding-bottom: 8pt; margin-bottom: 14pt; }
+    .print-head h1 { margin: 0 0 4pt; font-size: 18pt; color: #000000; }
+    .print-head p { margin: 0; font-size: 9.5pt; color: #404040; }
+    .wb-wrap { display: block !important; padding: 0 !important; max-width: 100% !important; }
+    .builder { position: static !important; border: 1px solid #B8B8B8 !important; border-top: 3px solid #57068C !important; padding: 14pt !important; }
+    .s-item { break-inside: avoid; page-break-inside: avoid; border: 1px solid #D6D6D6 !important; background: #FFFFFF !important; }
+    .conflict-box { break-inside: avoid; }
+  }
+
+.fx-status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;margin-top:10px;border:1px solid #D6D6D6;background:#F7F5FA;color:#404040;font-size:11.5px;font-weight:600;}.fx-status-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#57068C;flex-shrink:0;}
+@media print{.fx-status-pill{display:none!important;}}
+</style>
+</head>
+<body>
+<div class="top-util">
+  <div class="tu-in">
+    <div class="tu-left"><strong>抗衰循证研究</strong><span>/</span><span>全品搭配工作台</span></div>
+    <div class="tu-right">
+      <a class="tu-hide-sm" href="./anti_aging_report_v6.html#brandReports">9 大品牌全产品线 →</a>
+      </div>
+  </div>
+</div>
+<header class="site-head">
+  <div class="sh-top">
+    <a class="lockup" href="./anti_aging_report_v6.html">
+      <div class="l-box" aria-hidden="true">EA</div>
+      <div class="l-txt"><strong>抗衰循证研究</strong><span>全球单品库与自由搭配</span></div>
+    </a>
+    <div class="sh-actions">
+      <a class="sh-btn-back" href="./anti_aging_report_v6.html">← 返回研报</a>
+    </div>
+  </div>
+  <div class="sh-nav-wrap">
+    <nav class="sh-nav" aria-label="全站导航"><a href="./anti_aging_atlas_v6.html" class="">总览图谱</a><a href="./catalog.html" class="is-cur">全品搭配</a><a href="./ingredients.html" class="">成分档案</a><a href="./matrix.html" class="">冲突矩阵</a><a href="./dupes.html" class="">平替拆解</a><a href="./evidence.html" class="">文献证据</a><a href="./tools.html" class="">决策工具</a><a href="./shelf.html" class="">护肤档案</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">GLOBAL CATALOG &amp; ROUTINE WORKBENCH</div>
+    <h1>全球抗老单品库与自由搭配工作台</h1>
+    <p>完整汇集 9 大代表品牌共 87 款公开产品线单品，打破单一推荐限制。你可以按品牌、早晚时段与活性成分自由挑选组合，实时检测冲突并测算已验证单品的月均成本。</p>
+    <div class="hero-stats">
+      <span><strong>87</strong> 款在录单品</span>
+      <span><strong>9</strong> 大国际与本土品牌全线</span>
+      <span><strong>14</strong> 款附官方零售与月耗核算</span>
+      <span>纯本地 <strong>localStorage</strong> 保存，可一键 A4 打印</span>
+    </div>
+  </div>
+<div class="fx-status-pill" id="fxStatusBadge">汇率同步中… · 官价基于公开参考价</div>
+</section>
+
+<div class="print-head">
+  <h1>个人早晚护肤自由搭配方案</h1>
+  <p id="printMeta">生成自全球抗衰老护肤循证报告 · 全品搭配工作台</p>
+</div>
+
+<main class="wb-wrap">
+  <section aria-label="单品筛选与浏览">
+    <div class="filters">
+      <div class="fg">
+        <label for="fQ">关键词搜索</label>
+        <input id="fQ" type="text" placeholder="搜索品名、成分（如 玻色因 / 视黄醛）">
+      </div>
+      <div class="fg">
+        <label for="fBrand">品牌</label>
+        <select id="fBrand"><option value="">全部品牌（9）</option></select>
+      </div>
+      <div class="fg">
+        <label for="fTag">核心活性</label>
+        <select id="fTag"><option value="">全部成分方向</option></select>
+      </div>
+      <div class="fg">
+        <label for="fSlot">建议时段</label>
+        <select id="fSlot">
+          <option value="">全部时段</option>
+          <option value="am">日间（AM）</option>
+          <option value="pm">夜间（PM）</option>
+          <option value="both">早晚通用</option>
+        </select>
+      </div>
+    </div>
+    <div class="result-bar">
+      <span id="resCount">显示 87 / 87 款单品</span>
+      <span class="no-print">数据直接同步自 9 份品牌全产品线报告</span>
+    </div>
+    <div class="p-grid" id="pGrid"></div>
+  </section>
+
+  <aside class="builder" aria-label="我的自由搭配方案">
+    <h2>我的早晚搭配方案</h2>
+    <div class="b-sub">勾选左侧任意单品，自动检测同用冲突</div>
+
+    <div class="slot-box">
+      <div class="slot-head"><span>早间 · AM</span><span id="amCount">0 款</span></div>
+      <div class="slot-list" id="amList"></div>
+    </div>
+
+    <div class="slot-box">
+      <div class="slot-head"><span>晚间 · PM</span><span id="pmCount">0 款</span></div>
+      <div class="slot-list" id="pmList"></div>
+    </div>
+
+    <div id="conflictBox"></div>
+
+    <div class="b-sum">
+      <span>已定价单品月均估算</span>
+      <strong id="monthTotal">¥0</strong>
+    </div>
+    <div class="b-note" id="priceNote">当前方案未添加带官方定价核算的核心单品。</div>
+
+    <div class="b-btns no-print">
+      <button type="button" class="btn-main" id="btnPrint">A4 打印方案</button>
+      <button type="button" class="btn-out" id="btnClear">清空重选</button>
+    </div>
+    <div class="b-note no-print">
+      提示：方案自动保存在当前浏览器本地。想记录开封日期与氧化提醒，可前往 <a href="./shelf.html">个人护肤档案 →</a>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-foot">
+  <div class="sf-in">
+    <div>本页面仅作护肤成分与产品信息循证参考，不构成医疗诊断或处方建议。</div>
+    <a class="foot-btn" href="./anti_aging_report_v6.html">← 返回全球抗衰老护肤循证报告</a>
+  </div>
+</footer>
+
+<script>
+const CATALOG = [{"id": "p1", "brand": "Medik8", "origin": "英国 · 院线医美", "brandFile": "brand_medik8.html", "series": "维 A 阶梯", "name": "Crystal Retinal 1/3/6/10/20/24", "actives": "微囊视黄醛（0.01%–0.24%）", "use": "夜间抗老、细纹深纹、渐进耐受", "slot": "pm", "tags": ["维 A 衍生物"], "retail": null, "unit": null, "monthly_cost": 233, "months": 4.0}, {"id": "p2", "brand": "Medik8", "origin": "英国 · 院线医美", "brandFile": "brand_medik8.html", "series": "维 A 阶梯", "name": "r-Retinoate / r-Retinoate Intense", "actives": "视黄酰视黄酸酯 + 视黄醛复配", "use": "高阶温和日夜维 A", "slot": "pm", "tags": ["维 A 衍生物", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p3", "brand": "Medik8", "origin": "英国 · 院线医美", "brandFile": "brand_medik8.html", "series": "维 A 阶梯", "name": "Intelligent Retinol 3TR/6TR/10TR", "actives": "微囊视黄醇 + 爬山虎提取", "use": "入门至进阶性价比维 A", "slot": "pm", "tags": ["维 A 衍生物"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p4", "brand": "Medik8", "origin": "英国 · 院线医美", "brandFile": "brand_medik8.html", "series": "日间维 C", "name": "C-Tetra / C-Tetra Luxe", "actives": "脂溶性 THD 维 C（7%/14%）", "use": "温和提亮抗氧、敏肌入门", "slot": "am", "tags": ["维 C 抗氧化"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p5", "brand": "Medik8", "origin": "英国 · 院线医美", "brandFile": "brand_medik8.html", "series": "日间维 C", "name": "Super C Ferulic", "actives": "30% 乙基维 C + 阿魏酸", "use": "高强度提亮与淡斑抗氧", "slot": "am", "tags": ["维 C 抗氧化", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p6", "brand": "Medik8", "origin": "英国 · 院线医美", "brandFile": "brand_medik8.html", "series": "日间维 C", "name": "Daily Radiance Vitamin C", "actives": "THD 维 C + SPF30 广谱防晒", "use": "精简晨间防晒抗氧合一", "slot": "am", "tags": ["维 C 抗氧化", "广谱防晒"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p7", "brand": "Medik8", "origin": "英国 · 院线医美", "brandFile": "brand_medik8.html", "series": "胜肽修护", "name": "Liquid Peptides", "actives": "30% 多重胜肽复合物", "use": "动态纹舒缓、百搭抗老打底", "slot": "both", "tags": ["胜肽/信号肽", "屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p8", "brand": "Medik8", "origin": "英国 · 院线医美", "brandFile": "brand_medik8.html", "series": "胜肽修护", "name": "Advanced Night Restore", "actives": "神经酰胺 + 多肽晚霜", "use": "维 A 后屏障修护封层", "slot": "pm", "tags": ["维 A 衍生物", "胜肽/信号肽", "屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p9", "brand": "Medik8", "origin": "英国 · 院线医美", "brandFile": "brand_medik8.html", "series": "刷酸与洁面", "name": "Press & Glow", "actives": "5.5% 葡萄糖酸内酯（PHA）", "use": "温和代谢角质、协同维 A", "slot": "both", "tags": ["维 A 衍生物", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p10", "brand": "Medik8", "origin": "英国 · 院线医美", "brandFile": "brand_medik8.html", "series": "刷酸与洁面", "name": "Surface Radiance Cleanse", "actives": "AHA/BHA 复合洁面", "use": "油皮毛孔调理", "slot": "am", "tags": ["角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p11", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "抗氧化防线", "name": "C E Ferulic（CEF）", "actives": "15% 左旋 C + 1% VE + 0.5% FA", "use": "干中性/熟龄日间光老化防御", "slot": "am", "tags": ["维 C 抗氧化"], "retail": null, "unit": null, "monthly_cost": 310, "months": 4.0}, {"id": "p12", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "抗氧化防线", "name": "Phloretin CF（PCF）", "actives": "10% 左旋 C + 2% 根皮素 + 0.5% FA", "use": "混油/色沉暗黄日间抗氧", "slot": "am", "tags": ["维 C 抗氧化"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p13", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "抗氧化防线", "name": "Silymarin CF（SCF）", "actives": "15% 左旋 C + 0.5% 水飞蓟素 + 水杨酸", "use": "油痘易氧化肌日间防护", "slot": "am", "tags": ["维 C 抗氧化", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p14", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "抗氧化防线", "name": "Serum 10", "actives": "10% 左旋 C + 0.2% 阿魏酸", "use": "敏感肌或初用左旋 C 入门", "slot": "am", "tags": ["维 C 抗氧化", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p15", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "抗氧化防线", "name": "Resveratrol B E", "actives": "白藜芦醇 + 黄芩苷 + VE", "use": "夜间抗氧化与弹性维稳", "slot": "pm", "tags": ["基础护理"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p16", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "精准功效", "name": "A.G.E. Interrupter Advanced", "actives": "18% 浓缩玻色因 + 蓝莓提取", "use": "暗黄糖化、法令纹支撑", "slot": "both", "tags": ["玻色因", "抗糖化"], "retail": null, "unit": null, "monthly_cost": 413, "months": 3.0}, {"id": "p17", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "精准功效", "name": "P-TIOX", "actives": "多肽复合物 + 烟酰胺 + PHA", "use": "动态表情纹平滑护理", "slot": "both", "tags": ["胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p18", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "精准功效", "name": "Discoloration Defense", "actives": "3% 传明酸 + 1% 曲酸 + 5% 烟酰胺", "use": "顽固色沉与痘印淡化", "slot": "both", "tags": ["角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p19", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "精准功效", "name": "H.A. Intensifier Multi-Glycan", "actives": "玻色因 + 透明质酸 + 紫米", "use": "饱满充盈与保湿支撑", "slot": "both", "tags": ["玻色因", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p20", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "精准功效", "name": "Phyto Corrective（色修）", "actives": "百里香/黄瓜/橄榄叶精粹", "use": "泛红舒缓、术后镇静", "slot": "both", "tags": ["屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p21", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "精准功效", "name": "Blemish + Age Defense", "actives": "水杨酸 + 二元酸 + 果酸", "use": "成人油痘与毛孔粗大", "slot": "both", "tags": ["角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p22", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "屏障修护", "name": "Triple Lipid Restore 2:4:2", "actives": "2% 神经酰胺 : 4% 胆固醇 : 2% 脂肪酸", "use": "熟龄干皮、维 A 缓冲封层", "slot": "both", "tags": ["维 A 衍生物", "屏障修护", "角质酸类"], "retail": null, "unit": null, "monthly_cost": 347, "months": 3.0}, {"id": "p23", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "维 A 与防晒", "name": "Retinol 0.3 / 0.5 / 1.0", "actives": "高纯度视黄醇阶梯", "use": "夜间紧致与纹理焕新", "slot": "pm", "tags": ["维 A 衍生物", "广谱防晒"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p24", "brand": "SkinCeuticals", "origin": "美国 · 皮肤学专研", "brandFile": "brand_skinceuticals.html", "series": "维 A 与防晒", "name": "Physical Fusion UV Defense", "actives": "纯物理锌/钛广谱防晒", "use": "敏肌及光电项目后日常防护", "slot": "am", "tags": ["维 A 衍生物", "广谱防晒"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p25", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "维 A 核心", "name": "AlphaRet Overnight Cream", "actives": "双结合维 A 酯 + 乳酸", "use": "细纹色沉、温和高效晚霜", "slot": "pm", "tags": ["维 A 衍生物", "角质酸类"], "retail": null, "unit": null, "monthly_cost": 243, "months": 4.0}, {"id": "p26", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "维 A 核心", "name": "Intensive AlphaRet Overnight", "actives": "高比例乙醇酸协同 AlphaRet", "use": "耐受更佳、粗糙暗沉强化", "slot": "pm", "tags": ["维 A 衍生物", "角质酸类"], "retail": null, "unit": null, "monthly_cost": 243, "months": 4.0}, {"id": "p27", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "维 A 核心", "name": "AlphaRet Clearing Serum", "actives": "AlphaRet + 水杨酸", "use": "油痘成人肌夜间更新", "slot": "pm", "tags": ["维 A 衍生物", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p28", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "维 A 核心", "name": "EyeMax AlphaRet Overnight", "actives": "眼周专用 AlphaRet 配方", "use": "眼周细纹与干燥暗沉", "slot": "pm", "tags": ["维 A 衍生物"], "retail": null, "unit": null, "monthly_cost": 243, "months": 4.0}, {"id": "p29", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "抗氧化防御", "name": "Alto Advanced Defense & Repair", "actives": "水油双相多通路抗氧体系", "use": "敏肌/油皮替代低 pH 左旋 C", "slot": "am", "tags": ["维 C 抗氧化"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p30", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "肽与紧致", "name": "InterFuse Treatment Cream FACE & NECK", "actives": "多肽信号复合物 + 胜肽递送", "use": "面部与颈部松弛弹性维护", "slot": "am", "tags": ["胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p31", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "肽与紧致", "name": "InterFuse Intensive Treatment LINES", "actives": "透明质酸 + 神经肽", "use": "局部抬头纹/法令纹护理", "slot": "both", "tags": ["胜肽/信号肽", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p32", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "肽与紧致", "name": "Techno Neck Perfecting Cream", "actives": "NOw 复合物 + 保湿脂质", "use": "颈部纹路与肤色匀净", "slot": "both", "tags": ["胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p33", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "匀亮与修护", "name": "Even Tone Correcting Serum", "actives": "无氢醌多通路淡斑复合物", "use": "顽固黄褐斑与肤色不均", "slot": "both", "tags": ["屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p34", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "匀亮与修护", "name": "Trio Rebalancing Moisture Treatment", "actives": "三重保湿因子 + 神经酰胺", "use": "干敏屏障平衡保湿", "slot": "both", "tags": ["屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p35", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "匀亮与修护", "name": "Mystro Active Balance Serum", "actives": "植物适应原平衡复合物", "use": "泛红、油光与暗沉多维稳", "slot": "am", "tags": ["屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p36", "brand": "skinbetter science", "origin": "美国 · 医美处方线", "brandFile": "brand_skinbetter.html", "series": "防晒防护", "name": "sunbetter TONE SMART SPF75", "actives": "广谱矿物润色防晒", "use": "诊所级高倍日间光防御", "slot": "am", "tags": ["广谱防晒"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p37", "brand": "珀莱雅", "origin": "中国 · 功效国货", "brandFile": "brand_proya.html", "series": "红宝石系列", "name": "红宝石面霜 3.0（滋润/轻盈）", "actives": "环肽-161 + 重组 III 型胶原", "use": "敏肌动态纹抗老、日常维稳", "slot": "both", "tags": ["胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": 128, "months": 3.1}, {"id": "p38", "brand": "珀莱雅", "origin": "中国 · 功效国货", "brandFile": "brand_proya.html", "series": "红宝石系列", "name": "红宝石精华 3.0", "actives": "超分子维 A 醇 + 多重胜肽", "use": "大众进阶 A 醇抗老精华", "slot": "pm", "tags": ["维 A 衍生物", "胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p39", "brand": "珀莱雅", "origin": "中国 · 功效国货", "brandFile": "brand_proya.html", "series": "红宝石系列", "name": "红宝石眼霜 2.0", "actives": "多肽 + A 醇缓释复配", "use": "眼周干纹与暗沉护理", "slot": "pm", "tags": ["维 A 衍生物", "胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p40", "brand": "珀莱雅", "origin": "中国 · 功效国货", "brandFile": "brand_proya.html", "series": "双抗系列", "name": "双抗精华 3.0", "actives": "麦角硫因 + 脱羧肌肽 + 虾青素", "use": "日间抗氧抗糖去黄提亮", "slot": "am", "tags": ["胜肽/信号肽", "抗糖化"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p41", "brand": "珀莱雅", "origin": "中国 · 功效国货", "brandFile": "brand_proya.html", "series": "双抗系列", "name": "双抗面霜 / 双抗眼霜", "actives": "抗氧抗糖复合物", "use": "熬夜暗黄与初老防护", "slot": "both", "tags": ["抗糖化"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p42", "brand": "珀莱雅", "origin": "中国 · 功效国货", "brandFile": "brand_proya.html", "series": "源力系列", "name": "源力精华 2.0", "actives": "B-型基底膜肽 + 修护舒缓", "use": "敏肌屏障强韧与泛红修护", "slot": "both", "tags": ["胜肽/信号肽", "屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p43", "brand": "珀莱雅", "origin": "中国 · 功效国货", "brandFile": "brand_proya.html", "series": "源力系列", "name": "源力面霜", "actives": "神经酰胺 + 修护肽", "use": "换季敏感与维 A 缓冲", "slot": "both", "tags": ["维 A 衍生物", "胜肽/信号肽", "屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p44", "brand": "珀莱雅", "origin": "中国 · 功效国货", "brandFile": "brand_proya.html", "series": "能量系列", "name": "能量精华 / 能量面霜", "actives": "CELLERGY 能量抗老复合物", "use": "熟龄疲态暗沉与松弛", "slot": "both", "tags": ["基础护理"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p45", "brand": "珀莱雅", "origin": "中国 · 功效国货", "brandFile": "brand_proya.html", "series": "启时与防晒", "name": "启时精华 / 盾护防晒", "actives": "胜肽修护 / 广谱防晒体系", "use": "初抗老精简与日间防晒", "slot": "am", "tags": ["胜肽/信号肽", "屏障修护", "广谱防晒"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p46", "brand": "HR 赫莲娜", "origin": "法国 · 奢护修护", "brandFile": "brand_hr.html", "series": "绷带修护", "name": "黑绷带晚霜（Re-Plasty Night）", "actives": "30% 玻色因溶液 + 积雪草", "use": "术后修护、夜间饱满紧实", "slot": "pm", "tags": ["玻色因", "屏障修护"], "retail": null, "unit": null, "monthly_cost": 928, "months": 3.1}, {"id": "p47", "brand": "HR 赫莲娜", "origin": "法国 · 奢护修护", "brandFile": "brand_hr.html", "series": "绷带修护", "name": "白绷带日霜（Re-Plasty Day）", "actives": "玻色因溶液 + 舒缓修护因子", "use": "日间敏感泛红与屏障防护", "slot": "am", "tags": ["玻色因", "屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p48", "brand": "HR 赫莲娜", "origin": "法国 · 奢护修护", "brandFile": "brand_hr.html", "series": "绷带修护", "name": "黑绷带眼霜", "actives": "高比例玻色因眼周配方", "use": "眼周松弛与脆弱修护", "slot": "both", "tags": ["玻色因", "屏障修护"], "retail": null, "unit": null, "monthly_cost": 928, "months": 3.1}, {"id": "p49", "brand": "HR 赫莲娜", "origin": "法国 · 奢护修护", "brandFile": "brand_hr.html", "series": "绷带修护", "name": "玻色因精华（Re-Plasty Pro Filler）", "actives": "玻色因 + 透明质酸微球", "use": "局部皱纹丰盈支撑", "slot": "both", "tags": ["玻色因", "屏障修护", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p50", "brand": "HR 赫莲娜", "origin": "法国 · 奢护修护", "brandFile": "brand_hr.html", "series": "绿宝瓶线", "name": "绿宝瓶精华 Pro（Powercell）", "actives": "海茴香愈伤组织精粹", "use": "强韧屏障、维稳细腻", "slot": "both", "tags": ["屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p51", "brand": "HR 赫莲娜", "origin": "法国 · 奢护修护", "brandFile": "brand_hr.html", "series": "绿宝瓶线", "name": "绿宝瓶悦活蓄能新肌水 / 眼霜", "actives": "海茴香 + 益生元复合物", "use": "油混肌维稳与初抗老", "slot": "both", "tags": ["基础护理"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p52", "brand": "HR 赫莲娜", "origin": "法国 · 奢护修护", "brandFile": "brand_hr.html", "series": "至美琉光", "name": "至美琉光高光精华 / 面霜", "actives": "高山雪绒花精粹", "use": "熟龄暗沉焕亮与紧致", "slot": "both", "tags": ["基础护理"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p53", "brand": "HR 赫莲娜", "origin": "法国 · 奢护修护", "brandFile": "brand_hr.html", "series": "镭射淡斑", "name": "臻白淡斑精华", "actives": "烟酰胺 + 维 C 衍生物", "use": "肤色不均与淡化色斑", "slot": "both", "tags": ["维 C 抗氧化"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p54", "brand": "Augustinus Bader", "origin": "德国 · 细胞科技", "brandFile": "brand_ab.html", "series": "经典面霜", "name": "The Rich Cream（丰盈霜）", "actives": "TFC8® + 植物角鲨烷/油脂", "use": "干敏熟龄高润无香修护", "slot": "both", "tags": ["胜肽/信号肽", "屏障修护"], "retail": null, "unit": null, "monthly_cost": 675, "months": 3.1}, {"id": "p55", "brand": "Augustinus Bader", "origin": "德国 · 细胞科技", "brandFile": "brand_ab.html", "series": "经典面霜", "name": "The Cream（轻盈面霜）", "actives": "TFC8® + 轻盈保湿基质", "use": "中性/混油日常温和维护", "slot": "both", "tags": ["胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p56", "brand": "Augustinus Bader", "origin": "德国 · 细胞科技", "brandFile": "brand_ab.html", "series": "经典面霜", "name": "The Light Cream（哑光版）", "actives": "TFC8® + 控油平衡精粹", "use": "油性肌夏季清爽保湿", "slot": "both", "tags": ["胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p57", "brand": "Augustinus Bader", "origin": "德国 · 细胞科技", "brandFile": "brand_ab.html", "series": "经典面霜", "name": "The Soothing Cream（舒缓霜）", "actives": "TFC8® + 积雪草/舒缓因子", "use": "极度干燥或泛红脆弱期", "slot": "both", "tags": ["胜肽/信号肽", "屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p58", "brand": "Augustinus Bader", "origin": "德国 · 细胞科技", "brandFile": "brand_ab.html", "series": "精华与眼唇", "name": "The Serum（修护精华）", "actives": "TFC8® + 维 C/角鲨烷/多肽", "use": "水润抗氧与日常提亮", "slot": "both", "tags": ["维 C 抗氧化", "胜肽/信号肽", "屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p59", "brand": "Augustinus Bader", "origin": "德国 · 细胞科技", "brandFile": "brand_ab.html", "series": "精华与眼唇", "name": "The Eye Cream（眼霜）", "actives": "TFC8® + 烟酰胺/维 C", "use": "眼周浮肿与细纹保湿", "slot": "both", "tags": ["维 C 抗氧化", "胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p60", "brand": "Augustinus Bader", "origin": "德国 · 细胞科技", "brandFile": "brand_ab.html", "series": "精华与眼唇", "name": "The Lip Balm / The Face Oil", "actives": "TFC8® + 植物脂质", "use": "唇部与干皮局部封闭滋养", "slot": "am", "tags": ["胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p61", "brand": "Augustinus Bader", "origin": "德国 · 细胞科技", "brandFile": "brand_ab.html", "series": "清洁与面膜", "name": "The Cream Cleansing Gel / Essence", "actives": "TFC8® + 温和洁面/酸酶", "use": "温和清洁与焕肤调理", "slot": "am", "tags": ["胜肽/信号肽", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p62", "brand": "Augustinus Bader", "origin": "德国 · 细胞科技", "brandFile": "brand_ab.html", "series": "身体与头皮", "name": "The Body Cream / The Hair Oil", "actives": "TFC8® 延展配方", "use": "身体干燥与头皮养护", "slot": "both", "tags": ["胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p63", "brand": "POLA", "origin": "日本 · 抗糖奢护", "brandFile": "brand_pola.html", "series": "B.A 抗糖线", "name": "B.A Cream（第 7 代面霜）", "actives": "BA Core 复合植萃 + 抗糖体系", "use": "糖化暗沉、丝滑封闭体验", "slot": "both", "tags": ["抗糖化"], "retail": null, "unit": null, "monthly_cost": 638, "months": 2.5}, {"id": "p64", "brand": "POLA", "origin": "日本 · 抗糖奢护", "brandFile": "brand_pola.html", "series": "B.A 抗糖线", "name": "B.A Lotion（化妆水）", "actives": "高密度渗透保湿与抗糖精粹", "use": "干熟龄肌水润饱满打底", "slot": "both", "tags": ["抗糖化"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p65", "brand": "POLA", "origin": "日本 · 抗糖奢护", "brandFile": "brand_pola.html", "series": "B.A 抗糖线", "name": "B.A Milk（乳液）", "actives": "柔润锁水与光泽维稳", "use": "秋冬柔软肤质维护", "slot": "both", "tags": ["抗糖化"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p66", "brand": "POLA", "origin": "日本 · 抗糖奢护", "brandFile": "brand_pola.html", "series": "B.A 抗糖线", "name": "B.A Eye Zone Cream（眼霜）", "actives": "眼周立塑复合植萃", "use": "眼周松弛与干纹护理", "slot": "both", "tags": ["抗糖化"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p67", "brand": "POLA", "origin": "日本 · 抗糖奢护", "brandFile": "brand_pola.html", "series": "B.A 抗糖线", "name": "B.A Light Selector（防晒）", "actives": "广谱防晒 + 红外光筛选概念", "use": "高端日间轻透防护", "slot": "am", "tags": ["抗糖化", "广谱防晒"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p68", "brand": "POLA", "origin": "日本 · 抗糖奢护", "brandFile": "brand_pola.html", "series": "抗皱线", "name": "Wrinkle Shot Medical Serum", "actives": "日本药用级 Neyl-1 抗皱成分", "use": "局部法令纹/抬头纹护理", "slot": "both", "tags": ["基础护理"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p69", "brand": "POLA", "origin": "日本 · 抗糖奢护", "brandFile": "brand_pola.html", "series": "抗皱线", "name": "Wrinkle Shot Geo Serum", "actives": "表情肌弹性缓冲复合物", "use": "动态纹预防与平滑", "slot": "both", "tags": ["基础护理"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p70", "brand": "POLA", "origin": "日本 · 抗糖奢护", "brandFile": "brand_pola.html", "series": "美白线", "name": "White Shot SXS / CXS", "actives": "撸息醇（Rucinol）美白体系", "use": "局部斑点与全脸匀亮", "slot": "both", "tags": ["基础护理"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p71", "brand": "POLA", "origin": "日本 · 抗糖奢护", "brandFile": "brand_pola.html", "series": "入门与定制", "name": "Red B.A / APEX 定制线", "actives": "温和初抗老 / 皮肤测试定制", "use": "年轻肌与个性化方案", "slot": "both", "tags": ["抗糖化"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p72", "brand": "雅诗兰黛", "origin": "美国 · 集团旗舰", "brandFile": "brand_esteelauder.html", "series": "白金奢护", "name": "白金黑神话面霜（Re-Nutriv）", "actives": "SIRTIVITY-LP™ + 黑钻松露", "use": "长寿概念体验、奢华肤感", "slot": "both", "tags": ["基础护理"], "retail": null, "unit": null, "monthly_cost": 750, "months": 3.1}, {"id": "p73", "brand": "雅诗兰黛", "origin": "美国 · 集团旗舰", "brandFile": "brand_esteelauder.html", "series": "白金奢护", "name": "白金黑钻眼霜 / 精华", "actives": "黑钻松露精粹", "use": "眼周与全脸紧致焕亮", "slot": "both", "tags": ["基础护理"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p74", "brand": "雅诗兰黛", "origin": "美国 · 集团旗舰", "brandFile": "brand_esteelauder.html", "series": "白金奢护", "name": "白金级花菁萃紧颜系列", "actives": "极地花菁萃修护体系", "use": "熟龄干皮高润抗老", "slot": "both", "tags": ["屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p75", "brand": "雅诗兰黛", "origin": "美国 · 集团旗舰", "brandFile": "brand_esteelauder.html", "series": "小棕瓶 ANR", "name": "特润修护肌透精华（ANR）", "actives": "三肽-32 + 二裂酵母发酵产物", "use": "夜间修护、维稳保湿标杆", "slot": "pm", "tags": ["胜肽/信号肽", "屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p76", "brand": "雅诗兰黛", "origin": "美国 · 集团旗舰", "brandFile": "brand_esteelauder.html", "series": "小棕瓶 ANR", "name": "小棕瓶眼霜 / 高能小棕瓶", "actives": "抗氧化 + 咖啡因/二裂酵母", "use": "眼周暗沉与换季急救", "slot": "both", "tags": ["基础护理"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p77", "brand": "雅诗兰黛", "origin": "美国 · 集团旗舰", "brandFile": "brand_esteelauder.html", "series": "智妍胶原", "name": "智妍胶原霜（Revitalizing Supreme+）", "actives": "辣木籽精粹 + 胶原激活肽", "use": "弹性饱满与日常保湿", "slot": "both", "tags": ["胜肽/信号肽"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p78", "brand": "雅诗兰黛", "origin": "美国 · 集团旗舰", "brandFile": "brand_esteelauder.html", "series": "微精华与防晒", "name": "樱花/原生液微精华露", "actives": "二裂酵母 + 发酵精粹", "use": "肌底补水与细腻毛孔", "slot": "am", "tags": ["广谱防晒"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p79", "brand": "雅诗兰黛", "origin": "美国 · 集团旗舰", "brandFile": "brand_esteelauder.html", "series": "微精华与防晒", "name": "专研线（Perfectionist Pro）", "actives": "乙酰基六肽-8 / 维 C / 防晒", "use": "多效提亮与日间光防御", "slot": "am", "tags": ["维 C 抗氧化", "胜肽/信号肽", "广谱防晒"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p80", "brand": "LA MER 海蓝之谜", "origin": "美国 · 奢华修护", "brandFile": "brand_lamer.html", "series": "修护面霜线", "name": "奇迹晚霜（Rejuvenating Night）", "actives": "Miracle Broth™ + MRA-3™", "use": "夜间舒缓锁水、敏肌观察", "slot": "pm", "tags": ["屏障修护"], "retail": null, "unit": null, "monthly_cost": 805, "months": 3.8}, {"id": "p81", "brand": "LA MER 海蓝之谜", "origin": "美国 · 奢华修护", "brandFile": "brand_lamer.html", "series": "修护面霜线", "name": "经典精华面霜（Crème de la Mer）", "actives": "Miracle Broth™ + 封闭膏体", "use": "极干敏与换季脆弱封层", "slot": "both", "tags": ["屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p82", "brand": "LA MER 海蓝之谜", "origin": "美国 · 奢华修护", "brandFile": "brand_lamer.html", "series": "修护面霜线", "name": "精华乳霜（Soft Cream）", "actives": "微球乳化神奇活性精萃", "use": "混合偏干肌轻盈滋润", "slot": "both", "tags": ["屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p83", "brand": "LA MER 海蓝之谜", "origin": "美国 · 奢华修护", "brandFile": "brand_lamer.html", "series": "修护面霜线", "name": "精华凝霜（Fresh Cream）", "actives": "轻透无油感修护凝胶", "use": "油性/夏季清爽修护", "slot": "both", "tags": ["屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p84", "brand": "LA MER 海蓝之谜", "origin": "美国 · 奢华修护", "brandFile": "brand_lamer.html", "series": "精华与水", "name": "浓缩修护精华（The Concentrate）", "actives": "高浓度发酵精萃 + 酸橙茶", "use": "医美术后/泛红期集中安抚", "slot": "both", "tags": ["屏障修护", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p85", "brand": "LA MER 海蓝之谜", "origin": "美国 · 奢华修护", "brandFile": "brand_lamer.html", "series": "精华与水", "name": "修护精萃水（Treatment Lotion）", "actives": "神奇活性精萃 + 透明质酸", "use": "洗后保湿打底与促渗", "slot": "both", "tags": ["屏障修护", "角质酸类"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p86", "brand": "LA MER 海蓝之谜", "origin": "美国 · 奢华修护", "brandFile": "brand_lamer.html", "series": "精华与水", "name": "焕采提亮 / 紧致提升精华", "actives": "海洋植萃 + 胶原修护肽", "use": "暗沉松弛多维护理", "slot": "both", "tags": ["胜肽/信号肽", "屏障修护"], "retail": null, "unit": null, "monthly_cost": null, "months": null}, {"id": "p87", "brand": "LA MER 海蓝之谜", "origin": "美国 · 奢华修护", "brandFile": "brand_lamer.html", "series": "眼唇与防晒", "name": "浓缩密集修护眼霜 / 修护唇霜", "actives": "发酵精萃 + 咖啡因/脂质", "use": "眼唇干燥舒缓护理", "slot": "am", "tags": ["屏障修护", "广谱防晒"], "retail": null, "unit": null, "monthly_cost": null, "months": null}];
+const STORAGE_KEY = "ea_custom_routine_v1";
+
+let state = { am: [], pm: [] };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  if (saved && Array.isArray(saved.am) && Array.isArray(saved.pm)) state = saved;
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function byId(id) { return CATALOG.find(p => p.id === id); }
+
+function populateFilters() {
+  const brands = [...new Set(CATALOG.map(p => p.brand))];
+  const tags = [...new Set(CATALOG.flatMap(p => p.tags))];
+  const fB = document.getElementById("fBrand");
+  brands.forEach(b => {
+    const opt = document.createElement("option"); opt.value = b; opt.textContent = b; fB.appendChild(opt);
+  });
+  const fT = document.getElementById("fTag");
+  tags.forEach(t => {
+    const opt = document.createElement("option"); opt.value = t; opt.textContent = t; fT.appendChild(opt);
+  });
+}
+
+function slotLabel(s) {
+  return s === "am" ? "建议日间" : (s === "pm" ? "建议夜间" : "早晚通用");
+}
+
+function renderCatalog() {
+  const q = document.getElementById("fQ").value.trim().toLowerCase();
+  const b = document.getElementById("fBrand").value;
+  const t = document.getElementById("fTag").value;
+  const s = document.getElementById("fSlot").value;
+
+  const list = CATALOG.filter(p => {
+    if (b && p.brand !== b) return false;
+    if (t && !p.tags.includes(t)) return false;
+    if (s && p.slot !== s) return false;
+    if (q) {
+      const hay = (p.brand + " " + p.series + " " + p.name + " " + p.actives + " " + p.use).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("resCount").textContent = "显示 " + list.length + " / " + CATALOG.length + " 款单品";
+  const grid = document.getElementById("pGrid");
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:28px;background:#fff;border:1px solid #D6D6D6;color:#6D6D6D;font-size:13.5px;">未找到符合条件的单品，请调整关键词或筛选条件。</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(p => {
+    const inAm = state.am.includes(p.id);
+    const inPm = state.pm.includes(p.id);
+    const priceHtml = p.monthly_cost
+      ? `<strong>¥${p.monthly_cost}/月</strong> · ${p.unit} · 约用 ${p.months} 个月（${p.retail}）`
+      : `该单品收录于 <a href="./${p.brandFile}">${p.brand} 全线报告 →</a>`;
+    return `
+      <article class="p-card">
+        <div>
+          <div class="pc-top">
+            <span class="pc-brand">${p.brand}</span>
+            <span class="pc-series">${p.series}</span>
+          </div>
+          <div class="pc-name">${p.name}</div>
+          <div class="pc-actives">${p.actives}</div>
+          <div class="pc-use">${p.use}</div>
+          <div class="pc-tags">
+            <span class="tag tag-slot">${slotLabel(p.slot)}</span>
+            ${p.tags.slice(0, 3).map(tg => `<span class="tag">${tg}</span>`).join("")}
+          </div>
+        </div>
+        <div>
+          <div class="pc-price">${priceHtml}</div>
+          <div class="pc-actions no-print">
+            <button type="button" class="btn-add ${inAm ? "is-in" : ""}" onclick="toggleSlot('am','${p.id}')">${inAm ? "✓ 已在早间" : "+ 加入早间"}</button>
+            <button type="button" class="btn-add ${inPm ? "is-in" : ""}" onclick="toggleSlot('pm','${p.id}')">${inPm ? "✓ 已在晚间" : "+ 加入晚间"}</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function toggleSlot(slot, id) {
+  const arr = state[slot];
+  const idx = arr.indexOf(id);
+  if (idx >= 0) arr.splice(idx, 1);
+  else arr.push(id);
+  saveState();
+  renderCatalog();
+  renderBuilder();
+}
+
+function renderSlotList(slot) {
+  const ids = state[slot];
+  document.getElementById(slot + "Count").textContent = ids.length + " 款";
+  const box = document.getElementById(slot + "List");
+  if (!ids.length) {
+    box.innerHTML = '<div class="slot-empty">尚未添加单品</div>';
+    return;
+  }
+  box.innerHTML = ids.map(id => {
+    const p = byId(id);
+    if (!p) return "";
+    const meta = p.monthly_cost ? `${p.brand} · ¥${p.monthly_cost}/月` : `${p.brand} · ${p.series}`;
+    return `
+      <div class="s-item">
+        <div><strong>${p.name}</strong><span>${meta}</span></div>
+        <button type="button" class="s-del" title="移除" onclick="toggleSlot('${slot}','${id}')">×</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function detectConflicts() {
+  const msgs = [];
+  const checkSlot = (slotName, ids) => {
+    const items = ids.map(byId).filter(Boolean);
+    const hasRet = items.filter(i => i.tags.includes("维 A 衍生物"));
+    const hasVitC = items.filter(i => i.tags.includes("维 C 抗氧化"));
+    const hasAcid = items.filter(i => i.tags.includes("角质酸类"));
+    if (hasRet.length > 1) {
+      msgs.push(`${slotName}同时包含 ${hasRet.length} 款维 A 衍生物，建议保留 1 款或隔晚轮换，避免叠加刺激。`);
+    }
+    if (hasRet.length >= 1 && hasAcid.length >= 1) {
+      msgs.push(`${slotName}同时叠加维 A 与角质酸类，屏障耐受前建议分晚使用。`);
+    }
+    if (hasRet.length >= 1 && hasVitC.length >= 1) {
+      msgs.push(`${slotName}同时叠加维 A 与高浓度维 C，常规建议维 C 放早间、维 A 放晚间。`);
+    }
+  };
+  checkSlot("早间", state.am);
+  checkSlot("晚间", state.pm);
+  return msgs;
+}
+
+function renderBuilder() {
+  renderSlotList("am");
+  renderSlotList("pm");
+
+  const msgs = detectConflicts();
+  const cBox = document.getElementById("conflictBox");
+  if (msgs.length) {
+    cBox.innerHTML = `<div class="conflict-box"><strong>配伍提醒（${msgs.length}）</strong>${msgs.join("<br>")}</div>`;
+  } else if (state.am.length + state.pm.length > 0) {
+    cBox.innerHTML = `<div class="conflict-box" style="background:#F7F5FA;border-color:#D6D6D6;"><strong>配伍状态良好</strong>当前早晚分区未检测到高刺激性活性冲突。</div>`;
+  } else {
+    cBox.innerHTML = "";
+  }
+
+  const uniqueIds = [...new Set([...state.am, ...state.pm])];
+  let total = 0, pricedCnt = 0;
+  uniqueIds.forEach(id => {
+    const p = byId(id);
+    if (p && p.monthly_cost) { total += p.monthly_cost; pricedCnt++; }
+  });
+  document.getElementById("monthTotal").textContent = "¥" + Math.round(total).toLocaleString();
+  const note = document.getElementById("priceNote");
+  if (!uniqueIds.length) {
+    note.textContent = "尚未选择单品。";
+  } else if (pricedCnt < uniqueIds.length) {
+    note.textContent = `已选 ${uniqueIds.length} 款去重单品，其中 ${pricedCnt} 款含主研报官方核验月耗；其余单品可点击所属品牌页查看。`;
+  } else {
+    note.textContent = `已选 ${uniqueIds.length} 款单品均含官方核验月均成本（按常规用量估算）。`;
+  }
+}
+
+document.getElementById("fQ").addEventListener("input", renderCatalog);
+document.getElementById("fBrand").addEventListener("change", renderCatalog);
+document.getElementById("fTag").addEventListener("change", renderCatalog);
+document.getElementById("fSlot").addEventListener("change", renderCatalog);
+document.getElementById("btnClear").addEventListener("click", () => {
+  state = { am: [], pm: [] };
+  saveState();
+  renderCatalog();
+  renderBuilder();
+});
+document.getElementById("btnPrint").addEventListener("click", () => {
+  const d = new Date();
+  document.getElementById("printMeta").textContent =
+    "生成时间：" + d.toLocaleDateString("zh-CN") + " · 来源：全球抗衰老护肤循证报告 · 全品搭配工作台";
+  window.print();
+});
+
+populateFilters();
+renderCatalog();
+renderBuilder();
+</script>
+<script src="./live_fx.js" defer></script>
+</body>
+</html>
