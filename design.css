@@ -31,6 +31,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: var(--font-sans);
   background: var(--surface);
   color: var(--ink-body);
@@ -170,14 +171,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-split {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  min-height: 440px;
+  min-height: 420px;
   border-bottom: 1px solid var(--line);
+  overflow-x: clip;
 }
 .hero-left {
   position: relative;
   background: var(--v-primary);
   color: #FFFFFF;
-  padding: 56px 48px 56px max(24px, calc((100vw - var(--max-w)) / 2 + 24px));
+  padding: 56px 44px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -226,7 +228,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background-image: linear-gradient(rgba(87,6,140,0.05) 1px, transparent 1px),
                     linear-gradient(90deg, rgba(87,6,140,0.05) 1px, transparent 1px);
   background-size: 48px 48px;
-  padding: 48px max(24px, calc((100vw - var(--max-w)) / 2 + 24px)) 48px 48px;
+  padding: 44px 40px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -338,10 +340,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* 4-Stat Proof Strip */
 .stat-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.stat-strip-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 .stat-cell {
   padding: 28px 24px;
@@ -456,8 +462,8 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 }
 
 /* 滚动入场微动画 */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity 420ms var(--ease), transform 420ms var(--ease); }
-.reveal.is-in { opacity: 1; transform: translateY(0); }
+.reveal { opacity: 1; transform: none; transition: opacity 320ms var(--ease), transform 320ms var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
 
 /* 响应式断点 */
 @media (max-width: 980px) {
@@ -466,7 +472,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   .hero-right { padding: 32px 24px; }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-strip-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-cell:nth-child(2) { border-right: 0; }
   .stat-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .foot-grid { grid-template-columns: 1fr; gap: 24px; }

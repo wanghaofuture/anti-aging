@@ -7,3 +7,5 @@
 1. 将本压缩包解压后的**全部文件**（含 `.nojekyll`、`assets/`、`data/`、`scripts/`、`.github/`）上传到你的 GitHub 仓库根目录（`main` 分支）。
 2. 在仓库 `Settings → Pages` 中选择 `Deploy from a branch` → `main` / `/ (root)` 保存。
 3. 在仓库 `Settings → Actions → General → Workflow permissions` 勾选 `Read and write permissions` 保存——之后**每周一北京时间 09:00** 自动同步汇率并更新 `data/prices.json` 与 `data/catalog.js`。
+
+> **重要提示**：上传到 GitHub 仓库时，请务必保持 `assets/`、`data/`、`scripts/`、`.github/` 文件夹结构完整（不要只单独上传 `.html` 文件），否则样式表与产品数据库无法加载。

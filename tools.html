@@ -130,7 +130,7 @@
 (function(){
   // 01 Quiz
   function rQuiz(){
-    var s=qSkin.value, t=qTol.value, f=qFlag.value, b=qBud.value;
+    var s=document.getElementById('qSkin').value, t=document.getElementById('qTol').value, f=document.getElementById('qFlag').value, b=document.getElementById('qBud').value;
     var am = b==='val' ? '珀莱雅双抗（早抗氧化） + 广谱防晒约 1g' : (b==='lux' ? '修丽可 CEF（¥414/10ml）+ 物理防晒约 1g' : '修丽可 CEF 或温和维 C + 广谱防晒约 1g');
     var pm = f==='preg' ? '温和胜肽 / 玻色因精华 + 神经酰胺修护霜（禁用一切维 A）'
       : (f==='post' ? '纯舒缓封闭修护霜（如 2:4:2 或黑绷带），停用猛药 7 天'
@@ -139,7 +139,7 @@
     var warn = f==='preg' ? '避雷红灯：孕期/备孕期立即停用视黄醇、视黄醛与高浓度水杨酸。'
       : (f==='post' ? '避雷红灯：术后 7 天内切忌叠加原型左旋 C 与维 A。'
       : '避雷红灯：早 C 晚 A 严格分时段；白天不涂够防晒（约 1g），抗老等于白买。');
-    quizOut.innerHTML = '<div class="grid-2">' +
+    document.getElementById('quizOut').innerHTML = '<div class="grid-2">' +
       '<div style="background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #57068C;padding:16px 18px;"><strong>☀️ 早上直接照这样做</strong><p style="margin:6px 0 0;font-size:14px;">'+am+'</p></div>' +
       '<div style="background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #330662;padding:16px 18px;"><strong>🌙 晚上直接照这样做</strong><p style="margin:6px 0 0;font-size:14px;">'+pm+'</p></div></div>' +
       '<div style="margin-top:12px;background:#EEE6F3;padding:10px 14px;font-size:13px;font-weight:700;color:#330662;">'+warn+'</div>';
