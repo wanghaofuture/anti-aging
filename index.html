@@ -655,6 +655,27 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 }
 @media print { #de-ai-fab, #de-ai-drawer { display: none !important; } }
 
+
+/* === HERO 4-AGENT AI HUB === */
+.agent-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.agent-tile {
+  display: flex; flex-direction: column; gap: 5px;
+  border: 1px solid #D6D6D6; background: #FAF8FC; padding: 13px 14px;
+  text-decoration: none; color: #141414;
+  transition: border-color 150ms ease, transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+.agent-tile:hover {
+  border-color: #57068C; background: #FFFFFF; transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(51,6,98,0.10);
+}
+.ag-idx { font-size: 10.5px; font-weight: 800; color: #57068C; letter-spacing: 0.06em; }
+.agent-tile strong { font-size: 14px; color: #000000; line-height: 1.25; }
+.ag-desc { font-size: 12px; color: #404040; line-height: 1.45; }
+.ag-go { margin-top: auto; padding-top: 4px; font-size: 11.5px; font-weight: 700; color: #57068C; }
+.ag-cmd { background: #F4F0F8; border: 1px solid #E2D9EB; padding: 10px 12px; }
+.ag-cmd-lbl { font-size: 11.5px; font-weight: 700; color: #330662; margin-bottom: 6px; }
+@media (max-width: 560px) { .agent-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -688,34 +709,55 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     <h1>少交智商税，用证据排好你的早晚抗老方案。</h1>
     <p>汇总 23 大品牌、128 款真实单品与 38 条分级文献（含 2024–2025 最新 PubMed 研究）。直接下方选肤况与预算，30 秒生成你的专属方案，不再对着静态总榜发呆。</p>
     <div class="hero-ctas">
-      <a class="btn btn-primary" href="#smartHub">30 秒生成方案 ↓</a>
-      <a class="btn btn-outline" href="./skin_ai.html">本地 AI 测肤</a>
-      <a class="btn btn-outline" href="./dupes.html">算平替省多少钱</a>
+      <a class="btn btn-light" href="#smartHub">30 秒生成方案 ↓</a>
+      <a class="btn btn-outline-w" href="./skin_ai.html">本地 AI 测肤</a>
+      <a class="btn btn-outline-w" href="./dupes.html">算平替省多少钱</a>
     </div>
   </div>
   <div class="hero-right">
-    <div class="hero-ai-card" aria-label="AI 实时智能配方案副驾">
+    <div class="hero-ai-card" aria-label="4 大本地 AI 智能体能力中枢">
       <div class="ha-top">
-        <div class="ha-top-title"><span class="ha-pulse"></span><span>AI 抗老副驾 · 实时决策</span></div>
-        <span class="ha-badge">本地推理 · 128 款索引</span>
+        <div class="ha-top-title"><span class="ha-pulse"></span><span>4 大本地 AI 智能体 · 实时就绪</span></div>
+        <span class="ha-badge">零上传 · 隐私优先</span>
       </div>
       <div class="ha-body">
-        <form class="ha-input-row" id="haForm">
-          <input type="text" id="haInput" value="30岁轻熟，预算500，想抗暗沉淡细纹" aria-label="输入肤况和预算">
-          <button type="submit">AI 诊断</button>
-        </form>
-        <div class="ha-chips" id="haChips">
-          <button type="button" class="ha-chip is-on" data-q="30岁轻熟，预算500，想抗暗沉淡细纹">熬夜暗沉</button>
-          <button type="button" class="ha-chip" data-q="细纹松弛，已耐受，预算900">紧致淡纹</button>
-          <button type="button" class="ha-chip" data-q="敏感泛红，屏障脆弱，预算400">敏感修护</button>
-          <button type="button" class="ha-chip" data-q="想找修丽可CEF高分平替，省钱">省钱平替</button>
+        <div class="agent-grid">
+          <a class="agent-tile" href="./skin_ai.html">
+            <span class="ag-idx">AGENT 01</span>
+            <strong>光学测肤智能体</strong>
+            <span class="ag-desc">CIE Lab 五区像素分析，安全红线自动拦截猛药</span>
+            <span class="ag-go">启动测肤 →</span>
+          </a>
+          <a class="agent-tile" href="./ingredients.html">
+            <span class="ag-idx">AGENT 02</span>
+            <strong>成分风控智能体</strong>
+            <span class="ag-desc">早 C 晚 A、酸类与蓝铜胜肽冲突实时分时判定</span>
+            <span class="ag-go">查冲突 →</span>
+          </a>
+          <a class="agent-tile" href="./dupes.html">
+            <span class="ag-idx">AGENT 03</span>
+            <strong>平替比价智能体</strong>
+            <span class="ag-desc">128 款真实 /10mL 单价演算，测算一年省多少钱</span>
+            <span class="ag-go">算平替 →</span>
+          </a>
+          <a class="agent-tile" href="./evidence.html">
+            <span class="ag-idx">AGENT 04</span>
+            <strong>文献循证智能体</strong>
+            <span class="ag-desc">38 条分级证据库，含 8 篇 2024–2025 PubMed 研究</span>
+            <span class="ag-go">看证据 →</span>
+          </a>
         </div>
-        <div class="ha-tags" id="haTags"></div>
-        <div class="ha-picks" id="haPicks"></div>
-        <div class="ha-tip" id="haTip"></div>
+        <div class="ag-cmd">
+          <div class="ag-cmd-lbl">点击直接唤起 AI 助手深度问答：</div>
+          <div class="ha-chips">
+            <button type="button" class="ha-chip" data-aiq="早C晚A冲突吗">早C晚A冲突吗？</button>
+            <button type="button" class="ha-chip" data-aiq="黑绷带平替">黑绷带值不值？</button>
+            <button type="button" class="ha-chip" data-aiq="2025最新A级证据">2025 A级证据？</button>
+          </div>
+        </div>
         <div class="ha-foot">
-          <span style="color:#6D6D6D;">隐私本地演算 · 无须登录</span>
-          <a href="./dupes.html">打开全库平替计算器 →</a>
+          <span style="color:#6D6D6D;">全站 18 页常驻 · 实时汇率自动同步</span>
+          <a href="./brands.html">浏览 23 品牌档案 →</a>
         </div>
       </div>
     </div>
@@ -1361,6 +1403,25 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   drawer.querySelectorAll('.ai-chip').forEach(c => c.addEventListener('click', () => submit(c.textContent)));
 })();
 
+</script>
+<script>
+(function(){
+  document.querySelectorAll('[data-aiq]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const fab = document.getElementById('de-ai-fab');
+      const drawer = document.getElementById('de-ai-drawer');
+      const inp = document.getElementById('deAiInput');
+      const form = document.getElementById('deAiForm');
+      if (drawer && !drawer.classList.contains('is-open') && fab) fab.click();
+      setTimeout(() => {
+        if (inp && form) {
+          inp.value = btn.dataset.aiq;
+          form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        }
+      }, 60);
+    });
+  });
+})();
 </script>
 </body>
 </html>
