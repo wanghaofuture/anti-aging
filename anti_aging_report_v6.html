@@ -1005,6 +1005,57 @@ tbody tr:hover { background-color: #F7F5FA; }
   content: ""; width: 6px; height: 6px; border-radius: 50%; background: #57068C; flex-shrink: 0;
 }
 
+
+/* === v14 HOMEPAGE EXTENSION 2+6 LAYOUT === */
+.eco-featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.eco-card.is-hero {
+  background: #F7F5FA;
+  border: 1px solid #C8B5DA;
+  border-top: 4px solid #57068C;
+  padding: 22px 24px;
+}
+.eco-card.is-hero h3 {
+  font-size: 19px;
+  margin: 8px 0 8px;
+}
+.eco-card.is-hero p {
+  font-size: 13.5px;
+  color: #404040;
+  margin: 0 0 14px;
+}
+.eco-sublinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.eco-sublinks span {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #330662;
+  background: #FFFFFF;
+  border: 1px solid #D6D6D6;
+}
+.eco-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .eco-featured { grid-template-columns: 1fr; }
+  .eco-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .eco-grid-6 { grid-template-columns: 1fr; }
+}
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
@@ -1195,45 +1246,64 @@ tbody tr:hover { background-color: #F7F5FA; }
   <div class="band-in sec-grid">
     <div class="sec-rail rv">
       <div class="sec-idx">03C · Research Hub</div>
-      <h2>扩展专题与交互工具</h2>
-      <p>从主研报出发，可一键进入总览图谱、成分档案、文献证据库及交互式决策工具中心，所有子页面均支持随时返回主研报。</p>
+      <h2>核心交互工作台与专题档案</h2>
+      <p>将原本分散的选品与决策工具合并为两大核心入口（全品工作台 + AI 肤况初筛），下方保留 6 个专业查询档案，所有子页面均支持一键返回主研报。</p>
     </div>
-    <div class="rv eco-grid">
-      <a class="eco-card" href="./workbench.html">
-        <div><div style="font-size:11px;font-weight:700;color:#57068C;">WORKBENCH · 128 PRODUCTS</div><h3>全品搭配与决策工作台</h3><p>合并全品搭配与决策工具：23 大品牌 128 款单品自由组合、孕期/敏肌过滤、冲突自检与 A4 打印。</p></div>
-        <span class="eco-go">进入工作台 →</span>
+    <div class="rv eco-featured">
+      <a class="eco-card is-hero" href="./workbench.html">
+        <div>
+          <div style="font-size:11px;font-weight:800;color:#57068C;letter-spacing:0.06em;">UNIFIED WORKBENCH · 23 品牌 128 款</div>
+          <h3>全品搭配与决策工作台</h3>
+          <p>一站式整合早晚搭配器、肤质与红线自测、多品月均成本横比、12 周维 A 耐受日历与医美术后恢复时间轴，支持实时汇率折算、冲突预警与 A4 打印。</p>
+          <div class="eco-sublinks">
+            <span>自由搭配与冲突自检</span>
+            <span>肤质红线自测</span>
+            <span>多品成本横比</span>
+            <span>12 周耐受日历</span>
+            <span>术后时间轴</span>
+          </div>
+        </div>
+        <span class="eco-go">进入统一工作台 →</span>
       </a>
-      <a class="eco-card" href="./skin_ai.html">
-        <div><div style="font-size:11px;font-weight:700;color:#57068C;">AI ANALYSIS · LOCAL PRIVACY</div><h3>AI 肤况初筛报告</h3><p>浏览器本地分析上传的面部照片特征（绝不上传服务器），智能匹配早晚方案并一键 A4 打印。</p></div>
-        <span class="eco-go">开始初筛 →</span>
+      <a class="eco-card is-hero" href="./skin_ai.html">
+        <div>
+          <div style="font-size:11px;font-weight:800;color:#57068C;letter-spacing:0.06em;">OPTICAL SCREENING · 纯本地隐私运算</div>
+          <h3>AI 肤况初筛与专业分析报告</h3>
+          <p>浏览器本地三层定位人脸，完成额头/T区/双颊/下巴五区 CIE Lab 红度、亮度、油光与微纹理分析，生成红线安全的早晚方案与可打印 A4 报告。</p>
+          <div class="eco-sublinks">
+            <span>零服务器上传</span>
+            <span>五区光学分布图</span>
+            <span>三档预算方案</span>
+            <span>打印 / 保存 HTML</span>
+          </div>
+        </div>
+        <span class="eco-go">开始肤况初筛 →</span>
       </a>
+    </div>
+    <div class="rv eco-grid-6">
       <a class="eco-card" href="./anti_aging_atlas_v6.html?mode=desktop">
-        <div><div style="font-size:11px;font-weight:700;color:#57068C;">ATLAS</div><h3>核心决策图谱</h3><p>一页式速览六大路线、性价比排行、三档预算与六大肤质方案。</p></div>
-        <span class="ec-go">进入图谱 ↗</span>
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">ATLAS</div><h3>核心决策图谱</h3><p>一页式速览六大抗衰路线、性价比排行、三档预算与六大肤质方案。</p></div>
+        <span class="eco-go">进入图谱 ↗</span>
       </a>
-      <a class="eco-card t2" href="./ingredients.html">
-        <div><div style="font-size:11px;font-weight:700;color:#7B5AA6;">LIBRARY</div><h3>活性成分档案库</h3><p>10 大核心成分的靶点、转化路径、浓度口径、搭配禁忌与红线。</p></div>
-        <span class="ec-go">查阅成分 ↗</span>
+      <a class="eco-card" href="./ingredients.html">
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">LIBRARY</div><h3>活性成分档案库</h3><p>10 大核心成分的靶点、转化路径、浓度口径、搭配禁忌与安全红线。</p></div>
+        <span class="eco-go">查阅成分 ↗</span>
       </a>
-      <a class="eco-card t3" href="./evidence.html">
-        <div><div style="font-size:11px;font-weight:700;color:#702B9D;">EVIDENCE</div><h3>循证文献与研究边界</h3><p>全部 30 条原始文献索引、研究局限说明及全站版本更新记录。</p></div>
-        <span class="ec-go">核查文献 ↗</span>
+      <a class="eco-card" href="./matrix.html">
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">MATRIX</div><h3>成分冲突速查矩阵</h3><p>8×8 交互表点击即查协同增效、早晚错开或避开叠涂。</p></div>
+        <span class="eco-go">打开矩阵 ↗</span>
       </a>
-      <a class="eco-card" href="./workbench.html">
-        <div><div style="font-size:11px;font-weight:700;color:#57068C;">TOOLS</div><h3>交互式决策工具中心</h3><p>肤质自测向导、多品月均成本对比、12 周耐受日历与术后时间轴。</p></div>
-        <span class="ec-go">打开工具 ↗</span>
+      <a class="eco-card" href="./dupes.html">
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">TEARDOWN</div><h3>顶奢平替拆解</h3><p>黑绷带 / AB / 奇迹晚霜 vs 院线平替与版本保鲜核验。</p></div>
+        <span class="eco-go">查看横评 ↗</span>
       </a>
-      <a class="eco-card t2" href="./matrix.html">
-        <div><div style="font-size:11px;font-weight:700;color:#7B5AA6;">MATRIX</div><h3>成分冲突速查矩阵</h3><p>8×8 交互表点击即查协同增效、早晚错开或避开叠涂。</p></div>
-        <span class="ec-go">打开矩阵 ↗</span>
-      </a>
-      <a class="eco-card t3" href="./dupes.html">
-        <div><div style="font-size:11px;font-weight:700;color:#702B9D;">TEARDOWN</div><h3>顶奢平替拆解</h3><p>黑绷带/AB/奇迹晚霜 vs 院线平替与版本保鲜核验。</p></div>
-        <span class="ec-go">查看横评 ↗</span>
+      <a class="eco-card" href="./evidence.html">
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">EVIDENCE</div><h3>循证文献与研究边界</h3><p>全部 30 条原始文献索引与临床证据局限边界说明。</p></div>
+        <span class="eco-go">核查文献 ↗</span>
       </a>
       <a class="eco-card" href="./shelf.html">
-        <div><div style="font-size:11px;font-weight:700;color:#57068C;">SHELF</div><h3>个人护肤档案</h3><p>纯本地记录开封日期、保鲜提醒与月均总花费测算。</p></div>
-        <span class="ec-go">管理护肤柜 ↗</span>
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">SHELF · 128 款联动</div><h3>个人护肤档案</h3><p>已同步工作台全部 23 品牌 128 款单品，本地记录开封日期、保鲜提醒与月均花费。</p></div>
+        <span class="eco-go">管理护肤柜 ↗</span>
       </a>
     </div>
   </div>

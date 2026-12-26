@@ -194,6 +194,44 @@
     .cal-grid, .week-grid { grid-template-columns:repeat(4,1fr) !important; }
     select, input { border:0 !important; border-bottom:1px solid #999999 !important; appearance:none !important; -webkit-appearance:none !important; }
   }
+
+/* === v14 WORKBENCH UNIFIED JUMP BAR === */
+.wb-jumpbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #E4E0EA;
+}
+.wb-jumpbar .jb-lbl {
+  font-size: 12px;
+  font-weight: 800;
+  color: #000000;
+  margin-right: 4px;
+}
+.wb-jumpbar a {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #57068C;
+  background: #FFFFFF;
+  border: 1px solid #AB82C5;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.wb-jumpbar a:hover {
+  background: #57068C;
+  color: #FFFFFF;
+  border-color: #57068C;
+}
+#tool-quiz, #tool-compare, #tool-calendar, #tool-post {
+  scroll-margin-top: 120px;
+}
+
 </style>
 </head>
 <body>
@@ -239,7 +277,7 @@
 </div>
 
 <div class="pane is-active" id="pane-catalog">
-  <div class="wb-grid">
+  <div id="workbenchGrid" class="wb-grid">
     <section aria-label="单品筛选">
       <div class="tpl-bar no-print">
         <span class="tpl-lbl">一键套用模板：</span>
@@ -289,7 +327,7 @@
   <div class="fx-status-pill" id="fxStatusBadge">汇率同步中… · 官价基于公开参考价</div>
 </section>
   
-<div class="sec-head" style="margin-top:0;"><h2>01 · 肤质与红线自测向导</h2><span class="sec-idx">Routine Matcher</span></div>
+<div class="sec-head" style="margin-top:0;"><h2 id="tool-quiz">01 · 肤质与红线自测向导</h2><span class="sec-idx">Routine Matcher</span></div>
 <div class="card">
   <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px;" id="quizCols">
     <div><label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">肤质类型</label>
@@ -329,14 +367,14 @@
   </div>
 </div>
 
-<div class="sec-head"><h2>02 · 多品横向对比器（含月均成本与可用月数）</h2><span class="sec-idx">Side-by-Side Compare</span></div>
+<div class="sec-head"><h2 id="tool-compare">02 · 多品横向对比器（含月均成本与可用月数）</h2><span class="sec-idx">Side-by-Side Compare</span></div>
 <div class="card">
   <div class="filt-row no-print" id="cmpChecks"></div>
   <div id="cmpTableWrap" style="overflow-x:auto;"></div>
   <div class="note"><strong>月均成本口径：</strong>精华类按常规 7.5ml/月估算，面霜类按 12–16g(ml)/月估算；实际消耗因个人用量与涂抹面积而异。价格自动同步自同目录 <code>prices.json</code>。</div>
 </div>
 
-<div class="sec-head"><h2>03 · 12 周维 A 耐受建立日历</h2><span class="sec-idx">Retinoid Ramp-Up</span></div>
+<div class="sec-head"><h2 id="tool-calendar">03 · 12 周维 A 耐受建立日历</h2><span class="sec-idx">Retinoid Ramp-Up</span></div>
 <div class="card">
   <div class="filt-row" id="wkBtns">
     <button type="button" class="f-pill is-active" data-w="1">第 1–2 周</button>
@@ -347,7 +385,7 @@
   <div id="wkOut" style="background:#F2F2F2;border-left:4px solid #702B9D;padding:15px 18px;"></div>
 </div>
 
-<div class="sec-head"><h2>04 · 常见医美术后护肤协同时间轴</h2><span class="sec-idx">Post-Procedure Guide</span></div>
+<div class="sec-head"><h2 id="tool-post">04 · 常见医美术后护肤协同时间轴</h2><span class="sec-idx">Post-Procedure Guide</span></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;" id="procGrid">
   <div class="card" style="border-top:3px solid #57068C;"><h3 style="margin:0 0 6px;font-size:16px;">光子嫩肤 / 皮秒</h3><p style="margin:0;font-size:13.5px;"><strong>术前 3 天：</strong>停用维 A 与高浓度酸类。<br><strong>术后 1–7 天：</strong>温和洁面 + 物理防晒 + 修护封层（如 2:4:2 / 黑绷带）。<br><strong>恢复节点：</strong>无泛红脱皮后逐步恢复抗氧化与维 A。</p></div>
   <div class="card" style="border-top:3px solid #7B5AA6;"><h3 style="margin:0 0 6px;font-size:16px;">水光 / 微针</h3><p style="margin:0;font-size:13.5px;"><strong>术前 3–5 天：</strong>停用刺激性活性。<br><strong>术后 48 小时：</strong>无菌敷料与严格硬防晒，避免浓稠油脂封闭针眼。<br><strong>术后 7–14 天：</strong>稳定后可衔接胜肽修护，再过渡回维 A。</p></div>
