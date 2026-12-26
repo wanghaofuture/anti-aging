@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 肤况初筛与个性化护肤报告 | 全球抗衰老护肤循证报告</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#57068C">
+<meta name="description" content="纯浏览器端智能人脸定位与肤色像素分析（照片绝不上传服务器），自动排除衣物与背景干扰，支持手动微调与 A4 打印。">
+<meta property="og:title" content="AI 肤况初筛与个性化护肤报告 | 全球抗衰老护肤循证报告">
+<meta property="og:description" content="三层本地人脸定位（原生引擎 + YCbCr 肤色聚类 + 触控微调框），仅分析真实面部皮肤区域。">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --v-main:#57068C; --v-deep:#330662; --v-med:#702B9D; --v-soft:#7B5AA6;
+    --v-tint:#AB82C5; --v-light2:#EEE6F3; --v-wash:#F7F5FA;
+    --g-dark:#404040; --g-med1:#6D6D6D; --g-med2:#B8B8B8; --g-border:#D6D6D6; --g-light:#F2F2F2;
+    --white:#FFFFFF; --black:#000000;
+    --ease-ed:cubic-bezier(0.22,1,0.36,1);
+    --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",Arial,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:var(--v-wash); color:#1A1A1A; font-family:var(--font-sans); line-height:1.6; overflow-x:clip; }
+  a { color:var(--v-main); text-decoration:none; }
+  a:hover { color:var(--v-deep); text-decoration:underline; }
+  .top-util { background:#F7F5FA; border-bottom:1px solid #D6D6D6; font-size:12px; color:#404040; }
+  .top-util .tu-in { max-width:1280px; margin:0 auto; padding:7px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .top-util .tu-left { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  .top-util .tu-left strong { color:#1A1A1A; font-weight:700; }
+  .top-util a { color:#57068C; font-weight:600; white-space:nowrap; }
+  .site-head { background:#FFFFFF; border-bottom:1px solid #D6D6D6; position:sticky; top:0; z-index:80; box-shadow:0 2px 10px rgba(51,6,98,0.04); }
+  .sh-top { max-width:1280px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .lockup { display:flex; align-items:center; gap:11px; text-decoration:none; color:inherit; }
+  .l-box { width:36px; height:36px; background:#57068C; color:#FFFFFF; font-weight:800; font-size:13.5px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .l-txt strong { display:block; font-size:15px; color:#000000; font-weight:800; line-height:1.2; }
+  .l-txt span { display:block; font-size:11.5px; color:#6D6D6D; line-height:1.3; }
+  a.sh-btn-back { display:inline-flex; align-items:center; height:35px; padding:0 13px; background:#57068C !important; color:#FFFFFF !important; border:1px solid #57068C !important; font-size:12.5px; font-weight:700; white-space:nowrap; text-decoration:none !important; }
+  a.sh-btn-back:hover { background:#330662 !important; }
+  .sh-nav-wrap { border-top:1px solid #EAEAEA; background:#FFFFFF; }
+  .sh-nav { max-width:1280px; margin:0 auto; padding:0 20px; display:flex !important; flex-wrap:nowrap !important; align-items:center; gap:20px; overflow-x:auto !important; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .sh-nav::-webkit-scrollbar { display:none; }
+  .sh-nav a { position:relative; display:inline-flex; align-items:center; height:42px; padding:0 2px; border-bottom:2px solid transparent; color:#404040; font-size:13px; font-weight:600; white-space:nowrap !important; flex-shrink:0 !important; }
+  .sh-nav a.is-cur { color:#57068C; font-weight:700; border-bottom-color:#57068C; }
+
+  .hero { background:#FFFFFF; border-bottom:2px solid var(--v-main); padding:30px 20px 22px; }
+  .hero-in { max-width:1280px; margin:0 auto; }
+  .eyebrow { font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--v-main); text-transform:uppercase; margin-bottom:8px; }
+  .hero h1 { margin:0 0 8px; font-size:clamp(24px,3.2vw,34px); line-height:1.22; letter-spacing:-0.02em; color:#000000; font-weight:800; }
+  .hero p { margin:0; font-size:14.5px; line-height:1.7; color:#404040; max-width:820px; }
+  .fx-pill, .privacy-tag { display:inline-flex; align-items:center; gap:6px; margin-top:10px; margin-right:8px; padding:5px 11px; font-size:11.5px; font-weight:700; }
+  .fx-pill { border:1px solid #D6D6D6; background:#F7F5FA; color:#404040; }
+  .fx-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:#57068C; }
+  .privacy-tag { border:1px solid var(--v-tint); background:var(--v-light2); color:var(--v-deep); }
+
+  .ai-wrap { max-width:1280px; margin:0 auto; padding:24px 20px 48px; display:grid; grid-template-columns:430px minmax(0,1fr); gap:24px; align-items:start; }
+  .panel { background:#FFFFFF; border:1px solid var(--g-border); padding:20px; }
+  .panel h2 { margin:0 0 6px; font-size:16.5px; color:#000000; font-weight:800; }
+  .p-sub { font-size:12px; color:var(--g-med1); margin-bottom:12px; line-height:1.5; }
+
+  .drop-zone { border:1.5px dashed var(--v-soft); background:var(--v-wash); padding:20px 14px; text-align:center; cursor:pointer; margin-bottom:12px; transition:transform 180ms var(--ease-ed), background-color 180ms var(--ease-ed), border-color 180ms var(--ease-ed), color 180ms var(--ease-ed), box-shadow 180ms var(--ease-ed); }
+  .drop-zone:hover { border-color:var(--v-main); background:var(--v-light2); }
+  .drop-zone strong { display:block; font-size:13.5px; color:var(--v-deep); margin-bottom:3px; }
+  .drop-zone span { font-size:12px; color:var(--g-med1); }
+
+  .det-status { display:none; padding:8px 11px; margin-bottom:10px; font-size:12px; font-weight:700; border-left:3px solid var(--v-main); background:var(--v-light2); color:var(--v-deep); line-height:1.45; }
+  .det-status.is-warn { background:#F7F5FA; border-left-color:#404040; color:#404040; }
+  .cv-wrap { position:relative; display:none; margin-bottom:10px; border:1px solid var(--g-border); background:#111111; touch-action:none; cursor:crosshair; }
+  .cv-wrap canvas { width:100%; height:auto; display:block; touch-action:none; }
+  .cv-tools { display:none; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+  .cv-tools button { flex:1; min-width:86px; height:32px; border:1px solid var(--g-med2); background:#FFFFFF; color:#404040; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .cv-tools button.is-on { background:var(--v-main); border-color:var(--v-main); color:#FFFFFF; }
+
+  .fg { margin-bottom:11px; }
+  .fg label { display:block; font-size:12px; font-weight:700; color:#404040; margin-bottom:4px; }
+  .fg select { width:100%; height:38px; padding:0 10px; border:1px solid var(--g-med2); background:#FFFFFF; font-family:inherit; font-size:13px; }
+  .btn-run { width:100%; height:42px; background:var(--v-main); color:#FFFFFF; border:1px solid var(--v-main); font-size:13.5px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:4px; transition:transform 180ms var(--ease-ed), background-color 180ms var(--ease-ed), border-color 180ms var(--ease-ed), color 180ms var(--ease-ed), box-shadow 180ms var(--ease-ed); }
+  .btn-run:hover { background:var(--v-deep); transform:translateY(-1px); }
+
+  /* Report Output */
+  .report-card { background:#FFFFFF; border:1px solid var(--g-border); border-top:4px solid var(--v-main); padding:26px; }
+  .rpt-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding-bottom:14px; border-bottom:1px solid #EAEAEA; margin-bottom:18px; }
+  .rpt-head h2 { margin:0 0 4px; font-size:20px; color:#000000; font-weight:800; }
+  .rpt-meta { font-size:12px; color:var(--g-med1); line-height:1.45; }
+  .rpt-print-btn { height:36px; padding:0 14px; background:#57068C; color:#FFFFFF; border:0; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .face-crop-row { display:flex; align-items:center; gap:16px; padding:12px; background:var(--v-wash); border:1px solid #E5E0EC; margin-bottom:18px; }
+  .face-crop-row canvas { width:96px; height:96px; object-fit:cover; border:1.5px solid var(--v-main); flex-shrink:0; background:#FFFFFF; }
+  .face-crop-row div { font-size:12.5px; color:#404040; line-height:1.55; }
+  .face-crop-row strong { color:#000000; display:block; margin-bottom:2px; font-size:13px; }
+  .metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
+  .m-item { border:1px solid #E5E0EC; background:var(--v-wash); padding:12px 14px; }
+  .m-top { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; color:#1A1A1A; margin-bottom:6px; }
+  .m-bar { height:7px; background:#E0DCE6; overflow:hidden; margin-bottom:6px; }
+  .m-fill { height:100%; background:var(--v-main); transition:width 400ms var(--ease-ed); }
+  .m-note { font-size:11.5px; color:var(--g-med1); line-height:1.45; }
+  .sec-t { font-size:14.5px; font-weight:800; color:#000000; margin:18px 0 10px; padding-bottom:5px; border-bottom:1.5px solid #000000; }
+  .rec-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .rec-box { border:1px solid var(--g-border); padding:14px; }
+  .rec-box h3 { margin:0 0 8px; font-size:13px; color:var(--v-main); font-weight:800; }
+  .rec-item { padding:8px 0; border-top:1px dashed #E4E4E4; font-size:12.5px; }
+  .rec-item:first-of-type { border-top:0; padding-top:0; }
+  .rec-item strong { display:block; color:#000000; }
+  .rec-item span { display:block; color:#404040; font-size:11.5px; margin-top:2px; }
+  .sum-strip { margin-top:16px; padding:12px 16px; background:var(--v-light2); border-left:3px solid var(--v-main); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px; color:var(--v-deep); }
+  .sum-strip strong { font-size:18px; color:var(--v-main); }
+  .empty-rpt { padding:52px 22px; text-align:center; color:var(--g-med1); font-size:14px; line-height:1.75; }
+  .site-foot { background:var(--v-deep); color:#FFFFFF; padding:24px 20px; font-size:12.5px; }
+  .sf-in { max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  a.foot-btn { padding:8px 16px; background:#FFFFFF !important; color:#330662 !important; font-weight:700; text-decoration:none !important; }
+
+  @media (max-width:960px) { .ai-wrap { grid-template-columns:1fr; } }
+  @media (max-width:640px) {
+    .metrics, .rec-grid { grid-template-columns:1fr; }
+    .report-card { padding:18px 14px; }
+    .sh-top { padding:10px 14px; }
+    .sh-nav { padding:0 14px; gap:16px; }
+  }
+  @page { size:A4 portrait; margin:12mm 14mm; }
+  @media print {
+    body { background:#FFFFFF !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .top-util, .site-head, .hero, .ai-input-col, .rpt-print-btn, .site-foot, .fx-pill, .privacy-tag { display:none !important; }
+    .ai-wrap { display:block !important; padding:0 !important; max-width:100% !important; }
+    .report-card { border:1px solid #B8B8B8 !important; border-top:4px solid #57068C !important; padding:16pt !important; }
+    .metrics, .rec-grid { grid-template-columns:repeat(2,1fr) !important; }
+    .m-item, .rec-box, .face-crop-row { break-inside:avoid; page-break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="top-util">
+  <div class="tu-in">
+    <div class="tu-left"><strong>抗衰循证研究</strong><span>/</span><span>AI 肤况初筛</span></div>
+    <div class="tu-right"><a href="./anti_aging_report_v6.html#brandReports">9 大品牌全产品线 →</a></div>
+  </div>
+</div>
+<header class="site-head">
+  <div class="sh-top">
+    <a class="lockup" href="./anti_aging_report_v6.html">
+      <div class="l-box" aria-hidden="true">EA</div>
+      <div class="l-txt"><strong>抗衰循证研究</strong><span>本地人脸定位与肤况初筛</span></div>
+    </a>
+    <a class="sh-btn-back" href="./anti_aging_report_v6.html">← 返回研报</a>
+  </div>
+  <div class="sh-nav-wrap">
+    <nav class="sh-nav" aria-label="全站导航"><a href="./anti_aging_atlas_v6.html" class="">总览图谱</a><a href="./workbench.html" class="">全品工作台</a><a href="./skin_ai.html" class="is-cur">AI 肤况初筛</a><a href="./ingredients.html" class="">成分档案</a><a href="./matrix.html" class="">冲突矩阵</a><a href="./dupes.html" class="">平替拆解</a><a href="./evidence.html" class="">文献证据</a><a href="./shelf.html" class="">护肤档案</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">SMART LOCAL FACE DETECTION · ZERO UPLOAD</div>
+    <h1>AI 肤况初筛与个性化护肤报告</h1>
+    <p>采用<strong>三层本地人脸定位引擎</strong>（浏览器原生 FaceDetector → YCbCr 肤色连通聚类 → 支持手指/鼠标手动框选微调），严格限定在真实面部肤色像素内分析，自动排除衣物、领带与背景干扰；所有计算 100% 在你设备本地完成，照片永不上传。</p>
+    <div class="fx-pill" id="fxStatusBadge">汇率同步中… · 官价基于公开参考价</div>
+    <span class="privacy-tag">仅保存在用户本地内存 · 不上传任何照片</span>
+  </div>
+</section>
+
+<main class="ai-wrap">
+  <section class="panel ai-input-col" aria-label="上传照片与肤质校准">
+    <h2>01 · 上传面部照片（自动定位人脸）</h2>
+    <div class="p-sub">即使上传半身/全身照，算法也会自动搜寻真实人脸区域。若位置有偏差，可直接在图片上<strong>按住拖动框选脸部</strong>。</div>
+
+    <div class="drop-zone" onclick="document.getElementById('photoInput').click()">
+      <strong>点击上传照片（JPG / PNG）</strong>
+      <span>本地即时识别 · 绝不上传云端</span>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" style="display:none">
+
+    <div class="det-status" id="detStatus"></div>
+    <div class="cv-wrap" id="cvWrap"><canvas id="faceCanvas"></canvas></div>
+    <div class="cv-tools" id="cvTools">
+      <button type="button" class="is-on" data-view="zones" onclick="setView('zones')">面部五官分区</button>
+      <button type="button" data-view="box" onclick="setView('box')">仅看人脸框</button>
+      <button type="button" data-view="orig" onclick="setView('orig')">原图</button>
+      <button type="button" onclick="autoDetectFace()">重新识别</button>
+    </div>
+
+    <h2 style="margin-top:14px;">02 · 个人肤质与红线校准</h2>
+    <div class="fg"><label for="sType">肤质类型</label>
+      <select id="sType">
+        <option value="dry">干性 / 熟龄偏干</option>
+        <option value="combo">混合性皮肤</option>
+        <option value="oily">油性 / 易暗沉</option>
+        <option value="sens">敏感 / 屏障偏弱</option>
+      </select>
+    </div>
+    <div class="fg"><label for="sGoal">核心改善目标</label>
+      <select id="sGoal">
+        <option value="lines">细纹 / 松弛紧致</option>
+        <option value="tone">暗沉 / 色沉不均</option>
+        <option value="barrier">泛红敏感 / 屏障修护</option>
+      </select>
+    </div>
+    <div class="fg"><label for="sRedline">安全红线</label>
+      <select id="sRedline">
+        <option value="none">无特殊限制（正常耐受评估）</option>
+        <option value="preg">孕期 / 哺乳期（严格避开维 A）</option>
+        <option value="post">近期刚做光子 / 水光等医美</option>
+      </select>
+    </div>
+    <button type="button" class="btn-run" onclick="generateReport()">生成我的皮肤分析与改善报告</button>
+  </section>
+
+  <section class="report-card" id="reportCard" aria-label="个性化皮肤分析报告">
+    <div class="empty-rpt" id="emptyRpt">
+      <strong>等待生成个人报告</strong><br>
+      上传照片后请确认紫框已准确锁定在你的<strong>面部</strong>（而非衣物或背景），<br>点击「生成我的皮肤分析与改善报告」即可输出含面部裁剪核验图与 A4 打印版面的分析报告。
+    </div>
+    <div id="rptContent" style="display:none;"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="sf-in">
+    <div>本功能基于浏览器本地人脸识别、肤色像素特征与循证规则生成参考建议，照片仅保留在本地设备内存中，不构成医疗诊断。</div>
+    <a class="foot-btn" href="./anti_aging_report_v6.html">← 返回主研报</a>
+  </div>
+</footer>
+
+<script>
+let imgObj = null;
+let offCanvas = document.createElement("canvas");
+let faceBox = null;      // {x, y, w, h} in canvas coordinates
+let detMethod = "";
+let imgStats = null;
+let currentView = "zones";
+let dragStart = null;
+let dragging = false;
+
+const cv = document.getElementById("faceCanvas");
+const ctx = cv.getContext("2d");
+
+document.getElementById("photoInput").addEventListener("change", function (e) {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = function (ev) {
+    const img = new Image();
+    img.onload = function () {
+      imgObj = img;
+      const maxW = 540;
+      const scale = Math.min(1, maxW / img.width);
+      cv.width = Math.round(img.width * scale);
+      cv.height = Math.round(img.height * scale);
+      offCanvas.width = cv.width;
+      offCanvas.height = cv.height;
+      offCanvas.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      document.getElementById("cvWrap").style.display = "block";
+      document.getElementById("cvTools").style.display = "flex";
+      document.getElementById("detStatus").style.display = "block";
+      autoDetectFace();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(f);
+});
+
+// Strict YCbCr skin-tone pixel classifier (excludes dark coats, blue shirts, green foliage, gray roads)
+function isSkin(r, g, b) {
+  const y  = 0.299 * r + 0.587 * g + 0.114 * b;
+  const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+  const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+  return (y > 62 && y < 245 && cb >= 77 && cb <= 127 && cr >= 133 && cr <= 173 && r > g && r > b);
+}
+
+// Layer 2: Connected-component skin cluster locator (works offline on iPhone Safari / ALL browsers!)
+function detectFaceYCbCr() {
+  const W = offCanvas.width, H = offCanvas.height;
+  const step = Math.max(2, Math.round(Math.min(W, H) / 140));
+  const gw = Math.floor(W / step), gh = Math.floor(H / step);
+  const id = offCanvas.getContext("2d").getImageData(0, 0, W, H).data;
+  const mask = new Uint8Array(gw * gh);
+
+  for (let gy = 0; gy < gh; gy++) {
+    for (let gx = 0; gx < gw; gx++) {
+      const px = (gy * step * W + gx * step) * 4;
+      if (isSkin(id[px], id[px+1], id[px+2])) {
+        mask[gy * gw + gx] = 1;
+      }
+    }
+  }
+
+  // Flood-fill connected components, score by face-like geometry (oval aspect ratio + compactness + upper-frame bias)
+  const visited = new Uint8Array(gw * gh);
+  let best = null, bestScore = 0;
+  for (let gy = 0; gy < gh; gy++) {
+    for (let gx = 0; gx < gw; gx++) {
+      const start = gy * gw + gx;
+      if (!mask[start] || visited[start]) continue;
+      let q = [start], head = 0;
+      visited[start] = 1;
+      let minX = gx, maxX = gx, minY = gy, maxY = gy, count = 0;
+      while (head < q.length) {
+        const idx = q[head++];
+        const cx = idx % gw, cy = (idx - cx) / gw;
+        count++;
+        if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
+        if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
+        const nbrs = [idx - 1, idx + 1, idx - gw, idx + gw];
+        for (let k = 0; k < 4; k++) {
+          const ni = nbrs[k];
+          if (ni < 0 || ni >= gw * gh || visited[ni] || !mask[ni]) continue;
+          const nx = ni % gw;
+          if (Math.abs(nx - cx) > 1) continue;
+          visited[ni] = 1;
+          q.push(ni);
+        }
+      }
+      const bw = maxX - minX + 1, bh = maxY - minY + 1;
+      const areaFrac = count / (gw * gh);
+      if (areaFrac < 0.008 || bw < 6 || bh < 6) continue;
+      const ratio = bw / bh;
+      // Faces are roughly 0.55–1.35 width/height and compact (fill ratio > 0.30)
+      if (ratio < 0.45 || ratio > 1.55) continue;
+      const fill = count / (bw * bh);
+      if (fill < 0.28) continue;
+      const cyNorm = (minY + maxY) / (2 * gh);
+      // Slight natural preference for upper 2/3 of portrait/full-body photos
+      const posWeight = cyNorm < 0.65 ? 1.25 : 0.75;
+      const aspectWeight = 1 - Math.min(0.6, Math.abs(ratio - 0.80));
+      const score = count * fill * aspectWeight * posWeight;
+      if (score > bestScore) {
+        bestScore = score;
+        // Expand slightly upward to include forehead inside face box
+        const padX = bw * 0.08, padTop = bh * 0.14, padBot = bh * 0.05;
+        const rx = Math.max(0, (minX - padX) * step);
+        const ry = Math.max(0, (minY - padTop) * step);
+        const rw = Math.min(W - rx, (bw + padX * 2) * step);
+        const rh = Math.min(H - ry, (bh + padTop + padBot) * step);
+        best = { x: Math.round(rx), y: Math.round(ry), w: Math.round(rw), h: Math.round(rh) };
+      }
+    }
+  }
+  return best;
+}
+
+async function autoDetectFace() {
+  if (!imgObj) return;
+  const st = document.getElementById("detStatus");
+  faceBox = null;
+
+  // Layer 1: Native browser FaceDetector API when available
+  if ("FaceDetector" in window) {
+    try {
+      const fd = new FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
+      const faces = await fd.detect(offCanvas);
+      if (faces && faces.length) {
+        // Pick largest face
+        faces.sort((a, b) => (b.boundingBox.width * b.boundingBox.height) - (a.boundingBox.width * a.boundingBox.height));
+        const bb = faces[0].boundingBox;
+        faceBox = { x: Math.round(bb.x), y: Math.round(bb.y), w: Math.round(bb.width), h: Math.round(bb.height) };
+        detMethod = "浏览器原生人脸检测引擎";
+      }
+    } catch (e) {}
+  }
+
+  // Layer 2: Local YCbCr skin-tone connected-component detector
+  if (!faceBox) {
+    faceBox = detectFaceYCbCr();
+    if (faceBox) detMethod = "本地 YCbCr 肤色聚类定位";
+  }
+
+  if (faceBox) {
+    st.className = "det-status";
+    st.textContent = "已自动锁定面部区域（" + detMethod + "）。如位置仍有偏差，可直接在图片上按住拖动重框脸部。";
+    computeFaceSkinMetrics(faceBox);
+  } else {
+    st.className = "det-status is-warn";
+    st.textContent = "未检测到清晰人脸（已拒绝在衣物或背景上误画框）。请上传正脸近照，或直接按住图片拖动框选面部区域。";
+    imgStats = null;
+  }
+  renderCanvas();
+}
+
+// Measure metrics STRICTLY on actual skin pixels INSIDE the verified faceBox!
+function computeFaceSkinMetrics(box) {
+  const sx = Math.max(0, Math.round(box.x));
+  const sy = Math.max(0, Math.round(box.y));
+  const sw = Math.max(8, Math.min(offCanvas.width - sx, Math.round(box.w)));
+  const sh = Math.max(8, Math.min(offCanvas.height - sy, Math.round(box.h)));
+  const d = offCanvas.getContext("2d").getImageData(sx, sy, sw, sh).data;
+
+  let lumSum = 0, redExcess = 0, edgeSum = 0, lums = [], skinN = 0;
+  let prevLum = null;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i+1], b = d[i+2];
+    if (!isSkin(r, g, b)) { prevLum = null; continue; }
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    lumSum += lum;
+    lums.push(lum);
+    redExcess += Math.max(0, r - (g + b) * 0.52);
+    if (prevLum !== null) edgeSum += Math.abs(lum - prevLum);
+    prevLum = lum;
+    skinN++;
+  }
+
+  if (skinN < 40) { imgStats = null; return; }
+  const avgLum = lumSum / skinN;
+  let varSum = 0;
+  for (let i = 0; i < lums.length; i++) varSum += (lums[i] - avgLum) ** 2;
+  const stdLum = Math.sqrt(varSum / skinN);
+  const avgRed = redExcess / skinN;
+  const avgEdge = edgeSum / Math.max(1, skinN);
+
+  imgStats = {
+    skinPixels: skinN,
+    bright: Math.max(48, Math.min(96, Math.round(avgLum / 2.25))),
+    calm: Math.max(42, Math.min(95, Math.round(100 - avgRed * 1.15))),
+    even: Math.max(45, Math.min(94, Math.round(100 - stdLum * 0.85))),
+    smooth: Math.max(44, Math.min(95, Math.round(100 - avgEdge * 1.8))),
+  };
+}
+
+function setView(v) {
+  currentView = v;
+  document.querySelectorAll("#cvTools button[data-view]").forEach(b => b.classList.toggle("is-on", b.dataset.view === v));
+  renderCanvas();
+}
+
+function renderCanvas() {
+  if (!imgObj) return;
+  ctx.drawImage(offCanvas, 0, 0);
+  if (!faceBox || currentView === "orig") return;
+
+  const { x, y, w, h } = faceBox;
+  // Outer verified face bounding box
+  ctx.strokeStyle = "#57068C";
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(x, y, w, h);
+
+  ctx.fillStyle = "rgba(87,6,140,0.88)";
+  ctx.font = "bold 11px sans-serif";
+  const lbl = "已锁定面部";
+  ctx.fillRect(x, Math.max(0, y - 18), ctx.measureText(lbl).width + 10, 18);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillText(lbl, x + 5, Math.max(13, y - 5));
+
+  if (currentView === "zones") {
+    // Proportional sub-zones strictly INSIDE the verified faceBox!
+    const zones = [
+      ["额头/T区", 0.22, 0.10, 0.56, 0.24],
+      ["眼周",    0.14, 0.36, 0.72, 0.16],
+      ["左颊",    0.14, 0.55, 0.28, 0.26],
+      ["右颊",    0.58, 0.55, 0.28, 0.26],
+    ];
+    ctx.strokeStyle = "rgba(255,255,255,0.92)";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 3]);
+    zones.forEach(z => {
+      const rx = x + w * z[1], ry = y + h * z[2], rw = w * z[3], rh = h * z[4];
+      ctx.strokeRect(rx, ry, rw, rh);
+    });
+    ctx.setLineDash([]);
+  }
+}
+
+// Layer 3: Interactive Mouse & Touch Drag-to-Select Face Box
+function getPt(e) {
+  const rect = cv.getBoundingClientRect();
+  const src = e.touches ? e.touches[0] : e;
+  return {
+    x: Math.max(0, Math.min(cv.width, (src.clientX - rect.left) * (cv.width / rect.width))),
+    y: Math.max(0, Math.min(cv.height, (src.clientY - rect.top) * (cv.height / rect.height))),
+  };
+}
+function onStart(e) {
+  if (!imgObj) return;
+  e.preventDefault();
+  dragging = true;
+  dragStart = getPt(e);
+}
+function onMove(e) {
+  if (!dragging || !dragStart) return;
+  e.preventDefault();
+  const pt = getPt(e);
+  faceBox = {
+    x: Math.min(dragStart.x, pt.x),
+    y: Math.min(dragStart.y, pt.y),
+    w: Math.max(12, Math.abs(pt.x - dragStart.x)),
+    h: Math.max(12, Math.abs(pt.y - dragStart.y)),
+  };
+  renderCanvas();
+}
+function onEnd() {
+  if (!dragging) return;
+  dragging = false;
+  if (faceBox && faceBox.w > 16 && faceBox.h > 16) {
+    detMethod = "手动框选面部";
+    computeFaceSkinMetrics(faceBox);
+    const st = document.getElementById("detStatus");
+    st.className = "det-status";
+    st.textContent = "已使用你手动框选的面部区域（仅采样框内肤色像素，完全排除衣物与背景）。";
+  }
+}
+cv.addEventListener("mousedown", onStart);
+window.addEventListener("mousemove", onMove);
+window.addEventListener("mouseup", onEnd);
+cv.addEventListener("touchstart", onStart, { passive: false });
+cv.addEventListener("touchmove", onMove, { passive: false });
+cv.addEventListener("touchend", onEnd);
+
+function fxRate(cur) {
+  const fx = (window.EA_FX && window.EA_FX.rates) || { CNY: 1, USD: 6.71, GBP: 8.56, JPY: 0.0415 };
+  return fx[cur] || 1;
+}
+
+function generateReport() {
+  const type = document.getElementById("sType").value;
+  const goal = document.getElementById("sGoal").value;
+  const redline = document.getElementById("sRedline").value;
+
+  const base = imgStats || { bright: 72, calm: type === "sens" ? 58 : 76, even: goal === "tone" ? 62 : 74, smooth: goal === "lines" ? 64 : 78 };
+  const modeNote = imgStats
+    ? `已锁定真实面部肤色像素（${imgStats.skinPixels} 个有效采样点 · ${detMethod}）`
+    : "未锁定有效面部区域，当前基于问卷肤质与目标模型生成报告";
+
+  let am = [], pm = [], rationale = "";
+  if (redline === "preg") {
+    am = [
+      { name: "修丽可 C E Ferulic（CEF）", desc: "15% 左旋 C + VE + 阿魏酸 · 日间抗氧化提亮", cur: "USD", amt: 185, months: 2.5 },
+      { name: "理肤泉 Hyalu B5 修护精华", desc: "4 重玻尿酸 + B5 · 孕期安全保湿充盈", cur: "USD", amt: 53.99, months: 2.2 },
+    ];
+    pm = [
+      { name: "珀莱雅 红宝石面霜 3.0", desc: "环肽-161 + 重组 III 胶原 · 无维 A 温和紧致", cur: "CNY", amt: 400, months: 3.1 },
+      { name: "理肤泉 Cicaplast B5+ 修护霜", desc: "5% 泛醇 B5 · 夜间舒缓维稳锁水", cur: "USD", amt: 32.99, months: 2.5 },
+    ];
+    rationale = "孕期/哺乳期严格避开视黄醇、视黄醛、维 A 酯及高浓度水杨酸。方案以信号肽、左旋 C 抗氧化与 B5 屏障修护为核心，兼顾安全与基础淡纹。";
+  } else if (redline === "post" || type === "sens" || goal === "barrier") {
+    am = [
+      { name: "理肤泉 Toleriane 温和保湿洁面乳", desc: "无香精氨基酸表活 · 零刺激晨间清洁", cur: "USD", amt: 19.99, months: 3.5 },
+      { name: "理肤泉 Hyalu B5 修护精华", desc: "4 重玻尿酸 + 积雪草苷 · 舒缓充盈屏障", cur: "USD", amt: 53.99, months: 2.2 },
+    ];
+    pm = [
+      { name: "HR 赫莲娜 黑绷带晚霜", desc: "30% 玻色因溶液 · 术后修护与夜间饱满", cur: "CNY", amt: 2900, months: 3.1 },
+      { name: "珀莱雅 红宝石面霜 3.0", desc: "高性价比日常修护紧致替代选择", cur: "CNY", amt: 400, months: 3.1 },
+    ];
+    rationale = "当前以「屏障优先」为核心，暂缓维 A 与高酸类焕肤。优先使用玻色因、B5 泛醇、积雪草苷与温和肽类重建角质层锁水结构。";
+  } else if (goal === "tone") {
+    am = [
+      { name: "修丽可 C E Ferulic（CEF）", desc: "金标准日间抗氧化 · 针对光老化暗沉与不均", cur: "USD", amt: 185, months: 2.5 },
+      { name: "理肤泉 Mela B3 淡斑精华", desc: "Melasyl™ + 10% 烟酰胺 · 干预色素沉着通路", cur: "USD", amt: 60.99, months: 2.0 },
+    ];
+    pm = [
+      { name: "skinbetter AlphaRet Overnight 晚霜", desc: "双结合维 A 酯 + 乳酸 · 温和焕亮与平滑肤质", cur: "USD", amt: 145, months: 2.5 },
+    ];
+    rationale = "针对肤色不均与暗沉，采取「早间抗氧化 + 抑制色素转运，晚间低刺激维 A 加速代谢」的经典循证分区，日间务必足量防晒。";
+  } else {
+    am = [
+      { name: "修丽可 C E Ferulic（CEF）", desc: "日间光老化防御 · 协同提升晚间抗老收益", cur: "USD", amt: 185, months: 2.5 },
+      { name: "娇韵诗 Double Serum 双萃精华", desc: "水油双相植萃 · 改善干燥与初老暗沉", cur: "USD", amt: 142, months: 2.5 },
+    ];
+    pm = [
+      { name: "Medik8 Crystal Retinal 10", desc: "微囊视黄醛 · 临床淡纹金标准阶梯进阶", cur: "GBP", amt: 89, months: 2.5 },
+      { name: "AB 奥古斯汀巴德 丰盈霜", desc: "TFC8® 油脂体系 · 偏干熟龄夜间高润封闭", cur: "USD", amt: 315, months: 3.1 },
+    ];
+    rationale = "针对细纹与紧致需求，采用「日间 CEF 防御光老化 + 夜间微囊视黄醛促进胶原重塑 + 脂质面霜缓释刺激」的完整进阶框架，首次使用需按周建立耐受。";
+  }
+
+  let totalMo = 0;
+  const fmt = it => {
+    const mo = Math.round((it.amt * fxRate(it.cur)) / it.months);
+    totalMo += mo;
+    return `<div class="rec-item"><strong>${it.name}</strong><span>${it.desc} · 约 ¥${mo}/月</span></div>`;
+  };
+  const amHtml = am.map(fmt).join("");
+  const pmHtml = pm.map(fmt).join("");
+  const dateStr = new Date().toLocaleDateString("zh-CN");
+
+  const cropHtml = (imgObj && faceBox && imgStats)
+    ? `<div class="face-crop-row"><canvas id="cropPreview" width="120" height="120"></canvas><div><strong>面部采样核验图（仅保留在本地浏览器）</strong>系统仅对你裁剪出的面部肤色区域进行了亮度、泛红、均匀度与纹理采样，已完全排除衣物与背景。</div></div>`
+    : "";
+
+  document.getElementById("emptyRpt").style.display = "none";
+  document.getElementById("rptContent").style.display = "block";
+  document.getElementById("rptContent").innerHTML = `
+    <div class="rpt-head">
+      <div>
+        <h2>个人皮肤初筛与循证改善报告</h2>
+        <div class="rpt-meta">生成日期：${dateStr} · ${modeNote}</div>
+      </div>
+      <button type="button" class="rpt-print-btn" onclick="window.print()">A4 打印报告</button>
+    </div>
+    ${cropHtml}
+    <div class="metrics">
+      <div class="m-item"><div class="m-top"><span>光泽 / 亮度指数</span><span>${base.bright} / 100</span></div><div class="m-bar"><div class="m-fill" style="width:${base.bright}%"></div></div><div class="m-note">评估真实面部肤色区域亮度分布；偏低时优先关注日间抗氧化与防晒。</div></div>
+      <div class="m-item"><div class="m-top"><span>舒缓 / 低泛红度</span><span>${base.calm} / 100</span></div><div class="m-bar"><div class="m-fill" style="width:${base.calm}%"></div></div><div class="m-note">检测肤色像素红色通道过量比值；偏低时先稳固屏障再引入高活性。</div></div>
+      <div class="m-item"><div class="m-top"><span>肤色均匀度</span><span>${base.even} / 100</span></div><div class="m-bar"><div class="m-fill" style="width:${base.even}%"></div></div><div class="m-note">基于面部有效肤色亮度方差估算；偏低时可考虑烟酰胺或抗氧化联合护理。</div></div>
+      <div class="m-item"><div class="m-top"><span>表皮平滑度</span><span>${base.smooth} / 100</span></div><div class="m-bar"><div class="m-fill" style="width:${base.smooth}%"></div></div><div class="m-note">基于面部局部灰度边缘梯度估算（受光线/清晰度影响，仅供趋势参考）。</div></div>
+    </div>
+    <div class="sec-t">核心科学策略与成分依据</div>
+    <p style="font-size:13px;line-height:1.7;color:#404040;margin:0 0 14px;">${rationale}</p>
+    <div class="sec-t">早晚循证搭配建议（实时汇率折算）</div>
+    <div class="rec-grid">
+      <div class="rec-box"><h3>早间 · AM（抗氧化与屏障防护）</h3>${amHtml}</div>
+      <div class="rec-box"><h3>晚间 · PM（修护与胶原重塑）</h3>${pmHtml}</div>
+    </div>
+    <div class="sum-strip">
+      <span>整套方案月均成本参考（实时汇率）</span>
+      <strong>约 ¥${totalMo.toLocaleString()} / 月</strong>
+    </div>
+    <p style="font-size:11.5px;color:#6D6D6D;margin-top:12px;line-height:1.55;">隐私与局限声明：照片仅在你的本地设备浏览器内存中分析，绝不上传至任何服务器；结果仅作护肤参考，不构成医疗诊断。想自由增删 100 款单品并检测冲突，请前往 <a href="./workbench.html">全品工作台 →</a></p>
+  `;
+
+  if (imgObj && faceBox && imgStats) {
+    const cp = document.getElementById("cropPreview");
+    if (cp) {
+      cp.getContext("2d").drawImage(offCanvas, faceBox.x, faceBox.y, faceBox.w, faceBox.h, 0, 0, 120, 120);
+    }
+  }
+}
+</script>
+<script src="./live_fx.js" defer></script>
+</body>
+</html>

@@ -215,7 +215,7 @@ footer a:hover { color: var(--v-ultra); }
 .vt-btn.is-active { background: var(--v-main); color: #FFFFFF; }
 
 /* Desktop Preview Stage scaling on narrow devices */
-#pageStageWrap { width: 100%; overflow: hidden; }
+#pageStageWrap { width: 100%; overflow-x: clip; overflow-y: visible; }
 #pageStage { width: 100%; transform-origin: top left; transition: transform 320ms var(--ease); }
 body.mode-desktop #pageStageWrap { background: #EFEBF4; padding: 14px 0 24px; }
 body.mode-desktop #pageStage {
