@@ -598,6 +598,39 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   background:#EEE6F3; color:#330662; margin-left:4px;
 }
 
+
+/* === BRAND INSTANT DUPES PANEL === */
+.bd-panel {
+  display: none; margin-top: 18px; background: #FFFFFF;
+  border: 1px solid #CFC3DC; border-top: 4px solid #57068C; padding: 22px;
+  text-align: left;
+}
+.bd-panel.is-open { display: block; }
+.bd-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.bd-head h3 { margin: 0; font-size: 18px; color: #000000; }
+.bd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.bd-card {
+  border: 1px solid #D6D6D6; background: #FAF8FC; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.bd-pair { font-size: 13px; color: #333333; line-height: 1.5; }
+.bd-save {
+  background: #EEE6F3; color: #330662; padding: 6px 10px;
+  display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800;
+}
+.bd-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; border-top: 1px solid #E2D9EB; align-items: center; justify-content: space-between; }
+.bd-ai-btn {
+  border: 0; background: #57068C; color: #FFFFFF; padding: 6px 12px;
+  font: 700 12px/1 inherit; cursor: pointer;
+}
+.bd-ai-btn:hover { background: #330662; }
+.bd-sm-btn {
+  border: 1px solid #57068C; background: #FFFFFF; color: #57068C;
+  padding: 5px 10px; font: 700 12px/1 inherit; cursor: pointer;
+}
+.bd-sm-btn:hover { background: #57068C; color: #FFFFFF; }
+@media (max-width: 780px) { .bd-grid { grid-template-columns: 1fr; } }
+
 </style>
 
 </head>
@@ -813,7 +846,18 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     <p style="margin-top:16px;font-size:12.5px;color:#6D6D6D;">评分公式：0.4×路径文献 + 0.3×临床终点 + 0.2×浓度核验 + 0.1×耐受依从。标注「参考估算」的产品按公开渠道或同类规格折算，具体以官方实时售价为准。</p>
     <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
       <a class="btn btn-primary" href="./tools.html#catalog">加入方案与年账对比 <span class="arr">→</span></a>
-      <a class="btn btn-outline" href="./dupes.html">看看有没有更省钱的平替</a>
+      <button type="button" class="btn btn-outline" id="bdToggleBtn">✦ 立即查看珀莱雅有没有更省钱的平替</button>
+      <div class="bd-panel" id="bdPanel" aria-live="polite">
+        <div class="bd-head">
+          <h3>珀莱雅 · 同路径实时平替对比（无需跳转）</h3>
+          <button type="button" class="bd-ai-btn" id="bdGeminiAllBtn">✦ 让 Gemini AI 深度点评珀莱雅平替</button>
+        </div>
+        <div class="bd-grid" id="bdGrid"></div>
+        <div style="margin-top:12px;font-size:12px;color:#6D6D6D;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span>以上基于站内 128 款真实单品自动按「成分路径重合度 + 月耗差」计算。</span>
+          <a href="./dupes.html" style="color:#57068C;font-weight:700;">去完整平替引擎自定义预算 →</a>
+        </div>
+      </div>
       <a class="btn btn-outline" href="./brands.html">返回 23 大品牌目录</a>
     </div>
   </div>
@@ -1383,6 +1427,105 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   document.getElementById('deAiClose').addEventListener('click', () => drawer.classList.remove('is-open'));
   form.addEventListener('submit', e => { e.preventDefault(); submit(inp.value); });
   drawer.querySelectorAll('.ai-chip').forEach(c => c.addEventListener('click', () => submit(c.textContent)));
+})();
+</script>
+<script>
+(function(){
+  const btn = document.getElementById('bdToggleBtn');
+  const panel = document.getElementById('bdPanel');
+  const grid = document.getElementById('bdGrid');
+  const geminiBtn = document.getElementById('bdGeminiAllBtn');
+  if (!btn || !panel || !grid) return;
+
+  const CAT = window.FULL_CATALOG || [];
+  const TARGET_BRAND = '珀莱雅';
+  const ZH_NAME = '珀莱雅';
+  function num(v){ return (typeof v === 'number' && !isNaN(v)) ? v : null; }
+
+  function computePairs(){
+    const mine = CAT.filter(p => p.brand === TARGET_BRAND && num(p.monthly_cost) > 0)
+      .sort((a,b) => b.monthly_cost - a.monthly_cost);
+    const out = [];
+    for (const t of mine) {
+      const tags = new Set(t.tags || []);
+      const cands = CAT.filter(p => p.brand !== TARGET_BRAND && num(p.monthly_cost) > 0 && p.monthly_cost < t.monthly_cost * 0.85 && (p.tags||[]).some(x => tags.has(x)))
+        .sort((a,b) => (num(b.score)||6.8) - (num(a.score)||6.8) || a.monthly_cost - b.monthly_cost);
+      if (cands.length) {
+        const best = cands[0];
+        const mSave = t.monthly_cost - best.monthly_cost;
+        out.push({ t, best, mSave, ySave: Math.round(mSave * 12) });
+      }
+      if (out.length >= 6) break;
+    }
+    return out;
+  }
+
+  function render(){
+    const pairs = computePairs();
+    if (!pairs.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;padding:16px;color:#404040;background:#FAF8FC;border:1px solid #D6D6D6;"><strong>${ZH_NAME}本身已是该路径高性价比梯队！</strong>站内暂未找到明显更便宜且同路径评分接近的替代款。建议点击右上角让 Gemini AI 帮你结合肤况复核。</div>`;
+      return;
+    }
+    grid.innerHTML = pairs.map(r => `
+      <article class="bd-card">
+        <div class="bd-pair">
+          <div style="font-size:11px;font-weight:800;color:#6D6D6D;">本品牌原款</div>
+          <strong>${r.t.name}</strong>（${r.t.unit} · ¥${r.t.monthly_cost}/月${num(r.t.score)?' · '+r.t.score+'分':''}）
+        </div>
+        <div class="bd-pair" style="padding-top:6px;border-top:1px dashed #D6D6D6;">
+          <div style="font-size:11px;font-weight:800;color:#57068C;">推荐同路径平替</div>
+          <strong>${r.best.brand} · ${r.best.name}</strong>（${r.best.unit} · ¥${r.best.monthly_cost}/月${num(r.best.score)?' · '+r.best.score+'分':''}）
+        </div>
+        <div class="bd-save">
+          <span>预计年省 ¥${r.ySave.toLocaleString()}</span>
+          <span>月省 ¥${r.mSave}</span>
+        </div>
+        <div class="bd-actions">
+          ${r.best.brandFile ? `<a href="./${r.best.brandFile}" style="font-size:12px;font-weight:700;color:#57068C;">看平替档案 →</a>` : `<span style="font-size:12px;color:#6D6D6D;">延伸品牌</span>`}
+          <button type="button" class="bd-sm-btn" data-save="${r.best.id}">+ 存入我的档案</button>
+        </div>
+      </article>
+    `).join('');
+    grid.querySelectorAll('[data-save]').forEach(sb => {
+      sb.addEventListener('click', () => {
+        const item = CAT.find(x => x.id === sb.dataset.save);
+        if (!item) return;
+        try {
+          const list = JSON.parse(localStorage.getItem('de_shelf_items') || '[]');
+          if (!list.some(x => x.id === item.id)) {
+            list.push({ id:item.id, brand:item.brand, name:item.name, unit:item.unit, score:item.score||null, slot:item.slot||'am' });
+            localStorage.setItem('de_shelf_items', JSON.stringify(list));
+          }
+          sb.textContent = '✓ 已存档案';
+        } catch(e){}
+      });
+    });
+  }
+
+  btn.addEventListener('click', () => {
+    const open = panel.classList.toggle('is-open');
+    if (open) {
+      render();
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      btn.textContent = `收起${ZH_NAME}平替对比`;
+    } else {
+      btn.textContent = `✦ 立即查看${ZH_NAME}有没有更省钱的平替`;
+    }
+  });
+
+  geminiBtn.addEventListener('click', () => {
+    const fab = document.getElementById('de-ai-fab');
+    const drawer = document.getElementById('de-ai-drawer');
+    const inp = document.getElementById('deAiInput');
+    const form = document.getElementById('deAiForm');
+    if (drawer && !drawer.classList.contains('is-open') && fab) fab.click();
+    setTimeout(() => {
+      if (inp && form) {
+        inp.value = `请对比分析${ZH_NAME}核心单品与其平替的真实差异、适合肤质和值不值得多花钱`;
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      }
+    }, 80);
+  });
 })();
 </script>
 </body>

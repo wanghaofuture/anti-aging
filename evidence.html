@@ -655,6 +655,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   <div class="container">
     <div class="crumb"><a href="./index.html">首页</a> / 证据库</div>
     <h1>升级版循证文献库（38 条 · 新增 2024–2025 临床研究）</h1>
+    <div style="margin-top:12px;"><button type="button" id="evGeminiBtn" style="border:0;background:#57068C;color:#FFF;padding:9px 16px;font:700 13px/1 inherit;cursor:pointer;">✦ 让 Gemini 实时总结最新抗衰临床共识</button></div>
     <p>不再只是罗列原始编号：本次新增 <strong>8 篇 2024–2025 年 PubMed 同行评议研究</strong>（含网络 Meta 分析、Grade A 系统综述、润色防晒可见光对照、水飞蓟 vs 视黄醇试验与烟酰胺角质水合机制），并与原有 30 条基础数据源合并分级管理。</p>
   </div>
 </section>
@@ -1608,6 +1609,21 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   form.addEventListener('submit', e => { e.preventDefault(); submit(inp.value); });
   drawer.querySelectorAll('.ai-chip').forEach(c => c.addEventListener('click', () => submit(c.textContent)));
 })();
+</script>
+<script>
+document.getElementById('evGeminiBtn').addEventListener('click', () => {
+  const fab = document.getElementById('de-ai-fab');
+  const drawer = document.getElementById('de-ai-drawer');
+  const inp = document.getElementById('deAiInput');
+  const form = document.getElementById('deAiForm');
+  if (drawer && !drawer.classList.contains('is-open') && fab) fab.click();
+  setTimeout(() => {
+    if (inp && form) {
+      inp.value = '请帮我总结目前抗衰老外用护肤证据等级最高（Grade A）的成分组合与2024-2025最新研究结论';
+      form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    }
+  }, 80);
+});
 </script>
 </body>
 </html>

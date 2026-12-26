@@ -655,7 +655,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       <input id="fQ" class="inp" type="search" aria-label="搜索产品或成分" placeholder="搜产品、品牌或成分（如 玻色因 / CR24）…" style="min-width:260px;flex:1;">
       <select id="fSlot" class="sel" aria-label="按早晚时段筛选"><option value="">全部时段</option><option value="am">日间 AM</option><option value="pm">夜间 PM</option><option value="both">早晚通用</option></select>
     </div>
-    <div id="cmpVerdict" style="background:#EEE6F3;border-left:4px solid #57068C;padding:14px 18px;margin-bottom:14px;font-size:14px;color:#330662;font-weight:700;">勾选下方任意 2–3 款产品，这里自动算出一年净省多少钱！</div>
+    <div id="cmpVerdict" style="background:#EEE6F3;border-left:4px solid #57068C;padding:14px 18px;margin-bottom:14px;font-size:14px;color:#330662;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span id="cmpVerdictText">勾选下方任意 2–3 款产品，这里自动算出一年净省多少钱！</span><div id="cmpVerdictActions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div></div>
     <div class="tbl-wrap">
       <table class="ed-tbl">
         <thead><tr><th>对比</th><th>产品 / 品牌</th><th>核心活性</th><th>每 10ml/10g 单价</th><th>预估月耗</th><th>加入档案</th></tr></thead>
@@ -859,13 +859,53 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   // 02 Catalog + Annual Cost Verdict + Add to Shelf
   var ITEMS = window.FULL_CATALOG || [];
   var picked = [];
+  function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  var cmpNotice = '';
+  function clearPicked(){
+    picked = [];
+    cmpNotice = '';
+    document.querySelectorAll('.cmp-ck').forEach(function(el){ el.checked = false; });
+    renderVerdict();
+  }
   function renderVerdict(){
-    var v = document.getElementById('cmpVerdict');
-    if (picked.length < 2) { v.innerHTML = '已选 ' + picked.length + ' 款：再勾选 1–2 款带月耗价格的产品，立刻算出<strong>一年净省多少钱</strong>！'; return; }
-    var arr = picked.slice().sort(function(a,b){ return (a.monthly_cost||9999) - (b.monthly_cost||9999); });
-    var lo = arr[0], hi = arr[arr.length-1];
-    var diff = Math.round(((hi.monthly_cost||0) - (lo.monthly_cost||0)) * 12);
-    v.innerHTML = '一年总账结论：选 <strong>' + lo.name + '</strong>（约 ¥' + Math.round((lo.monthly_cost||0)*12).toLocaleString() + '/年）而非 <strong>' + hi.name + '</strong>（约 ¥' + Math.round((hi.monthly_cost||0)*12).toLocaleString() + '/年），<strong>一年净省约 ¥' + diff.toLocaleString() + '</strong>！';
+    var txt = document.getElementById('cmpVerdictText');
+    var act = document.getElementById('cmpVerdictActions');
+    if (!txt || !act) return;
+    if (picked.length === 0) {
+      txt.innerHTML = '勾选下方任意 2–3 款产品，这里自动算出一年净省多少钱！';
+      act.innerHTML = '';
+      return;
+    }
+    var chips = picked.map(function(x){
+      return '<span style="display:inline-flex;align-items:center;gap:4px;background:#FFFFFF;border:1px solid #AB82C5;color:#330662;padding:3px 8px;font-size:12px;font-weight:600;border-radius:2px;">' +
+        escHtml(x.name) +
+        '<button type="button" class="cmp-rm" data-id="'+escHtml(x.id)+'" aria-label="移除 '+escHtml(x.name)+'" style="background:none;border:none;color:#57068C;cursor:pointer;font-size:14px;line-height:1;padding:0 2px;font-weight:700;">×</button></span>';
+    }).join('');
+    var clearBtn = '<button type="button" id="cmpClearBtn" class="pill" style="padding:5px 12px;font-size:12.5px;background:#FFFFFF;border:1px solid #57068C;color:#57068C;font-weight:700;cursor:pointer;">清空勾选 ('+picked.length+')</button>';
+    var msg = '';
+    if (picked.length < 2) {
+      msg = '已选 ' + picked.length + ' 款：再勾选 1–2 款带月耗价格的产品，立刻算出<strong>一年净省多少钱</strong>！';
+    } else {
+      var arr = picked.slice().sort(function(a,b){ return (a.monthly_cost||9999) - (b.monthly_cost||9999); });
+      var lo = arr[0], hi = arr[arr.length-1];
+      var diff = Math.round(((hi.monthly_cost||0) - (lo.monthly_cost||0)) * 12);
+      msg = '一年总账结论：选 <strong>' + escHtml(lo.name) + '</strong>（约 ¥' + Math.round((lo.monthly_cost||0)*12).toLocaleString() + '/年）而非 <strong>' + escHtml(hi.name) + '</strong>（约 ¥' + Math.round((hi.monthly_cost||0)*12).toLocaleString() + '/年），<strong>一年净省约 ¥' + diff.toLocaleString() + '</strong>！';
+    }
+    if (cmpNotice) msg += ' <span style="display:inline-block;margin-left:6px;font-size:12.5px;color:#702B9D;">' + escHtml(cmpNotice) + '</span>';
+    txt.innerHTML = '<div>' + msg + '</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">' + chips + '</div>';
+    act.innerHTML = clearBtn;
+    var cb = document.getElementById('cmpClearBtn');
+    if (cb) cb.addEventListener('click', clearPicked);
+    act.parentNode.querySelectorAll('.cmp-rm').forEach(function(rm){
+      rm.addEventListener('click', function(){
+        var rid = rm.getAttribute('data-id');
+        picked = picked.filter(function(x){ return x.id !== rid; });
+        cmpNotice = '';
+        var ck = document.querySelector('.cmp-ck[data-id="'+rid+'"]');
+        if (ck) ck.checked = false;
+        renderVerdict();
+      });
+    });
   }
   function renderCat(){
     var q = (document.getElementById('fQ').value || '').trim().toLowerCase();
@@ -887,8 +927,14 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
       ck.addEventListener('change', function(){
         var item = ITEMS.filter(function(x){ return x.id === ck.getAttribute('data-id'); })[0];
         if (!item) return;
-        if (ck.checked) { if (picked.length >= 3) { ck.checked = false; return; } picked.push(item); }
-        else picked = picked.filter(function(x){ return x.id !== item.id; });
+        if (ck.checked) {
+          if (picked.length >= 3) { ck.checked = false; cmpNotice = '最多同时对比 3 款，请先点「清空勾选」或移除其中一款。'; renderVerdict(); return; }
+          cmpNotice = '';
+          picked.push(item);
+        } else {
+          cmpNotice = '';
+          picked = picked.filter(function(x){ return x.id !== item.id; });
+        }
         renderVerdict();
       });
     });
