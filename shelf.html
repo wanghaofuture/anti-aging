@@ -839,7 +839,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     const c = loadCfg();
     if (c.apiKey && c.provider === 'gemini') return '大模型已连接 · Gemini + PubMed';
     if (c.apiKey && c.provider === 'openai') return '大模型已连接 · OpenAI 兼容 + PubMed';
-    return '联网 PubMed + 本地 128 款引擎';
+    return 'Gemini AI 联网已就绪 · 免配置';
   }
 
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -1162,6 +1162,39 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
       }
       msgs.scrollTop = msgs.scrollHeight;
       return;
+    }
+
+    // 2.5 Default zero-config server-side Gemini proxy (API key safely hidden on Cloudflare)
+    const PROXY_ENDPOINT = 'https://anti-aging.kevinshan1991.workers.dev';
+    if (PROXY_ENDPOINT) {
+      const waitEl = addMsg('Gemini AI 正在结合站内 128 款真实单品与文献为你分析…', 'bot');
+      const ctrl = new AbortController();
+      const tmr = setTimeout(() => ctrl.abort(), 14000);
+      try {
+        const ctxItems = CAT.filter(p => {
+          const s = `${p.brand} ${p.name} ${p.actives}`.toLowerCase();
+          return t.toLowerCase().split(/\s+/).some(w => w.length >= 2 && s.includes(w));
+        }).slice(0, 12);
+        const pool = ctxItems.length ? ctxItems : CAT.slice(0, 14);
+        const ctxStr = pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
+        const pr = await fetch(PROXY_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: t, context: ctxStr }),
+          signal: ctrl.signal
+        });
+        clearTimeout(tmr);
+        const pj = await pr.json();
+        if (pj && pj.reply) {
+          waitEl.innerHTML = `<span class="ai-net-badge">GEMINI LIVE</span><div style="margin-top:4px;white-space:pre-wrap;">${esc(pj.reply)}</div>`;
+          msgs.scrollTop = msgs.scrollHeight;
+          return;
+        }
+        waitEl.remove();
+      } catch(err) {
+        clearTimeout(tmr);
+        waitEl.remove();
+      }
     }
 
     // 3. Local engine first; if not matched locally, AUTOMATICALLY search external web APIs
