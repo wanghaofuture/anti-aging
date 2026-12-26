@@ -1,614 +1,1043 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 肤况初筛与个性化护肤报告 | 全球抗衰老护肤循证报告</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<title>AI 肤况初筛与专业皮肤分析报告 | 全球抗衰老护肤循证报告</title>
 <meta name="theme-color" content="#57068C">
-<meta name="description" content="纯浏览器端智能人脸定位与肤色像素分析（照片绝不上传服务器），自动排除衣物与背景干扰，支持手动微调与 A4 打印。">
-<meta property="og:title" content="AI 肤况初筛与个性化护肤报告 | 全球抗衰老护肤循证报告">
-<meta property="og:description" content="三层本地人脸定位（原生引擎 + YCbCr 肤色聚类 + 触控微调框），仅分析真实面部皮肤区域。">
+<meta name="description" content="纯本地隐私优先的皮肤影像光学初筛工作台：五区面部光学指标解析、红线安全校准、三档循证改善方案与可打印 A4 分析报告。">
+<meta property="og:title" content="AI 肤况初筛与专业皮肤分析报告">
+<meta property="og:description" content="照片仅在本地浏览器内存中分析，支持五区光学诊断、个性化早晚方案与 A4 打印保存。">
 <meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --v-main:#57068C; --v-deep:#330662; --v-med:#702B9D; --v-soft:#7B5AA6;
-    --v-tint:#AB82C5; --v-light2:#EEE6F3; --v-wash:#F7F5FA;
-    --g-dark:#404040; --g-med1:#6D6D6D; --g-med2:#B8B8B8; --g-border:#D6D6D6; --g-light:#F2F2F2;
-    --white:#FFFFFF; --black:#000000;
-    --ease-ed:cubic-bezier(0.22,1,0.36,1);
-    --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",Arial,sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
+    --violet: #57068C; --ultra: #8900E1; --deep: #330662;
+    --med1: #702B9D; --med2: #7B5AA6; --light1: #AB82C5; --light2: #EEE6F3; --tint: #F7F5FA;
+    --black: #000000; --g-dark: #404040; --g-med1: #6D6D6D; --g-med2: #B8B8B8; --g-med3: #D6D6D6; --g-light: #F2F2F2; --white: #FFFFFF;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  * { box-sizing:border-box; }
-  html, body { margin:0; padding:0; background:var(--v-wash); color:#1A1A1A; font-family:var(--font-sans); line-height:1.6; overflow-x:clip; }
-  a { color:var(--v-main); text-decoration:none; }
-  a:hover { color:var(--v-deep); text-decoration:underline; }
-  .top-util { background:#F7F5FA; border-bottom:1px solid #D6D6D6; font-size:12px; color:#404040; }
-  .top-util .tu-in { max-width:1280px; margin:0 auto; padding:7px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .top-util .tu-left { display:flex; align-items:center; gap:8px; white-space:nowrap; }
-  .top-util .tu-left strong { color:#1A1A1A; font-weight:700; }
-  .top-util a { color:#57068C; font-weight:600; white-space:nowrap; }
-  .site-head { background:#FFFFFF; border-bottom:1px solid #D6D6D6; position:sticky; top:0; z-index:80; box-shadow:0 2px 10px rgba(51,6,98,0.04); }
-  .sh-top { max-width:1280px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
-  .lockup { display:flex; align-items:center; gap:11px; text-decoration:none; color:inherit; }
-  .l-box { width:36px; height:36px; background:#57068C; color:#FFFFFF; font-weight:800; font-size:13.5px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .l-txt strong { display:block; font-size:15px; color:#000000; font-weight:800; line-height:1.2; }
-  .l-txt span { display:block; font-size:11.5px; color:#6D6D6D; line-height:1.3; }
-  a.sh-btn-back { display:inline-flex; align-items:center; height:35px; padding:0 13px; background:#57068C !important; color:#FFFFFF !important; border:1px solid #57068C !important; font-size:12.5px; font-weight:700; white-space:nowrap; text-decoration:none !important; }
-  a.sh-btn-back:hover { background:#330662 !important; }
-  .sh-nav-wrap { border-top:1px solid #EAEAEA; background:#FFFFFF; }
-  .sh-nav { max-width:1280px; margin:0 auto; padding:0 20px; display:flex !important; flex-wrap:nowrap !important; align-items:center; gap:20px; overflow-x:auto !important; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-  .sh-nav::-webkit-scrollbar { display:none; }
-  .sh-nav a { position:relative; display:inline-flex; align-items:center; height:42px; padding:0 2px; border-bottom:2px solid transparent; color:#404040; font-size:13px; font-weight:600; white-space:nowrap !important; flex-shrink:0 !important; }
-  .sh-nav a.is-cur { color:#57068C; font-weight:700; border-bottom-color:#57068C; }
+  *, *::before, *::after { box-sizing: border-box; font-family: var(--font-sans); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--g-light); color: var(--g-dark); font-size: 14.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: var(--violet); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, select { font-family: var(--font-sans); }
 
-  .hero { background:#FFFFFF; border-bottom:2px solid var(--v-main); padding:30px 20px 22px; }
-  .hero-in { max-width:1280px; margin:0 auto; }
-  .eyebrow { font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--v-main); text-transform:uppercase; margin-bottom:8px; }
-  .hero h1 { margin:0 0 8px; font-size:clamp(24px,3.2vw,34px); line-height:1.22; letter-spacing:-0.02em; color:#000000; font-weight:800; }
-  .hero p { margin:0; font-size:14.5px; line-height:1.7; color:#404040; max-width:820px; }
-  .fx-pill, .privacy-tag { display:inline-flex; align-items:center; gap:6px; margin-top:10px; margin-right:8px; padding:5px 11px; font-size:11.5px; font-weight:700; }
-  .fx-pill { border:1px solid #D6D6D6; background:#F7F5FA; color:#404040; }
-  .fx-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:#57068C; }
-  .privacy-tag { border:1px solid var(--v-tint); background:var(--v-light2); color:var(--v-deep); }
+  /* Header */
+  .site-head { position: sticky; top: 0; z-index: 80; background: var(--white); border-bottom: 1px solid var(--g-med3); }
+  .sh-in { max-width: 1260px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .lockup-box { width: 36px; height: 36px; background: var(--violet); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; flex-shrink: 0; }
+  .lockup-text strong { display: block; font-size: 15.5px; color: var(--black); line-height: 1.2; white-space: nowrap; }
+  .lockup-text span { display: block; font-size: 11.5px; color: var(--g-med1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sh-btn-back { display: inline-flex; align-items: center; padding: 8px 14px; background: var(--violet); color: var(--white) !important; border: 1px solid var(--violet); font-size: 12.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0; transition: background-color 180ms var(--ease); }
+  .sh-btn-back:hover { background: var(--deep); border-color: var(--deep); text-decoration: none; }
+  .sh-nav-wrap { border-top: 1px solid var(--g-light); background: var(--white); }
+  .sh-nav { max-width: 1260px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 22px; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .sh-nav::-webkit-scrollbar { display: none; }
+  .sh-nav a { position: relative; padding: 10px 0; font-size: 13px; font-weight: 600; color: var(--g-dark); white-space: nowrap; flex-shrink: 0; }
+  .sh-nav a.is-cur { color: var(--violet); }
+  .sh-nav a.is-cur::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: var(--violet); }
 
-  .ai-wrap { max-width:1280px; margin:0 auto; padding:24px 20px 48px; display:grid; grid-template-columns:430px minmax(0,1fr); gap:24px; align-items:start; }
-  .panel { background:#FFFFFF; border:1px solid var(--g-border); padding:20px; }
-  .panel h2 { margin:0 0 6px; font-size:16.5px; color:#000000; font-weight:800; }
-  .p-sub { font-size:12px; color:var(--g-med1); margin-bottom:12px; line-height:1.5; }
+  /* Hero */
+  .hero-band { background: var(--white); border-bottom: 2px solid var(--ultra); position: relative; overflow: hidden; }
+  .hero-band::before { content: ""; position: absolute; top: 0; right: 0; width: 38%; height: 100%; background-image: linear-gradient(to right, rgba(87,6,140,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(87,6,140,0.05) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+  .hero-in { position: relative; max-width: 1260px; margin: 0 auto; padding: 30px 24px 26px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); margin-bottom: 8px; }
+  .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--ultra); display: inline-block; }
+  .hero-in h1 { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; color: var(--black); font-weight: 800; letter-spacing: -0.02em; }
+  .hero-in p { margin: 0; font-size: 14.5px; color: var(--g-dark); max-width: 680px; }
+  .privacy-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; background: var(--light2); border-left: 3px solid var(--violet); font-size: 12.5px; color: var(--deep); font-weight: 700; white-space: nowrap; }
 
-  .drop-zone { border:1.5px dashed var(--v-soft); background:var(--v-wash); padding:20px 14px; text-align:center; cursor:pointer; margin-bottom:12px; transition:transform 180ms var(--ease-ed), background-color 180ms var(--ease-ed), border-color 180ms var(--ease-ed), color 180ms var(--ease-ed), box-shadow 180ms var(--ease-ed); }
-  .drop-zone:hover { border-color:var(--v-main); background:var(--v-light2); }
-  .drop-zone strong { display:block; font-size:13.5px; color:var(--v-deep); margin-bottom:3px; }
-  .drop-zone span { font-size:12px; color:var(--g-med1); }
+  /* Workspace Grid */
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 28px 24px 64px; }
+  .studio-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr); gap: 22px; align-items: start; }
+  .card { background: var(--white); border: 1px solid var(--g-med3); border-top: 3px solid var(--violet); padding: 22px; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--g-med3); margin-bottom: 16px; }
+  .card-head h2 { margin: 0; font-size: 17px; color: var(--black); font-weight: 800; }
+  .card-head span { font-size: 11px; font-weight: 700; color: var(--violet); letter-spacing: 0.06em; text-transform: uppercase; }
 
-  .det-status { display:none; padding:8px 11px; margin-bottom:10px; font-size:12px; font-weight:700; border-left:3px solid var(--v-main); background:var(--v-light2); color:var(--v-deep); line-height:1.45; }
-  .det-status.is-warn { background:#F7F5FA; border-left-color:#404040; color:#404040; }
-  .cv-wrap { position:relative; display:none; margin-bottom:10px; border:1px solid var(--g-border); background:#111111; touch-action:none; cursor:crosshair; }
-  .cv-wrap canvas { width:100%; height:auto; display:block; touch-action:none; }
-  .cv-tools { display:none; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
-  .cv-tools button { flex:1; min-width:86px; height:32px; border:1px solid var(--g-med2); background:#FFFFFF; color:#404040; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; }
-  .cv-tools button.is-on { background:var(--v-main); border-color:var(--v-main); color:#FFFFFF; }
+  /* Upload & Canvas */
+  .drop-zone { border: 2px dashed var(--light1); background: var(--tint); padding: 24px 18px; text-align: center; cursor: pointer; transition: border-color 180ms var(--ease), background-color 180ms var(--ease); }
+  .drop-zone:hover, .drop-zone.is-drag { border-color: var(--violet); background: var(--light2); }
+  .drop-zone strong { display: block; font-size: 15px; color: var(--black); margin-bottom: 4px; }
+  .drop-zone span { font-size: 12.5px; color: var(--g-med1); }
+  .file-inp { display: none; }
 
-  .fg { margin-bottom:11px; }
-  .fg label { display:block; font-size:12px; font-weight:700; color:#404040; margin-bottom:4px; }
-  .fg select { width:100%; height:38px; padding:0 10px; border:1px solid var(--g-med2); background:#FFFFFF; font-family:inherit; font-size:13px; }
-  .btn-run { width:100%; height:42px; background:var(--v-main); color:#FFFFFF; border:1px solid var(--v-main); font-size:13.5px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:4px; transition:transform 180ms var(--ease-ed), background-color 180ms var(--ease-ed), border-color 180ms var(--ease-ed), color 180ms var(--ease-ed), box-shadow 180ms var(--ease-ed); }
-  .btn-run:hover { background:var(--v-deep); transform:translateY(-1px); }
+  .canvas-box { display: none; margin-top: 16px; }
+  .canvas-box.is-show { display: block; }
+  .canvas-wrap { position: relative; background: #14101A; border: 1px solid var(--g-med2); touch-action: none; cursor: crosshair; overflow: hidden; text-align: center; }
+  #faceCanvas { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  .canvas-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .mode-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .m-btn { padding: 6px 11px; border: 1px solid var(--g-med2); background: var(--white); color: var(--g-dark); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .m-btn.is-active { background: var(--violet); color: var(--white); border-color: var(--violet); }
+  .status-line { margin-top: 10px; padding: 9px 12px; background: var(--g-light); border-left: 3px solid var(--med2); font-size: 12.5px; color: var(--black); }
+  .status-line.ok { background: var(--light2); border-left-color: var(--violet); color: var(--deep); }
+  .status-line.warn { background: #F7F2F7; border-left-color: var(--ultra); color: var(--deep); }
 
-  /* Report Output */
-  .report-card { background:#FFFFFF; border:1px solid var(--g-border); border-top:4px solid var(--v-main); padding:26px; }
-  .rpt-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding-bottom:14px; border-bottom:1px solid #EAEAEA; margin-bottom:18px; }
-  .rpt-head h2 { margin:0 0 4px; font-size:20px; color:#000000; font-weight:800; }
-  .rpt-meta { font-size:12px; color:var(--g-med1); line-height:1.45; }
-  .rpt-print-btn { height:36px; padding:0 14px; background:#57068C; color:#FFFFFF; border:0; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
-  .face-crop-row { display:flex; align-items:center; gap:16px; padding:12px; background:var(--v-wash); border:1px solid #E5E0EC; margin-bottom:18px; }
-  .face-crop-row canvas { width:96px; height:96px; object-fit:cover; border:1.5px solid var(--v-main); flex-shrink:0; background:#FFFFFF; }
-  .face-crop-row div { font-size:12.5px; color:#404040; line-height:1.55; }
-  .face-crop-row strong { color:#000000; display:block; margin-bottom:2px; font-size:13px; }
-  .metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
-  .m-item { border:1px solid #E5E0EC; background:var(--v-wash); padding:12px 14px; }
-  .m-top { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; color:#1A1A1A; margin-bottom:6px; }
-  .m-bar { height:7px; background:#E0DCE6; overflow:hidden; margin-bottom:6px; }
-  .m-fill { height:100%; background:var(--v-main); transition:width 400ms var(--ease-ed); }
-  .m-note { font-size:11.5px; color:var(--g-med1); line-height:1.45; }
-  .sec-t { font-size:14.5px; font-weight:800; color:#000000; margin:18px 0 10px; padding-bottom:5px; border-bottom:1.5px solid #000000; }
-  .rec-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-  .rec-box { border:1px solid var(--g-border); padding:14px; }
-  .rec-box h3 { margin:0 0 8px; font-size:13px; color:var(--v-main); font-weight:800; }
-  .rec-item { padding:8px 0; border-top:1px dashed #E4E4E4; font-size:12.5px; }
-  .rec-item:first-of-type { border-top:0; padding-top:0; }
-  .rec-item strong { display:block; color:#000000; }
-  .rec-item span { display:block; color:#404040; font-size:11.5px; margin-top:2px; }
-  .sum-strip { margin-top:16px; padding:12px 16px; background:var(--v-light2); border-left:3px solid var(--v-main); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px; color:var(--v-deep); }
-  .sum-strip strong { font-size:18px; color:var(--v-main); }
-  .empty-rpt { padding:52px 22px; text-align:center; color:var(--g-med1); font-size:14px; line-height:1.75; }
-  .site-foot { background:var(--v-deep); color:#FFFFFF; padding:24px 20px; font-size:12.5px; }
-  .sf-in { max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
-  a.foot-btn { padding:8px 16px; background:#FFFFFF !important; color:#330662 !important; font-weight:700; text-decoration:none !important; }
+  /* Right column: Crop preview + calibration + CTA */
+  .crop-preview-box { display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--tint); border: 1px solid var(--g-med3); margin-bottom: 16px; }
+  #cropCanvas { width: 84px; height: 84px; background: var(--g-light); border: 1px solid var(--g-med2); flex-shrink: 0; object-fit: cover; }
+  .cp-info strong { display: block; font-size: 13.5px; color: var(--black); margin-bottom: 2px; }
+  .cp-info span { font-size: 12px; color: var(--g-med1); display: block; }
 
-  @media (max-width:960px) { .ai-wrap { grid-template-columns:1fr; } }
-  @media (max-width:640px) {
-    .metrics, .rec-grid { grid-template-columns:1fr; }
-    .report-card { padding:18px 14px; }
-    .sh-top { padding:10px 14px; }
-    .sh-nav { padding:0 14px; gap:16px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--black); margin-bottom: 5px; }
+  .field label em { font-style: normal; font-size: 11px; color: var(--violet); font-weight: 700; }
+  .field select { width: 100%; padding: 9px 11px; border: 1px solid var(--g-med2); background: var(--white); font-size: 13.5px; color: var(--black); }
+  .field select:focus { outline: 2px solid var(--light1); border-color: var(--violet); }
+  .chk-row { display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; background: var(--g-light); border: 1px solid var(--g-med3); margin-bottom: 8px; font-size: 12.5px; color: var(--black); cursor: pointer; }
+  .chk-row input { margin-top: 3px; accent-color: var(--violet); }
+
+  .btn-main { width: 100%; padding: 13px 18px; background: var(--violet); color: var(--white); border: 1px solid var(--violet); font-size: 14.5px; font-weight: 800; cursor: pointer; transition: background-color 180ms var(--ease), transform 180ms var(--ease); }
+  .btn-main:hover { background: var(--deep); border-color: var(--deep); transform: translateY(-1px); }
+  .btn-sub { padding: 9px 15px; background: var(--white); color: var(--violet); border: 1px solid var(--g-med2); font-size: 13px; font-weight: 700; cursor: pointer; transition: background-color 180ms var(--ease), border-color 180ms var(--ease); }
+  .btn-sub:hover { background: var(--light2); border-color: var(--violet); }
+  .gen-alert { display: none; margin-top: 10px; padding: 10px 12px; background: var(--light2); border-left: 4px solid var(--ultra); color: var(--deep); font-size: 12.5px; font-weight: 700; }
+  .gen-alert.is-show { display: block; }
+
+  .auto-tag-bar { display: none; margin-bottom: 14px; padding: 10px 12px; background: var(--light2); border-left: 3px solid var(--violet); font-size: 12px; color: var(--deep); }
+  .auto-tag-bar.is-show { display: block; }
+
+  /* A4 Printable Clinical Analysis Report */
+  .report-shell { display: none; margin-top: 34px; background: var(--white); border: 1px solid var(--g-med2); border-top: 5px solid var(--violet); padding: 36px 40px 42px; }
+  .report-shell.is-show { display: block; animation: fadeUp 240ms var(--ease); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .rp-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--g-med3); margin-bottom: 24px; }
+  .rp-toolbar strong { font-size: 13px; color: var(--violet); letter-spacing: 0.06em; text-transform: uppercase; }
+  .rp-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .rp-header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding-bottom: 22px; border-bottom: 2px solid var(--black); margin-bottom: 26px; }
+  .rp-header h2 { margin: 0 0 6px; font-size: 28px; color: var(--black); font-weight: 800; letter-spacing: -0.02em; }
+  .rp-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--g-med1); }
+  .rp-meta strong { color: var(--black); }
+  .rp-face-box { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--tint); border: 1px solid var(--g-med3); }
+  #reportFaceImg { width: 72px; height: 72px; object-fit: cover; border: 2px solid var(--violet); background: var(--g-light); }
+  .rp-conf strong { display: block; font-size: 12px; color: var(--violet); }
+  .rp-conf span { display: block; font-size: 11.5px; color: var(--g-dark); }
+
+  .rp-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--g-med3); border-left: 1px solid var(--g-med3); margin-bottom: 28px; }
+  .rk { padding: 14px 16px; border-right: 1px solid var(--g-med3); border-bottom: 1px solid var(--g-med3); }
+  .rk span { display: block; font-size: 11px; color: var(--g-med1); font-weight: 700; margin-bottom: 4px; }
+  .rk strong { font-size: 20px; color: var(--black); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .rk.hi strong { color: var(--violet); }
+
+  .rp-sec { margin-bottom: 30px; }
+  .rp-sec-title { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid var(--black); padding-bottom: 6px; margin-bottom: 16px; }
+  .rp-sec-title h3 { margin: 0; font-size: 17px; color: var(--black); font-weight: 800; }
+  .rp-sec-title span { font-size: 11px; color: var(--violet); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .zone-panel { background: var(--tint); border: 1px solid var(--g-med3); padding: 16px; }
+  .zone-svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto 10px; }
+  .z-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .z-tbl th { text-align: left; padding: 7px 8px; background: var(--g-light); border-top: 1.5px solid var(--black); border-bottom: 1px solid var(--g-med2); font-size: 11.5px; color: var(--black); }
+  .z-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--g-med3); color: var(--g-dark); font-variant-numeric: tabular-nums; }
+  .z-tbl tr.is-focus td { background: var(--light2); font-weight: 700; color: var(--deep); }
+
+  .dim-bars { display: flex; flex-direction: column; gap: 11px; }
+  .db-row { display: grid; grid-template-columns: 88px 1fr 44px; gap: 10px; align-items: center; font-size: 13px; }
+  .db-lbl { font-weight: 700; color: var(--black); }
+  .db-track { height: 9px; background: var(--light2); }
+  .db-fill { height: 100%; background: var(--violet); }
+  .db-fill.mid { background: var(--med2); }
+  .db-val { text-align: right; font-weight: 800; color: var(--black); font-variant-numeric: tabular-nums; }
+
+  .issue-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .issue-card { border: 1px solid var(--g-med3); border-left: 4px solid var(--violet); padding: 14px 16px; background: var(--white); }
+  .issue-card.mid { border-left-color: var(--med2); }
+  .issue-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .issue-top strong { font-size: 14.5px; color: var(--black); }
+  .prio-badge { font-size: 10.5px; font-weight: 800; padding: 2px 7px; background: var(--violet); color: var(--white); }
+  .prio-badge.mid { background: var(--g-light); color: var(--g-dark); border: 1px solid var(--g-med2); }
+  .issue-card p { margin: 0 0 6px; font-size: 12.5px; color: var(--g-dark); }
+  .issue-card p strong { color: var(--black); }
+
+  .rx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .rx-col { border: 1px solid var(--g-med3); padding: 16px 18px; background: var(--white); }
+  .rx-col h4 { margin: 0 0 12px; font-size: 15px; color: var(--violet); padding-bottom: 7px; border-bottom: 2px solid var(--violet); }
+  .rx-step { display: grid; grid-template-columns: 24px 1fr; gap: 10px; margin-bottom: 11px; font-size: 13px; }
+  .rx-num { width: 24px; height: 24px; background: var(--black); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; }
+  .rx-step strong { display: block; color: var(--black); }
+  .rx-step span { color: var(--g-dark); font-size: 12.5px; }
+
+  .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tier-card { border: 1px solid var(--g-med3); border-top: 3px solid var(--med2); padding: 16px; background: var(--white); display: flex; flex-direction: column; }
+  .tier-card.best { border-top-color: var(--violet); background: var(--tint); }
+  .tier-k { font-size: 11px; font-weight: 800; color: var(--violet); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .tier-card h4 { margin: 0 0 6px; font-size: 16px; color: var(--black); }
+  .tier-cost { font-size: 20px; font-weight: 800; color: var(--violet); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+  .tier-card ul { margin: 0 0 12px; padding-left: 16px; font-size: 12.5px; color: var(--g-dark); }
+  .tier-card li { margin-bottom: 6px; }
+  .tier-links { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--g-med3); display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+
+  .tl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; position: relative; }
+  .tl-step { border: 1px solid var(--g-med3); padding: 14px 16px; background: var(--white); border-top: 3px solid var(--ultra); }
+  .tl-step strong { display: block; font-size: 13.5px; color: var(--black); margin-bottom: 4px; }
+  .tl-step p { margin: 0; font-size: 12.5px; color: var(--g-dark); }
+
+  .rp-disclaimer { margin-top: 22px; padding: 13px 16px; background: var(--g-light); border-left: 3px solid var(--g-med1); font-size: 12px; color: var(--g-dark); }
+
+  .foot { background: var(--deep); color: var(--white); padding: 26px 24px; border-top: 3px solid var(--ultra); }
+  .foot-in { max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 12.5px; }
+  .foot-in span { color: var(--light2); }
+  .foot-btn { padding: 8px 14px; background: var(--white); color: var(--deep) !important; font-weight: 800; font-size: 12.5px; }
+
+  @media (max-width: 980px) {
+    .studio-grid, .diag-grid, .rx-grid, .tier-grid, .tl-grid, .issue-list { grid-template-columns: 1fr; }
+    .rp-kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .rp-header { grid-template-columns: 1fr; }
+    .report-shell { padding: 24px 18px 28px; }
   }
-  @page { size:A4 portrait; margin:12mm 14mm; }
+  @media (max-width: 600px) {
+    .sh-in { padding: 10px 14px; }
+    .sh-nav { padding: 0 14px; gap: 16px; }
+    .wrap { padding: 18px 14px 48px; }
+    .hero-in { padding: 22px 16px; }
+    .card { padding: 16px; }
+    .rp-kpi-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Dedicated A4 Print Styling */
+  @page { size: A4; margin: 14mm 12mm; }
   @media print {
-    body { background:#FFFFFF !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-    .top-util, .site-head, .hero, .ai-input-col, .rpt-print-btn, .site-foot, .fx-pill, .privacy-tag { display:none !important; }
-    .ai-wrap { display:block !important; padding:0 !important; max-width:100% !important; }
-    .report-card { border:1px solid #B8B8B8 !important; border-top:4px solid #57068C !important; padding:16pt !important; }
-    .metrics, .rec-grid { grid-template-columns:repeat(2,1fr) !important; }
-    .m-item, .rec-box, .face-crop-row { break-inside:avoid; page-break-inside:avoid; }
+    body { background: #FFFFFF !important; color: #000000 !important; font-size: 12px !important; }
+    .site-head, .hero-band, .studio-grid, .rp-toolbar, .foot { display: none !important; }
+    .wrap { max-width: 100%; padding: 0 !important; margin: 0 !important; }
+    .report-shell { display: block !important; margin: 0 !important; border: none !important; border-top: 3px solid #57068C !important; padding: 10px 0 0 !important; }
+    .rp-sec, .issue-card, .tier-card, .rx-col, .tl-step, .zone-panel { break-inside: avoid; page-break-inside: avoid; }
+    a { color: #000000 !important; text-decoration: none !important; }
   }
 </style>
 </head>
-<body>
-<div class="top-util">
-  <div class="tu-in">
-    <div class="tu-left"><strong>抗衰循证研究</strong><span>/</span><span>AI 肤况初筛</span></div>
-    <div class="tu-right"><a href="./anti_aging_report_v6.html#brandReports">9 大品牌全产品线 →</a></div>
-  </div>
-</div>
+<body id="top">
+
 <header class="site-head">
-  <div class="sh-top">
-    <a class="lockup" href="./anti_aging_report_v6.html">
-      <div class="l-box" aria-hidden="true">EA</div>
-      <div class="l-txt"><strong>抗衰循证研究</strong><span>本地人脸定位与肤况初筛</span></div>
+  <div class="sh-in">
+    <a class="brand-lockup" href="./anti_aging_report_v6.html">
+      <div class="lockup-box" aria-hidden="true">AI</div>
+      <div class="lockup-text">
+        <strong>AI 肤况初筛与专业皮肤分析</strong>
+        <span>五区光学初筛 · 本地隐私优先 · 可打印 A4 改善方案</span>
+      </div>
     </a>
     <a class="sh-btn-back" href="./anti_aging_report_v6.html">← 返回研报</a>
   </div>
-  <div class="sh-nav-wrap">
-    <nav class="sh-nav" aria-label="全站导航"><a href="./anti_aging_atlas_v6.html" class="">总览图谱</a><a href="./workbench.html" class="">全品工作台</a><a href="./skin_ai.html" class="is-cur">AI 肤况初筛</a><a href="./ingredients.html" class="">成分档案</a><a href="./matrix.html" class="">冲突矩阵</a><a href="./dupes.html" class="">平替拆解</a><a href="./evidence.html" class="">文献证据</a><a href="./shelf.html" class="">护肤档案</a></nav>
-  </div>
+  <nav class="sh-nav-wrap" aria-label="全站导航">
+    <div class="sh-nav">
+      <a href="./anti_aging_atlas_v6.html">总览图谱</a>
+      <a href="./workbench.html">全品工作台</a>
+      <a href="./skin_ai.html" class="is-cur">AI 肤况初筛</a>
+      <a href="./ingredients.html">成分档案</a>
+      <a href="./matrix.html">冲突矩阵</a>
+      <a href="./dupes.html">平替拆解</a>
+      <a href="./evidence.html">文献证据</a>
+      <a href="./shelf.html">护肤档案</a>
+    </div>
+  </nav>
 </header>
 
-<section class="hero">
+<section class="hero-band">
   <div class="hero-in">
-    <div class="eyebrow">SMART LOCAL FACE DETECTION · ZERO UPLOAD</div>
-    <h1>AI 肤况初筛与个性化护肤报告</h1>
-    <p>采用<strong>三层本地人脸定位引擎</strong>（浏览器原生 FaceDetector → YCbCr 肤色连通聚类 → 支持手指/鼠标手动框选微调），严格限定在真实面部肤色像素内分析，自动排除衣物、领带与背景干扰；所有计算 100% 在你设备本地完成，照片永不上传。</p>
-    <div class="fx-pill" id="fxStatusBadge">汇率同步中… · 官价基于公开参考价</div>
-    <span class="privacy-tag">仅保存在用户本地内存 · 不上传任何照片</span>
+    <div>
+      <div class="eyebrow">CLINICAL-GRADE LOCAL ANALYSIS</div>
+      <h1>五区面部光学初筛与改善报告</h1>
+      <p>采用三层本地人脸定位（原生人脸检测 → 肤色连通域聚类 → 手动拖拽框选），对面部皮肤像素做 <strong>CIE Lab 红度 / 亮度 / 油光反射差 / 微纹理 / 光线对称度</strong> 五区分析，生成可打印、可保存的 A4 专属报告。</p>
+    </div>
+    <div class="privacy-pill">照片仅在本地浏览器内存中处理 · 零服务器上传</div>
   </div>
 </section>
 
-<main class="ai-wrap">
-  <section class="panel ai-input-col" aria-label="上传照片与肤质校准">
-    <h2>01 · 上传面部照片（自动定位人脸）</h2>
-    <div class="p-sub">即使上传半身/全身照，算法也会自动搜寻真实人脸区域。若位置有偏差，可直接在图片上<strong>按住拖动框选脸部</strong>。</div>
+<div class="wrap">
+  <div class="studio-grid">
+    <!-- Left: Upload & 3-Layer Face Locking -->
+    <section class="card" id="uploadCard">
+      <div class="card-head">
+        <h2>01 · 上传面部照片并锁定检测框</h2>
+        <span>3-Layer Local Detection</span>
+      </div>
+      <div class="drop-zone" id="dropZone" role="button" tabindex="0">
+        <strong>点击上传或拖拽正脸素颜照片</strong>
+        <span>建议自然光下正对镜头、无美颜滤镜；支持 JPG / PNG / WebP</span>
+        <input type="file" id="fileInput" class="file-inp" accept="image/*">
+      </div>
 
-    <div class="drop-zone" onclick="document.getElementById('photoInput').click()">
-      <strong>点击上传照片（JPG / PNG）</strong>
-      <span>本地即时识别 · 绝不上传云端</span>
-    </div>
-    <input type="file" id="photoInput" accept="image/*" style="display:none">
+      <div class="canvas-box" id="canvasBox">
+        <div class="canvas-wrap">
+          <canvas id="faceCanvas"></canvas>
+        </div>
+        <div class="canvas-tools">
+          <div class="mode-btns">
+            <button type="button" class="m-btn is-active" data-view="zones">五区网格</button>
+            <button type="button" class="m-btn" data-view="mask">肤色掩膜</button>
+            <button type="button" class="m-btn" data-view="clean">原图框选</button>
+          </div>
+          <div class="mode-btns">
+            <button type="button" class="m-btn" id="reDetectBtn">重新自动识别</button>
+            <button type="button" class="m-btn" id="clearPhotoBtn">更换照片</button>
+          </div>
+        </div>
+        <div class="status-line" id="detectStatus">请在照片上确认面部检测框；如自动框选不够精准，可直接用手指或鼠标在画面上拖拽重画人脸框。</div>
+      </div>
+    </section>
 
-    <div class="det-status" id="detStatus"></div>
-    <div class="cv-wrap" id="cvWrap"><canvas id="faceCanvas"></canvas></div>
-    <div class="cv-tools" id="cvTools">
-      <button type="button" class="is-on" data-view="zones" onclick="setView('zones')">面部五官分区</button>
-      <button type="button" data-view="box" onclick="setView('box')">仅看人脸框</button>
-      <button type="button" data-view="orig" onclick="setView('orig')">原图</button>
-      <button type="button" onclick="autoDetectFace()">重新识别</button>
+    <!-- Right: Verification Preview & Safety Redlines -->
+    <section class="card">
+      <div class="card-head">
+        <h2>02 · 识别核验与安全红线校准</h2>
+        <span>Auto-Inferred + Safety Check</span>
+      </div>
+
+      <div class="crop-preview-box">
+        <canvas id="cropCanvas" width="120" height="120"></canvas>
+        <div class="cp-info">
+          <strong id="cropTitle">尚未锁定人脸区域</strong>
+          <span id="cropSub">上传并框选人脸后，这里会显示实际参与分析的面部缩略图，确保绝不误扫衣物或背景。</span>
+        </div>
+      </div>
+
+      <div class="auto-tag-bar" id="autoTagBar"></div>
+
+      <div class="field">
+        <label for="skinType">肤质类型 <em id="stAutoHint">等待照片推断</em></label>
+        <select id="skinType">
+          <option value="oily">油性 / 混合偏油（T区易反光）</option>
+          <option value="dry">干性 / 熟龄缺水（两颊紧绷细纹）</option>
+          <option value="sensitive">敏感 / 屏障泛红（低耐受易刺痛）</option>
+          <option value="combo" selected>中性 / 混合均衡（常规耐受）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="skinGoal">核心改善目标 <em id="sgAutoHint">等待照片推断</em></label>
+        <select id="skinGoal">
+          <option value="aging">紧致淡纹与光老化防御</option>
+          <option value="tone">匀净暗沉与色沉提亮</option>
+          <option value="redness">舒缓泛红与屏障修护</option>
+          <option value="texture">粗糙纹理与毛孔平滑</option>
+        </select>
+      </div>
+
+      <label class="chk-row">
+        <input type="checkbox" id="rlPreg">
+        <span><strong>安全红线：</strong>孕期、备孕期或哺乳期（自动剔除高阶维 A 与强酸）</span>
+      </label>
+      <label class="chk-row">
+        <input type="checkbox" id="rlProc">
+        <span><strong>安全红线：</strong>近 2 周内有光电医美、刷酸或屏障破损泛红期</span>
+      </label>
+
+      <button type="button" class="btn-main" id="genReportBtn">生成我的专业皮肤分析与改善报告</button>
+      <div class="gen-alert" id="genAlert"></div>
+    </section>
+  </div>
+
+  <!-- Printable A4 Clinical Analysis Report -->
+  <article class="report-shell" id="reportShell">
+    <div class="rp-toolbar">
+      <strong>CLINICAL SKIN ASSESSMENT DOSSIER · 本地生成</strong>
+      <div class="rp-actions">
+        <button type="button" class="btn-sub" id="downloadHtmlBtn">↓ 保存报告文件 (.html)</button>
+        <button type="button" class="btn-sub" id="printReportBtn">🖨 打印 / 另存为 PDF</button>
+        <button type="button" class="btn-sub" id="scrollTopBtn">↺ 调整参数重测</button>
+      </div>
     </div>
 
-    <h2 style="margin-top:14px;">02 · 个人肤质与红线校准</h2>
-    <div class="fg"><label for="sType">肤质类型</label>
-      <select id="sType">
-        <option value="dry">干性 / 熟龄偏干</option>
-        <option value="combo">混合性皮肤</option>
-        <option value="oily">油性 / 易暗沉</option>
-        <option value="sens">敏感 / 屏障偏弱</option>
-      </select>
+    <div class="rp-header">
+      <div>
+        <h2>个性化皮肤光学初筛与改善报告</h2>
+        <div class="rp-meta">
+          <span>档案编号：<strong id="rpId">—</strong></span>
+          <span>评估时间：<strong id="rpDate">—</strong></span>
+          <span>汇率基准：<strong id="rpFx">基准汇率</strong></span>
+        </div>
+      </div>
+      <div class="rp-face-box">
+        <img id="reportFaceImg" alt="本地人脸核验缩略图">
+        <div class="rp-conf">
+          <strong id="rpConfLabel">成像置信度：—</strong>
+          <span id="rpConfSub">仅本地保存，未上传云端</span>
+        </div>
+      </div>
     </div>
-    <div class="fg"><label for="sGoal">核心改善目标</label>
-      <select id="sGoal">
-        <option value="lines">细纹 / 松弛紧致</option>
-        <option value="tone">暗沉 / 色沉不均</option>
-        <option value="barrier">泛红敏感 / 屏障修护</option>
-      </select>
-    </div>
-    <div class="fg"><label for="sRedline">安全红线</label>
-      <select id="sRedline">
-        <option value="none">无特殊限制（正常耐受评估）</option>
-        <option value="preg">孕期 / 哺乳期（严格避开维 A）</option>
-        <option value="post">近期刚做光子 / 水光等医美</option>
-      </select>
-    </div>
-    <button type="button" class="btn-run" onclick="generateReport()">生成我的皮肤分析与改善报告</button>
-  </section>
 
-  <section class="report-card" id="reportCard" aria-label="个性化皮肤分析报告">
-    <div class="empty-rpt" id="emptyRpt">
-      <strong>等待生成个人报告</strong><br>
-      上传照片后请确认紫框已准确锁定在你的<strong>面部</strong>（而非衣物或背景），<br>点击「生成我的皮肤分析与改善报告」即可输出含面部裁剪核验图与 A4 打印版面的分析报告。
-    </div>
-    <div id="rptContent" style="display:none;"></div>
-  </section>
-</main>
+    <div class="rp-kpi-row" id="rpKpis"></div>
 
-<footer class="site-foot">
-  <div class="sf-in">
-    <div>本功能基于浏览器本地人脸识别、肤色像素特征与循证规则生成参考建议，照片仅保留在本地设备内存中，不构成医疗诊断。</div>
-    <a class="foot-btn" href="./anti_aging_report_v6.html">← 返回主研报</a>
+    <section class="rp-sec">
+      <div class="rp-sec-title">
+        <h3>一、五区面部光学诊断与六维状态评分</h3>
+        <span>5-Zone Optical Analysis</span>
+      </div>
+      <div class="diag-grid">
+        <div class="zone-panel">
+          <svg class="zone-svg" viewBox="0 0 220 250" id="zoneSvg" role="img" aria-label="五区面部光学分布图">
+            <ellipse cx="110" cy="126" rx="76" ry="102" fill="#FFFFFF" stroke="#B8B8B8" stroke-width="1.5"/>
+            <path id="svgForehead" d="M52 84 Q110 38 168 84 L162 106 L58 106 Z" fill="#EEE6F3" stroke="#AB82C5" stroke-width="1"/>
+            <path id="svgTzone" d="M92 108 L128 108 L124 166 L96 166 Z" fill="#EEE6F3" stroke="#AB82C5" stroke-width="1"/>
+            <path id="svgLcheek" d="M46 116 L90 116 L90 172 L58 176 Q46 150 46 116 Z" fill="#EEE6F3" stroke="#AB82C5" stroke-width="1"/>
+            <path id="svgRcheek" d="M130 116 L174 116 Q174 150 162 176 L130 172 Z" fill="#EEE6F3" stroke="#AB82C5" stroke-width="1"/>
+            <path id="svgChin" d="M74 180 L146 180 Q136 220 110 222 Q84 220 74 180 Z" fill="#EEE6F3" stroke="#AB82C5" stroke-width="1"/>
+            <text x="110" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#330662">额头</text>
+            <text x="110" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#330662">T区</text>
+            <text x="68" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#330662">左颊</text>
+            <text x="152" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#330662">右颊</text>
+            <text x="110" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="#330662">下巴</text>
+          </svg>
+          <table class="z-tbl">
+            <thead><tr><th>分区</th><th>亮度 L*</th><th>红度 a*</th><th>纹理梯度</th></tr></thead>
+            <tbody id="zoneTbody"></tbody>
+          </table>
+        </div>
+        <div>
+          <div class="dim-bars" id="dimBars"></div>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--g-light);border-left:3px solid var(--violet);font-size:12.5px;color:var(--g-dark);" id="opticalSummaryText"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rp-sec">
+      <div class="rp-sec-title">
+        <h3>二、识别到的重点问题与针对性成分策略</h3>
+        <span>Prioritized Findings</span>
+      </div>
+      <div class="issue-list" id="issueList"></div>
+    </section>
+
+    <section class="rp-sec">
+      <div class="rp-sec-title">
+        <h3>三、定制昼夜护肤执行方案（AM / PM）</h3>
+        <span>Targeted Protocol</span>
+      </div>
+      <div class="rx-grid" id="rxGrid"></div>
+    </section>
+
+    <section class="rp-sec">
+      <div class="rp-sec-title">
+        <h3>四、三档预算循证产品配置（实时汇率折算参考）</h3>
+        <span>Evidence-Based Tiers</span>
+      </div>
+      <div class="tier-grid" id="tierGrid"></div>
+    </section>
+
+    <section class="rp-sec">
+      <div class="rp-sec-title">
+        <h3>五、12 周循序改善与复查路线</h3>
+        <span>12-Week Timeline</span>
+      </div>
+      <div class="tl-grid" id="tlGrid"></div>
+    </section>
+
+    <div class="rp-disclaimer">
+      <strong>专业边界与隐私声明：</strong>本报告由本地浏览器光学初筛引擎根据锁定面部框内皮肤像素计算生成，受环境色温、侧光阴影与手机相机白平衡影响，<strong>仅作日常护肤路径规划与成分选择参考，不构成医疗诊断或处方建议</strong>。如存在持续性红斑、囊肿痤疮、可疑色素痣变化或剧烈刺痛，请前往正规医院皮肤科就诊。照片未上传至任何服务器，关闭页面即清除内存。
+    </div>
+  </article>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>全站联动 9 大品牌 · 87 款评分档案与 23 品牌 128 款工作台 · 本地隐私优先</span>
+    <a class="foot-btn" href="./workbench.html">进入全品工作台搭配方案 →</a>
   </div>
 </footer>
 
 <script>
-let imgObj = null;
-let offCanvas = document.createElement("canvas");
-let faceBox = null;      // {x, y, w, h} in canvas coordinates
-let detMethod = "";
-let imgStats = null;
-let currentView = "zones";
-let dragStart = null;
-let dragging = false;
+(function () {
+  var dropZone = document.getElementById('dropZone');
+  var fileInput = document.getElementById('fileInput');
+  var canvasBox = document.getElementById('canvasBox');
+  var faceCanvas = document.getElementById('faceCanvas');
+  var ctx = faceCanvas.getContext('2d', { willReadFrequently: true });
+  var cropCanvas = document.getElementById('cropCanvas');
+  var cctx = cropCanvas.getContext('2d');
+  var detectStatus = document.getElementById('detectStatus');
 
-const cv = document.getElementById("faceCanvas");
-const ctx = cv.getContext("2d");
+  var loadedImg = null;
+  var workW = 0, workH = 0;
+  var faceBox = null; // {x,y,w,h} in work canvas coords
+  var viewMode = 'zones';
+  var dragging = false, dragStart = null;
+  var lastMetrics = null;
+  var fxToCNY = { CNY: 1, USD: 6.71, GBP: 8.56, JPY: 0.0415 };
+  var fxLabel = '基准汇率';
 
-document.getElementById("photoInput").addEventListener("change", function (e) {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  const reader = new FileReader();
-  reader.onload = function (ev) {
-    const img = new Image();
-    img.onload = function () {
-      imgObj = img;
-      const maxW = 540;
-      const scale = Math.min(1, maxW / img.width);
-      cv.width = Math.round(img.width * scale);
-      cv.height = Math.round(img.height * scale);
-      offCanvas.width = cv.width;
-      offCanvas.height = cv.height;
-      offCanvas.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
-      document.getElementById("cvWrap").style.display = "block";
-      document.getElementById("cvTools").style.display = "flex";
-      document.getElementById("detStatus").style.display = "block";
-      autoDetectFace();
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(f);
-});
-
-// Strict YCbCr skin-tone pixel classifier (excludes dark coats, blue shirts, green foliage, gray roads)
-function isSkin(r, g, b) {
-  const y  = 0.299 * r + 0.587 * g + 0.114 * b;
-  const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
-  const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
-  return (y > 62 && y < 245 && cb >= 77 && cb <= 127 && cr >= 133 && cr <= 173 && r > g && r > b);
-}
-
-// Layer 2: Connected-component skin cluster locator (works offline on iPhone Safari / ALL browsers!)
-function detectFaceYCbCr() {
-  const W = offCanvas.width, H = offCanvas.height;
-  const step = Math.max(2, Math.round(Math.min(W, H) / 140));
-  const gw = Math.floor(W / step), gh = Math.floor(H / step);
-  const id = offCanvas.getContext("2d").getImageData(0, 0, W, H).data;
-  const mask = new Uint8Array(gw * gh);
-
-  for (let gy = 0; gy < gh; gy++) {
-    for (let gx = 0; gx < gw; gx++) {
-      const px = (gy * step * W + gx * step) * 4;
-      if (isSkin(id[px], id[px+1], id[px+2])) {
-        mask[gy * gw + gx] = 1;
+  // Fetch live FX silently
+  fetch('https://open.er-api.com/v6/latest/CNY')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.rates && d.rates.USD) {
+        fxToCNY = {
+          CNY: 1,
+          USD: 1 / d.rates.USD,
+          GBP: 1 / (d.rates.GBP || (1/8.56)),
+          JPY: 1 / (d.rates.JPY || (1/0.0415))
+        };
+        fxLabel = '实时 1 USD≈' + fxToCNY.USD.toFixed(2) + ' CNY';
+        var el = document.getElementById('rpFx');
+        if (el) el.textContent = fxLabel;
       }
-    }
+    }).catch(function () {});
+
+  function isSkinYCbCr(r, g, b) {
+    var y = 0.299 * r + 0.587 * g + 0.114 * b;
+    var cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+    var cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+    return y > 45 && cb >= 77 && cb <= 127 && cr >= 133 && cr <= 173 && r > g && r > b;
   }
 
-  // Flood-fill connected components, score by face-like geometry (oval aspect ratio + compactness + upper-frame bias)
-  const visited = new Uint8Array(gw * gh);
-  let best = null, bestScore = 0;
-  for (let gy = 0; gy < gh; gy++) {
-    for (let gx = 0; gx < gw; gx++) {
-      const start = gy * gw + gx;
-      if (!mask[start] || visited[start]) continue;
-      let q = [start], head = 0;
-      visited[start] = 1;
-      let minX = gx, maxX = gx, minY = gy, maxY = gy, count = 0;
-      while (head < q.length) {
-        const idx = q[head++];
-        const cx = idx % gw, cy = (idx - cx) / gw;
+  function rgbToLab(r, g, b) {
+    function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    var rl = lin(r), gl = lin(g), bl = lin(b);
+    var X = (rl * 0.4124 + gl * 0.3576 + bl * 0.1805) / 0.95047;
+    var Y = (rl * 0.2126 + gl * 0.7152 + bl * 0.0722) / 1.00000;
+    var Z = (rl * 0.0193 + gl * 0.1192 + bl * 0.9505) / 1.08883;
+    function f(t) { return t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116); }
+    var fx = f(X), fy = f(Y), fz = f(Z);
+    return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
+  }
+
+  function detectFaceYCbCr(offCtx, w, h) {
+    var img = offCtx.getImageData(0, 0, w, h).data;
+    var step = Math.max(2, Math.floor(Math.min(w, h) / 120));
+    var gw = Math.ceil(w / step), gh = Math.ceil(h / step);
+    var grid = new Uint8Array(gw * gh);
+    for (var gy = 0; gy < gh; gy++) {
+      for (var gx = 0; gx < gw; gx++) {
+        var idx = ((gy * step) * w + (gx * step)) * 4;
+        if (isSkinYCbCr(img[idx], img[idx + 1], img[idx + 2])) grid[gy * gw + gx] = 1;
+      }
+    }
+    var visited = new Uint8Array(gw * gh);
+    var best = null, bestScore = 0;
+    var stack = [];
+    for (var i = 0; i < grid.length; i++) {
+      if (!grid[i] || visited[i]) continue;
+      var minX = gw, maxX = 0, minY = gh, maxY = 0, count = 0;
+      stack.push(i); visited[i] = 1;
+      while (stack.length) {
+        var cur = stack.pop();
+        var cx = cur % gw, cy = (cur / gw) | 0;
         count++;
         if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
         if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
-        const nbrs = [idx - 1, idx + 1, idx - gw, idx + gw];
-        for (let k = 0; k < 4; k++) {
-          const ni = nbrs[k];
-          if (ni < 0 || ni >= gw * gh || visited[ni] || !mask[ni]) continue;
-          const nx = ni % gw;
-          if (Math.abs(nx - cx) > 1) continue;
-          visited[ni] = 1;
-          q.push(ni);
+        var nbrs = [cur - 1, cur + 1, cur - gw, cur + gw];
+        for (var n = 0; n < 4; n++) {
+          var ni = nbrs[n];
+          if (ni >= 0 && ni < grid.length && !visited[ni] && grid[ni]) {
+            visited[ni] = 1; stack.push(ni);
+          }
         }
       }
-      const bw = maxX - minX + 1, bh = maxY - minY + 1;
-      const areaFrac = count / (gw * gh);
-      if (areaFrac < 0.008 || bw < 6 || bh < 6) continue;
-      const ratio = bw / bh;
-      // Faces are roughly 0.55–1.35 width/height and compact (fill ratio > 0.30)
-      if (ratio < 0.45 || ratio > 1.55) continue;
-      const fill = count / (bw * bh);
-      if (fill < 0.28) continue;
-      const cyNorm = (minY + maxY) / (2 * gh);
-      // Slight natural preference for upper 2/3 of portrait/full-body photos
-      const posWeight = cyNorm < 0.65 ? 1.25 : 0.75;
-      const aspectWeight = 1 - Math.min(0.6, Math.abs(ratio - 0.80));
-      const score = count * fill * aspectWeight * posWeight;
+      var bw = (maxX - minX + 1) * step, bh = (maxY - minY + 1) * step;
+      if (bw < w * 0.10 || bh < h * 0.10) continue;
+      var ar = bw / Math.max(1, bh);
+      if (ar < 0.48 || ar > 1.45) continue;
+      var fill = count * step * step / Math.max(1, bw * bh);
+      var yCenterBias = 1 - Math.min(0.6, ((minY + maxY) * 0.5 / gh) * 0.7);
+      var score = count * fill * yCenterBias;
       if (score > bestScore) {
         bestScore = score;
-        // Expand slightly upward to include forehead inside face box
-        const padX = bw * 0.08, padTop = bh * 0.14, padBot = bh * 0.05;
-        const rx = Math.max(0, (minX - padX) * step);
-        const ry = Math.max(0, (minY - padTop) * step);
-        const rw = Math.min(W - rx, (bw + padX * 2) * step);
-        const rh = Math.min(H - ry, (bh + padTop + padBot) * step);
-        best = { x: Math.round(rx), y: Math.round(ry), w: Math.round(rw), h: Math.round(rh) };
+        best = { x: minX * step, y: minY * step, w: bw, h: bh };
       }
     }
+    return best;
   }
-  return best;
-}
 
-async function autoDetectFace() {
-  if (!imgObj) return;
-  const st = document.getElementById("detStatus");
-  faceBox = null;
+  function autoDetectFace() {
+    if (!loadedImg) return;
+    detectStatus.className = 'status-line';
+    detectStatus.textContent = '正在执行本地人脸检测（优先原生 FaceDetector，回退肤色聚类）...';
+    var off = document.createElement('canvas');
+    off.width = workW; off.height = workH;
+    var octx = off.getContext('2d', { willReadFrequently: true });
+    octx.drawImage(loadedImg, 0, 0, workW, workH);
 
-  // Layer 1: Native browser FaceDetector API when available
-  if ("FaceDetector" in window) {
-    try {
-      const fd = new FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
-      const faces = await fd.detect(offCanvas);
-      if (faces && faces.length) {
-        // Pick largest face
-        faces.sort((a, b) => (b.boundingBox.width * b.boundingBox.height) - (a.boundingBox.width * a.boundingBox.height));
-        const bb = faces[0].boundingBox;
-        faceBox = { x: Math.round(bb.x), y: Math.round(bb.y), w: Math.round(bb.width), h: Math.round(bb.height) };
-        detMethod = "浏览器原生人脸检测引擎";
+    function finishDetect(box, method) {
+      if (box) {
+        faceBox = box;
+        detectStatus.className = 'status-line ok';
+        detectStatus.textContent = '已锁定面部区域（' + method + '）。如框选有偏差，可直接在图上拖拽重画人脸框。';
+        renderCanvas();
+        analyzeLockedFace();
+      } else {
+        faceBox = null;
+        detectStatus.className = 'status-line warn';
+        detectStatus.textContent = '未自动检测到清晰正脸（绝不盲目框选衣物/背景）。请用手指或鼠标在图上直接框选您的脸部。';
+        renderCanvas();
+        clearCropPreview();
       }
-    } catch (e) {}
+    }
+
+    if ('FaceDetector' in window) {
+      try {
+        var fd = new FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
+        fd.detect(off).then(function (faces) {
+          if (faces && faces.length) {
+            faces.sort(function (a, b) { return (b.boundingBox.width * b.boundingBox.height) - (a.boundingBox.width * a.boundingBox.height); });
+            var bb = faces[0].boundingBox;
+            finishDetect({ x: bb.x, y: bb.y, w: bb.width, h: bb.height }, '原生 FaceDetector');
+          } else {
+            finishDetect(detectFaceYCbCr(octx, workW, workH), 'YCbCr 肤色聚类');
+          }
+        }).catch(function () {
+          finishDetect(detectFaceYCbCr(octx, workW, workH), 'YCbCr 肤色聚类');
+        });
+        return;
+      } catch (e) {}
+    }
+    finishDetect(detectFaceYCbCr(octx, workW, workH), 'YCbCr 肤色聚类');
   }
 
-  // Layer 2: Local YCbCr skin-tone connected-component detector
-  if (!faceBox) {
-    faceBox = detectFaceYCbCr();
-    if (faceBox) detMethod = "本地 YCbCr 肤色聚类定位";
+  function clearCropPreview() {
+    cctx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+    cctx.fillStyle = '#F2F2F2';
+    cctx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+    document.getElementById('cropTitle').textContent = '尚未锁定人脸区域';
+    document.getElementById('cropSub').textContent = '上传并框选人脸后，这里会显示实际参与分析的面部缩略图。';
+    document.getElementById('autoTagBar').className = 'auto-tag-bar';
+    lastMetrics = null;
   }
 
-  if (faceBox) {
-    st.className = "det-status";
-    st.textContent = "已自动锁定面部区域（" + detMethod + "）。如位置仍有偏差，可直接在图片上按住拖动重框脸部。";
-    computeFaceSkinMetrics(faceBox);
-  } else {
-    st.className = "det-status is-warn";
-    st.textContent = "未检测到清晰人脸（已拒绝在衣物或背景上误画框）。请上传正脸近照，或直接按住图片拖动框选面部区域。";
-    imgStats = null;
+  function renderCanvas() {
+    if (!loadedImg) return;
+    ctx.clearRect(0, 0, workW, workH);
+    ctx.drawImage(loadedImg, 0, 0, workW, workH);
+
+    if (faceBox && viewMode === 'mask') {
+      var bx = Math.max(0, Math.round(faceBox.x)), by = Math.max(0, Math.round(faceBox.y));
+      var bw = Math.min(workW - bx, Math.round(faceBox.w)), bh = Math.min(workH - by, Math.round(faceBox.h));
+      if (bw > 4 && bh > 4) {
+        var id = ctx.getImageData(bx, by, bw, bh);
+        var d = id.data;
+        for (var i = 0; i < d.length; i += 4) {
+          if (isSkinYCbCr(d[i], d[i + 1], d[i + 2])) {
+            d[i] = Math.min(255, d[i] + 38);
+            d[i + 1] = Math.max(0, d[i + 1] - 18);
+            d[i + 2] = Math.min(255, d[i + 2] + 55);
+          }
+        }
+        ctx.putImageData(id, bx, by);
+      }
+    }
+
+    if (faceBox) {
+      ctx.save();
+      ctx.strokeStyle = '#8900E1';
+      ctx.lineWidth = Math.max(2, Math.round(workW / 240));
+      ctx.strokeRect(faceBox.x, faceBox.y, faceBox.w, faceBox.h);
+      if (viewMode === 'zones') {
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 3]);
+        var x = faceBox.x, y = faceBox.y, w = faceBox.w, h = faceBox.h;
+        ctx.strokeRect(x + w * 0.14, y + h * 0.08, w * 0.72, h * 0.24); // Forehead
+        ctx.strokeRect(x + w * 0.36, y + h * 0.34, w * 0.28, h * 0.30); // T-zone
+        ctx.strokeRect(x + w * 0.10, y + h * 0.36, w * 0.25, h * 0.29); // L cheek
+        ctx.strokeRect(x + w * 0.65, y + h * 0.36, w * 0.25, h * 0.29); // R cheek
+        ctx.strokeRect(x + w * 0.25, y + h * 0.69, w * 0.50, h * 0.23); // Chin
+      }
+      ctx.restore();
+    }
   }
-  renderCanvas();
-}
 
-// Measure metrics STRICTLY on actual skin pixels INSIDE the verified faceBox!
-function computeFaceSkinMetrics(box) {
-  const sx = Math.max(0, Math.round(box.x));
-  const sy = Math.max(0, Math.round(box.y));
-  const sw = Math.max(8, Math.min(offCanvas.width - sx, Math.round(box.w)));
-  const sh = Math.max(8, Math.min(offCanvas.height - sy, Math.round(box.h)));
-  const d = offCanvas.getContext("2d").getImageData(sx, sy, sw, sh).data;
+  function analyzeLockedFace() {
+    if (!loadedImg || !faceBox || faceBox.w < 24 || faceBox.h < 24) {
+      clearCropPreview();
+      return;
+    }
+    var off = document.createElement('canvas');
+    off.width = workW; off.height = workH;
+    var octx = off.getContext('2d', { willReadFrequently: true });
+    octx.drawImage(loadedImg, 0, 0, workW, workH);
 
-  let lumSum = 0, redExcess = 0, edgeSum = 0, lums = [], skinN = 0;
-  let prevLum = null;
-  for (let i = 0; i < d.length; i += 4) {
-    const r = d[i], g = d[i+1], b = d[i+2];
-    if (!isSkin(r, g, b)) { prevLum = null; continue; }
-    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    lumSum += lum;
-    lums.push(lum);
-    redExcess += Math.max(0, r - (g + b) * 0.52);
-    if (prevLum !== null) edgeSum += Math.abs(lum - prevLum);
-    prevLum = lum;
-    skinN++;
-  }
+    // Update crop preview
+    cctx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+    cctx.drawImage(off, faceBox.x, faceBox.y, faceBox.w, faceBox.h, 0, 0, cropCanvas.width, cropCanvas.height);
+    document.getElementById('cropTitle').textContent = '已锁定面部区域（本地核验）';
+    document.getElementById('cropSub').textContent = '请确认缩略图中为您的面部（不含衣物/背景），随后即可生成分析报告。';
 
-  if (skinN < 40) { imgStats = null; return; }
-  const avgLum = lumSum / skinN;
-  let varSum = 0;
-  for (let i = 0; i < lums.length; i++) varSum += (lums[i] - avgLum) ** 2;
-  const stdLum = Math.sqrt(varSum / skinN);
-  const avgRed = redExcess / skinN;
-  const avgEdge = edgeSum / Math.max(1, skinN);
-
-  imgStats = {
-    skinPixels: skinN,
-    bright: Math.max(48, Math.min(96, Math.round(avgLum / 2.25))),
-    calm: Math.max(42, Math.min(95, Math.round(100 - avgRed * 1.15))),
-    even: Math.max(45, Math.min(94, Math.round(100 - stdLum * 0.85))),
-    smooth: Math.max(44, Math.min(95, Math.round(100 - avgEdge * 1.8))),
-  };
-}
-
-function setView(v) {
-  currentView = v;
-  document.querySelectorAll("#cvTools button[data-view]").forEach(b => b.classList.toggle("is-on", b.dataset.view === v));
-  renderCanvas();
-}
-
-function renderCanvas() {
-  if (!imgObj) return;
-  ctx.drawImage(offCanvas, 0, 0);
-  if (!faceBox || currentView === "orig") return;
-
-  const { x, y, w, h } = faceBox;
-  // Outer verified face bounding box
-  ctx.strokeStyle = "#57068C";
-  ctx.lineWidth = 2.5;
-  ctx.strokeRect(x, y, w, h);
-
-  ctx.fillStyle = "rgba(87,6,140,0.88)";
-  ctx.font = "bold 11px sans-serif";
-  const lbl = "已锁定面部";
-  ctx.fillRect(x, Math.max(0, y - 18), ctx.measureText(lbl).width + 10, 18);
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(lbl, x + 5, Math.max(13, y - 5));
-
-  if (currentView === "zones") {
-    // Proportional sub-zones strictly INSIDE the verified faceBox!
-    const zones = [
-      ["额头/T区", 0.22, 0.10, 0.56, 0.24],
-      ["眼周",    0.14, 0.36, 0.72, 0.16],
-      ["左颊",    0.14, 0.55, 0.28, 0.26],
-      ["右颊",    0.58, 0.55, 0.28, 0.26],
+    var zonesDef = [
+      { id: 'forehead', svgId: 'svgForehead', name: '额头', rx: 0.14, ry: 0.08, rw: 0.72, rh: 0.24 },
+      { id: 'tzone',    svgId: 'svgTzone',    name: '鼻梁 T 区', rx: 0.36, ry: 0.34, rw: 0.28, rh: 0.30 },
+      { id: 'lcheek',   svgId: 'svgLcheek',   name: '左颧/颊', rx: 0.10, ry: 0.36, rw: 0.25, rh: 0.29 },
+      { id: 'rcheek',   svgId: 'svgRcheek',   name: '右颧/颊', rx: 0.65, ry: 0.36, rw: 0.25, rh: 0.29 },
+      { id: 'chin',     svgId: 'svgChin',     name: '下颌/下巴', rx: 0.25, ry: 0.69, rw: 0.50, rh: 0.23 }
     ];
-    ctx.strokeStyle = "rgba(255,255,255,0.92)";
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([4, 3]);
-    zones.forEach(z => {
-      const rx = x + w * z[1], ry = y + h * z[2], rw = w * z[3], rh = h * z[4];
-      ctx.strokeRect(rx, ry, rw, rh);
+
+    var zoneResults = [];
+    var totalSkinPx = 0, allL = [], allA = [], allSpec = 0, allTex = [];
+
+    zonesDef.forEach(function (z) {
+      var zx = Math.max(0, Math.round(faceBox.x + faceBox.w * z.rx));
+      var zy = Math.max(0, Math.round(faceBox.y + faceBox.h * z.ry));
+      var zw = Math.max(4, Math.min(workW - zx, Math.round(faceBox.w * z.rw)));
+      var zh = Math.max(4, Math.min(workH - zy, Math.round(faceBox.h * z.rh)));
+      var data = octx.getImageData(zx, zy, zw, zh).data;
+      var sL = 0, sA = 0, sB = 0, sCnt = 0, spec = 0, texSum = 0, texCnt = 0;
+
+      for (var py = 1; py < zh - 1; py += 2) {
+        for (var px = 1; px < zw - 1; px += 2) {
+          var i = (py * zw + px) * 4;
+          var r = data[i], g = data[i + 1], b = data[i + 2];
+          if (!isSkinYCbCr(r, g, b)) continue;
+          var lab = rgbToLab(r, g, b);
+          sL += lab.L; sA += lab.a; sB += lab.b; sCnt++;
+          if (lab.L > 82) spec++;
+          // Simple local luminance gradient (texture proxy)
+          var iR = (py * zw + (px + 1)) * 4;
+          var iD = ((py + 1) * zw + px) * 4;
+          var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          var lumR = 0.299 * data[iR] + 0.587 * data[iR + 1] + 0.114 * data[iR + 2];
+          var lumD = 0.299 * data[iD] + 0.587 * data[iD + 1] + 0.114 * data[iD + 2];
+          texSum += Math.abs(lum - lumR) + Math.abs(lum - lumD);
+          texCnt++;
+        }
+      }
+      var avgL = sCnt ? sL / sCnt : 62;
+      var avgA = sCnt ? sA / sCnt : 11;
+      var avgTex = texCnt ? texSum / texCnt : 8;
+      var specRate = sCnt ? (spec / sCnt) * 100 : 2;
+      zoneResults.push({ id: z.id, svgId: z.svgId, name: z.name, L: avgL, a: avgA, tex: avgTex, spec: specRate, px: sCnt });
+      totalSkinPx += sCnt;
+      allL.push(avgL); allA.push(avgA); allTex.push(avgTex);
+      if (z.id === 'tzone' || z.id === 'forehead') allSpec += specRate;
     });
-    ctx.setLineDash([]);
-  }
-}
 
-// Layer 3: Interactive Mouse & Touch Drag-to-Select Face Box
-function getPt(e) {
-  const rect = cv.getBoundingClientRect();
-  const src = e.touches ? e.touches[0] : e;
-  return {
-    x: Math.max(0, Math.min(cv.width, (src.clientX - rect.left) * (cv.width / rect.width))),
-    y: Math.max(0, Math.min(cv.height, (src.clientY - rect.top) * (cv.height / rect.height))),
-  };
-}
-function onStart(e) {
-  if (!imgObj) return;
-  e.preventDefault();
-  dragging = true;
-  dragStart = getPt(e);
-}
-function onMove(e) {
-  if (!dragging || !dragStart) return;
-  e.preventDefault();
-  const pt = getPt(e);
-  faceBox = {
-    x: Math.min(dragStart.x, pt.x),
-    y: Math.min(dragStart.y, pt.y),
-    w: Math.max(12, Math.abs(pt.x - dragStart.x)),
-    h: Math.max(12, Math.abs(pt.y - dragStart.y)),
-  };
-  renderCanvas();
-}
-function onEnd() {
-  if (!dragging) return;
-  dragging = false;
-  if (faceBox && faceBox.w > 16 && faceBox.h > 16) {
-    detMethod = "手动框选面部";
-    computeFaceSkinMetrics(faceBox);
-    const st = document.getElementById("detStatus");
-    st.className = "det-status";
-    st.textContent = "已使用你手动框选的面部区域（仅采样框内肤色像素，完全排除衣物与背景）。";
-  }
-}
-cv.addEventListener("mousedown", onStart);
-window.addEventListener("mousemove", onMove);
-window.addEventListener("mouseup", onEnd);
-cv.addEventListener("touchstart", onStart, { passive: false });
-cv.addEventListener("touchmove", onMove, { passive: false });
-cv.addEventListener("touchend", onEnd);
+    var meanL = allL.reduce(function (a, b) { return a + b; }, 0) / allL.length;
+    var meanA = allA.reduce(function (a, b) { return a + b; }, 0) / allA.length;
+    var meanTex = allTex.reduce(function (a, b) { return a + b; }, 0) / allTex.length;
+    var lRange = Math.max.apply(null, allL) - Math.min.apply(null, allL);
+    var symDiff = Math.abs(zoneResults[2].L - zoneResults[3].L);
+    var tzoneOilDiff = (zoneResults[1].spec + zoneResults[0].spec * 0.5) - (zoneResults[2].spec + zoneResults[3].spec) * 0.5;
 
-function fxRate(cur) {
-  const fx = (window.EA_FX && window.EA_FX.rates) || { CNY: 1, USD: 6.71, GBP: 8.56, JPY: 0.0415 };
-  return fx[cur] || 1;
-}
+    // Infer skin type & primary goal from actual pixel metrics
+    var inferredType = 'combo';
+    var typeReason = 'T区与面颊反射差值适中，属均衡耐受倾向';
+    if (meanA > 14.8) {
+      inferredType = 'sensitive';
+      typeReason = '面部红度均值偏高（a*=' + meanA.toFixed(1) + '），优先考虑屏障泛红倾向';
+    } else if (tzoneOilDiff > 2.2) {
+      inferredType = 'oily';
+      typeReason = '额头/T区高光反射明显高于两颊，偏油光/混合偏油倾向';
+    } else if (meanTex > 13.5 && tzoneOilDiff < 0.8) {
+      inferredType = 'dry';
+      typeReason = '表面纹理梯度偏高且油光反射较低，偏干性/缺水倾向';
+    }
 
-function generateReport() {
-  const type = document.getElementById("sType").value;
-  const goal = document.getElementById("sGoal").value;
-  const redline = document.getElementById("sRedline").value;
+    var inferredGoal = 'aging';
+    if (meanA > 14.8) inferredGoal = 'redness';
+    else if (lRange > 8.5) inferredGoal = 'tone';
+    else if (meanTex > 12.8) inferredGoal = 'texture';
 
-  const base = imgStats || { bright: 72, calm: type === "sens" ? 58 : 76, even: goal === "tone" ? 62 : 74, smooth: goal === "lines" ? 64 : 78 };
-  const modeNote = imgStats
-    ? `已锁定真实面部肤色像素（${imgStats.skinPixels} 个有效采样点 · ${detMethod}）`
-    : "未锁定有效面部区域，当前基于问卷肤质与目标模型生成报告";
+    var confidence = (totalSkinPx > 900 && symDiff < 8) ? '高置信度' : ((totalSkinPx > 350 && symDiff < 14) ? '中置信度' : '注意光线/阴影');
 
-  let am = [], pm = [], rationale = "";
-  if (redline === "preg") {
-    am = [
-      { name: "修丽可 C E Ferulic（CEF）", desc: "15% 左旋 C + VE + 阿魏酸 · 日间抗氧化提亮", cur: "USD", amt: 185, months: 2.5 },
-      { name: "理肤泉 Hyalu B5 修护精华", desc: "4 重玻尿酸 + B5 · 孕期安全保湿充盈", cur: "USD", amt: 53.99, months: 2.2 },
-    ];
-    pm = [
-      { name: "珀莱雅 红宝石面霜 3.0", desc: "环肽-161 + 重组 III 胶原 · 无维 A 温和紧致", cur: "CNY", amt: 400, months: 3.1 },
-      { name: "理肤泉 Cicaplast B5+ 修护霜", desc: "5% 泛醇 B5 · 夜间舒缓维稳锁水", cur: "USD", amt: 32.99, months: 2.5 },
-    ];
-    rationale = "孕期/哺乳期严格避开视黄醇、视黄醛、维 A 酯及高浓度水杨酸。方案以信号肽、左旋 C 抗氧化与 B5 屏障修护为核心，兼顾安全与基础淡纹。";
-  } else if (redline === "post" || type === "sens" || goal === "barrier") {
-    am = [
-      { name: "理肤泉 Toleriane 温和保湿洁面乳", desc: "无香精氨基酸表活 · 零刺激晨间清洁", cur: "USD", amt: 19.99, months: 3.5 },
-      { name: "理肤泉 Hyalu B5 修护精华", desc: "4 重玻尿酸 + 积雪草苷 · 舒缓充盈屏障", cur: "USD", amt: 53.99, months: 2.2 },
-    ];
-    pm = [
-      { name: "HR 赫莲娜 黑绷带晚霜", desc: "30% 玻色因溶液 · 术后修护与夜间饱满", cur: "CNY", amt: 2900, months: 3.1 },
-      { name: "珀莱雅 红宝石面霜 3.0", desc: "高性价比日常修护紧致替代选择", cur: "CNY", amt: 400, months: 3.1 },
-    ];
-    rationale = "当前以「屏障优先」为核心，暂缓维 A 与高酸类焕肤。优先使用玻色因、B5 泛醇、积雪草苷与温和肽类重建角质层锁水结构。";
-  } else if (goal === "tone") {
-    am = [
-      { name: "修丽可 C E Ferulic（CEF）", desc: "金标准日间抗氧化 · 针对光老化暗沉与不均", cur: "USD", amt: 185, months: 2.5 },
-      { name: "理肤泉 Mela B3 淡斑精华", desc: "Melasyl™ + 10% 烟酰胺 · 干预色素沉着通路", cur: "USD", amt: 60.99, months: 2.0 },
-    ];
-    pm = [
-      { name: "skinbetter AlphaRet Overnight 晚霜", desc: "双结合维 A 酯 + 乳酸 · 温和焕亮与平滑肤质", cur: "USD", amt: 145, months: 2.5 },
-    ];
-    rationale = "针对肤色不均与暗沉，采取「早间抗氧化 + 抑制色素转运，晚间低刺激维 A 加速代谢」的经典循证分区，日间务必足量防晒。";
-  } else {
-    am = [
-      { name: "修丽可 C E Ferulic（CEF）", desc: "日间光老化防御 · 协同提升晚间抗老收益", cur: "USD", amt: 185, months: 2.5 },
-      { name: "娇韵诗 Double Serum 双萃精华", desc: "水油双相植萃 · 改善干燥与初老暗沉", cur: "USD", amt: 142, months: 2.5 },
-    ];
-    pm = [
-      { name: "Medik8 Crystal Retinal 10", desc: "微囊视黄醛 · 临床淡纹金标准阶梯进阶", cur: "GBP", amt: 89, months: 2.5 },
-      { name: "AB 奥古斯汀巴德 丰盈霜", desc: "TFC8® 油脂体系 · 偏干熟龄夜间高润封闭", cur: "USD", amt: 315, months: 3.1 },
-    ];
-    rationale = "针对细纹与紧致需求，采用「日间 CEF 防御光老化 + 夜间微囊视黄醛促进胶原重塑 + 脂质面霜缓释刺激」的完整进阶框架，首次使用需按周建立耐受。";
+    lastMetrics = {
+      zones: zoneResults, meanL: meanL, meanA: meanA, meanTex: meanTex,
+      lRange: lRange, symDiff: symDiff, tzoneOilDiff: tzoneOilDiff,
+      totalSkinPx: totalSkinPx, inferredType: inferredType, inferredGoal: inferredGoal,
+      confidence: confidence
+    };
+
+    // Auto-fill selects & notify user
+    document.getElementById('skinType').value = inferredType;
+    document.getElementById('skinGoal').value = inferredGoal;
+    document.getElementById('stAutoHint').textContent = '已根据像素自动推断';
+    document.getElementById('sgAutoHint').textContent = '已根据像素自动推断';
+    var bar = document.getElementById('autoTagBar');
+    bar.className = 'auto-tag-bar is-show';
+    bar.textContent = 'AI 光学推断：' + typeReason + '。如与您日常体感不符，可直接在下方手动调整；孕期/术后红线请自行确认。';
+    document.getElementById('genAlert').className = 'gen-alert';
   }
 
-  let totalMo = 0;
-  const fmt = it => {
-    const mo = Math.round((it.amt * fxRate(it.cur)) / it.months);
-    totalMo += mo;
-    return `<div class="rec-item"><strong>${it.name}</strong><span>${it.desc} · 约 ¥${mo}/月</span></div>`;
-  };
-  const amHtml = am.map(fmt).join("");
-  const pmHtml = pm.map(fmt).join("");
-  const dateStr = new Date().toLocaleDateString("zh-CN");
+  // Handle file load
+  function handleFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        loadedImg = img;
+        var maxSide = 760;
+        var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        workW = Math.round(img.width * scale);
+        workH = Math.round(img.height * scale);
+        faceCanvas.width = workW;
+        faceCanvas.height = workH;
+        canvasBox.classList.add('is-show');
+        autoDetectFace();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
 
-  const cropHtml = (imgObj && faceBox && imgStats)
-    ? `<div class="face-crop-row"><canvas id="cropPreview" width="120" height="120"></canvas><div><strong>面部采样核验图（仅保留在本地浏览器）</strong>系统仅对你裁剪出的面部肤色区域进行了亮度、泛红、均匀度与纹理采样，已完全排除衣物与背景。</div></div>`
-    : "";
+  dropZone.addEventListener('click', function () { fileInput.click(); });
+  dropZone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
+  fileInput.addEventListener('change', function (e) { handleFile(e.target.files[0]); });
+  dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('is-drag'); });
+  dropZone.addEventListener('dragleave', function () { dropZone.classList.remove('is-drag'); });
+  dropZone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropZone.classList.remove('is-drag');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
 
-  document.getElementById("emptyRpt").style.display = "none";
-  document.getElementById("rptContent").style.display = "block";
-  document.getElementById("rptContent").innerHTML = `
-    <div class="rpt-head">
-      <div>
-        <h2>个人皮肤初筛与循证改善报告</h2>
-        <div class="rpt-meta">生成日期：${dateStr} · ${modeNote}</div>
-      </div>
-      <button type="button" class="rpt-print-btn" onclick="window.print()">A4 打印报告</button>
-    </div>
-    ${cropHtml}
-    <div class="metrics">
-      <div class="m-item"><div class="m-top"><span>光泽 / 亮度指数</span><span>${base.bright} / 100</span></div><div class="m-bar"><div class="m-fill" style="width:${base.bright}%"></div></div><div class="m-note">评估真实面部肤色区域亮度分布；偏低时优先关注日间抗氧化与防晒。</div></div>
-      <div class="m-item"><div class="m-top"><span>舒缓 / 低泛红度</span><span>${base.calm} / 100</span></div><div class="m-bar"><div class="m-fill" style="width:${base.calm}%"></div></div><div class="m-note">检测肤色像素红色通道过量比值；偏低时先稳固屏障再引入高活性。</div></div>
-      <div class="m-item"><div class="m-top"><span>肤色均匀度</span><span>${base.even} / 100</span></div><div class="m-bar"><div class="m-fill" style="width:${base.even}%"></div></div><div class="m-note">基于面部有效肤色亮度方差估算；偏低时可考虑烟酰胺或抗氧化联合护理。</div></div>
-      <div class="m-item"><div class="m-top"><span>表皮平滑度</span><span>${base.smooth} / 100</span></div><div class="m-bar"><div class="m-fill" style="width:${base.smooth}%"></div></div><div class="m-note">基于面部局部灰度边缘梯度估算（受光线/清晰度影响，仅供趋势参考）。</div></div>
-    </div>
-    <div class="sec-t">核心科学策略与成分依据</div>
-    <p style="font-size:13px;line-height:1.7;color:#404040;margin:0 0 14px;">${rationale}</p>
-    <div class="sec-t">早晚循证搭配建议（实时汇率折算）</div>
-    <div class="rec-grid">
-      <div class="rec-box"><h3>早间 · AM（抗氧化与屏障防护）</h3>${amHtml}</div>
-      <div class="rec-box"><h3>晚间 · PM（修护与胶原重塑）</h3>${pmHtml}</div>
-    </div>
-    <div class="sum-strip">
-      <span>整套方案月均成本参考（实时汇率）</span>
-      <strong>约 ¥${totalMo.toLocaleString()} / 月</strong>
-    </div>
-    <p style="font-size:11.5px;color:#6D6D6D;margin-top:12px;line-height:1.55;">隐私与局限声明：照片仅在你的本地设备浏览器内存中分析，绝不上传至任何服务器；结果仅作护肤参考，不构成医疗诊断。想自由增删 100 款单品并检测冲突，请前往 <a href="./workbench.html">全品工作台 →</a></p>
-  `;
+  // View toggle buttons
+  document.querySelectorAll('.m-btn[data-view]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      viewMode = btn.getAttribute('data-view');
+      document.querySelectorAll('.m-btn[data-view]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      renderCanvas();
+    });
+  });
+  document.getElementById('reDetectBtn').addEventListener('click', autoDetectFace);
+  document.getElementById('clearPhotoBtn').addEventListener('click', function () {
+    fileInput.value = '';
+    fileInput.click();
+  });
 
-  if (imgObj && faceBox && imgStats) {
-    const cp = document.getElementById("cropPreview");
-    if (cp) {
-      cp.getContext("2d").drawImage(offCanvas, faceBox.x, faceBox.y, faceBox.w, faceBox.h, 0, 0, 120, 120);
+  // Drag-to-select manual face box (mouse + touch)
+  function getPt(e) {
+    var rect = faceCanvas.getBoundingClientRect();
+    var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (faceCanvas.width / rect.width),
+      y: (clientY - rect.top) * (faceCanvas.height / rect.height)
+    };
+  }
+  function onStart(e) {
+    if (!loadedImg) return;
+    dragging = true;
+    dragStart = getPt(e);
+    if (e.cancelable) e.preventDefault();
+  }
+  function onMove(e) {
+    if (!dragging || !dragStart) return;
+    var p = getPt(e);
+    faceBox = {
+      x: Math.min(dragStart.x, p.x),
+      y: Math.min(dragStart.y, p.y),
+      w: Math.abs(p.x - dragStart.x),
+      h: Math.abs(p.y - dragStart.y)
+    };
+    renderCanvas();
+    if (e.cancelable) e.preventDefault();
+  }
+  function onEnd() {
+    if (!dragging) return;
+    dragging = false;
+    if (faceBox && faceBox.w >= 28 && faceBox.h >= 28) {
+      detectStatus.className = 'status-line ok';
+      detectStatus.textContent = '已按您的手动框选重新锁定面部区域并更新光学指标。';
+      analyzeLockedFace();
     }
   }
-}
+  faceCanvas.addEventListener('mousedown', onStart);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onEnd);
+  faceCanvas.addEventListener('touchstart', onStart, { passive: false });
+  faceCanvas.addEventListener('touchmove', onMove, { passive: false });
+  window.addEventListener('touchend', onEnd);
+
+  // Strict report generation
+  function generateReport() {
+    var alertBox = document.getElementById('genAlert');
+    if (!loadedImg || !faceBox || !lastMetrics) {
+      alertBox.className = 'gen-alert is-show';
+      alertBox.textContent = '请先上传一张面部照片，并在图中锁定有效的人脸框后再生成分析报告（防止无图空判或误判衣物背景）。';
+      document.getElementById('uploadCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    alertBox.className = 'gen-alert';
+
+    var sType = document.getElementById('skinType').value;
+    var sGoal = document.getElementById('skinGoal').value;
+    var isPreg = document.getElementById('rlPreg').checked;
+    var isProc = document.getElementById('rlProc').checked;
+    var noRetinoid = isPreg || isProc;
+
+    var typeNames = { oily: '油性 / 混合偏油', dry: '干性 / 熟龄缺水', sensitive: '敏感 / 屏障泛红', combo: '中性 / 混合均衡' };
+    var goalNames = { aging: '紧致淡纹与光老化', tone: '匀净暗沉与色沉', redness: '舒缓泛红与修护', texture: '纹理平滑与毛孔' };
+
+    // Header metadata
+    var now = new Date();
+    var idNum = 'EA-' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '-' + String(Math.floor(1000 + Math.random() * 9000));
+    document.getElementById('rpId').textContent = idNum;
+    document.getElementById('rpDate').textContent = now.toLocaleString('zh-CN', { hour12: false });
+    document.getElementById('rpFx').textContent = fxLabel;
+    document.getElementById('reportFaceImg').src = cropCanvas.toDataURL('image/jpeg', 0.88);
+    document.getElementById('rpConfLabel').textContent = '成像置信度：' + lastMetrics.confidence;
+    document.getElementById('rpConfSub').textContent = '有效采样皮肤像素 ' + lastMetrics.totalSkinPx + ' 个 · 零云端上传';
+
+    // 6-dimension scores (0-100)
+    var scRed = Math.round(Math.max(48, Math.min(94, 102 - (lastMetrics.meanA - 8) * 4.2)));
+    var scEven = Math.round(Math.max(50, Math.min(95, 98 - lastMetrics.lRange * 3.1)));
+    var scTex = Math.round(Math.max(48, Math.min(94, 100 - (lastMetrics.meanTex - 5) * 3.5)));
+    var scOil = Math.round(Math.max(52, Math.min(95, 94 - Math.abs(lastMetrics.tzoneOilDiff) * 5.2)));
+    var scSym = Math.round(Math.max(55, Math.min(96, 98 - lastMetrics.symDiff * 2.8)));
+    var scOverall = Math.round(scRed * 0.25 + scEven * 0.22 + scTex * 0.23 + scOil * 0.15 + scSym * 0.15);
+
+    var focusZone = lastMetrics.zones.slice().sort(function (a, b) {
+      return (b.a * 1.4 + b.tex * 1.2) - (a.a * 1.4 + a.tex * 1.2);
+    })[0];
+
+    document.getElementById('rpKpis').innerHTML =
+      '<div class="rk hi"><span>综合状态参考分</span><strong>' + scOverall + ' / 100</strong></div>' +
+      '<div class="rk"><span>判定肤质倾向</span><strong style="font-size:15px;">' + typeNames[sType] + '</strong></div>' +
+      '<div class="rk"><span>重点关注分区</span><strong style="font-size:17px;">' + focusZone.name + '</strong></div>' +
+      '<div class="rk"><span>安全红线状态</span><strong style="font-size:15px;">' + (noRetinoid ? '温和规避模式' : '常规进阶可用') + '</strong></div>';
+
+    // Update SVG zone highlights + table
+    var zTbody = document.getElementById('zoneTbody');
+    zTbody.innerHTML = '';
+    lastMetrics.zones.forEach(function (z) {
+      var isF = z.id === focusZone.id;
+      var pathEl = document.getElementById(z.svgId);
+      if (pathEl) {
+        pathEl.setAttribute('fill', isF ? '#57068C' : '#EEE6F3');
+        pathEl.setAttribute('fill-opacity', isF ? '0.28' : '0.85');
+        pathEl.setAttribute('stroke', isF ? '#57068C' : '#AB82C5');
+        pathEl.setAttribute('stroke-width', isF ? '2' : '1');
+      }
+      var tr = document.createElement('tr');
+      if (isF) tr.className = 'is-focus';
+      tr.innerHTML = '<td>' + z.name + (isF ? ' ★' : '') + '</td><td>' + z.L.toFixed(1) + '</td><td>' + z.a.toFixed(1) + '</td><td>' + z.tex.toFixed(1) + '</td>';
+      zTbody.appendChild(tr);
+    });
+
+    // 6-dimension bars
+    var dims = [
+      { lbl: '屏障稳定度', val: scRed },
+      { lbl: '肤色匀净度', val: scEven },
+      { lbl: '纹理细腻度', val: scTex },
+      { lbl: '水油平衡感', val: scOil },
+      { lbl: '光线对称度', val: scSym }
+    ];
+    document.getElementById('dimBars').innerHTML = dims.map(function (d) {
+      return '<div class="db-row"><span class="db-lbl">' + d.lbl + '</span><div class="db-track"><div class="db-fill' + (d.val < 72 ? ' mid' : '') + '" style="width:' + d.val + '%"></div></div><span class="db-val">' + d.val + '</span></div>';
+    }).join('');
+
+    document.getElementById('opticalSummaryText').innerHTML =
+      '<strong>影像光学解读：</strong>锁定面部框内均值亮度 L*=' + lastMetrics.meanL.toFixed(1) + '，红度 a*=' + lastMetrics.meanA.toFixed(1) + '，分区明暗极差 ' + lastMetrics.lRange.toFixed(1) + '。' +
+      (lastMetrics.symDiff > 8 ? '检测到左右颊光线差异偏大（' + lastMetrics.symDiff.toFixed(1) + '），建议下次在正前方均匀自然光下重拍以提升准确度。' : '左右颊受光较均匀，分区光学对比参考性较高。');
+
+    // Prioritized findings
+    var issues = [];
+    if (lastMetrics.meanA > 13.5 || sType === 'sensitive' || sGoal === 'redness') {
+      issues.push({ prio: '高优先级', mid: false, title: '屏障泛红与低耐受风险',
+        ev: '红度均值 a*=' + lastMetrics.meanA.toFixed(1) + '，在 ' + focusZone.name + ' 区域表现最明显。',
+        act: '优先使用神经酰胺 2:4:2 脂质、泛醇 B5、积雪草与纯物理防晒稳底；暂缓高浓度酸类与低 pH 左旋 C。' });
+    }
+    if (lastMetrics.lRange > 7.5 || sGoal === 'tone') {
+      issues.push({ prio: '高优先级', mid: false, title: '肤色不均与光老化暗沉',
+        ev: '五区亮度极差达 ' + lastMetrics.lRange.toFixed(1) + '，易表现为眼周/嘴周或颧骨局部暗沉。',
+        act: '核心靠足量广谱防晒阻断紫外线；耐受肌搭配维 C 抗氧或传明酸/烟酰胺路径提亮。' });
+    }
+    if (lastMetrics.meanTex > 11.5 || sGoal === 'texture' || sGoal === 'aging') {
+      issues.push({ prio: noRetinoid ? '中优先级' : '高优先级', mid: noRetinoid, title: '纹理粗糙与胶原支撑管理',
+        ev: '微纹理梯度均值为 ' + lastMetrics.meanTex.toFixed(1) + '。',
+        act: noRetinoid ? '当前命中安全红线，改用多肽/玻色因等非维 A 温和支撑路径。' : '晚间低频建立视黄醛/酯化维 A 耐受，搭配脂质封层降低脱皮。' });
+    }
+    issues.push({ prio: '维持观察', mid: true, title: '日常光老化防御闭环',
+      ev: '紫外线是外源性老化（色斑、松弛、细纹）的首要驱动因素。',
+      act: '全年日间足量涂抹约 1g（一元硬币大小）广谱防晒，户外每 2 小时补涂。' });
+
+    document.getElementById('issueList').innerHTML = issues.map(function (it) {
+      return '<div class="issue-card' + (it.mid ? ' mid' : '') + '">' +
+        '<div class="issue-top"><strong>' + it.title + '</strong><span class="prio-badge' + (it.mid ? ' mid' : '') + '">' + it.prio + '</span></div>' +
+        '<p><strong>光学依据：</strong>' + it.ev + '</p>' +
+        '<p><strong>改善策略：</strong>' + it.act + '</p></div>';
+    }).join('');
+
+    // AM / PM protocol
+    var amSteps = [
+      ['温和洁面', sType === 'oily' ? '低泡氨基酸洁面重点带过 T 区' : '清水或极温和洁面，避免过度脱脂'],
+      ['日间抗氧化', (sType === 'sensitive' || isProc) ? '暂缓低 pH 左旋 C，改用温和舒缓精华' : '耐受肌用修丽可 CEF/PCF 或双抗 3.0'],
+      ['屏障保湿', '轻薄乳液或 2:4:2 脂质面霜按出油量薄涂'],
+      ['足量防晒', '约 1g 广谱防晒（敏肌/术后优先纯物理）']
+    ];
+    var pmSteps = [
+      ['清洁卸防晒', '温和卸除防晒，水温控制在温凉范围'],
+      ['核心活性', noRetinoid ? '安全红线生效：使用多肽 / 玻色因精华面霜' : '低阶视黄醛或 AlphaRet，初用每周 2–3 晚'],
+      ['缓冲修护', '干皮/适应期配合神经酰胺脂质缓冲封层'],
+      ['周期记录', '在护肤档案登记开封日期与耐受反应']
+    ];
+    document.getElementById('rxGrid').innerHTML =
+      '<div class="rx-col"><h4>日间 AM · 防御与抗氧</h4>' + amSteps.map(function (s, i) { return '<div class="rx-step"><div class="rx-num">' + (i + 1) + '</div><div><strong>' + s[0] + '</strong><span>' + s[1] + '</span></div></div>'; }).join('') + '</div>' +
+      '<div class="rx-col"><h4>夜间 PM · 修护与焕新</h4>' + pmSteps.map(function (s, i) { return '<div class="rx-step"><div class="rx-num">' + (i + 1) + '</div><div><strong>' + s[0] + '</strong><span>' + s[1] + '</span></div></div>'; }).join('') + '</div>';
+
+    // 3 Budget tiers with live FX
+    var fxU = fxToCNY.USD, fxG = fxToCNY.GBP;
+    var cefMo = Math.round((185 * fxU) / 4.0);
+    var m10Mo = Math.round((89 * fxG) / 3.0);
+    var lipMo = Math.round((155 * fxU) / 3.0);
+    var ageMo = Math.round((185 * fxU) / 3.0);
+
+    var tiers = [
+      {
+        k: 'TIER 01 · 高性价比务实档', title: '精简稳底 · 国货主力', best: false,
+        cost: '¥220–360 / 月',
+        items: ['日间：珀莱雅双抗精华 3.0 + 广谱防晒', noRetinoid ? '夜间：珀莱雅红宝石面霜 3.0（纯多肽）' : '夜间：珀莱雅红宝石 3.0 + 低阶维 A 隔日', '屏障：神经酰胺修护霜稳底'],
+        links: '<a href="./brand_proya.html">珀莱雅档案 ↗</a><a href="./workbench.html">工作台测算 ↗</a>'
+      },
+      {
+        k: 'TIER 02 · 院线主力黄金档', title: '循证参数最透明组合', best: true,
+        cost: noRetinoid ? ('约 ¥' + (lipMo + ageMo) + ' / 月') : ('约 ¥' + (cefMo + m10Mo + lipMo) + ' / 月'),
+        items: noRetinoid
+          ? ['日间：温和舒缓精华 + 纯物理防晒', '核心：修丽可 A.G.E. 玻色因（约 ¥' + ageMo + '/月）', '封层：修丽可 2:4:2 仿生脂质（约 ¥' + lipMo + '/月）']
+          : ['日间：修丽可 CEF（约 ¥' + cefMo + '/月）+ 防晒', '夜间：Medik8 CR10（约 ¥' + m10Mo + '/月）', '缓冲：修丽可 2:4:2（约 ¥' + lipMo + '/月）'],
+        links: '<a href="./brand_skinceuticals.html">修丽可档案 ↗</a><a href="./brand_medik8.html">Medik8 档案 ↗</a>'
+      },
+      {
+        k: 'TIER 03 · 顶奢舒缓体验档', title: '极致封闭肤感与维稳', best: false,
+        cost: '¥1,500–2,400+ / 月',
+        items: ['核心修护：赫莲娜黑绷带（30% 玻色因）或 AB 丰盈霜', '抗氧协同：保留温和日间抗氧 + 硬防晒', '注意：顶奢溢价高，建议对照平替拆解理性选购'],
+        links: '<a href="./brand_hr.html">赫莲娜档案 ↗</a><a href="./dupes.html">平替拆解 ↗</a>'
+      }
+    ];
+    document.getElementById('tierGrid').innerHTML = tiers.map(function (t) {
+      return '<div class="tier-card' + (t.best ? ' best' : '') + '">' +
+        '<div class="tier-k">' + t.k + '</div>' +
+        '<h4>' + t.title + '</h4>' +
+        '<div class="tier-cost">' + t.cost + '</div>' +
+        '<ul>' + t.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+        '<div class="tier-links">' + t.links + '</div></div>';
+    }).join('');
+
+    // 12-week timeline
+    document.getElementById('tlGrid').innerHTML =
+      '<div class="tl-step"><strong>第 1–2 周 · 稳底与观察</strong><p>一次只引入 1 款新单品，做好耳后测试；锁定防晒用量与温和洁面，记录是否泛红刺痛。</p></div>' +
+      '<div class="tl-step"><strong>第 3–6 周 · 建立节奏</strong><p>' + (noRetinoid ? '保持无维 A 温和支撑，早晚规律涂抹玻色因/胜肽与保湿脂质。' : '在无脱皮前提下，将夜间维 A 从每周 2 次逐步提升至 3–4 次，必要时用 2:4:2 缓冲。') + '</p></div>' +
+      '<div class="tl-step"><strong>第 7–12 周 · 复拍评估</strong><p>在相同自然光与素颜条件下重新拍摄上传对比，重点看重点分区红度与亮度极差是否改善。</p></div>';
+
+    var rs = document.getElementById('reportShell');
+    rs.classList.add('is-show');
+    rs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('genReportBtn').addEventListener('click', generateReport);
+  document.getElementById('printReportBtn').addEventListener('click', function () { window.print(); });
+  document.getElementById('scrollTopBtn').addEventListener('click', function () {
+    document.getElementById('uploadCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // One-click self-contained HTML report download
+  document.getElementById('downloadHtmlBtn').addEventListener('click', function () {
+    var reportHtml = document.getElementById('reportShell').outerHTML;
+    var styles = document.querySelector('style').innerHTML;
+    var full = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>皮肤光学初筛分析报告</title><style>' + styles + 'body{background:#fff;padding:20px;}.rp-toolbar{display:none!important;}.report-shell{display:block!important;margin:0 auto;max-width:960px;}</style></head><body>' + reportHtml + '</body></html>';
+    var blob = new Blob([full], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (document.getElementById('rpId').textContent || 'skin-report') + '.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+})();
 </script>
-<script src="./live_fx.js" defer></script>
 </body>
 </html>
