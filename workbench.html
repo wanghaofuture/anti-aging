@@ -232,6 +232,150 @@
   scroll-margin-top: 120px;
 }
 
+
+/* === v16 WORKBENCH VISUAL REPAIR (from live screenshot QA) === */
+.filt-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 16px !important;
+}
+.f-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 7px 14px !important;
+  border: 1px solid #C8B5DA !important;
+  background: #FFFFFF !important;
+  color: #330662 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  border-radius: 2px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease !important;
+}
+.f-pill:hover {
+  background: #EEE6F3 !important;
+  border-color: #57068C !important;
+  color: #57068C !important;
+}
+.f-pill.is-active {
+  background: #57068C !important;
+  border-color: #57068C !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+#cmpTableWrap {
+  width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #D6D6D6;
+  background: #FFFFFF;
+}
+#cmpTableWrap table {
+  width: 100% !important;
+  min-width: 640px;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+}
+#cmpTableWrap th {
+  background: #57068C !important;
+  color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 12px 14px !important;
+  border: 1px solid #330662 !important;
+  text-align: left !important;
+  white-space: nowrap;
+}
+#cmpTableWrap td {
+  padding: 11px 14px !important;
+  border: 1px solid #E4E0EA !important;
+  color: #404040 !important;
+  font-size: 13.5px !important;
+  vertical-align: top !important;
+  line-height: 1.5 !important;
+}
+#cmpTableWrap tbody tr:nth-child(even) td {
+  background: #F7F5FA !important;
+}
+#cmpTableWrap tbody td:first-child {
+  font-weight: 700 !important;
+  color: #000000 !important;
+  white-space: nowrap !important;
+  background: #F2F2F2 !important;
+  width: 170px;
+}
+#pane-tools .hero {
+  background: #F7F5FA;
+  border: 1px solid #E4E0EA;
+  border-top: 4px solid #57068C;
+  padding: 22px 24px !important;
+  margin-top: 28px !important;
+  margin-bottom: 22px !important;
+}
+#pane-tools .hero h1 {
+  margin: 6px 0 8px !important;
+  font-size: 24px !important;
+  color: #000000 !important;
+}
+#pane-tools .card {
+  padding: 20px 22px !important;
+  border: 1px solid #D6D6D6 !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+}
+#pane-tools .card select,
+#pane-tools .card input[type="text"],
+#pane-tools .card input[type="number"] {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid #B8B8B8;
+  background: #FFFFFF;
+  color: #000000;
+  font-size: 13.5px;
+}
+#pane-tools .note {
+  margin-top: 14px !important;
+  padding: 11px 14px !important;
+  background: #F7F5FA !important;
+  border-left: 3px solid #7B5AA6 !important;
+  font-size: 12.5px !important;
+  color: #404040 !important;
+  line-height: 1.55 !important;
+}
+#pane-tools .btn-main,
+#pane-tools .btn-out {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+#pane-tools .btn-main {
+  background: #57068C;
+  color: #FFFFFF !important;
+  border: 1px solid #57068C;
+}
+#pane-tools .btn-out {
+  background: #FFFFFF;
+  color: #57068C !important;
+  border: 1px solid #B8B8B8;
+}
+@media (max-width: 860px) {
+  #procGrid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 </style>
 </head>
 <body>
