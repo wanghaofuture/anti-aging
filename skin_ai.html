@@ -981,7 +981,7 @@
         k: 'TIER 01 · 高性价比务实档', title: '精简稳底 · 国货主力', best: false,
         cost: '¥220–360 / 月',
         items: ['日间：珀莱雅双抗精华 3.0 + 广谱防晒', noRetinoid ? '夜间：珀莱雅红宝石面霜 3.0（纯多肽）' : '夜间：珀莱雅红宝石 3.0 + 低阶维 A 隔日', '屏障：神经酰胺修护霜稳底'],
-        links: '<a href="./brand_proya.html">珀莱雅档案 ↗</a><a href="./workbench.html">工作台测算 ↗</a>'
+        links: '<a href="./brand_proya.html">珀莱雅档案 ↗</a><a href="#" class="ai-imp-link" data-tier="0">一键导入工作台 →</a>'
       },
       {
         k: 'TIER 02 · 院线主力黄金档', title: '循证参数最透明组合', best: true,
@@ -989,13 +989,13 @@
         items: noRetinoid
           ? ['日间：温和舒缓精华 + 纯物理防晒', '核心：修丽可 A.G.E. 玻色因（约 ¥' + ageMo + '/月）', '封层：修丽可 2:4:2 仿生脂质（约 ¥' + lipMo + '/月）']
           : ['日间：修丽可 CEF（约 ¥' + cefMo + '/月）+ 防晒', '夜间：Medik8 CR10（约 ¥' + m10Mo + '/月）', '缓冲：修丽可 2:4:2（约 ¥' + lipMo + '/月）'],
-        links: '<a href="./brand_skinceuticals.html">修丽可档案 ↗</a><a href="./brand_medik8.html">Medik8 档案 ↗</a>'
+        links: '<a href="./brand_skinceuticals.html">修丽可档案 ↗</a><a href="#" class="ai-imp-link" data-tier="1">一键导入工作台 →</a>'
       },
       {
         k: 'TIER 03 · 顶奢舒缓体验档', title: '极致封闭肤感与维稳', best: false,
         cost: '¥1,500–2,400+ / 月',
         items: ['核心修护：赫莲娜黑绷带（30% 玻色因）或 AB 丰盈霜', '抗氧协同：保留温和日间抗氧 + 硬防晒', '注意：顶奢溢价高，建议对照平替拆解理性选购'],
-        links: '<a href="./brand_hr.html">赫莲娜档案 ↗</a><a href="./dupes.html">平替拆解 ↗</a>'
+        links: '<a href="./brand_hr.html">赫莲娜档案 ↗</a><a href="#" class="ai-imp-link" data-tier="2">一键导入工作台 →</a>'
       }
     ];
     document.getElementById('tierGrid').innerHTML = tiers.map(function (t) {
@@ -1012,6 +1012,22 @@
       '<div class="tl-step"><strong>第 1–2 周 · 稳底与观察</strong><p>一次只引入 1 款新单品，做好耳后测试；锁定防晒用量与温和洁面，记录是否泛红刺痛。</p></div>' +
       '<div class="tl-step"><strong>第 3–6 周 · 建立节奏</strong><p>' + (noRetinoid ? '保持无维 A 温和支撑，早晚规律涂抹玻色因/胜肽与保湿脂质。' : '在无脱皮前提下，将夜间维 A 从每周 2 次逐步提升至 3–4 次，必要时用 2:4:2 缓冲。') + '</p></div>' +
       '<div class="tl-step"><strong>第 7–12 周 · 复拍评估</strong><p>在相同自然光与素颜条件下重新拍摄上传对比，重点看重点分区红度与亮度极差是否改善。</p></div>';
+
+    
+    // Bind one-click import buttons to workbench.html via localStorage
+    document.querySelectorAll('.ai-imp-link').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var t = a.getAttribute('data-tier');
+        var presets = {
+          '0': { label: '高性价比务实档（AI 肤况初筛导入）', keywords: ['双抗', '红宝石'] },
+          '1': { label: '院线主力黄金档（AI 肤况初筛导入）', keywords: noRetinoid ? ['A.G.E.', '2:4:2'] : ['CEF', 'CR10', '2:4:2'] },
+          '2': { label: '顶奢舒缓体验档（AI 肤况初筛导入）', keywords: ['黑绷带', '丰盈霜'] }
+        };
+        try { localStorage.setItem('ea_ai_import', JSON.stringify(presets[t] || presets['1'])); } catch (e) {}
+        window.location.href = './workbench.html?from=ai';
+      });
+    });
 
     var rs = document.getElementById('reportShell');
     rs.classList.add('is-show');

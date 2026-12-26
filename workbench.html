@@ -263,7 +263,7 @@
     <div class="eyebrow">UNIFIED WORKBENCH · 23 BRANDS · 128 PRODUCTS</div>
     <h1>全品搭配与护肤决策工作台</h1>
     <p>已合并原「全品搭配」与「决策工具」，一站完成：23 大品牌 128 款单品自由组合、孕期/敏肌过滤、实时冲突检测、肤质自测、3 品对比与 12 周维 A 爬坡周期，价格由实时汇率自动折算。</p>
-    <div class="fx-pill" id="fxStatusBadge">汇率同步中… · 官价基于公开参考价</div>
+    <div class="fx-pill" data-fx-badge="1">汇率同步中… · 官价基于公开参考价</div>
     <div class="wb-tabs no-print" role="tablist">
       <button type="button" class="wb-tab is-active" data-tab="catalog" onclick="switchTab('catalog')">全品自由搭配（128 款）</button>
       <button type="button" class="wb-tab" data-tab="tools" onclick="switchTab('tools')">肤质自测与周期工具</button>
@@ -324,7 +324,7 @@
     <div class="eyebrow">DECISION & PROTOCOL CENTER</div>
     <h1>肤质适配、多品测算与耐受周期</h1>
     <p>结合肤质、气候场景与屏障红线生成适配方案，支持最多 3 款单品并排测算可用月数与月均成本，并附 12 周维 A 爬坡与术后恢复轴。</p>
-  <div class="fx-status-pill" id="fxStatusBadge">汇率同步中… · 官价基于公开参考价</div>
+  <div class="fx-status-pill" id="fxStatusBadge" data-fx-badge="1">汇率同步中… · 官价基于公开参考价</div>
 </section>
   
 <div class="sec-head" style="margin-top:0;"><h2 id="tool-quiz">01 · 肤质与红线自测向导</h2><span class="sec-idx">Routine Matcher</span></div>
@@ -973,6 +973,35 @@ populateFilters(); renderCatalog(); renderBuilder();
 
 })();
 </script>
-<script src="./live_fx.js" defer></script>
+<script src="./live_fx.js" defer>
+  // v15 sync all FX status badges across workbench
+  var _fxObs = new MutationObserver(function () {
+    var primary = document.getElementById('fxStatusBadge');
+    if (!primary) return;
+    document.querySelectorAll('[data-fx-badge="1"]').forEach(function (el) {
+      if (el !== primary && el.textContent !== primary.textContent) el.textContent = primary.textContent;
+    });
+  });
+  var _fxP = document.getElementById('fxStatusBadge');
+  if (_fxP) _fxObs.observe(_fxP, { childList: true, characterData: true, subtree: true });
+
+  // v15 One-click import from skin_ai.html
+  (function () {
+    if (window.location.search.indexOf('from=ai') === -1) return;
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem('ea_ai_import') || 'null'); localStorage.removeItem('ea_ai_import'); } catch (e) {}
+    if (!raw || !raw.keywords) return;
+    var banner = document.createElement('div');
+    banner.style.cssText = 'max-width:1260px;margin:14px auto 0;padding:12px 18px;background:#EEE6F3;border-left:4px solid #57068C;color:#330662;font-size:13.5px;font-weight:700;';
+    banner.textContent = '已接收来自 AI 肤况初筛的推荐：' + raw.label + '。请在下方列表中直接核对并一键加入早晚槽位：' + raw.keywords.join(' / ');
+    var mainEl = document.querySelector('main') || document.body;
+    mainEl.insertBefore(banner, mainEl.firstChild);
+    var searchInp = document.querySelector('input[type="search"], #qInput, #searchInput');
+    if (searchInp && raw.keywords[0]) {
+      searchInp.value = raw.keywords[0];
+      searchInp.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  })();
+</script>
 </body>
 </html>

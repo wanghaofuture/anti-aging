@@ -1045,7 +1045,7 @@ tbody tr:hover { background-color: #F7F5FA; }
 }
 .eco-grid-6 {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 @media (max-width: 900px) {
@@ -1056,6 +1056,8 @@ tbody tr:hover { background-color: #F7F5FA; }
   .eco-grid-6 { grid-template-columns: 1fr; }
 }
 
+
+.eco-main-col { min-width: 0; width: 100%; }
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
@@ -1247,8 +1249,9 @@ tbody tr:hover { background-color: #F7F5FA; }
     <div class="sec-rail rv">
       <div class="sec-idx">03C · Research Hub</div>
       <h2>核心交互工作台与专题档案</h2>
-      <p>将原本分散的选品与决策工具合并为两大核心入口（全品工作台 + AI 肤况初筛），下方保留 6 个专业查询档案，所有子页面均支持一键返回主研报。</p>
+      <p>将原本分散的选品与决策工具合并为两大核心入口（全品工作台 + AI 肤况初筛），下方保留 8 个专题与工具档案（含防晒专题与 14 大扩展品牌索引），所有子页面均支持一键返回主研报。</p>
     </div>
+    <div class="eco-main-col">
     <div class="rv eco-featured">
       <a class="eco-card is-hero" href="./workbench.html">
         <div>
@@ -1269,11 +1272,11 @@ tbody tr:hover { background-color: #F7F5FA; }
         <div>
           <div style="font-size:11px;font-weight:800;color:#57068C;letter-spacing:0.06em;">OPTICAL SCREENING · 纯本地隐私运算</div>
           <h3>AI 肤况初筛与专业分析报告</h3>
-          <p>浏览器本地三层定位人脸，完成额头/T区/双颊/下巴五区 CIE Lab 红度、亮度、油光与微纹理分析，生成红线安全的早晚方案与可打印 A4 报告。</p>
+          <p>浏览器本地三层定位人脸，完成额头/T区/双颊/下巴五区 CIE Lab 红度、亮度、油光与微纹理分析，生成红线安全的早晚方案、一键导入工作台与可打印 A4 报告。</p>
           <div class="eco-sublinks">
             <span>零服务器上传</span>
             <span>五区光学分布图</span>
-            <span>三档预算方案</span>
+            <span>一键导入工作台</span>
             <span>打印 / 保存 HTML</span>
           </div>
         </div>
@@ -1305,6 +1308,15 @@ tbody tr:hover { background-color: #F7F5FA; }
         <div><div style="font-size:11px;font-weight:700;color:#57068C;">SHELF · 128 款联动</div><h3>个人护肤档案</h3><p>已同步工作台全部 23 品牌 128 款单品，本地记录开封日期、保鲜提醒与月均花费。</p></div>
         <span class="eco-go">管理护肤柜 ↗</span>
       </a>
+      <a class="eco-card" href="./sunscreen.html">
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">SUNSCREEN · NEW</div><h3>防晒专题与实测速查</h3><p>按纯物理 / 通勤 / 户外 / 油痘分类选防晒，内置 2mg/cm² 足量剂量计算器。</p></div>
+        <span class="eco-go">打开专题 ↗</span>
+      </a>
+      <a class="eco-card" href="./brands_extended.html">
+        <div><div style="font-size:11px;font-weight:700;color:#57068C;">DIRECTORY · 14 品牌</div><h3>扩展品牌速览索引</h3><p>补齐 9 大深度档案外的 14 个品牌（兰蔻、娇兰、理肤泉、CeraVe、薇诺娜等）。</p></div>
+        <span class="eco-go">查阅索引 ↗</span>
+      </a>
+    </div>
     </div>
   </div>
 </section>
