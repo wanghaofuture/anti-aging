@@ -1,7 +1,7 @@
-/* live_fx.js — 零依赖实时汇率与统一单位成本引擎（离线自动回退至 prices.json） */
+/* live_fx.js — 零依赖实时汇率引擎（4s 超时熔断 + 6h 缓存 + prices.json 离线兜底） */
 (function () {
-  var CACHE_KEY = "ea_live_fx_cache_v2";
-  var TTL_MS = 6 * 60 * 60 * 1000; // 6 小时缓存，秒开不卡顿
+  var CACHE_KEY = "ea_live_fx_cache_v3";
+  var TTL_MS = 6 * 60 * 60 * 1000;
   var BASE_RATES = { CNY: 1, USD: 6.71, GBP: 8.56, CHF: 7.70, JPY: 0.0415, EUR: 7.35 };
 
   function normalizeRates(rts) {
@@ -23,18 +23,21 @@
   function applyRates(rates, dateStr, isLive, fromCache) {
     var norm = normalizeRates(rates);
     window.EA_FX = { rates: norm, date: dateStr, isLive: !!isLive, fromCache: !!fromCache };
-    var label;
-    if (isLive) {
-      label = "汇率实时同步（" + dateStr + "）· 官价基于公开参考价";
-    } else if (fromCache) {
-      label = "缓存汇率（" + dateStr + "）· 官价基于公开参考价";
-    } else {
-      label = "离线基线汇率（" + dateStr + "）· 官价基于公开参考价";
-    }
+    var label = isLive
+      ? "汇率实时同步（" + dateStr + "）"
+      : (fromCache ? "缓存汇率（" + dateStr + "）" : "基准汇率（" + dateStr + "）");
     renderBadge(label, isLive);
     try {
       document.dispatchEvent(new CustomEvent("ea:fx-ready", { detail: window.EA_FX }));
     } catch (e) {}
+  }
+
+  function fetchWithTimeout(url, opts, ms) {
+    if (typeof AbortController !== "function") return fetch(url, opts);
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, ms);
+    var merged = Object.assign({}, opts || {}, { signal: ctrl.signal });
+    return fetch(url, merged).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
   }
 
   function loadFallback() {
@@ -42,14 +45,10 @@
       applyRates(BASE_RATES, "本地基线", false, false);
       return;
     }
-    fetch("./prices.json", { cache: "no-store" })
+    fetchWithTimeout("./prices.json", { cache: "no-store" }, 3500)
       .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
-      .then(function (d) {
-        applyRates(d.fx_rates || BASE_RATES, d.updated_at || "本地基线", false, false);
-      })
-      .catch(function () {
-        applyRates(BASE_RATES, "本地基线", false, false);
-      });
+      .then(function (d) { applyRates(d.fx_rates || BASE_RATES, d.updated_at || "本地基线", false, false); })
+      .catch(function () { applyRates(BASE_RATES, "本地基线", false, false); });
   }
 
   function init() {
@@ -66,7 +65,7 @@
       return;
     }
 
-    fetch("https://open.er-api.com/v6/latest/CNY", { mode: "cors" })
+    fetchWithTimeout("https://open.er-api.com/v6/latest/CNY", { mode: "cors" }, 4000)
       .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
       .then(function (data) {
         if (!data || data.result !== "success" || !data.rates) throw new Error("shape");

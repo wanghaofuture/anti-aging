@@ -378,6 +378,7 @@
 
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #57068C;outline-offset:2px;}
 </style>
+<link rel="stylesheet" href="./ea-system.css">
 </head>
 <body>
 <div class="top-util">
@@ -417,7 +418,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </section>
 
 <div class="print-head">
-  <h1>个人抗衰老护肤搭配与决策方案（A4）</h1>
+  <h2 style="font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 8px;color:#000000;">个人抗衰老护肤搭配与决策方案（A4）</h2>
   <p id="printMeta">来源：全球抗衰老护肤循证报告 · 全品工作台</p>
 </div>
 
@@ -467,7 +468,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   
   <section class="hero">
     <div class="eyebrow">DECISION & PROTOCOL CENTER</div>
-    <h1>30 秒抄早晚方案 · 算清一年护肤账 · 不翻车</h1>
+    <h2 style="font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 8px;color:#000000;">30 秒抄早晚方案 · 算清一年护肤账 · 不翻车</h2>
     <p>不用自己拼成分表：选一下肤质和预算，直接拿走能照着涂的早晚步骤、算清哪瓶买下来一年能省几千块，并用 7 天打卡表稳稳刷维 A 不烂脸。</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
       <a href="#tool-quiz" style="background:#FFFFFF;border:1px solid #57068C;color:#57068C;padding:5px 12px;font-size:12.5px;font-weight:700;text-decoration:none;">① 今天早晚怎么涂 →</a>
@@ -480,7 +481,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="sec-head" style="margin-top:0;"><h2 id="tool-quiz">01 · 今天早晚怎么涂？（30 秒抄作业）</h2><span class="sec-idx">Morning &amp; Night Sheet</span></div>
 <div class="card">
   <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px;" id="quizCols">
-    <div><label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">肤质类型</label>
+    <div><label for="qSkin" style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">肤质类型</label>
       <select id="qSkin" class="search-inp" style="width:100%;min-width:0;">
         <option value="dry">干性 / 熟龄肌</option>
         <option value="oily">油痘 / 混油肌</option>
@@ -488,27 +489,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         <option value="pig">暗沉 / 色沉肌</option>
       </select>
     </div>
-    <div><label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">维 A 耐受度</label>
+    <div><label for="qTol" style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">维 A 耐受度</label>
       <select id="qTol" class="search-inp" style="width:100%;min-width:0;">
         <option value="low">新手 / 易脱皮</option>
         <option value="mid">进阶（适应视黄醇）</option>
         <option value="high">高阶耐受</option>
       </select>
     </div>
-    <div><label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">特殊红线状态</label>
+    <div><label for="qFlag" style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">特殊红线状态</label>
       <select id="qFlag" class="search-inp" style="width:100%;min-width:0;">
         <option value="none">无特殊限制</option>
         <option value="preg">孕期 / 备孕期</option>
         <option value="post">医美术后 7 天内</option>
       </select>
     </div>
-    <div><label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">预算档位</label>
+    <div><label for="qBud" style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">预算档位</label>
       <select id="qBud" class="search-inp" style="width:100%;min-width:0;">
         <option value="val">务实高能档</option>
         <option value="med" selected>院线主力档</option>
         <option value="lux">顶奢体验档</option>
       </select>
-    </div><div><label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">气候 / 场景</label><select id="qClimate" class="search-inp" style="width:100%;min-width:0;"><option value="normal">常规温和</option><option value="drywinter">北方干冷冬季</option><option value="humidsummer">南方湿热夏季</option><option value="highuv">户外强 UV 出行</option></select></div>
+    </div><div><label for="qClimate" style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">气候 / 场景</label><select id="qClimate" class="search-inp" style="width:100%;min-width:0;"><option value="normal">常规温和</option><option value="drywinter">北方干冷冬季</option><option value="humidsummer">南方湿热夏季</option><option value="highuv">户外强 UV 出行</option></select></div>
   </div>
   <div id="quizOut" style="background:#F2F2F2;border-left:4px solid #57068C;padding:16px 18px;"></div>
   <div class="no-print" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
@@ -1244,5 +1245,6 @@ populateFilters(); renderCatalog(); renderBuilder();
     }
   })();
 </script>
+<script src="./ea-motion.js" defer></script>
 </body>
 </html>

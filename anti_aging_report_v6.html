@@ -317,7 +317,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .search-box {
   height: 38px; min-width: 220px; padding: 0 14px; border: 1px solid var(--v-border);
-  background: #FFFFFF; color: var(--ink); font-size: 13.5px; outline: none;
+  background: #FFFFFF; color: var(--ink); font-size: 13.5px; 
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 .search-box:focus { border-color: var(--v-main); box-shadow: 0 0 0 3px rgba(87, 6, 140, 0.12); }
@@ -469,7 +469,7 @@ footer {
   padding: 20px 8px; border-bottom: 1px solid var(--line);
   font-size: 20px; font-weight: 700; color: var(--ink);
   background-clip: padding-box;
-  transition: color 180ms ease, padding-left 220ms var(--ease);
+  transition: color 180ms ease, transform 220ms var(--ease);
 }
 .m-item::before {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
@@ -786,7 +786,7 @@ th { font-size: 11.5px; }
   border-top-color: #57068C;
   background: #F6F2FA;
   box-shadow: 0 10px 26px rgba(87, 6, 140, 0.10);
-  outline: none;
+  
 }
 .br-card .br-cta {
   margin-top: 12px;
@@ -838,7 +838,7 @@ th { font-size: 11.5px; }
 .gsearch-ov.open { display: flex; }
 .gsearch-box { width: 100%; max-width: 640px; background: #FFFFFF; border: 1px solid #D6D6D6; box-shadow: 0 20px 56px rgba(51,6,98,0.22); }
 .gs-head { display: flex; align-items: center; border-bottom: 2px solid #57068C; padding: 10px 14px; gap: 10px; }
-.gs-head input { flex: 1; border: none; font-size: 15px; outline: none; color: #000000; }
+.gs-head input { flex: 1; border: none; font-size: 15px;  color: #000000; }
 .gs-list { max-height: 360px; overflow-y: auto; }
 .gs-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #EEE6F3; text-decoration: none; color: #404040; }
 .gs-item:hover { background: #EEE6F3; text-decoration: none; }
@@ -1067,6 +1067,7 @@ tbody tr:hover { background-color: #F7F5FA; }
 <meta property="og:title" content="全球抗衰老护肤循证报告 · 交互式研报">
 <meta property="og:description" content="全球抗衰老护肤循证报告：横向对比 12 款核心产品临床终点、统一每 10ml/10g 单价与月均成本，联动 9 大品牌全产品线与交互决策工具。">
 <meta property="og:type" content="website">
+<link rel="stylesheet" href="./ea-system.css">
 </head>
 <body class="mode-desktop">
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
@@ -1075,11 +1076,11 @@ tbody tr:hover { background-color: #F7F5FA; }
   <div class="top-in">
     <a class="site-id" href="#top"><span class="site-monogram">EA</span><span>抗衰循证研究</span></a>
     <nav class="top-nav" aria-label="章节导航">
-      <a href="#verdict">核心裁定</a>
+      <a href="#verdict">核心裁定</a><a href="#ecosystem">扩展工具</a>
       <a href="#routes">六大路线</a>
       <a href="#value">性价比榜</a>
       <a href="#brandReports">品牌报告</a>
-      <a href="#ecosystem">扩展工具</a>
+      
       <a href="#budgets">预算配置</a>
       <a href="#profiles">肤质档案</a>
       <a href="#routine">昼夜实操</a>
@@ -1267,7 +1268,7 @@ tbody tr:hover { background-color: #F7F5FA; }
           <button type="button" class="pill-tab" data-ch="med">院线医美 Top 6</button>
           <button type="button" class="pill-tab" data-ch="lux">顶级日化 Top 6</button>
         </div>
-        <input type="search" class="search-box" id="prodSearch" placeholder="搜索单品或路线…">
+        <input aria-label="站内搜索" type="search" class="search-box" id="prodSearch" placeholder="搜索单品或路线…">
       </div>
       <div class="value-grid">
         <div class="panel-card chart-panel" data-spot>
@@ -1859,7 +1860,7 @@ tbody tr:hover { background-color: #F7F5FA; }
 <div class="gsearch-ov" id="gSearchOv" aria-hidden="true">
   <div class="gsearch-box">
     <div class="gs-head">
-      <input type="search" id="gSearchInp" placeholder="输入品牌、单品或成分名（如：黑绷带、视黄醛、修丽可）…">
+      <input type="search" id="gSearchInp" placeholder="输入品牌、单品或成分名（如：黑绷带、视黄醛、修丽可）…" aria-label="输入品牌、单品或成分名（如：黑绷带、视黄醛、修丽可）…">
       <button type="button" class="act-btn" id="gSearchClose">ESC</button>
     </div>
     <div class="gs-list" id="gSearchList"></div>
@@ -1956,5 +1957,6 @@ tbody tr:hover { background-color: #F7F5FA; }
   if (window.EA_FX) updateHomepagePrices(window.EA_FX);
 })();
 </script>
+<script src="./ea-motion.js" defer></script>
 </body>
 </html>

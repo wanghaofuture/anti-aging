@@ -1,0 +1,227 @@
+/* ea-system.css — 统一视觉设计系统与克制悬停微交互引擎（纯无衬线 / 零模糊 / GPU 优先） */
+:root {
+  --ea-violet: #57068C;       /* 主品牌紫 | 白底 11.60:1 AAA */
+  --ea-deep: #330662;         /* 深紫 | 白底 15.63:1 AAA */
+  --ea-ultra: #8900E1;        /* 电光紫点缀 | 白底 6.66:1 AA（克制用于边线/焦点/引导） */
+  --ea-mid1: #702B9D;
+  --ea-mid2: #7B5AA6;
+  --ea-tint1: #AB82C5;
+  --ea-tint2: #EEE6F3;
+  --ea-wash: #F7F5FA;
+  --ea-canvas: #FFFFFF;
+  --ea-subtle: #F2F2F2;
+  --ea-border: #D6D6D6;
+  --ea-border-strong: #B8B8B8;
+  --ea-muted: #6D6D6D;
+  --ea-ink-soft: #404040;
+  --ea-ink: #333333;
+  --ea-black: #000000;
+  --ea-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ea-fast: 150ms;
+  --ea-norm: 230ms;
+  --ea-font: "Inter", "Montserrat", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 严格无衬线排版基底 */
+body {
+  font-family: var(--ea-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 无障碍：跳至正文快捷键 */
+.ea-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--ea-violet);
+  color: #FFFFFF;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid #FFFFFF;
+  transform: translateY(-160%);
+  transition: transform var(--ea-fast) var(--ea-ease);
+}
+.ea-skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--ea-ultra);
+  outline-offset: 2px;
+}
+
+/* 顶部 2px 阅读进度导轨 */
+#eaScrollBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--ea-ultra);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 950;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 全站统一 WCAG 2.1 AA 焦点环 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ea-ultra) !important;
+  outline-offset: 2px !important;
+}
+
+/* 统一微交互 — 仅在支持鼠标悬停的设备触发，杜绝触屏粘滞 */
+@media (hover: hover) and (pointer: fine) {
+  /* 导航条下划线平滑展开 */
+  .sh-nav a,
+  .top-nav a,
+  .sb-nav a {
+    position: relative;
+    transition: color var(--ea-fast) var(--ea-ease), background-color var(--ea-fast) var(--ea-ease);
+  }
+  .sh-nav a::after,
+  .top-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--ea-ultra);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--ea-norm) var(--ea-ease);
+  }
+  .sh-nav a:hover::after,
+  .top-nav a:hover::after,
+  .sh-nav a.is-cur::after {
+    transform: scaleX(1);
+  }
+
+  /* 卡片平实克制悬停：边框紫化 + 2px 轻抬 + 微阴影（零模糊） */
+  .card,
+  .eco-card,
+  .brand-card,
+  .b-card,
+  .p-card,
+  .prod-card,
+  .s-card,
+  .ext-card,
+  .tier-card,
+  article.card {
+    position: relative;
+    transition: border-color var(--ea-norm) var(--ea-ease),
+                transform var(--ea-norm) var(--ea-ease),
+                box-shadow var(--ea-norm) var(--ea-ease),
+                background-color var(--ea-fast) var(--ea-ease);
+  }
+  .card:hover,
+  .eco-card:hover,
+  .brand-card:hover,
+  .b-card:hover,
+  .p-card:hover,
+  .prod-card:hover,
+  .s-card:hover,
+  .ext-card:hover,
+  .tier-card:hover,
+  article.card:hover {
+    border-color: var(--ea-violet);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(87, 6, 140, 0.08);
+  }
+
+  /* 开放式 L 型光标追随（仅极淡紫洗） */
+  .ea-spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(280px circle at var(--ea-mx, 50%) var(--ea-my, 50%), rgba(137, 0, 225, 0.055), transparent 70%);
+    transition: opacity var(--ea-norm) var(--ea-ease);
+  }
+  .ea-spot:hover::before {
+    opacity: 1;
+  }
+
+  /* 主次按钮与筛选胶囊微交互 */
+  .btn-main,
+  .sh-btn-back,
+  .act-btn,
+  .btn-out,
+  .f-pill,
+  button[type="button"],
+  button[type="submit"] {
+    transition: background-color var(--ea-fast) var(--ea-ease),
+                color var(--ea-fast) var(--ea-ease),
+                border-color var(--ea-fast) var(--ea-ease),
+                transform var(--ea-fast) var(--ea-ease),
+                box-shadow var(--ea-fast) var(--ea-ease);
+  }
+  .btn-main:hover,
+  .sh-btn-back:hover {
+    background-color: var(--ea-deep);
+    transform: translateY(-1px);
+  }
+  .btn-out:hover,
+  .f-pill:hover {
+    border-color: var(--ea-violet);
+    color: var(--ea-violet);
+  }
+
+  /* 表格行轻盈扫读高亮 */
+  tbody tr {
+    transition: background-color var(--ea-fast) var(--ea-ease);
+  }
+  tbody tr:hover {
+    background-color: var(--ea-wash);
+  }
+
+  /* 链接平滑转色 */
+  a {
+    transition: color var(--ea-fast) var(--ea-ease), opacity var(--ea-fast) var(--ea-ease);
+  }
+}
+
+/* 按压触感 */
+.btn-main:active,
+.sh-btn-back:active,
+.f-pill:active,
+button[type="button"]:active {
+  transform: scale(0.985);
+}
+
+/* 开放式 L 型导引边（Pathway Accent） */
+.ea-pathway-l {
+  border-left: 2px solid var(--ea-ultra);
+  border-bottom: 2px solid var(--ea-ultra);
+}
+
+/* 减动效无障碍降级 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  #eaScrollBar {
+    display: none !important;
+  }
+  .card:hover, .eco-card:hover, .brand-card:hover, .b-card:hover, .p-card:hover {
+    transform: none !important;
+  }
+}
+
+@media print {
+  #eaScrollBar,
+  .ea-skip-link {
+    display: none !important;
+  }
+}

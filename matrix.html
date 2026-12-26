@@ -58,7 +58,7 @@
   .badge-dark { background: var(--g-dark); color: var(--white); }
   .badge-main { background: var(--v-main); color: var(--white); }
   .inp { padding: 7px 11px; border: 1px solid var(--g-med2); font-size: 13.5px; color: var(--black); background: var(--white); }
-  .inp:focus { outline: none; border-color: var(--v-main); }
+  .inp:focus {  border-color: var(--v-main); }
   .note { margin-top: 16px; padding: 11px 15px; background: var(--g-light); border-left: 3px solid var(--v-med1); font-size: 12.5px; color: var(--g-dark); }
   .foot { background: var(--v-deep); color: var(--white); padding: 26px 24px; border-top: 3px solid var(--v-ultra); }
   .foot-in { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; }
@@ -76,6 +76,7 @@
 <meta property="og:title" content="成分冲突与协同速查矩阵 | 全球抗衰老护肤循证报告">
 <meta property="og:description" content="核心活性成分 8×8 协同与冲突矩阵：即时判断同次叠涂、早晚分区、间隔使用或避免同用。">
 <meta property="og:type" content="website">
+<link rel="stylesheet" href="./ea-system.css">
 </head>
 <body id="top">
 
@@ -389,5 +390,6 @@ tbody tr:hover { background-color: #F7F5FA; }
   selectPair('视黄醛', '左旋 C');
 })();
 </script>
+<script src="./ea-motion.js" defer></script>
 </body>
 </html>
