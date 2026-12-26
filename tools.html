@@ -1,20 +1,241 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>已合并至全品工作台 | 全球抗衰老护肤循证报告</title>
-<meta http-equiv="refresh" content="0; url=./workbench.html">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
-<meta name="description" content="决策工具已合并升级至全品工作台（workbench.html）。">
-<meta property="og:title" content="已合并至全品工作台 | 全球抗衰老护肤循证报告">
-<meta property="og:type" content="website">
-<style>
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#F7F5FA;color:#1A1A1A;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;}
-a{color:#57068C;font-weight:700;}
-@media print{body{background:#fff;}}
-</style>
-<script>window.location.replace("./workbench.html");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>决策工具 · 早晚方案与年账对比 · 循证肌研所</title>
+<meta name="description" content="30 秒生成早晚护肤方案、128 品库年账对比与 7 天维 A 打卡表。">
+<meta property="og:title" content="决策工具 · 早晚方案与年账对比 · 循证肌研所">
+<meta property="og:description" content="30 秒生成早晚护肤方案、128 品库年账对比与 7 天维 A 打卡表。">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="stylesheet" href="./assets/design.css">
+
 </head>
-<body><p>「决策工具」已合并升级至 <a href="./workbench.html">全品搭配与决策工作台 →</a></p></body>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+<div class="util-strip">
+  <div class="util-in">
+    <div class="util-links">
+      <span class="lbl">按需求直达：</span>
+      <a href="./skin_ai.html">AI 测肤</a>
+      <a href="./tools.html#quiz">新手排方案</a>
+      <a href="./dupes.html">省钱平替</a>
+      <a href="./shelf.html">我的档案</a>
+    </div>
+    <span class="fx-pill" data-fx-status>汇率同步中…</span>
+  </div>
+</div>
+<header class="masthead">
+  <div class="mast-in">
+    <a class="brand-mark" href="./index.html">
+      <div class="brand-sq" aria-hidden="true">DE</div>
+      <div class="brand-txt"><strong>循证肌研所</strong><span>Derma Evidence Lab</span></div>
+    </a>
+    <nav class="primary-nav" aria-label="主导航"><a href="./index.html">首页</a><a href="./brands.html">品牌图鉴</a><a href="./ingredients.html">配方百科</a><a href="./tools.html" class="is-cur">决策工具</a><a href="./dupes.html">省钱平替</a><a href="./evidence.html">证据库</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="./index.html">首页</a> / 决策工具</div>
+    <h1>30 秒抄早晚方案 · 算清一年护肤账 · 不翻车</h1>
+    <p>把选肤质、查产品库、算年总价、排维 A 打卡表集中在一页，完成后可直接打印带走或保存到「我的档案」。</p>
+  </div>
+</section>
+<div id="aiImportBanner" style="display:none;max-width:1240px;margin:20px auto 0;padding:14px 20px;background:#EEE6F3;border-left:4px solid #57068C;color:#330662;font-size:14px;font-weight:700;"></div>
+
+<section class="band" id="quiz">
+  <div class="container">
+    <div class="sec-head"><h2>01 · 今天早晚怎么涂？（直接抄作业）</h2><button type="button" class="btn btn-outline no-print" onclick="window.print()">打印当前方案</button></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px;">
+      <div><label for="qSkin" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;">肤质类型</label><select id="qSkin" class="sel" style="width:100%;"><option value="dry">干性 / 熟龄肌</option><option value="oily">油痘 / 混油肌</option><option value="sens">敏感 / 泛红肌</option><option value="pig">暗沉 / 色沉肌</option></select></div>
+      <div><label for="qTol" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;">维 A 耐受度</label><select id="qTol" class="sel" style="width:100%;"><option value="low">新手 / 易脱皮</option><option value="mid">进阶（已适应）</option><option value="high">高阶耐受</option></select></div>
+      <div><label for="qFlag" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;">特殊红线</label><select id="qFlag" class="sel" style="width:100%;"><option value="none">无特殊限制</option><option value="preg">孕期 / 备孕期</option><option value="post">医美术后 7 天内</option></select></div>
+      <div><label for="qBud" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;">预算档位</label><select id="qBud" class="sel" style="width:100%;"><option value="val">务实高能</option><option value="med" selected>院线主力</option><option value="lux">顶奢体验</option></select></div>
+    </div>
+    <div id="quizOut"></div>
+  </div>
+</section>
+
+<section class="band band-alt" id="catalog">
+  <div class="container">
+    <div class="sec-head"><h2>02 · 128 品库筛选与一年差价判决</h2><span class="sec-sub">ANNUAL COST VERDICT</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <input id="fQ" class="inp" type="search" aria-label="搜索产品或成分" placeholder="搜产品、品牌或成分（如 玻色因 / CR24）…" style="min-width:260px;flex:1;">
+      <select id="fSlot" class="sel" aria-label="按早晚时段筛选"><option value="">全部时段</option><option value="am">日间 AM</option><option value="pm">夜间 PM</option><option value="both">早晚通用</option></select>
+    </div>
+    <div id="cmpVerdict" style="background:#EEE6F3;border-left:4px solid #57068C;padding:14px 18px;margin-bottom:14px;font-size:14px;color:#330662;font-weight:700;">勾选下方任意 2–3 款产品，这里自动算出一年净省多少钱！</div>
+    <div class="tbl-wrap">
+      <table class="ed-tbl">
+        <thead><tr><th>对比</th><th>产品 / 品牌</th><th>核心活性</th><th>每 10ml/10g 单价</th><th>预估月耗</th><th>加入档案</th></tr></thead>
+        <tbody id="catBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calendar">
+  <div class="container">
+    <div class="sec-head"><h2>03 · 新手怎么刷维 A 不烂脸？（7 天打卡表）</h2><span class="sec-sub">WEEKLY CHECK-IN</span></div>
+    <div class="pill-row" id="wkBtns">
+      <button type="button" class="pill is-active" data-w="1">第 1–2 周（新手）</button>
+      <button type="button" class="pill" data-w="2">第 3–4 周（观察）</button>
+      <button type="button" class="pill" data-w="3">第 5–8 周（主力）</button>
+      <button type="button" class="pill" data-w="4">第 9–12 周（进阶）</button>
+    </div>
+    <div id="wkOut"></div>
+    <div style="margin-top:14px;border:1px solid #D6D6D6;border-left:4px solid #330662;background:#FFFFFF;padding:14px 18px;font-size:13.5px;line-height:1.7;">
+      <strong style="color:#330662;">已经泛红、刺痛或爆皮？立刻照这 3 步急救：</strong>① 暂停维 A 与所有酸类/原型维 C 至少 5–7 天；② 晚间只留「温和洁面 + 纯保湿/神经酰胺修护霜」；③ 白天硬防晒优先，完全不刺痛后再从每周 1–2 晚 + 三明治缓冲重启。
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>循证肌研所 · DERMA EVIDENCE</h4>
+        <p style="margin:0;line-height:1.7;color:#C8C8C8;max-width:420px;">基于公开临床文献、活性成分剂量与统一单位成本（每 10ml / 10g）整理的独立抗衰老护肤研究站。价格与汇率每周自动同步，仅供理性选购参考，不构成医疗诊断。</p>
+      </div>
+      <div>
+        <h4>核心频道</h4>
+        <ul>
+          <li><a href="./brands.html">23 大品牌全目录</a></li>
+          <li><a href="./ingredients.html">成分百科与冲突检测</a></li>
+          <li><a href="./tools.html">早晚方案与年账工作台</a></li>
+          <li><a href="./dupes.html">贵价 vs 平替省钱判决器</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>个人工具与方法</h4>
+        <ul>
+          <li><a href="./skin_ai.html">本地 5 区 AI 肤况初筛</a></li>
+          <li><a href="./shelf.html">个人护肤档案（开封追踪）</a></li>
+          <li><a href="./evidence.html">30 条临床文献与评分公式</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>基准价更新于 2026-12-25 · <span data-fx-status>基准汇率</span></span>
+      <span>区分「官价核验」与「参考估算」· 全站零服务器上传隐私承诺</span>
+    </div>
+  </div>
+</footer>
+<script src="./assets/fx.js" defer></script>
+<script src="./assets/motion.js" defer></script>
+<script src="./data/catalog.js"></script>
+<script>
+(function(){
+  // 01 Quiz
+  function rQuiz(){
+    var s=qSkin.value, t=qTol.value, f=qFlag.value, b=qBud.value;
+    var am = b==='val' ? '珀莱雅双抗（早抗氧化） + 广谱防晒约 1g' : (b==='lux' ? '修丽可 CEF（¥414/10ml）+ 物理防晒约 1g' : '修丽可 CEF 或温和维 C + 广谱防晒约 1g');
+    var pm = f==='preg' ? '温和胜肽 / 玻色因精华 + 神经酰胺修护霜（禁用一切维 A）'
+      : (f==='post' ? '纯舒缓封闭修护霜（如 2:4:2 或黑绷带），停用猛药 7 天'
+      : (t==='low' ? 'Medik8 CR3 / 入门视黄醇（每周 2 晚三明治缓冲）+ 2:4:2 修护'
+      : (b==='val' ? '珀莱雅红宝石 3.0 / 入门维 A + 平价保湿霜' : 'Medik8 CR10（¥254/10ml）或 AlphaRet 晚霜 + 修护封层')));
+    var warn = f==='preg' ? '避雷红灯：孕期/备孕期立即停用视黄醇、视黄醛与高浓度水杨酸。'
+      : (f==='post' ? '避雷红灯：术后 7 天内切忌叠加原型左旋 C 与维 A。'
+      : '避雷红灯：早 C 晚 A 严格分时段；白天不涂够防晒（约 1g），抗老等于白买。');
+    quizOut.innerHTML = '<div class="grid-2">' +
+      '<div style="background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #57068C;padding:16px 18px;"><strong>☀️ 早上直接照这样做</strong><p style="margin:6px 0 0;font-size:14px;">'+am+'</p></div>' +
+      '<div style="background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #330662;padding:16px 18px;"><strong>🌙 晚上直接照这样做</strong><p style="margin:6px 0 0;font-size:14px;">'+pm+'</p></div></div>' +
+      '<div style="margin-top:12px;background:#EEE6F3;padding:10px 14px;font-size:13px;font-weight:700;color:#330662;">'+warn+'</div>';
+  }
+  ['qSkin','qTol','qFlag','qBud'].forEach(function(id){ document.getElementById(id).addEventListener('change', rQuiz); });
+  rQuiz();
+
+  // 02 Catalog + Annual Cost Verdict + Add to Shelf
+  var ITEMS = window.FULL_CATALOG || [];
+  var picked = [];
+  function renderVerdict(){
+    var v = document.getElementById('cmpVerdict');
+    if (picked.length < 2) { v.innerHTML = '已选 ' + picked.length + ' 款：再勾选 1–2 款带月耗价格的产品，立刻算出<strong>一年净省多少钱</strong>！'; return; }
+    var arr = picked.slice().sort(function(a,b){ return (a.monthly_cost||9999) - (b.monthly_cost||9999); });
+    var lo = arr[0], hi = arr[arr.length-1];
+    var diff = Math.round(((hi.monthly_cost||0) - (lo.monthly_cost||0)) * 12);
+    v.innerHTML = '一年总账结论：选 <strong>' + lo.name + '</strong>（约 ¥' + Math.round((lo.monthly_cost||0)*12).toLocaleString() + '/年）而非 <strong>' + hi.name + '</strong>（约 ¥' + Math.round((hi.monthly_cost||0)*12).toLocaleString() + '/年），<strong>一年净省约 ¥' + diff.toLocaleString() + '</strong>！';
+  }
+  function renderCat(){
+    var q = (document.getElementById('fQ').value || '').trim().toLowerCase();
+    var sl = document.getElementById('fSlot').value;
+    var rows = ITEMS.filter(function(p){
+      if (sl && p.slot !== sl) return false;
+      if (q && (p.name+' '+p.brand+' '+p.actives+' '+(p.use||'')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    document.getElementById('catBody').innerHTML = rows.slice(0, 60).map(function(p){
+      var checked = picked.some(function(x){ return x.id === p.id; }) ? ' checked' : '';
+      var mc = p.monthly_cost ? ('¥'+p.monthly_cost+'/月') : '—';
+      return '<tr><td><input type="checkbox" class="cmp-ck" data-id="'+p.id+'" aria-label="对比 '+p.name+'"'+checked+'></td>' +
+        '<td><strong>'+p.name+'</strong><div style="font-size:12px;color:#6D6D6D;">'+p.brand+'</div></td>' +
+        '<td>'+p.actives+'</td><td><strong>'+p.unit+'</strong></td><td>'+mc+'</td>' +
+        '<td><button type="button" class="pill add-shelf" data-id="'+p.id+'" style="padding:4px 10px;font-size:12px;">+ 档案</button></td></tr>';
+    }).join('');
+    document.querySelectorAll('.cmp-ck').forEach(function(ck){
+      ck.addEventListener('change', function(){
+        var item = ITEMS.filter(function(x){ return x.id === ck.getAttribute('data-id'); })[0];
+        if (!item) return;
+        if (ck.checked) { if (picked.length >= 3) { ck.checked = false; return; } picked.push(item); }
+        else picked = picked.filter(function(x){ return x.id !== item.id; });
+        renderVerdict();
+      });
+    });
+    document.querySelectorAll('.add-shelf').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = ITEMS.filter(function(x){ return x.id === btn.getAttribute('data-id'); })[0];
+        if (!item) return;
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]'); } catch(e){}
+        if (!list.some(function(x){ return x.id === item.id; })) {
+          list.push({ id: item.id, name: item.name, brand: item.brand, monthly_cost: item.monthly_cost || 0, opened: new Date().toISOString().slice(0,10) });
+          try { localStorage.setItem('de_my_shelf_v1', JSON.stringify(list)); } catch(e){}
+        }
+        btn.textContent = '已加入';
+      });
+    });
+  }
+  document.getElementById('fQ').addEventListener('input', renderCat);
+  document.getElementById('fSlot').addEventListener('change', renderCat);
+  renderCat();
+
+  // 03 7-day retinoid calendar
+  var wks = {
+    '1': [['周一','休',0],['周二','缓冲A',1],['周三','休',0],['周四','休',0],['周五','缓冲A',1],['周六','休',0],['周日','修护',0]],
+    '2': [['周一','维A',2],['周二','修护',0],['周三','缓冲A',1],['周四','修护',0],['周五','维A',2],['周六','修护',0],['周日','休',0]],
+    '3': [['周一','维A',2],['周二','修护',0],['周三','维A',2],['周四','修护',0],['周五','维A',2],['周六','修护',0],['周日','维A',2]],
+    '4': [['周一','维A',2],['周二','维A',2],['周三','维A',2],['周四','修护',0],['周五','维A',2],['周六','维A',2],['周日','修护',0]]
+  };
+  var wb = document.querySelectorAll('#wkBtns .pill');
+  function showW(k){
+    wb.forEach(function(b){ b.classList.toggle('is-active', b.getAttribute('data-w')===k); });
+    document.getElementById('wkOut').innerHTML = '<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;">' +
+      wks[k].map(function(d){
+        var bg = d[2]===2?'#57068C':(d[2]===1?'#7B5AA6':'#FFFFFF');
+        var fg = d[2]===0?'#404040':'#FFFFFF';
+        return '<div style="text-align:center;padding:12px 4px;background:'+bg+';color:'+fg+';border:1px solid '+(d[2]===0?'#D6D6D6':bg)+';"><div style="font-size:11.5px;opacity:0.9;">'+d[0]+'</div><div style="font-size:13.5px;font-weight:800;margin-top:4px;">'+d[1]+'</div></div>';
+      }).join('') + '</div>';
+  }
+  wb.forEach(function(b){ b.onclick=function(){ showW(b.getAttribute('data-w')); }; });
+  showW('1');
+
+  // Receive AI Screening handoff
+  if (location.search.indexOf('from=ai') >= 0) {
+    try {
+      var ai = JSON.parse(localStorage.getItem('ea_ai_import') || 'null');
+      localStorage.removeItem('ea_ai_import');
+      if (ai && ai.keywords && ai.keywords.length) {
+        var bn = document.getElementById('aiImportBanner');
+        bn.style.display = 'block';
+        bn.textContent = '已接收来自 AI 测肤的推荐方向：' + (ai.label || '个性化方案') + ' · 已自动筛选：' + ai.keywords.join(' / ');
+        document.getElementById('fQ').value = ai.keywords[0];
+        renderCat();
+      }
+    } catch(e){}
+  }
+})();
+</script>
+</body>
 </html>

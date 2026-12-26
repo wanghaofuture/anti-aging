@@ -1,43 +1,32 @@
-name: Auto-Update FX & Skincare Prices
+name: Auto-Sync FX & Prices
 
 on:
   schedule:
-    # 每周一北京时间 09:00（UTC 01:00）全自动同步一次汇率与 128 款产品单价
     - cron: "0 1 * * 1"
   workflow_dispatch:
 
 concurrency:
-  group: auto-update-prices
+  group: sync-prices
   cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  update:
+  sync:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Update prices.json & catalog.js
-        run: python3 scripts/update_prices.py
-
-      - name: Commit & push if changed
-        run: |
-          if git diff --quiet prices.json catalog.js; then
-            echo "No changes to commit."
-            exit 0
-          fi
+      - run: python3 scripts/update_prices.py
+      - run: |
+          if git diff --quiet data/prices.json data/catalog.js; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase || true
-          git add prices.json catalog.js
+          git add data/prices.json data/catalog.js
           git commit -m "chore: auto-sync FX & unit prices ($(date -u +%Y-%m-%d))"
           git push

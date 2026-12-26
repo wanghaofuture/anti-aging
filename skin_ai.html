@@ -213,22 +213,22 @@
     a { color: #000000 !important; text-decoration: none !important; }
   }
 </style>
-<link rel="stylesheet" href="./ea-system.css">
+<link rel="stylesheet" href="./assets/design.css">
 </head>
 <body id="top">
 
 <header class="site-head">
   <div class="sh-in">
-    <a class="brand-lockup" href="./anti_aging_report_v6.html">
+    <a class="brand-lockup" href="./index.html">
       <div class="lockup-box" aria-hidden="true">AI</div>
       <div class="lockup-text">
         <strong>AI 肤况初筛与专业皮肤分析</strong>
         <span>五区光学初筛 · 本地隐私优先 · 可打印 A4 改善方案</span>
       </div>
     </a>
-    <a class="sh-btn-back" href="./anti_aging_report_v6.html">← 返回研报</a>
+    <a class="sh-btn-back" href="./index.html">← 返回首页</a>
   </div>
-  <nav class="sh-nav-wrap" aria-label="全站导航"><a href="./skin_ai.html" class="is-cur">AI 测肤</a><a href="./workbench.html">方案算账</a><a href="./dupes.html">省钱平替</a><a href="./sunscreen.html">防晒用量</a><a href="./brands_extended.html">延伸品牌</a><a href="./matrix.html">冲突矩阵</a><a href="./ingredients.html">成分档案</a><a href="./anti_aging_atlas_v6.html">总览图谱</a><a href="./evidence.html">文献证据</a><a href="./shelf.html">我的档案</a></nav>
+  <nav class="sh-nav-wrap" aria-label="全站导航"><a href="./skin_ai.html" class="is-cur">AI 测肤</a><a href="./tools.html">方案算账</a><a href="./dupes.html">省钱平替</a><a href="./ingredients.html#sun">防晒用量</a><a href="./brands.html">延伸品牌</a><a href="./ingredients.html#conflict">冲突矩阵</a><a href="./ingredients.html">成分档案</a><a href="./brands.html">总览图谱</a><a href="./evidence.html">文献证据</a><a href="./shelf.html">我的档案</a></nav>
 </header>
 
 <section class="hero-band">
@@ -430,7 +430,7 @@
 <footer class="foot">
   <div class="foot-in">
     <span>全站联动 9 大品牌 · 87 款评分档案与 23 品牌 128 款工作台 · 本地隐私优先</span>
-    <a class="foot-btn" href="./workbench.html">进入全品工作台搭配方案 →</a>
+    <a class="foot-btn" href="./tools.html">进入全品工作台搭配方案 →</a>
   </div>
 </footer>
 
@@ -454,7 +454,7 @@
   var fxToCNY = { CNY: 1, USD: 6.71, GBP: 8.56, JPY: 0.0415 };
   var fxLabel = '基准汇率';
 
-  // Use unified live_fx.js via ea:fx-ready
+  // Use unified live_fx.js via de:fx-ready
   function syncFxFromEngine(detail) {
     if (!detail || !detail.rates) return;
     fxToCNY = Object.assign({ CNY: 1, USD: 6.71, GBP: 8.56, CHF: 7.70, JPY: 0.0415, EUR: 7.35 }, detail.rates);
@@ -462,8 +462,8 @@
     var el = document.getElementById('rpFx');
     if (el) el.textContent = fxLabel;
   }
-  document.addEventListener('ea:fx-ready', function (e) { syncFxFromEngine(e.detail); });
-  if (window.EA_FX) syncFxFromEngine(window.EA_FX);
+  document.addEventListener('de:fx-ready', function (e) { syncFxFromEngine(e.detail); });
+  if (window.DE_FX) syncFxFromEngine(window.DE_FX);
 
   function isSkinYCbCr(r, g, b) {
     var y = 0.299 * r + 0.587 * g + 0.114 * b;
@@ -998,7 +998,7 @@
       '<div class="tl-step"><strong>第 7–12 周 · 复拍评估</strong><p>在相同自然光与素颜条件下重新拍摄上传对比，重点看重点分区红度与亮度极差是否改善。</p></div>';
 
     
-    // Bind one-click import buttons to workbench.html via localStorage
+    // Bind one-click import buttons to tools.html via localStorage
     document.querySelectorAll('.ai-imp-link').forEach(function (a) {
       a.addEventListener('click', function (ev) {
         ev.preventDefault();
@@ -1009,7 +1009,7 @@
           '2': { label: '顶奢舒缓体验档（AI 肤况初筛导入）', keywords: ['黑绷带', '丰盈霜'] }
         };
         try { localStorage.setItem('ea_ai_import', JSON.stringify(presets[t] || presets['1'])); } catch (e) {}
-        window.location.href = './workbench.html?from=ai';
+        window.location.href = './tools.html?from=ai';
       });
     });
 
@@ -1039,7 +1039,7 @@
   });
 })();
 </script>
-<script src="./live_fx.js" defer></script>
-<script src="./ea-motion.js" defer></script>
+<script src="./assets/fx.js" defer></script>
+<script src="./assets/motion.js" defer></script>
 </body>
 </html>

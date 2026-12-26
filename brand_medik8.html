@@ -2,794 +2,290 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Medik8 · 全产品线评分与循证档案 | 全球抗衰老护肤循证报告</title>
-<meta name="theme-color" content="#57068C">
-<meta name="description" content="Medik8（Medik8）全产品线循证档案：收录 10 款单品四维评分（最高 9.2、均分 8.21）、科研支柱与双视图产品浏览器。">
-<meta property="og:title" content="Medik8 · 全产品线评分与循证档案">
-<meta property="og:description" content="收录 10 款单品四维评分（最高 9.2、均分 8.21）、科研支柱与双视图产品浏览器。">
-<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medik8 全产品线评分档案 · 循证肌研所</title>
+<meta name="description" content="CSA 哲学与可进阶微囊视黄醛体系">
+<meta property="og:title" content="Medik8 全产品线评分档案 · 循证肌研所">
+<meta property="og:description" content="CSA 哲学与可进阶微囊视黄醛体系">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<style>
-  :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
-    --violet: #57068C; --ultra: #8900E1; --deep: #330662;
-    --med1: #702B9D; --med2: #7B5AA6; --light1: #AB82C5; --light2: #EEE6F3; --tint: #F7F5FA;
-    --black: #000000; --g-dark: #404040; --g-med1: #6D6D6D; --g-med2: #B8B8B8; --g-med3: #D6D6D6; --g-light: #F2F2F2; --white: #FFFFFF;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  *, *::before, *::after { box-sizing: border-box; font-family: var(--font-sans); }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--white); color: var(--g-dark); font-size: 14.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-  a { color: var(--violet); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  button, select { font-family: var(--font-sans); }
+<link rel="stylesheet" href="./assets/design.css">
 
-  .site-head { position: sticky; top: 0; z-index: 80; background: var(--white); border-bottom: 1px solid var(--g-med3); }
-  .sh-in { max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; }
-  .brand-lockup:hover { text-decoration: none; }
-  .lockup-box { width: 36px; height: 36px; background: var(--violet); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; flex-shrink: 0; }
-  .lockup-text strong { display: block; font-size: 15.5px; color: var(--black); line-height: 1.2; white-space: nowrap; }
-  .lockup-text span { display: block; font-size: 11.5px; color: var(--g-med1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sh-btn-back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--violet); color: var(--white) !important; border: 1px solid var(--violet); font-size: 12.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0; transition: background-color 180ms var(--ease), transform 180ms var(--ease); }
-  .sh-btn-back:hover { background: var(--deep); border-color: var(--deep); text-decoration: none; transform: translateY(-1px); }
-  .sh-nav-wrap { border-top: 1px solid var(--g-light); background: var(--white); }
-  .sh-nav { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 22px; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .sh-nav::-webkit-scrollbar { display: none; }
-  .sh-nav a { position: relative; padding: 10px 0; font-size: 13px; font-weight: 600; color: var(--g-dark); white-space: nowrap; flex-shrink: 0; transition: color 180ms var(--ease); }
-  .sh-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: var(--violet); transform: scaleX(0); transform-origin: left center; transition: transform 220ms var(--ease); }
-  .sh-nav a:hover, .sh-nav a.is-cur { color: var(--violet); text-decoration: none; }
-  .sh-nav a:hover::after, .sh-nav a.is-cur::after { transform: scaleX(1); }
-
-  .hero-band { position: relative; background: var(--white); border-bottom: 2px solid var(--ultra); overflow: hidden; }
-  .hero-band::before { content: ""; position: absolute; top: -1px; right: 0; width: 44%; height: 100%; background-image: linear-gradient(to right, rgba(87, 6, 140, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(87, 6, 140, 0.055) 1px, transparent 1px); background-size: 44px 44px; pointer-events: none; }
-  .hero-in { position: relative; max-width: 1280px; margin: 0 auto; padding: 34px 24px 30px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr); gap: 36px; align-items: center; }
-  .crumb-line { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--g-med1); margin-bottom: 12px; flex-wrap: wrap; }
-  .crumb-line a { color: var(--g-dark); font-weight: 500; }
-  .crumb-line a:hover { color: var(--violet); }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); margin-bottom: 8px; }
-  .eyebrow::before { content: ""; display: inline-block; width: 18px; height: 2px; background: var(--ultra); }
-  .hero-copy h1 { margin: 0 0 6px; font-size: clamp(28px, 3.8vw, 42px); line-height: 1.14; font-weight: 800; color: var(--black); letter-spacing: -0.025em; }
-  .hero-en { font-size: 14.5px; font-weight: 600; color: var(--g-med1); margin-bottom: 12px; }
-  .hero-thesis { margin: 0 0 20px; font-size: 15px; color: var(--g-dark); max-width: 660px; }
-  .need-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-  .need-label { font-size: 12px; font-weight: 800; color: var(--black); margin-right: 4px; }
-  .need-pill { padding: 6px 11px; font-size: 12px; font-weight: 600; color: var(--violet); background: var(--white); border: 1px solid var(--light1); cursor: pointer; transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease); }
-  .need-pill:hover { background: var(--light2); border-color: var(--violet); transform: translateY(-1px); }
-  .need-pill.is-active { background: var(--violet); color: var(--white); border-color: var(--violet); }
-  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--black); border-left: 1px solid var(--g-med3); background: var(--white); }
-  .hk { padding: 12px 14px; border-right: 1px solid var(--g-med3); border-bottom: 1px solid var(--g-med3); }
-  .hk span { display: block; font-size: 11px; font-weight: 600; color: var(--g-med1); margin-bottom: 3px; }
-  .hk strong { font-size: 20px; font-weight: 800; color: var(--black); font-variant-numeric: tabular-nums; }
-
-  .coord-card { background: var(--white); border: 1px solid var(--g-med2); border-top: 4px solid var(--violet); padding: 18px 20px 15px; position: relative; }
-  .coord-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
-  .coord-head strong { font-size: 13.5px; color: var(--black); font-weight: 800; }
-  .coord-head span { font-size: 11px; color: var(--violet); font-weight: 700; }
-  .coord-svg { width: 100%; height: auto; display: block; }
-  .coord-note { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--g-light); font-size: 12px; color: var(--g-med1); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .coord-note strong { color: var(--black); }
-
-  .shell { max-width: 1280px; margin: 0 auto; padding: 34px 24px 66px; display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 42px; align-items: start; }
-  .sidebar { position: sticky; top: 118px; }
-  .sb-group { margin-bottom: 24px; }
-  .sb-title { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g-med1); padding-bottom: 7px; border-bottom: 2px solid var(--violet); margin-bottom: 4px; }
-  .sb-nav, .sb-brands { display: flex; flex-direction: column; }
-  .sb-nav a, .sb-link { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; font-size: 13px; color: var(--g-dark); border-bottom: 1px solid var(--g-light); border-left: 3px solid transparent; transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease); }
-  .sb-link span { font-size: 11px; color: var(--g-med1); }
-  .sb-nav a:hover, .sb-link:hover { background: var(--g-light); color: var(--violet); text-decoration: none; transform: translateX(3px); }
-  .sb-nav a.is-active, .sb-link.is-cur { background: var(--light2); border-left-color: var(--violet); color: var(--violet); font-weight: 700; }
-  .sb-cta-box { margin-top: 12px; padding: 14px; background: var(--tint); border: 1px solid var(--g-med3); border-left: 3px solid var(--ultra); }
-  .sb-cta-box p { margin: 0 0 10px; font-size: 12.5px; color: var(--g-dark); }
-  .btn-primary, .btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease); }
-  .btn-primary { background: var(--violet); color: var(--white) !important; border: 1px solid var(--violet); }
-  .btn-primary:hover { background: var(--deep); border-color: var(--deep); text-decoration: none; transform: translateY(-1px); }
-  .btn-outline { background: var(--white); color: var(--violet) !important; border: 1px solid var(--g-med2); }
-  .btn-outline:hover { background: var(--light2); border-color: var(--violet); text-decoration: none; transform: translateY(-1px); }
-  .sb-cta-box .btn-primary { width: 100%; margin-bottom: 8px; }
-  .sb-cta-box .btn-outline { width: 100%; }
-
-  .content { min-width: 0; }
-  .section { margin-bottom: 46px; scroll-margin-top: 122px; }
-  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 2px solid var(--black); margin-bottom: 18px; }
-  .sec-head h2 { margin: 0; font-size: 20.5px; color: var(--black); font-weight: 800; letter-spacing: -0.015em; }
-  .sec-idx { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--violet); text-transform: uppercase; }
-  .ov-lead { margin: 0 0 20px; font-size: 15px; color: var(--g-dark); max-width: 820px; }
-
-  .pillar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--g-med3); border-left: 1px solid var(--g-med3); }
-  .pillar { padding: 18px 18px 20px; background: var(--white); border-right: 1px solid var(--g-med3); border-bottom: 1px solid var(--g-med3); position: relative; }
-  .pillar::before { content: ""; position: absolute; top: -1px; left: -1px; right: -1px; height: 3px; background: var(--violet); }
-  .pillar.p2::before { background: var(--med1); }
-  .pillar.p3::before { background: var(--med2); }
-  .pillar-num { font-size: 11px; font-weight: 800; color: var(--violet); letter-spacing: 0.07em; margin-bottom: 6px; }
-  .pillar h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--black); }
-  .pillar p { margin: 0 0 10px; font-size: 13.5px; color: var(--g-dark); }
-  .pillar-rep { font-size: 12px; color: var(--g-med1); padding-top: 8px; border-top: 1px dashed var(--g-med3); }
-  .pillar-rep strong { color: var(--black); }
-
-  .panel-wrap { border: 1px solid var(--g-med3); background: var(--white); padding: 22px 24px; }
-  .p-tabs { display: flex; gap: 22px; flex-wrap: wrap; border-bottom: 1px solid var(--g-med3); margin-bottom: 20px; }
-  .p-tab { padding: 9px 2px; border: none; border-bottom: 3px solid transparent; background: transparent; color: var(--g-med1); font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: -1px; }
-  .p-tab.is-active { color: var(--violet); border-bottom-color: var(--violet); }
-  .p-panel { display: none; }
-  .p-panel.is-active { display: block; animation: fadeUp 200ms var(--ease); }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  .p-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; align-items: start; }
-  .meta-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 6px; flex-wrap: wrap; }
-  .meta-tag { color: var(--violet); font-weight: 800; }
-  .meta-sep { color: var(--g-med2); }
-  .meta-plain { color: var(--g-med1); }
-  .p-title { margin: 0; font-size: 23px; color: var(--black); font-weight: 800; }
-  .p-full { font-size: 13px; color: var(--g-med1); margin: 2px 0 14px; }
-  .spec-dl { margin: 0; border-top: 1px solid var(--g-med3); }
-  .spec-dl > div { display: grid; grid-template-columns: 82px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--g-med3); font-size: 14px; }
-  .spec-dl dt { color: var(--black); font-weight: 700; font-size: 13px; }
-  .spec-dl dd { margin: 0; color: var(--g-dark); }
-  .verdict-box { margin-top: 16px; padding: 13px 16px; background: var(--light2); border-left: 4px solid var(--violet); }
-  .vb-k { display: block; font-size: 11px; font-weight: 800; color: var(--violet); letter-spacing: 0.08em; margin-bottom: 3px; }
-  .verdict-box p { margin: 0; font-size: 13.5px; color: var(--black); }
-  .p-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-
-  .price-panel { background: var(--g-light); border-top: 3px solid var(--violet); padding: 15px 18px; margin-bottom: 12px; }
-  .pp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-  .pp-label { font-size: 11.5px; color: var(--g-med1); font-weight: 600; }
-  .badge-verify { font-size: 10.5px; font-weight: 800; color: var(--white); background: var(--violet); padding: 2px 7px; }
-  .pp-val { font-size: 28px; font-weight: 800; color: var(--black); line-height: 1.15; font-variant-numeric: tabular-nums; }
-  .pp-val span { font-size: 13.5px; font-weight: 600; color: var(--g-med1); margin-left: 3px; }
-  .pp-spec { margin-top: 8px; font-size: 12.5px; color: var(--g-dark); border-top: 1px solid var(--g-med3); padding-top: 8px; }
-  .mini-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .mk { background: var(--g-light); padding: 10px 14px; border-left: 2px solid var(--med2); }
-  .mk span { display: block; font-size: 11.5px; color: var(--g-med1); }
-  .mk strong { font-size: 21px; color: var(--black); font-variant-numeric: tabular-nums; }
-  .chart-box { border: 1px solid var(--g-med3); padding: 14px 16px; background: var(--white); }
-  .cb-ttl { font-size: 12px; font-weight: 700; color: var(--black); margin-bottom: 10px; }
-
-  /* Score Summary Strip in Section 03 */
-  .score-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
-  .ss-box { background: var(--tint); border: 1px solid var(--g-med3); border-left: 3px solid var(--violet); padding: 11px 14px; }
-  .ss-box span { display: block; font-size: 11px; color: var(--g-med1); font-weight: 600; }
-  .ss-box strong { font-size: 19px; color: var(--black); font-weight: 800; font-variant-numeric: tabular-nums; }
-  .ss-box.est { border-left-color: var(--med2); }
-
-  .explorer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--g-med3); margin-bottom: 14px; }
-  .lf-row { display: flex; flex-wrap: wrap; gap: 7px; }
-  .lf-btn { padding: 6px 11px; border: 1px solid var(--g-med2); background: var(--white); color: var(--g-dark); font-size: 12px; font-weight: 600; cursor: pointer; }
-  .lf-btn:hover { background: var(--g-light); border-color: var(--violet); }
-  .lf-btn.is-active { background: var(--violet); border-color: var(--violet); color: var(--white); }
-  .exp-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .sku-search, .sku-sort { padding: 6px 10px; border: 1px solid var(--g-med2); font-size: 12px; color: var(--black); background: var(--white); }
-  .sku-search { width: 170px; }
-  .sku-search:focus, .sku-sort:focus { outline: 2px solid var(--light1); border-color: var(--violet); }
-  .view-switch { display: inline-flex; border: 1px solid var(--g-med2); }
-  .vs-btn { padding: 6px 10px; border: none; background: var(--white); color: var(--g-dark); font-size: 12px; font-weight: 700; cursor: pointer; }
-  .vs-btn.is-active { background: var(--black); color: var(--white); }
-
-  .exp-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--g-med1); margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
-  .exp-meta strong { color: var(--black); }
-
-  .sku-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .sku-card { border: 1px solid var(--g-med3); border-top: 3px solid var(--med2); background: var(--white); padding: 15px 17px 14px; display: flex; flex-direction: column; transition: border-color 180ms var(--ease), transform 180ms var(--ease); }
-  .sku-card.is-core { border-top-color: var(--violet); }
-  .sku-card:hover { border-color: var(--violet); transform: translateY(-2px); }
-  .sku-card.is-hidden { display: none; }
-  .sku-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .sku-series { font-size: 11px; font-weight: 800; color: var(--violet); }
-  .sku-badges { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
-  .st-badge { display: inline-block; padding: 2px 7px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
-  .st-core { background: var(--violet); color: var(--white); }
-  .st-ext { background: var(--g-light); color: var(--g-dark); border: 1px solid var(--g-med3); }
-  .st-time { background: var(--light2); color: var(--deep); }
-  .sku-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-  .sku-name { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--black); line-height: 1.3; }
-  .sku-score-pill { flex-shrink: 0; text-align: right; line-height: 1.1; }
-  .sku-score-pill strong { display: block; font-size: 20px; font-weight: 800; color: var(--violet); font-variant-numeric: tabular-nums; }
-  .sku-score-pill.est strong { color: var(--g-dark); }
-  .sku-score-pill span { font-size: 10px; color: var(--g-med1); font-weight: 600; }
-  .score-meter { width: 100%; height: 4px; background: var(--light2); margin-bottom: 10px; }
-  .score-meter i { display: block; height: 100%; background: var(--violet); }
-  .sku-card:not(.is-core) .score-meter i { background: var(--med2); }
-  .sku-act { font-size: 12.5px; color: var(--black); font-weight: 600; padding: 7px 10px; background: var(--tint); border-left: 2px solid var(--light1); margin-bottom: 8px; }
-  .sku-fit { font-size: 12.5px; color: var(--g-dark); margin: 0 0 8px; }
-  .sku-price-row { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--g-light); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--g-dark); }
-  .sku-price-row strong { color: var(--black); }
-  .sku-more { margin-top: 8px; border-top: 1px dashed var(--g-med3); padding-top: 8px; }
-  .sku-more summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--violet); list-style: none; display: flex; align-items: center; justify-content: space-between; }
-  .sku-more summary::after { content: "四维分与用法 +"; font-size: 11px; font-weight: 600; color: var(--g-med1); }
-  .sku-more[open] summary::after { content: "收起 −"; }
-  .sku-more-body { margin-top: 8px; font-size: 12px; color: var(--g-dark); line-height: 1.6; }
-  .dim-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; background: var(--g-light); padding: 7px 8px; text-align: center; }
-  .dim-mini span { display: block; font-size: 10px; color: var(--g-med1); }
-  .dim-mini strong { font-size: 12.5px; color: var(--black); font-variant-numeric: tabular-nums; }
-  .sku-more-body div.ln { margin-bottom: 4px; }
-
-  .tbl-wrap { overflow-x: auto; }
-  .line-tbl { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
-  .line-tbl th { text-align: left; padding: 10px 11px; background: var(--g-light); border-top: 2px solid var(--black); border-bottom: 1px solid var(--g-med2); font-size: 11.5px; font-weight: 800; color: var(--black); white-space: nowrap; }
-  .line-tbl td { padding: 10px 11px; border-bottom: 1px solid var(--g-med3); color: var(--g-dark); vertical-align: top; }
-  .line-tbl tbody tr:nth-child(even) td { background: var(--tint); }
-  .line-tbl tr.is-hidden { display: none; }
-  .td-s { font-weight: 700; color: var(--violet); white-space: nowrap; }
-  .td-n { font-weight: 700; color: var(--black); }
-  .td-sc { font-weight: 800; color: var(--violet); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .td-sc.est { color: var(--g-dark); }
-  .is-view-hidden { display: none !important; }
-  .empty-state { display: none; padding: 24px; text-align: center; background: var(--g-light); border: 1px dashed var(--g-med2); font-size: 13.5px; color: var(--g-dark); }
-  .empty-state.is-show { display: block; }
-
-  .pathway-wrap { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .pathway-wrap::before { content: ""; position: absolute; top: 20px; left: 24px; right: 24px; height: 2px; background: var(--ultra); z-index: 0; }
-  .pw-step { position: relative; z-index: 1; background: var(--white); border: 1px solid var(--g-med3); padding: 16px 18px 18px; }
-  .pw-num { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; background: var(--violet); color: var(--white); font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 12px; }
-  .pw-step h3 { margin: 0 0 6px; font-size: 16px; color: var(--black); font-weight: 800; }
-  .pw-step p { margin: 0 0 10px; font-size: 13px; color: var(--g-dark); }
-  .pw-list { margin: 0; padding: 10px 0 0 16px; border-top: 1px solid var(--g-light); font-size: 13px; color: var(--black); }
-  .pw-list li { margin-bottom: 5px; }
-
-  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .sl-card { background: var(--white); border: 1px solid var(--g-med3); border-top: 4px solid var(--violet); padding: 20px 22px; }
-  .sl-card.lim { border-top-color: var(--med2); }
-  .sl-card h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--black); }
-  .sl-card ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--g-dark); }
-  .sl-card li { margin-bottom: 8px; }
-
-  .faq-item { background: var(--white); border: 1px solid var(--g-med3); margin-bottom: 8px; }
-  .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 14.5px; font-weight: 700; color: var(--black); list-style: none; display: flex; justify-content: space-between; align-items: center; }
-  .faq-item summary:hover { background: var(--tint); color: var(--violet); }
-  .faq-item summary::after { content: "+"; font-size: 18px; color: var(--violet); }
-  .faq-item[open] summary { background: var(--light2); }
-  .faq-item[open] summary::after { content: "−"; }
-  .faq-item p { margin: 0; padding: 12px 18px 16px; font-size: 14px; color: var(--g-dark); border-top: 1px solid var(--g-med3); }
-
-  .note-bar { margin-top: 16px; padding: 11px 15px; background: var(--g-light); border-left: 3px solid var(--g-med1); font-size: 12.5px; color: var(--g-dark); }
-  .back-top { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--violet); }
-
-  .foot { background: var(--deep); color: var(--white); padding: 28px 24px; border-top: 3px solid var(--ultra); }
-  .foot-in { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; }
-  .foot-in span { color: var(--light2); }
-  .foot-links { display: flex; gap: 10px; flex-wrap: wrap; }
-  .foot-btn { display: inline-flex; align-items: center; padding: 8px 15px; background: var(--white); color: var(--deep) !important; font-weight: 800; font-size: 12.5px; }
-  .foot-btn:hover { background: var(--light2); text-decoration: none; }
-  .foot-btn.ghost { background: transparent; color: var(--white) !important; border: 1px solid var(--light1); }
-  .foot-btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
-
-  @media (max-width: 1020px) {
-    .hero-in { grid-template-columns: 1fr; gap: 22px; }
-    .hero-band::before { width: 100%; opacity: 0.5; }
-    .shell { grid-template-columns: 1fr; gap: 24px; padding: 22px 18px 48px; }
-    .sidebar { position: static; }
-    .sb-brands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    .sb-link { border: 1px solid var(--g-med3); }
-    .pillar-grid, .pathway-wrap, .p-grid, .sl-grid { grid-template-columns: 1fr; }
-    .pathway-wrap::before { display: none; }
-  }
-  @media (max-width: 680px) {
-    .sh-in { padding: 10px 14px; }
-    .sh-nav { padding: 0 14px; gap: 16px; }
-    .hero-in { padding: 22px 16px 22px; }
-    .shell { padding: 18px 16px 40px; }
-    .kpi-strip, .score-summary { grid-template-columns: repeat(2, 1fr); }
-    .sku-grid { grid-template-columns: 1fr; }
-    .sb-brands { grid-template-columns: repeat(2, 1fr); }
-    .panel-wrap { padding: 16px 14px; }
-    .spec-dl > div { grid-template-columns: 1fr; gap: 4px; }
-    .sku-search { width: 100%; }
-  }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-  @media print {
-    .sh-nav-wrap, .sh-btn-back, .sidebar, .explorer-bar, .back-top, .need-bar, .foot-links { display: none !important; }
-    .site-head { position: static !important; border-bottom: 2px solid var(--violet) !important; }
-    .shell { display: block; padding: 14px 0; }
-    .hero-band::before { display: none; }
-    .sku-card, .pillar, .pw-step, .sl-card, .faq-item { break-inside: avoid; page-break-inside: avoid; }
-  }
-</style>
-<link rel="stylesheet" href="./ea-system.css">
 </head>
-<body id="top">
-
-<header class="site-head">
-  <div class="sh-in">
-    <a class="brand-lockup" href="./anti_aging_report_v6.html">
-      <div class="lockup-box" aria-hidden="true">M8</div>
-      <div class="lockup-text">
-        <strong>Medik8 · Medik8</strong>
-        <span>院线医美 · 英国 · 创立于 2009 · 全产品线评分档案</span>
-      </div>
-    </a>
-    <a class="sh-btn-back" href="./anti_aging_report_v6.html">← 返回研报</a>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+<div class="util-strip">
+  <div class="util-in">
+    <div class="util-links">
+      <span class="lbl">按需求直达：</span>
+      <a href="./skin_ai.html">AI 测肤</a>
+      <a href="./tools.html#quiz">新手排方案</a>
+      <a href="./dupes.html">省钱平替</a>
+      <a href="./shelf.html">我的档案</a>
+    </div>
+    <span class="fx-pill" data-fx-status>汇率同步中…</span>
   </div>
-  <nav class="sh-nav-wrap" aria-label="全站导航"><a href="./skin_ai.html">AI 测肤</a><a href="./workbench.html">方案算账</a><a href="./dupes.html">省钱平替</a><a href="./sunscreen.html">防晒用量</a><a href="./brands_extended.html">延伸品牌</a><a href="./matrix.html">冲突矩阵</a><a href="./ingredients.html">成分档案</a><a href="./anti_aging_atlas_v6.html">总览图谱</a><a href="./evidence.html">文献证据</a><a href="./shelf.html">我的档案</a></nav>
+</div>
+<header class="masthead">
+  <div class="mast-in">
+    <a class="brand-mark" href="./index.html">
+      <div class="brand-sq" aria-hidden="true">DE</div>
+      <div class="brand-txt"><strong>循证肌研所</strong><span>Derma Evidence Lab</span></div>
+    </a>
+    <nav class="primary-nav" aria-label="主导航"><a href="./index.html">首页</a><a href="./brands.html" class="is-cur">品牌图鉴</a><a href="./ingredients.html">配方百科</a><a href="./tools.html">决策工具</a><a href="./dupes.html">省钱平替</a><a href="./evidence.html">证据库</a></nav>
+  </div>
 </header>
+<main id="main">
 
-<section class="hero-band">
-  <div class="hero-in">
-    <div class="hero-copy">
-      <div class="crumb-line">
-        <a href="./anti_aging_report_v6.html">全球抗衰老护肤循证报告</a><span>/</span>
-        <a href="./anti_aging_report_v6.html#brandReports">9 大品牌档案（87 款全线评分）</a><span>/</span>
-        <span>Medik8</span>
-      </div>
-      <div class="eyebrow">BRAND DOSSIER · 院线医美级</div>
-      <h1>Medik8</h1>
-      <div class="hero-en">Medik8 · 视黄醛阶梯最完整</div>
-      <p class="hero-thesis">CSA 抗老体系代表品牌 · 微囊视黄醛阶梯化标杆</p>
-      <div class="need-bar" id="needBar">
-        <span class="need-label">按需求速选：</span>
-        <button type="button" class="need-pill is-active" data-need="all">全部单品 (10)</button><button type="button" class="need-pill" data-need="antiox">日间抗氧 (4)</button><button type="button" class="need-pill" data-need="firm">紧致抗糖 (1)</button><button type="button" class="need-pill" data-need="barrier">屏障修护 (2)</button><button type="button" class="need-pill" data-need="retinoid">维 A 焕新 (3)</button>
-      </div>
-      <div class="kpi-strip">
-        <div class="hk"><span>全线评分单品</span><strong>10 款</strong></div>
-        <div class="hk"><span>最高综合分</span><strong>9.2</strong></div>
-        <div class="hk"><span>全线平均分</span><strong>8.21</strong></div>
-        <div class="hk"><span>FX 实时口径</span><strong id="fxBadge">基准汇率</strong></div>
+<section class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="./index.html">首页</a> / <a href="./brands.html">品牌图鉴</a> / Medik8</div>
+    <h1>Medik8 <span style="font-size:0.55em;font-weight:600;color:#6D6D6D;">Medik8</span></h1>
+    <p>CSA 哲学与可进阶微囊视黄醛体系（英国 · 阶梯微囊维 A）</p>
+  </div>
+</section>
+<div class="stat-strip">
+  <div class="stat-cell"><div class="stat-num">10</div><div class="stat-lbl">收录产品总数</div></div>
+  <div class="stat-cell"><div class="stat-num">8.21</div><div class="stat-lbl">品牌平均评分</div></div>
+  <div class="stat-cell"><div class="stat-num">9.2</div><div class="stat-lbl">单品最高分</div></div>
+  <div class="stat-cell"><div class="stat-num">7.2</div><div class="stat-lbl">单品最低分</div></div>
+</div>
+<section class="band">
+  <div class="container">
+    <div class="sec-head">
+      <h2>全产品线评分与统一单价</h2>
+      <div class="pill-row" style="margin:0;">
+        <button type="button" class="pill is-active" id="vCardBtn">卡片视图</button>
+        <button type="button" class="pill" id="vTblBtn">对比表视图</button>
       </div>
     </div>
-
-    <aside class="coord-card" aria-label="品牌科研坐标定位">
-      <div class="coord-head">
-        <strong>品牌科研坐标</strong>
-        <span>9 大品牌横向定位</span>
-      </div>
-      <svg class="coord-svg" viewBox="0 0 340 218" role="img" aria-label="Medik8科研坐标定位">
-        <rect x="42" y="16" width="276" height="162" fill="#F7F5FA" stroke="#D6D6D6" stroke-width="1"/>
-        <line x1="134" y1="16" x2="134" y2="178" stroke="#E5DFEC" stroke-dasharray="3,3"/>
-        <line x1="226" y1="16" x2="226" y2="178" stroke="#E5DFEC" stroke-dasharray="3,3"/>
-        <line x1="42" y1="70" x2="318" y2="70" stroke="#E5DFEC" stroke-dasharray="3,3"/>
-        <line x1="42" y1="124" x2="318" y2="124" stroke="#E5DFEC" stroke-dasharray="3,3"/>
-        <text x="180" y="200" text-anchor="middle" font-size="11" fill="#404040" font-weight="700">活性激进度（温和 → 高效）</text>
-        <text x="16" y="98" text-anchor="middle" font-size="11" fill="#404040" font-weight="700" transform="rotate(-90 16 98)">单价梯队（¥/10ml）</text>
-        <text x="46" y="191" font-size="10" fill="#6D6D6D">温和修护</text>
-        <text x="314" y="191" text-anchor="end" font-size="10" fill="#6D6D6D">高浓度酸/A/C</text>
-        <text x="38" y="28" text-anchor="end" font-size="10" fill="#6D6D6D">高</text>
-        <text x="38" y="174" text-anchor="end" font-size="10" fill="#6D6D6D">低</text>
-        <ellipse cx="236" cy="84" rx="72" ry="44" fill="rgba(87,6,140,0.08)" stroke="#AB82C5" stroke-width="1" stroke-dasharray="4,3"/>
-        <polyline points="198,98 272,66" fill="none" stroke="#8900E1" stroke-width="1.5" opacity="0.72"/><circle cx="198" cy="98" r="7" fill="#702B9D" stroke="#FFFFFF" stroke-width="2"/><text x="198" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#330662">CR10 8.7</text><circle cx="272" cy="66" r="7" fill="#57068C" stroke="#FFFFFF" stroke-width="2"/><text x="272" y="53" text-anchor="middle" font-size="11" font-weight="800" fill="#330662">CR24 9.2</text>
-      </svg>
-      <div class="coord-note">
-        <span>核心单价：<strong>¥254–311 / 10ml</strong></span>
-        <span>评分跨度：<strong>7.2–9.2</strong></span>
-      </div>
-    </aside>
+    <div id="viewCards" class="grid-3"><article class="ed-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="eyebrow">维 A 阶梯</span>
+            <span class="badge-solid badge">官价核验</span>
+          </div>
+          <h3>Crystal Retinal 1/3/6/10/20/24</h3>
+          <p>微囊视黄醛（0.01%–0.24%） — 夜间抗老、细纹深纹、渐进耐受</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>¥311/10ml</span>
+            <span style="color:#57068C;">9.2 分</span>
+          </div>
+        </article><article class="ed-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="eyebrow">维 A 阶梯</span>
+            <span class="badge-gray badge">参考估算</span>
+          </div>
+          <h3>r-Retinoate / r-Retinoate Intense</h3>
+          <p>视黄酰视黄酸酯 + 视黄醛复配 — 高阶温和日夜维 A</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>¥168/10ml</span>
+            <span style="color:#57068C;">初评参考</span>
+          </div>
+        </article><article class="ed-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="eyebrow">维 A 阶梯</span>
+            <span class="badge-gray badge">参考估算</span>
+          </div>
+          <h3>Intelligent Retinol 3TR/6TR/10TR</h3>
+          <p>微囊视黄醇 + 爬山虎提取 — 入门至进阶性价比维 A</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>¥168/10ml</span>
+            <span style="color:#57068C;">初评参考</span>
+          </div>
+        </article><article class="ed-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="eyebrow">日间维 C</span>
+            <span class="badge-gray badge">参考估算</span>
+          </div>
+          <h3>C-Tetra / C-Tetra Luxe</h3>
+          <p>脂溶性 THD 维 C（7%/14%） — 温和提亮抗氧、敏肌入门</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>¥168/10ml</span>
+            <span style="color:#57068C;">初评参考</span>
+          </div>
+        </article><article class="ed-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="eyebrow">日间维 C</span>
+            <span class="badge-gray badge">参考估算</span>
+          </div>
+          <h3>Super C Ferulic</h3>
+          <p>30% 乙基维 C + 阿魏酸 — 高强度提亮与淡斑抗氧</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>¥168/10ml</span>
+            <span style="color:#57068C;">初评参考</span>
+          </div>
+        </article><article class="ed-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="eyebrow">日间维 C</span>
+            <span class="badge-gray badge">参考估算</span>
+          </div>
+          <h3>Daily Radiance Vitamin C</h3>
+          <p>THD 维 C + SPF30 广谱防晒 — 精简晨间防晒抗氧合一</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>¥168/10ml</span>
+            <span style="color:#57068C;">初评参考</span>
+          </div>
+        </article><article class="ed-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="eyebrow">胜肽修护</span>
+            <span class="badge-gray badge">参考估算</span>
+          </div>
+          <h3>Liquid Peptides</h3>
+          <p>30% 多重胜肽复合物 — 动态纹舒缓、百搭抗老打底</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>¥157/10ml</span>
+            <span style="color:#57068C;">初评参考</span>
+          </div>
+        </article><article class="ed-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="eyebrow">胜肽修护</span>
+            <span class="badge-gray badge">参考估算</span>
+          </div>
+          <h3>Advanced Night Restore</h3>
+          <p>神经酰胺 + 多肽晚霜 — 维 A 后屏障修护封层</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>¥157/10ml</span>
+            <span style="color:#57068C;">初评参考</span>
+          </div>
+        </article><article class="ed-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="eyebrow">刷酸与洁面</span>
+            <span class="badge-gray badge">参考估算</span>
+          </div>
+          <h3>Press &amp; Glow</h3>
+          <p>5.5% 葡萄糖酸内酯（PHA） — 温和代谢角质、协同维 A</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>¥18/10ml</span>
+            <span style="color:#57068C;">初评参考</span>
+          </div>
+        </article><article class="ed-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="eyebrow">刷酸与洁面</span>
+            <span class="badge-gray badge">参考估算</span>
+          </div>
+          <h3>Surface Radiance Cleanse</h3>
+          <p>AHA/BHA 复合洁面 — 油皮毛孔调理</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>¥18/10ml</span>
+            <span style="color:#57068C;">初评参考</span>
+          </div>
+        </article></div>
+    <div id="viewTbl" class="tbl-wrap" style="display:none;">
+      <table class="ed-tbl">
+        <thead><tr><th>#</th><th>产品 / 系列</th><th>核心活性与用途</th><th>每 10ml/10g 单价</th><th>评分与价格口径</th></tr></thead>
+        <tbody><tr>
+          <td>01</td>
+          <td><strong>Crystal Retinal 1/3/6/10/20/24</strong><div style="font-size:12px;color:#6D6D6D;">维 A 阶梯 · 夜间</div></td>
+          <td>微囊视黄醛（0.01%–0.24%）<div style="font-size:12px;color:#6D6D6D;">夜间抗老、细纹深纹、渐进耐受</div></td>
+          <td><strong>¥311/10ml</strong><div style="font-size:11.5px;color:#6D6D6D;">£109 / 30ml</div></td>
+          <td><strong>9.2</strong><div style="font-size:11px;margin-top:4px;"><span class="badge-solid badge">官价核验</span></div></td>
+        </tr><tr>
+          <td>02</td>
+          <td><strong>r-Retinoate / r-Retinoate Intense</strong><div style="font-size:12px;color:#6D6D6D;">维 A 阶梯 · 夜间</div></td>
+          <td>视黄酰视黄酸酯 + 视黄醛复配<div style="font-size:12px;color:#6D6D6D;">高阶温和日夜维 A</div></td>
+          <td><strong>¥168/10ml</strong><div style="font-size:11.5px;color:#6D6D6D;">£59 / 30ml（参考）</div></td>
+          <td><span style="color:#6D6D6D;">初评参考</span><div style="font-size:11px;margin-top:4px;"><span class="badge-gray badge">参考估算</span></div></td>
+        </tr><tr>
+          <td>03</td>
+          <td><strong>Intelligent Retinol 3TR/6TR/10TR</strong><div style="font-size:12px;color:#6D6D6D;">维 A 阶梯 · 夜间</div></td>
+          <td>微囊视黄醇 + 爬山虎提取<div style="font-size:12px;color:#6D6D6D;">入门至进阶性价比维 A</div></td>
+          <td><strong>¥168/10ml</strong><div style="font-size:11.5px;color:#6D6D6D;">£59 / 30ml（参考）</div></td>
+          <td><span style="color:#6D6D6D;">初评参考</span><div style="font-size:11px;margin-top:4px;"><span class="badge-gray badge">参考估算</span></div></td>
+        </tr><tr>
+          <td>04</td>
+          <td><strong>C-Tetra / C-Tetra Luxe</strong><div style="font-size:12px;color:#6D6D6D;">日间维 C · 日间</div></td>
+          <td>脂溶性 THD 维 C（7%/14%）<div style="font-size:12px;color:#6D6D6D;">温和提亮抗氧、敏肌入门</div></td>
+          <td><strong>¥168/10ml</strong><div style="font-size:11.5px;color:#6D6D6D;">£59 / 30ml（参考）</div></td>
+          <td><span style="color:#6D6D6D;">初评参考</span><div style="font-size:11px;margin-top:4px;"><span class="badge-gray badge">参考估算</span></div></td>
+        </tr><tr>
+          <td>05</td>
+          <td><strong>Super C Ferulic</strong><div style="font-size:12px;color:#6D6D6D;">日间维 C · 日间</div></td>
+          <td>30% 乙基维 C + 阿魏酸<div style="font-size:12px;color:#6D6D6D;">高强度提亮与淡斑抗氧</div></td>
+          <td><strong>¥168/10ml</strong><div style="font-size:11.5px;color:#6D6D6D;">£59 / 30ml（参考）</div></td>
+          <td><span style="color:#6D6D6D;">初评参考</span><div style="font-size:11px;margin-top:4px;"><span class="badge-gray badge">参考估算</span></div></td>
+        </tr><tr>
+          <td>06</td>
+          <td><strong>Daily Radiance Vitamin C</strong><div style="font-size:12px;color:#6D6D6D;">日间维 C · 日间</div></td>
+          <td>THD 维 C + SPF30 广谱防晒<div style="font-size:12px;color:#6D6D6D;">精简晨间防晒抗氧合一</div></td>
+          <td><strong>¥168/10ml</strong><div style="font-size:11.5px;color:#6D6D6D;">£59 / 30ml（参考）</div></td>
+          <td><span style="color:#6D6D6D;">初评参考</span><div style="font-size:11px;margin-top:4px;"><span class="badge-gray badge">参考估算</span></div></td>
+        </tr><tr>
+          <td>07</td>
+          <td><strong>Liquid Peptides</strong><div style="font-size:12px;color:#6D6D6D;">胜肽修护 · 早晚</div></td>
+          <td>30% 多重胜肽复合物<div style="font-size:12px;color:#6D6D6D;">动态纹舒缓、百搭抗老打底</div></td>
+          <td><strong>¥157/10ml</strong><div style="font-size:11.5px;color:#6D6D6D;">£55 / 30ml（参考）</div></td>
+          <td><span style="color:#6D6D6D;">初评参考</span><div style="font-size:11px;margin-top:4px;"><span class="badge-gray badge">参考估算</span></div></td>
+        </tr><tr>
+          <td>08</td>
+          <td><strong>Advanced Night Restore</strong><div style="font-size:12px;color:#6D6D6D;">胜肽修护 · 夜间</div></td>
+          <td>神经酰胺 + 多肽晚霜<div style="font-size:12px;color:#6D6D6D;">维 A 后屏障修护封层</div></td>
+          <td><strong>¥157/10ml</strong><div style="font-size:11.5px;color:#6D6D6D;">£55 / 30ml（参考）</div></td>
+          <td><span style="color:#6D6D6D;">初评参考</span><div style="font-size:11px;margin-top:4px;"><span class="badge-gray badge">参考估算</span></div></td>
+        </tr><tr>
+          <td>09</td>
+          <td><strong>Press &amp; Glow</strong><div style="font-size:12px;color:#6D6D6D;">刷酸与洁面 · 早晚</div></td>
+          <td>5.5% 葡萄糖酸内酯（PHA）<div style="font-size:12px;color:#6D6D6D;">温和代谢角质、协同维 A</div></td>
+          <td><strong>¥18/10ml</strong><div style="font-size:11.5px;color:#6D6D6D;">£32 / 150ml（参考）</div></td>
+          <td><span style="color:#6D6D6D;">初评参考</span><div style="font-size:11px;margin-top:4px;"><span class="badge-gray badge">参考估算</span></div></td>
+        </tr><tr>
+          <td>10</td>
+          <td><strong>Surface Radiance Cleanse</strong><div style="font-size:12px;color:#6D6D6D;">刷酸与洁面 · 日间</div></td>
+          <td>AHA/BHA 复合洁面<div style="font-size:12px;color:#6D6D6D;">油皮毛孔调理</div></td>
+          <td><strong>¥18/10ml</strong><div style="font-size:11.5px;color:#6D6D6D;">£32 / 150ml（参考）</div></td>
+          <td><span style="color:#6D6D6D;">初评参考</span><div style="font-size:11px;margin-top:4px;"><span class="badge-gray badge">参考估算</span></div></td>
+        </tr></tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px;font-size:12.5px;color:#6D6D6D;">评分公式：0.4×路径文献 + 0.3×临床终点 + 0.2×浓度核验 + 0.1×耐受依从。标注「参考估算」的产品按公开渠道或同类规格折算，具体以官方实时售价为准。</p>
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+      <a class="btn btn-primary" href="./tools.html#catalog">加入方案与年账对比 <span class="arr">→</span></a>
+      <a class="btn btn-outline" href="./dupes.html">看看有没有更省钱的平替</a>
+      <a class="btn btn-outline" href="./brands.html">返回 23 大品牌目录</a>
+    </div>
   </div>
 </section>
 
-<div class="shell">
-  <aside class="sidebar" aria-label="本页章节与品牌切换">
-    <div class="sb-group">
-      <div class="sb-title">本页阅读路径</div>
-      <nav class="sb-nav" id="sideNav">
-        <a href="#overview" class="is-active">01 科研概览与支柱</a>
-        <a href="#products">02 入围旗舰深度评分</a>
-        <a href="#fullline">03 全线 10 款评分浏览</a>
-        <a href="#roadmap">04 三步选品路线</a>
-        <a href="#evaluation">05 优势与循证局限</a>
-        <a href="#faq">06 买前常问</a>
-      </nav>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>循证肌研所 · DERMA EVIDENCE</h4>
+        <p style="margin:0;line-height:1.7;color:#C8C8C8;max-width:420px;">基于公开临床文献、活性成分剂量与统一单位成本（每 10ml / 10g）整理的独立抗衰老护肤研究站。价格与汇率每周自动同步，仅供理性选购参考，不构成医疗诊断。</p>
+      </div>
+      <div>
+        <h4>核心频道</h4>
+        <ul>
+          <li><a href="./brands.html">23 大品牌全目录</a></li>
+          <li><a href="./ingredients.html">成分百科与冲突检测</a></li>
+          <li><a href="./tools.html">早晚方案与年账工作台</a></li>
+          <li><a href="./dupes.html">贵价 vs 平替省钱判决器</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>个人工具与方法</h4>
+        <ul>
+          <li><a href="./skin_ai.html">本地 5 区 AI 肤况初筛</a></li>
+          <li><a href="./shelf.html">个人护肤档案（开封追踪）</a></li>
+          <li><a href="./evidence.html">30 条临床文献与评分公式</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="sb-group">
-      <div class="sb-title">9 大品牌档案</div>
-      <div class="sb-brands"><a class="sb-link is-cur" href="./brand_medik8.html">Medik8<span>院线</span></a>
-        <a class="sb-link" href="./brand_skinceuticals.html">修丽可<span>院线</span></a>
-        <a class="sb-link" href="./brand_skinbetter.html">SkinBetter<span>院线</span></a>
-        <a class="sb-link" href="./brand_proya.html">珀莱雅<span>国货</span></a>
-        <a class="sb-link" href="./brand_hr.html">赫莲娜 HR<span>顶奢</span></a>
-        <a class="sb-link" href="./brand_ab.html">AB 丰盈霜<span>顶奢</span></a>
-        <a class="sb-link" href="./brand_pola.html">POLA<span>顶奢</span></a>
-        <a class="sb-link" href="./brand_esteelauder.html">雅诗兰黛<span>顶奢</span></a>
-        <a class="sb-link" href="./brand_lamer.html">海蓝之谜<span>顶奢</span></a></div>
-    </div>
-    <div class="sb-cta-box">
-      <p>将 Medik8 单品加入全品工作台（23 品牌 · 128 款）测算冲突，或同步记录至护肤档案。</p>
-      <a class="btn-primary" href="./workbench.html">打开全品工作台 →</a>
-      <a class="btn-outline" href="./shelf.html">进入护肤档案</a>
-    </div>
-  </aside>
-
-  <main class="content">
-    <section class="section" id="overview">
-      <div class="sec-head">
-        <h2>品牌科研概览与三大技术支柱</h2>
-        <span class="sec-idx">01 · Scientific Pillars</span>
-      </div>
-      <p class="ov-lead">源自英国伦敦的皮肤科学品牌，以经典的 CSA 理念（日间维 C + 防晒，夜间维 A）为核心框架。其标志性的 Crystal Retinal（视黄醛）系列采用专利微囊包裹技术与清晰的浓度阶梯（CR1→CR24），在保持高转化效率的同时显著降低刺激，是本研报性价比指数（100.0）的基准锚点品牌。</p>
-      <div class="pillar-grid">
-        <article class="pillar">
-          <div class="pillar-num">PILLAR 01 · CSA 理念</div>
-          <h3>早 C 晚 A 极简闭环</h3>
-          <p>全品牌围绕「日间维 C + 防晒、夜间维 A」构建清晰阶梯，减少无效叠涂。</p>
-          <div class="pillar-rep">代表作：<strong>C-Tetra / Crystal Retinal</strong></div>
-        </article>
-        <article class="pillar p2">
-          <div class="pillar-num">PILLAR 02 · 视黄醛阶梯</div>
-          <h3>0.01%–0.24% 七阶递进</h3>
-          <p>采用包裹稳定技术覆盖新手到高阶耐受玩家，比传统视黄醇转化少一步。</p>
-          <div class="pillar-rep">代表作：<strong>CR3 / CR6 / CR10 / CR24</strong></div>
-        </article>
-        <article class="pillar p3">
-          <div class="pillar-num">PILLAR 03 · 肽与屏障</div>
-          <h3>低刺激抗老协同</h3>
-          <p>用多肽与泛醇/神经酰胺缓冲维 A 周期干燥，提高长期依从性。</p>
-          <div class="pillar-rep">代表作：<strong>Liquid Peptides / B5</strong></div>
-        </article></div>
-      <a class="back-top" href="#top">^ 返回顶部</a>
-    </section>
-
-    <section class="section" id="products">
-      <div class="sec-head">
-        <h2>主研报入围旗舰深度评分</h2>
-        <span class="sec-idx">02 · Benchmarked Flagships</span>
-      </div>
-      <div class="panel-wrap">
-        <div class="p-tabs" role="tablist"><button type="button" class="p-tab is-active" data-idx="0" role="tab">Medik8 CR24</button><button type="button" class="p-tab " data-idx="1" role="tab">Medik8 CR10</button></div>
-        
-        <div class="p-panel is-active" data-panel="0">
-          <div class="p-grid">
-            <div>
-              <div class="meta-row">
-                <span class="meta-tag">维 A 类（高阶夜间）</span>
-                <span class="meta-sep">/</span>
-                <span class="meta-plain">院线医美级</span>
-              </div>
-              <h3 class="p-title">Medik8 CR24</h3>
-              <div class="p-full">Crystal Retinal 24</div>
-              <dl class="spec-dl"><div><dt>核心活性</dt><dd>0.24% 微囊视黄醛（Retinaldehyde）</dd></div><div><dt>适用人群</dt><dd>深纹粗糙、已建立高阶维 A 耐受人群</dd></div><div><dt>使用建议</dt><dd>晚间洁面后取 2 泵避开眼周，初期每周 2 次逐步递进；日间严格搭配广谱防晒。</dd></div></dl>
-              <div class="verdict-box">
-                <span class="vb-k">主研报裁定</span>
-                <p>夜间维 A 基准锚点，兼具高浓度透明标注与可控单价，性价比指数设定 100.0。</p>
-              </div>
-              <div class="p-actions">
-                <a class="btn-primary" href="./workbench.html">在工作台中搭配此单品</a>
-                <a class="btn-outline" href="./dupes.html">查看平替拆解</a>
-              </div>
-            </div>
-            <div>
-              <div class="price-panel" data-fx-key="cr24">
-                <div class="pp-top">
-                  <div class="pp-label">每 10ml / 10g 折算单价（非整瓶价）</div>
-                  <span class="badge-verify">主研报核定</span>
-                </div>
-                <div class="pp-val"><strong class="fx-unit">¥311</strong><span>/10ml</span></div>
-                <div class="pp-spec">官方整瓶参考：£109 / 30ml · 约 4.0 个月 · 估算月均成本 ¥233/月</div>
-              </div>
-              <div class="mini-kpis"><div class="mk"><span>效能总分</span><strong>9.2</strong></div><div class="mk"><span>性价比指数</span><strong>100.0</strong></div></div>
-              <div class="chart-box">
-                <div class="cb-ttl">四维循证评分明细（满分 10.0）</div>
-                <svg viewBox="0 0 432 138" role="img" aria-label="四维循证评分图" style="width:100%;max-width:500px;height:auto;display:block;">
-                  <text x="0" y="25" font-size="12" font-weight="600" fill="#404040">路径文献 (40%)</text><rect x="122" y="14" width="260" height="10" fill="#EEE6F3"/><rect x="122" y="14" width="254.8" height="10" fill="#57068C"/><text x="394" y="25" font-size="12" font-weight="700" fill="#000000">9.8</text>
-                  <text x="0" y="55" font-size="12" font-weight="600" fill="#404040">临床终点 (30%)</text><rect x="122" y="44" width="260" height="10" fill="#EEE6F3"/><rect x="122" y="44" width="213.2" height="10" fill="#702B9D"/><text x="394" y="55" font-size="12" font-weight="700" fill="#000000">8.2</text>
-                  <text x="0" y="85" font-size="12" font-weight="600" fill="#404040">浓度核验 (20%)</text><rect x="122" y="74" width="260" height="10" fill="#EEE6F3"/><rect x="122" y="74" width="254.8" height="10" fill="#7B5AA6"/><text x="394" y="85" font-size="12" font-weight="700" fill="#000000">9.8</text>
-                  <text x="0" y="115" font-size="12" font-weight="600" fill="#404040">耐受依从 (10%)</text><rect x="122" y="104" width="260" height="10" fill="#EEE6F3"/><rect x="122" y="104" width="223.6" height="10" fill="#AB82C5"/><text x="394" y="115" font-size="12" font-weight="700" fill="#000000">8.6</text>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="p-panel " data-panel="1">
-          <div class="p-grid">
-            <div>
-              <div class="meta-row">
-                <span class="meta-tag">维 A 类（进阶夜间）</span>
-                <span class="meta-sep">/</span>
-                <span class="meta-plain">院线医美级</span>
-              </div>
-              <h3 class="p-title">Medik8 CR10</h3>
-              <div class="p-full">Crystal Retinal 10</div>
-              <dl class="spec-dl"><div><dt>核心活性</dt><dd>0.10% 微囊视黄醛（Retinaldehyde）</dd></div><div><dt>适用人群</dt><dd>初老细纹、已适应低阶视黄醇的进阶玩家</dd></div><div><dt>使用建议</dt><dd>晚间 2 泵薄涂全脸，干敏期可先以基础神经酰胺乳霜打底缓冲。</dd></div></dl>
-              <div class="verdict-box">
-                <span class="vb-k">主研报裁定</span>
-                <p>在效价与温和度之间取得极佳平衡，是多数进阶用户的长期稳态主力。</p>
-              </div>
-              <div class="p-actions">
-                <a class="btn-primary" href="./workbench.html">在工作台中搭配此单品</a>
-                <a class="btn-outline" href="./dupes.html">查看平替拆解</a>
-              </div>
-            </div>
-            <div>
-              <div class="price-panel" data-fx-key="cr10">
-                <div class="pp-top">
-                  <div class="pp-label">每 10ml / 10g 折算单价（非整瓶价）</div>
-                  <span class="badge-verify">主研报核定</span>
-                </div>
-                <div class="pp-val"><strong class="fx-unit">¥254</strong><span>/10ml</span></div>
-                <div class="pp-spec">官方整瓶参考：£89 / 30ml · 约 4.0 个月 · 估算月均成本 ¥190/月</div>
-              </div>
-              <div class="mini-kpis"><div class="mk"><span>效能总分</span><strong>8.7</strong></div><div class="mk"><span>性价比指数</span><strong>97.8</strong></div></div>
-              <div class="chart-box">
-                <div class="cb-ttl">四维循证评分明细（满分 10.0）</div>
-                <svg viewBox="0 0 432 138" role="img" aria-label="四维循证评分图" style="width:100%;max-width:500px;height:auto;display:block;">
-                  <text x="0" y="25" font-size="12" font-weight="600" fill="#404040">路径文献 (40%)</text><rect x="122" y="14" width="260" height="10" fill="#EEE6F3"/><rect x="122" y="14" width="247.0" height="10" fill="#57068C"/><text x="394" y="25" font-size="12" font-weight="700" fill="#000000">9.5</text>
-                  <text x="0" y="55" font-size="12" font-weight="600" fill="#404040">临床终点 (30%)</text><rect x="122" y="44" width="260" height="10" fill="#EEE6F3"/><rect x="122" y="44" width="208.0" height="10" fill="#702B9D"/><text x="394" y="55" font-size="12" font-weight="700" fill="#000000">8.0</text>
-                  <text x="0" y="85" font-size="12" font-weight="600" fill="#404040">浓度核验 (20%)</text><rect x="122" y="74" width="260" height="10" fill="#EEE6F3"/><rect x="122" y="74" width="249.6" height="10" fill="#7B5AA6"/><text x="394" y="85" font-size="12" font-weight="700" fill="#000000">9.6</text>
-                  <text x="0" y="115" font-size="12" font-weight="600" fill="#404040">耐受依从 (10%)</text><rect x="122" y="104" width="260" height="10" fill="#EEE6F3"/><rect x="122" y="104" width="228.8" height="10" fill="#AB82C5"/><text x="394" y="115" font-size="12" font-weight="700" fill="#000000">8.8</text>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="note-bar">
-          <strong>价格口径说明：</strong>本页单价均为按官方建议零售价与规格折算后的每 10ml / 10g 统一单价，非整瓶零售价。英国官方 MSRP 参考（£89–£109 / 30ml），按 2026-12 参考汇率 1 GBP ≈ 8.56 CNY 折算。（2026-12 参考汇率：1 USD≈6.71 · 1 GBP≈8.56 · 1 CHF≈7.70 · 100 JPY≈4.15 CNY）。（2026-12 参考汇率：1 USD≈6.71 · 1 GBP≈8.56 · 1 CHF≈7.70 · 100 JPY≈4.15 CNY，联网时自动按最新汇率重算）。
-        </div>
-      </div>
-      <a class="back-top" href="#top">^ 返回顶部</a>
-    </section>
-
-    <section class="section" id="fullline">
-      <div class="sec-head">
-        <h2>全产品线评分浏览器（4 大系列 / 10 款）</h2>
-        <span class="sec-idx">03 · Full Line Scores</span>
-      </div>
-      <div class="panel-wrap">
-        <div class="score-summary">
-          <div class="ss-box"><span>主研报核定</span><strong>1 款</strong></div>
-          <div class="ss-box est"><span>线内初评参考</span><strong>9 款</strong></div>
-          <div class="ss-box"><span>全线最高 / 最低</span><strong>9.2 / 7.2</strong></div>
-          <div class="ss-box"><span>全线算术均分</span><strong>8.21</strong></div>
-        </div>
-        <div class="explorer-bar">
-          <div class="lf-row" id="lfRow"><button type="button" class="lf-btn is-active" data-s="all">全部系列 (10)</button><button type="button" class="lf-btn" data-s="维 A 阶梯">维 A 阶梯 (3)</button><button type="button" class="lf-btn" data-s="日间维 C">日间维 C (3)</button><button type="button" class="lf-btn" data-s="胜肽修护">胜肽修护 (2)</button><button type="button" class="lf-btn" data-s="刷酸与洁面">刷酸与洁面 (2)</button></div>
-          <div class="exp-right">
-            <select class="sku-sort" id="skuSort" aria-label="排序方式">
-              <option value="default">默认系列顺序</option>
-              <option value="desc">按评分从高到低</option>
-              <option value="asc">按评分从低到高</option>
-            </select>
-            <input type="search" class="sku-search" id="skuSearch" placeholder="搜产品或成分" aria-label="搜索产品或成分">
-            <div class="view-switch" role="group" aria-label="视图切换">
-              <button type="button" class="vs-btn is-active" data-view="cards">卡片精读</button>
-              <button type="button" class="vs-btn" data-view="table">横向对比表</button>
-            </div>
-          </div>
-        </div>
-        <div class="exp-meta">
-          <span>当前显示 <strong id="visibleCount">10</strong> / 10 款单品</span>
-          <span>评分口径：0.4×路径文献 + 0.3×临床终点 + 0.2×浓度核验 + 0.1×耐受依从</span>
-        </div>
-        <div class="sku-grid" id="skuGrid"></div>
-        <div class="tbl-wrap is-view-hidden" id="tblWrap">
-          <table class="line-tbl" id="lineTbl">
-            <thead>
-              <tr><th>系列</th><th>单品名称</th><th>核心活性</th><th>适配肤质</th><th>时段</th><th>综合分</th><th>口径</th></tr>
-            </thead>
-            <tbody id="lineTbody"></tbody>
-          </table>
-        </div>
-        <div class="empty-state" id="emptyState">未找到匹配当前筛选条件的单品，请清空搜索词或切换回「全部系列」。</div>
-        <div class="note-bar">
-          <strong>评分口径说明（严防混淆）：</strong>「主研报核定」为纳入主研报与全站统一比价的 12 款核心旗舰评分；「初评参考」依据同套四维公式（路径文献 40%、临床终点 30%、浓度核验 20%、耐受依从 10%）基于公开配方路线给出横向印象分，供快速建立整体认知，不代表已完成独立 RCT 核验。
-        </div>
-      </div>
-      <a class="back-top" href="#top">^ 返回顶部</a>
-    </section>
-
-    <section class="section" id="roadmap">
-      <div class="sec-head">
-        <h2>Medik8 3 步选品路线图</h2>
-        <span class="sec-idx">04 · Decision Pathway</span>
-      </div>
-      <div class="pathway-wrap">
-        <div class="pw-step">
-          <span class="pw-num">STEP 01 · 建立耐受</span>
-          <h3>从低阶视黄醛起步</h3>
-          <p>新手避免一上来就冲高浓度，先适应 4–8 周。</p>
-          <ul class="pw-list"><li>初用维 A：Crystal Retinal 1 / 3</li><li>温和抗氧：C-Tetra 脂溶性 VC</li><li>保湿打底：Hydr8 B5</li></ul>
-        </div>
-        <div class="pw-step">
-          <span class="pw-num">STEP 02 · 主力抗衰</span>
-          <h3>升级至黄金浓度</h3>
-          <p>稳定耐受后进阶至主研报高分主力。</p>
-          <ul class="pw-list"><li>进阶主力：CR10 (8.7)</li><li>日间协同：C-Tetra Luxe / 防晒</li><li>肽类叠加：Liquid Peptides</li></ul>
-        </div>
-        <div class="pw-step">
-          <span class="pw-num">STEP 03 · 高阶玩家</span>
-          <h3>冲击天花板浓度</h3>
-          <p>仅限长期无刺痛脱皮的高耐受肌肤使用。</p>
-          <ul class="pw-list"><li>高阶旗舰：CR24 (9.2)</li><li>眼周精细：CR Ceramide Eye</li><li>周期监测：记录护肤档案</li></ul>
-        </div></div>
-      <a class="back-top" href="#top">^ 返回顶部</a>
-    </section>
-
-    <section class="section" id="evaluation">
-      <div class="sec-head">
-        <h2>综合优势与循证局限</h2>
-        <span class="sec-idx">05 · Evaluation</span>
-      </div>
-      <div class="sl-grid">
-        <div class="sl-card"><h3>核心优势</h3><ul><li>浓度阶梯透明清晰（0.01% 至 0.24%），便于科学建立耐受。</li><li>视黄醛仅需 1 步转化为维 A 酸，理论转化效率高于传统视黄醇。</li><li>每 10ml 折算单价位于 ¥254–311 区间，在院线维 A 中极具竞争力。</li></ul></div>
-        <div class="sl-card lim"><h3>局限与注意事项</h3><ul><li>品牌临床数据多为小样本内部测评，独立大型头对头 RCT 相对有限。</li><li>高阶 CR24 对干敏肌或屏障受损期仍有脱皮、泛红风险。</li><li>官方直邮/代购渠道价格差异较大，需注意防伪与保存温度。</li></ul></div>
-      </div>
-      <a class="back-top" href="#top">^ 返回顶部</a>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="sec-head">
-        <h2>买前常问</h2>
-        <span class="sec-idx">06 · Practical FAQ</span>
-      </div>
-      <details class="faq-item" open><summary>CR10 和 CR24 怎么选？</summary><p>未接触过视黄醛或偏敏肌建议从 CR3/CR6 起步，已有稳定视黄醇经验选 CR10（¥254/10ml），耐受极佳且追求高强度抗老再升级 CR24（¥311/10ml）。</p></details><details class="faq-item"><summary>微囊视黄醛会染黄枕套吗？</summary><p>视黄醛本身呈亮黄色，待产品完全吸收（约 3–5 分钟）后再入睡或叠涂透明面霜封层，可显著减少染色。</p></details><details class="faq-item"><summary>孕期或备孕期可用吗？</summary><p>不可。所有维 A 衍生物（含视黄醛）在孕期及备孕期均列为红线禁用，请切换温和胜肽与物理广谱防晒。</p></details>
-      <a class="back-top" href="#top">^ 返回顶部</a>
-    </section>
-  </main>
-</div>
-
-<footer class="foot">
-  <div class="foot-in">
-    <span>全站 9 大品牌 · 87 款单品全线评分档案联动 · 仅作护肤循证参考，不构成医疗诊断。</span>
-    <div class="foot-links">
-      <a class="foot-btn ghost" href="./workbench.html">全品工作台</a>
-      <a class="foot-btn ghost" href="./shelf.html">护肤档案</a>
-      <a class="foot-btn" href="./anti_aging_report_v6.html">← 返回主研报</a>
+    <div class="foot-bottom">
+      <span>基准价更新于 2026-12-25 · <span data-fx-status>基准汇率</span></span>
+      <span>区分「官价核验」与「参考估算」· 全站零服务器上传隐私承诺</span>
     </div>
   </div>
 </footer>
-
+<script src="./assets/fx.js" defer></script>
+<script src="./assets/motion.js" defer></script>
 <script>
-(function () {
-  var SKUS = [{"series": "维 A 阶梯", "name": "Crystal Retinal 1/3/6/10/20/24", "act": "微囊视黄醛（0.01%–0.24%）", "fit": "夜间抗老、细纹深纹、渐进耐受", "core": true, "score": 9.2, "dims": [9.8, 8.2, 9.8, 8.6], "badge": "主研报核定", "time": "PM", "need": "retinoid", "price": "官价核验 · ¥311/10ml", "usage": "晚间洁面后取豌豆大小薄涂，初用每周 2 次建立耐受，次日务必足量防晒。", "caution": "孕期/备孕期建议停用；若出现明显刺痛脱皮请降频并加强保湿封闭。"}, {"series": "维 A 阶梯", "name": "r-Retinoate / r-Retinoate Intense", "act": "视黄酰视黄酸酯 + 视黄醛复配", "fit": "高阶温和日夜维 A", "core": false, "score": 8.3, "dims": [8.4, 8.3, 8.0, 8.2], "badge": "初评参考", "time": "PM", "need": "retinoid", "price": "线内延伸 · 专柜/官网参考", "usage": "晚间洁面后取豌豆大小薄涂，初用每周 2 次建立耐受，次日务必足量防晒。", "caution": "孕期/备孕期建议停用；若出现明显刺痛脱皮请降频并加强保湿封闭。"}, {"series": "维 A 阶梯", "name": "Intelligent Retinol 3TR/6TR/10TR", "act": "微囊视黄醇 + 爬山虎提取", "fit": "入门至进阶性价比维 A", "core": false, "score": 8.4, "dims": [8.8, 8.3, 8.0, 7.6], "badge": "初评参考", "time": "PM", "need": "retinoid", "price": "线内延伸 · 专柜/官网参考", "usage": "晚间洁面后取豌豆大小薄涂，初用每周 2 次建立耐受，次日务必足量防晒。", "caution": "孕期/备孕期建议停用；若出现明显刺痛脱皮请降频并加强保湿封闭。"}, {"series": "日间维 C", "name": "C-Tetra / C-Tetra Luxe", "act": "脂溶性 THD 维 C（7%/14%）", "fit": "温和提亮抗氧、敏肌入门", "core": false, "score": 7.9, "dims": [7.9, 7.5, 8.4, 8.3], "badge": "初评参考", "time": "AM/PM", "need": "antiox", "price": "线内延伸 · 专柜/官网参考", "usage": "晨间洁面后取 3–5 滴或 1–2 泵按压吸收，后续叠加广谱防晒放大光老化防御。", "caution": "低 pH 或高活性体系开封后建议避光保存并在 3–6 个月内用完，敏肌先测耐受。"}, {"series": "日间维 C", "name": "Super C Ferulic", "act": "30% 乙基维 C + 阿魏酸", "fit": "高强度提亮与淡斑抗氧", "core": false, "score": 8.3, "dims": [8.4, 7.9, 8.8, 8.5], "badge": "初评参考", "time": "AM/PM", "need": "antiox", "price": "线内延伸 · 专柜/官网参考", "usage": "晨间洁面后取 3–5 滴或 1–2 泵按压吸收，后续叠加广谱防晒放大光老化防御。", "caution": "低 pH 或高活性体系开封后建议避光保存并在 3–6 个月内用完，敏肌先测耐受。"}, {"series": "日间维 C", "name": "Daily Radiance Vitamin C", "act": "THD 维 C + SPF30 广谱防晒", "fit": "精简晨间防晒抗氧合一", "core": false, "score": 8.4, "dims": [8.6, 8.1, 8.2, 8.5], "badge": "初评参考", "time": "AM", "need": "antiox", "price": "线内延伸 · 专柜/官网参考", "usage": "晨间洁面后取 3–5 滴或 1–2 泵按压吸收，后续叠加广谱防晒放大光老化防御。", "caution": "低 pH 或高活性体系开封后建议避光保存并在 3–6 个月内用完，敏肌先测耐受。"}, {"series": "胜肽修护", "name": "Liquid Peptides", "act": "30% 多重胜肽复合物", "fit": "动态纹舒缓、百搭抗老打底", "core": false, "score": 8.3, "dims": [8.4, 7.9, 8.8, 8.5], "badge": "初评参考", "time": "AM/PM", "need": "barrier", "price": "线内延伸 · 专柜/官网参考", "usage": "作为护肤收尾锁水层或维 A 缓冲层使用；敏感泛红期可减精简其他猛药步骤。", "caution": "偏油皮夏季可减少用量或仅用于干燥区域；含精油/香料版本敏肌先耳后测试。"}, {"series": "胜肽修护", "name": "Advanced Night Restore", "act": "神经酰胺 + 多肽晚霜", "fit": "维 A 后屏障修护封层", "core": false, "score": 8.0, "dims": [8.1, 7.7, 8.0, 8.6], "badge": "初评参考", "time": "PM", "need": "barrier", "price": "线内延伸 · 专柜/官网参考", "usage": "作为护肤收尾锁水层或维 A 缓冲层使用；敏感泛红期可减精简其他猛药步骤。", "caution": "偏油皮夏季可减少用量或仅用于干燥区域；含精油/香料版本敏肌先耳后测试。"}, {"series": "刷酸与洁面", "name": "Press & Glow", "act": "5.5% 葡萄糖酸内酯（PHA）", "fit": "温和代谢角质、协同维 A", "core": false, "score": 8.1, "dims": [8.3, 7.8, 8.4, 7.8], "badge": "初评参考", "time": "AM/PM", "need": "firm", "price": "线内延伸 · 专柜/官网参考", "usage": "早晚洁面精华后取适量轻按上脸，可与日间抗氧、夜间维 A 协同搭配。", "caution": "膏体丰润款偏油皮建议仅用于晚间；对植物提取或香精敏感者先做局部测试。"}, {"series": "刷酸与洁面", "name": "Surface Radiance Cleanse", "act": "AHA/BHA 复合洁面", "fit": "油皮毛孔调理", "core": false, "score": 7.2, "dims": [7.0, 6.6, 7.6, 8.9], "badge": "初评参考", "time": "AM/PM", "need": "antiox", "price": "线内延伸 · 专柜/官网参考", "usage": "晨间洁面后取 3–5 滴或 1–2 泵按压吸收，后续叠加广谱防晒放大光老化防御。", "caution": "低 pH 或高活性体系开封后建议避光保存并在 3–6 个月内用完，敏肌先测耐受。"}];
-  var FX_CFG = {"cr24": {"price": 109, "cur": "GBP", "size": 30, "unit": "ml", "months": 3.0}, "cr10": {"price": 89, "cur": "GBP", "size": 30, "unit": "ml", "months": 3.0}};
-  var skuGrid = document.getElementById('skuGrid');
-  var lineTbody = document.getElementById('lineTbody');
-  var state = { series: 'all', need: 'all', q: '', sort: 'default' };
-
-  function getFilteredSorted() {
-    var arr = SKUS.filter(function (item) {
-      var okS = state.series === 'all' || item.series === state.series;
-      var okN = state.need === 'all' || item.need === state.need;
-      var hay = (item.name + ' ' + item.act + ' ' + item.fit + ' ' + item.series).toLowerCase();
-      var okQ = !state.q || hay.indexOf(state.q) !== -1;
-      return okS && okN && okQ;
-    });
-    if (state.sort === 'desc') arr.sort(function (a, b) { return b.score - a.score; });
-    else if (state.sort === 'asc') arr.sort(function (a, b) { return a.score - b.score; });
-    return arr;
-  }
-
-  function renderList() {
-    var arr = getFilteredSorted();
-    skuGrid.innerHTML = '';
-    lineTbody.innerHTML = '';
-    arr.forEach(function (item) {
-      var pct = Math.max(0, Math.min(100, item.score * 10)).toFixed(0);
-      var card = document.createElement('article');
-      card.className = 'sku-card' + (item.core ? ' is-core' : '');
-      card.innerHTML =
-        '<div class="sku-top">' +
-          '<span class="sku-series">' + item.series + '</span>' +
-          '<div class="sku-badges">' +
-            '<span class="st-badge st-time">' + item.time + '</span>' +
-            '<span class="st-badge ' + (item.core ? 'st-core' : 'st-ext') + '">' + item.badge + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="sku-head-row">' +
-          '<h3 class="sku-name">' + item.name + '</h3>' +
-          '<div class="sku-score-pill' + (item.core ? '' : ' est') + '"><strong>' + item.score.toFixed(1) + '</strong><span>/ 10 分</span></div>' +
-        '</div>' +
-        '<div class="score-meter"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="sku-act">' + item.act + '</div>' +
-        '<p class="sku-fit">适配：' + item.fit + '</p>' +
-        '<div class="sku-price-row"><strong>' + item.price + '</strong></div>' +
-        '<details class="sku-more"><summary>协同与用法提示</summary>' +
-          '<div class="sku-more-body">' +
-            '<div class="dim-mini">' +
-              '<div><span>路径</span><strong>' + item.dims[0].toFixed(1) + '</strong></div>' +
-              '<div><span>临床</span><strong>' + item.dims[1].toFixed(1) + '</strong></div>' +
-              '<div><span>浓度</span><strong>' + item.dims[2].toFixed(1) + '</strong></div>' +
-              '<div><span>耐受</span><strong>' + item.dims[3].toFixed(1) + '</strong></div>' +
-            '</div>' +
-            '<div class="ln"><strong>用法：</strong>' + item.usage + '</div>' +
-            '<div class="ln"><strong>避坑：</strong>' + item.caution + '</div>' +
-          '</div>' +
-        '</details>';
-      skuGrid.appendChild(card);
-
-      var tr = document.createElement('tr');
-      tr.innerHTML =
-        '<td class="td-s">' + item.series + '</td>' +
-        '<td class="td-n">' + item.name + '</td>' +
-        '<td>' + item.act + '</td>' +
-        '<td>' + item.fit + '</td>' +
-        '<td><span class="st-badge st-time">' + item.time + '</span></td>' +
-        '<td class="td-sc' + (item.core ? '' : ' est') + '">' + item.score.toFixed(1) + '</td>' +
-        '<td><span class="st-badge ' + (item.core ? 'st-core' : 'st-ext') + '">' + item.badge + '</span></td>';
-      lineTbody.appendChild(tr);
-    });
-    document.getElementById('visibleCount').textContent = arr.length;
-    document.getElementById('emptyState').classList.toggle('is-show', arr.length === 0);
-  }
-
-  renderList();
-
-  var lfBtns = Array.prototype.slice.call(document.querySelectorAll('#lfRow .lf-btn'));
-  var needPills = Array.prototype.slice.call(document.querySelectorAll('#needBar .need-pill'));
-  lfBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.series = btn.getAttribute('data-s');
-      state.need = 'all';
-      lfBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      needPills.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-need') === 'all'); });
-      renderList();
-    });
-  });
-  needPills.forEach(function (pill) {
-    pill.addEventListener('click', function () {
-      state.need = pill.getAttribute('data-need');
-      state.series = 'all';
-      needPills.forEach(function (p) { p.classList.toggle('is-active', p === pill); });
-      lfBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-s') === 'all'); });
-      renderList();
-      if (state.need !== 'all') document.getElementById('fullline').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-  document.getElementById('skuSearch').addEventListener('input', function (e) {
-    state.q = (e.target.value || '').trim().toLowerCase();
-    renderList();
-  });
-  document.getElementById('skuSort').addEventListener('change', function (e) {
-    state.sort = e.target.value;
-    renderList();
-  });
-
-  var vsBtns = Array.prototype.slice.call(document.querySelectorAll('.vs-btn'));
-  var tblWrap = document.getElementById('tblWrap');
-  vsBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var v = btn.getAttribute('data-view');
-      vsBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      skuGrid.classList.toggle('is-view-hidden', v !== 'cards');
-      tblWrap.classList.toggle('is-view-hidden', v !== 'table');
-    });
-  });
-
-  var tabs = document.querySelectorAll('.p-tab');
-  var panels = document.querySelectorAll('.p-panel');
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      var id = t.getAttribute('data-idx');
-      tabs.forEach(function (x) { x.classList.toggle('is-active', x === t); });
-      panels.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-panel') === id); });
-    });
-  });
-
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#sideNav a'));
-  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
-  function updateActiveNav() {
-    var y = window.scrollY + 150;
-    var cur = sections[0];
-    sections.forEach(function (s) { if (s.offsetTop <= y) cur = s; });
-    if (cur) {
-      var id = '#' + cur.id;
-      navLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === id); });
-    }
-  }
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
-
-  // Live FX sync via open.er-api.com (base = CNY)
-  var FALLBACK_TO_CNY = { CNY: 1, USD: 6.71, GBP: 8.56, CHF: 7.70, JPY: 0.0415 };
-  function applyFX(toCNY, label) {
-    Object.keys(FX_CFG).forEach(function (k) {
-      var el = document.querySelector('[data-fx-key="' + k + '"]');
-      if (!el) return;
-      var info = FX_CFG[k];
-      var rate = toCNY[info.cur] || 1;
-      var cny = info.price * rate;
-      var per10 = Math.round(cny / info.size * 10);
-      var uEl = el.querySelector('.fx-unit');
-      if (uEl) uEl.textContent = '¥' + per10;
-    });
-    var badge = document.getElementById('fxBadge');
-    if (badge) badge.textContent = label;
-  }
-  applyFX(FALLBACK_TO_CNY, '基准汇率');
-  if (window.EA_FX && window.EA_FX.rates) {
-    applyFX(window.EA_FX.rates, window.EA_FX.date || '基线汇率');
-  }
-  document.addEventListener('ea:fx-ready', function (e) {
-    if (e.detail && e.detail.rates) applyFX(e.detail.rates, e.detail.date || '实时汇率');
-  });
+(function(){
+  var bc=document.getElementById('vCardBtn'), bt=document.getElementById('vTblBtn');
+  var vc=document.getElementById('viewCards'), vt=document.getElementById('viewTbl');
+  if(!bc||!bt) return;
+  bc.onclick=function(){ bc.classList.add('is-active'); bt.classList.remove('is-active'); vc.style.display='grid'; vt.style.display='none'; };
+  bt.onclick=function(){ bt.classList.add('is-active'); bc.classList.remove('is-active'); vt.style.display='block'; vc.style.display='none'; };
 })();
 </script>
-<script src="./live_fx.js" defer></script>
-<script src="./ea-motion.js" defer></script>
 </body>
 </html>
