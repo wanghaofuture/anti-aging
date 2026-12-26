@@ -9,7 +9,7 @@
 <meta property="og:title" content="AI 肤况初筛与专业皮肤分析报告">
 <meta property="og:description" content="照片仅在本地浏览器内存中分析，支持五区光学诊断、个性化早晚方案与 A4 打印保存。">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <style>
   :root {
     --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
@@ -387,10 +387,10 @@
             <text x="152" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#330662">右颊</text>
             <text x="110" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="#330662">下巴</text>
           </svg>
-          <table class="z-tbl">
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="z-tbl">
             <thead><tr><th>分区</th><th>亮度 L*</th><th>红度 a*</th><th>纹理梯度</th></tr></thead>
             <tbody id="zoneTbody"></tbody>
-          </table>
+          </table></div>
         </div>
         <div>
           <div class="dim-bars" id="dimBars"></div>
@@ -464,22 +464,16 @@
   var fxToCNY = { CNY: 1, USD: 6.71, GBP: 8.56, JPY: 0.0415 };
   var fxLabel = '基准汇率';
 
-  // Fetch live FX silently
-  fetch('https://open.er-api.com/v6/latest/CNY')
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      if (d && d.rates && d.rates.USD) {
-        fxToCNY = {
-          CNY: 1,
-          USD: 1 / d.rates.USD,
-          GBP: 1 / (d.rates.GBP || (1/8.56)),
-          JPY: 1 / (d.rates.JPY || (1/0.0415))
-        };
-        fxLabel = '实时 1 USD≈' + fxToCNY.USD.toFixed(2) + ' CNY';
-        var el = document.getElementById('rpFx');
-        if (el) el.textContent = fxLabel;
-      }
-    }).catch(function () {});
+  // Use unified live_fx.js via ea:fx-ready
+  function syncFxFromEngine(detail) {
+    if (!detail || !detail.rates) return;
+    fxToCNY = Object.assign({ CNY: 1, USD: 6.71, GBP: 8.56, CHF: 7.70, JPY: 0.0415, EUR: 7.35 }, detail.rates);
+    fxLabel = (detail.isLive ? '实时 ' : '基线 ') + '1 USD≈' + Number(fxToCNY.USD).toFixed(2) + ' CNY';
+    var el = document.getElementById('rpFx');
+    if (el) el.textContent = fxLabel;
+  }
+  document.addEventListener('ea:fx-ready', function (e) { syncFxFromEngine(e.detail); });
+  if (window.EA_FX) syncFxFromEngine(window.EA_FX);
 
   function isSkinYCbCr(r, g, b) {
     var y = 0.299 * r + 0.587 * g + 0.114 * b;
@@ -1055,5 +1049,6 @@
   });
 })();
 </script>
+<script src="./live_fx.js" defer></script>
 </body>
 </html>

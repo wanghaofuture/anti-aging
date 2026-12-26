@@ -1058,9 +1058,10 @@ tbody tr:hover { background-color: #F7F5FA; }
 
 
 .eco-main-col { min-width: 0; width: 100%; }
+@media(max-width:640px){ .float-cta, .back-top, #backTop { bottom: 72px !important; } }
 </style>
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="theme-color" content="#57068C">
 <meta name="description" content="全球抗衰老护肤循证报告：横向对比 12 款核心产品临床终点、统一每 10ml/10g 单价与月均成本，联动 9 大品牌全产品线与交互决策工具。">
 <meta property="og:title" content="全球抗衰老护肤循证报告 · 交互式研报">
@@ -1378,6 +1379,7 @@ tbody tr:hover { background-color: #F7F5FA; }
 
 <section class="band" id="refsLink" style="padding:36px 24px;border-top:1px solid #D6D6D6;background:#F7F5FA;"><div class="band-in" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;"><div><strong style="font-size:16px;color:#000000;">完整参考文献与研究边界</strong><p style="margin:4px 0 0;font-size:13.5px;color:#404040;">为避免与独立文献库重复，全部 30 条原始文献与方法局限已统一归档至循证文献库。</p></div><a class="act-btn primary" href="./evidence.html" style="text-decoration:none;color:#FFFFFF;background:#57068C;padding:10px 18px;font-weight:700;font-size:13px;">前往循证文献库 →</a></div></section>
 
+<div style="max-width:1200px;margin:18px auto 0;padding:8px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:12px;color:#404040;"><span id="fxStatusBadge" data-fx-badge="1">基线汇率（2026-12）· 官价基于公开参考价</span><button type="button" onclick="window.print()" aria-label="打印或导出研究报告 PDF" style="background:#57068C;color:#FFFFFF;border:0;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">打印 / 导出 PDF</button></div>
 <footer>
   <div class="foot-in">
     <div>全球抗衰老护肤循证报告 · 基于公开活性剂量、临床终点与统一单位成本整理</div>
@@ -1560,9 +1562,9 @@ tbody tr:hover { background-color: #F7F5FA; }
     fetch('./prices.json?v=' + Date.now())
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (data) {
-        if (!data || !Array.isArray(data.items) || !data.items.length) return;
+        if (!data || !Array.isArray(data.products) || !data.products.length) return;
         var map = {};
-        data.items.forEach(function (it) { if (it && it.name) map[it.name] = it; });
+        data.products.forEach(function (it) { if (it && it.name) map[it.name] = it; });
         PRODUCTS.forEach(function (p) {
           var u = map[p.name];
           if (!u) return;

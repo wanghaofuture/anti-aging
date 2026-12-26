@@ -9,7 +9,7 @@
 <meta property="og:title" content="雅诗兰黛 · 全产品线评分与循证档案">
 <meta property="og:description" content="收录 8 款单品四维评分（最高 7.3、均分 7.03）、科研支柱与双视图产品浏览器。">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <style>
   :root {
     --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
@@ -750,22 +750,14 @@
     if (badge) badge.textContent = label;
   }
   applyFX(FALLBACK_TO_CNY, '基准汇率');
-  fetch('https://open.er-api.com/v6/latest/CNY')
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      if (d && d.rates && d.rates.USD) {
-        var toCNY = {
-          CNY: 1,
-          USD: 1 / d.rates.USD,
-          GBP: 1 / (d.rates.GBP || (1/8.56)),
-          CHF: 1 / (d.rates.CHF || (1/7.70)),
-          JPY: 1 / (d.rates.JPY || (1/0.0415))
-        };
-        applyFX(toCNY, '实时 ' + toCNY.USD.toFixed(2));
-      }
-    })
-    .catch(function () {});
+  if (window.EA_FX && window.EA_FX.rates) {
+    applyFX(window.EA_FX.rates, window.EA_FX.date || '基线汇率');
+  }
+  document.addEventListener('ea:fx-ready', function (e) {
+    if (e.detail && e.detail.rates) applyFX(e.detail.rates, e.detail.date || '实时汇率');
+  });
 })();
 </script>
+<script src="./live_fx.js" defer></script>
 </body>
 </html>

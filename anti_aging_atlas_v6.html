@@ -607,9 +607,11 @@ tbody tr:hover { background-color: #F7F5FA; }
   .card, .panel, .series-block, .ing-card, .ev-card, .dupe-card, table { break-inside: avoid; page-break-inside: avoid; }
 }
 
+a:focus-visible,button:focus-visible{outline:2px solid #57068C;outline-offset:2px;}
+@media(max-width:640px){ .float-cta, .back-top, #backTop { bottom: 72px !important; } }
 </style>
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2357068C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="theme-color" content="#57068C">
 <meta name="description" content="全球抗衰老循证图谱：可视化呈现功效-成本四象限、耐受分级、统一单位单价与 9 大品牌矩阵总览。">
 <meta property="og:title" content="全球抗衰老循证图谱 · 核心决策速览">
@@ -736,10 +738,10 @@ tbody tr:hover { background-color: #F7F5FA; }
     fetch('./prices.json?v=' + Date.now())
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (data) {
-        if (!data || !Array.isArray(data.items) || !data.items.length) return;
+        if (!data || !Array.isArray(data.products) || !data.products.length) return;
         var host = document.getElementById('atlasChart');
         if (!host) return;
-        var items = data.items.slice().sort(function (x, y) { return y.idx - x.idx; });
+        var items = data.products.slice().sort(function (x, y) { return y.idx - x.idx; });
         var barW = 650, rowH = 29, padL = 132, padT = 10;
         var h = padT + items.length * rowH + 10;
         var maxScale = Math.max(100, items.reduce(function (m, x) { return Math.max(m, Number(x.idx) || 0); }, 100));
