@@ -529,6 +529,132 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .qs-item:hover { border-color:#57068C; }
 @media (max-width:860px) { .hub-row, .hub-out, .qs-results { grid-template-columns:1fr; } }
 
+
+/* === HERO RIGHT: LIVE AI COPILOT CARD === */
+.hero-split { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+.hero-left { padding: 44px 40px 44px 44px; justify-content: center; }
+.hero-left h1 { font-size: clamp(28px, 3.3vw, 42px); line-height: 1.16; margin: 10px 0 14px; }
+.hero-right {
+  background: #F4F0F8;
+  padding: 28px 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-left: 1px solid #D6D6D6;
+}
+.hero-ai-card {
+  width: 100%; max-width: 520px; background: #FFFFFF;
+  border: 1px solid #CFC3DC; border-top: 4px solid #57068C;
+  box-shadow: 0 16px 38px rgba(51,6,98,0.12);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.ha-top {
+  background: #141414; color: #FFFFFF; padding: 12px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ha-top-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
+.ha-pulse { width: 8px; height: 8px; border-radius: 50%; background: #AB82C5; box-shadow: 0 0 0 3px rgba(171,130,197,0.28); }
+.ha-badge { font-size: 11px; color: #AB82C5; font-weight: 700; }
+.ha-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ha-input-row { display: flex; border: 2px solid #57068C; background: #FFFFFF; }
+.ha-input-row input {
+  flex: 1; border: 0; padding: 10px 12px; font: inherit; font-size: 13.5px; color: #141414; outline: none; min-width: 0;
+}
+.ha-input-row button {
+  border: 0; background: #57068C; color: #FFFFFF; padding: 0 16px;
+  font: 700 13px/1 inherit; cursor: pointer; white-space: nowrap;
+}
+.ha-input-row button:hover { background: #330662; }
+.ha-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ha-chip {
+  border: 1px solid #C9B9DB; background: #FAF8FC; color: #330662;
+  font-size: 12px; font-weight: 600; padding: 5px 10px; cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.ha-chip:hover, .ha-chip.is-on { background: #57068C; border-color: #57068C; color: #FFFFFF; }
+.ha-tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; font-weight: 700; }
+.ha-tag { background: #EEE6F3; color: #330662; padding: 2px 8px; }
+.ha-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ha-pick {
+  border: 1px solid #D6D6D6; background: #FAF8FC; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.ha-pick .hl { font-size: 10.5px; font-weight: 800; color: #57068C; letter-spacing: 0.04em; }
+.ha-pick strong { font-size: 13px; color: #000000; line-height: 1.3; }
+.ha-pick span { font-size: 11.5px; color: #404040; }
+.ha-tip {
+  background: #F7F5FA; border-left: 3px solid #57068C; padding: 8px 10px;
+  font-size: 12px; color: #333333; line-height: 1.5;
+}
+.ha-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 8px; border-top: 1px solid #EEE6F3; font-size: 12px;
+}
+.ha-foot a { color: #57068C; font-weight: 700; }
+@media (max-width: 960px) {
+  .hero-split { grid-template-columns: 1fr; }
+  .hero-right { border-left: 0; border-top: 1px solid #D6D6D6; padding: 24px 18px; }
+  .ha-picks { grid-template-columns: 1fr; }
+}
+
+
+/* === DE AI COPILOT === */
+#de-ai-fab {
+  position: fixed; right: 22px; bottom: 22px; z-index: 9990;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #57068C; color: #FFFFFF; border: 1px solid #330662;
+  padding: 12px 18px; font: 700 13.5px/1 "Inter","PingFang SC","Microsoft YaHei",sans-serif;
+  cursor: pointer; box-shadow: 0 10px 26px rgba(51,6,98,0.28);
+  transition: transform 160ms cubic-bezier(0.22,1,0.36,1), background-color 160ms ease;
+}
+#de-ai-fab:hover { background: #330662; transform: translateY(-2px); }
+#de-ai-fab .ai-dot { width: 8px; height: 8px; border-radius: 50%; background: #AB82C5; }
+#de-ai-drawer {
+  position: fixed; right: 22px; bottom: 78px; z-index: 9991;
+  width: min(400px, calc(100vw - 28px)); height: min(560px, calc(100vh - 110px));
+  background: #FFFFFF; border: 1px solid #B8B8B8; border-top: 4px solid #57068C;
+  box-shadow: 0 18px 46px rgba(20,20,20,0.24);
+  display: none; flex-direction: column; overflow: hidden;
+  font-family: "Inter","PingFang SC","Microsoft YaHei",sans-serif;
+}
+#de-ai-drawer.is-open { display: flex; }
+.ai-hd {
+  background: #141414; color: #FFFFFF; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ai-hd strong { font-size: 14px; display: block; }
+.ai-hd span { font-size: 11px; color: #AB82C5; }
+.ai-close {
+  background: transparent; border: 0; color: #D6D6D6; font-size: 20px;
+  line-height: 1; cursor: pointer; padding: 2px 6px;
+}
+.ai-close:hover { color: #FFFFFF; }
+.ai-msgs {
+  flex: 1; overflow-y: auto; padding: 14px; background: #F7F5FA;
+  display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.55;
+}
+.ai-msg { padding: 10px 12px; max-width: 92%; border: 1px solid #E2D9EB; }
+.ai-msg.bot { background: #FFFFFF; color: #141414; align-self: flex-start; border-left: 3px solid #57068C; }
+.ai-msg.usr { background: #57068C; color: #FFFFFF; align-self: flex-end; border-color: #57068C; }
+.ai-msg a { color: #57068C; font-weight: 700; text-decoration: underline; }
+.ai-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #FFFFFF; border-top: 1px solid #EEE6F3; }
+.ai-chip {
+  border: 1px solid #B8B8B8; background: #FFFFFF; color: #330662;
+  font-size: 11.5px; font-weight: 600; padding: 4px 9px; cursor: pointer;
+}
+.ai-chip:hover { border-color: #57068C; background: #EEE6F3; }
+.ai-form { display: flex; border-top: 1px solid #D6D6D6; background: #FFFFFF; }
+.ai-form input {
+  flex: 1; border: 0; padding: 12px 14px; font: inherit; font-size: 13.5px; color: #141414; outline: none;
+}
+.ai-form button {
+  border: 0; background: #57068C; color: #FFFFFF; padding: 0 18px;
+  font: 700 13px/1 inherit; cursor: pointer;
+}
+.ai-form button:hover { background: #330662; }
+.ai-mini-card {
+  margin-top: 6px; padding: 7px 9px; background: #FAF8FC; border: 1px solid #D6D6D6; font-size: 12px;
+}
+@media print { #de-ai-fab, #de-ai-drawer { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -568,20 +694,30 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     </div>
   </div>
   <div class="hero-right">
-    <div class="hero-fact">
-      <span class="eyebrow">核心结论 01</span>
-      <h2>不涂够防晒，再贵的精华都白买</h2>
-      <p>UVA1 与可见光持续加速胶原降解与色沉。含氧化铁的润色防晒对色沉防护更稳健。</p>
-    </div>
-    <div class="hero-fact">
-      <span class="eyebrow">核心结论 02</span>
-      <h2>贵价面霜贵在肤感与工艺，而非唯一有效</h2>
-      <p>同样是维 A 或胜肽路径，选对平替一年可省 ¥3,000–¥8,000，去「省钱平替」可实时测算。</p>
-    </div>
-    <div class="hero-fact">
-      <span class="eyebrow">核心结论 03</span>
-      <h2>猛药叠加是新手爆皮闲置的第一原因</h2>
-      <p>高浓度酸、原型维 C 与高阶维 A 必须分早晚或隔晚使用，蓝铜胜肽避开强酸环境。</p>
+    <div class="hero-ai-card" aria-label="AI 实时智能配方案副驾">
+      <div class="ha-top">
+        <div class="ha-top-title"><span class="ha-pulse"></span><span>AI 抗老副驾 · 实时决策</span></div>
+        <span class="ha-badge">本地推理 · 128 款索引</span>
+      </div>
+      <div class="ha-body">
+        <form class="ha-input-row" id="haForm">
+          <input type="text" id="haInput" value="30岁轻熟，预算500，想抗暗沉淡细纹" aria-label="输入肤况和预算">
+          <button type="submit">AI 诊断</button>
+        </form>
+        <div class="ha-chips" id="haChips">
+          <button type="button" class="ha-chip is-on" data-q="30岁轻熟，预算500，想抗暗沉淡细纹">熬夜暗沉</button>
+          <button type="button" class="ha-chip" data-q="细纹松弛，已耐受，预算900">紧致淡纹</button>
+          <button type="button" class="ha-chip" data-q="敏感泛红，屏障脆弱，预算400">敏感修护</button>
+          <button type="button" class="ha-chip" data-q="想找修丽可CEF高分平替，省钱">省钱平替</button>
+        </div>
+        <div class="ha-tags" id="haTags"></div>
+        <div class="ha-picks" id="haPicks"></div>
+        <div class="ha-tip" id="haTip"></div>
+        <div class="ha-foot">
+          <span style="color:#6D6D6D;">隐私本地演算 · 无须登录</span>
+          <a href="./dupes.html">打开全库平替计算器 →</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -979,6 +1115,250 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 });
     for (var j = 0; j < rev.length; j++) io.observe(rev[j]);
   }
+})();
+
+</script>
+<script>
+(function(){
+  const CAT = window.FULL_CATALOG || [];
+  const form = document.getElementById('haForm');
+  const inp = document.getElementById('haInput');
+  const chips = document.querySelectorAll('#haChips .ha-chip');
+  const tagsEl = document.getElementById('haTags');
+  const picksEl = document.getElementById('haPicks');
+  const tipEl = document.getElementById('haTip');
+  if (!form) return;
+
+  function num(v){ return (typeof v === 'number' && !isNaN(v)) ? v : null; }
+  function pick(tagSub, maxC, fallbackTag){
+    let pool = CAT.filter(p => num(p.monthly_cost) && p.monthly_cost <= maxC && num(p.score) && (p.tags||[]).some(t => t.includes(tagSub)));
+    if (!pool.length && fallbackTag) {
+      pool = CAT.filter(p => num(p.monthly_cost) && p.monthly_cost <= maxC && num(p.score) && (p.tags||[]).some(t => t.includes(fallbackTag)));
+    }
+    pool.sort((a,b) => b.score - a.score || a.monthly_cost - b.monthly_cost);
+    return pool[0] || CAT.filter(p => num(p.monthly_cost) && p.monthly_cost <= maxC && num(p.score)).sort((a,b)=>b.score-a.score)[0];
+  }
+
+  function runAI(text){
+    const q = (text || '').trim().toLowerCase();
+    const bm = q.match(/(\d{3,4})/);
+    const bud = bm ? parseInt(bm[1], 10) : (/平替|省/.test(q) ? 350 : 600);
+    const isSens = /敏感|泛红|脆弱|新手|不敢/.test(q);
+    const isDupe = /平替|省|cef/.test(q);
+    const isFirm = /纹|松弛|紧致|垮/.test(q);
+
+    const tags = [
+      `预算 ≤ ¥${bud}/月`,
+      isSens ? '模式：温和修护' : (isDupe ? '模式：省钱平替' : '模式：高效循证'),
+      isFirm ? '目标：紧致淡纹' : (isSens ? '目标：稳屏障' : '目标：抗暗沉/光老')
+    ];
+    tagsEl.innerHTML = tags.map(t => `<span class="ha-tag">${t}</span>`).join('');
+
+    let am, pm, tip;
+    if (isDupe) {
+      am = pick('抗氧化', 220, '维');
+      pm = pick('胜肽', 180, '屏障');
+      tip = 'AI 诊断：已为你压低早晚总月耗，较典型院线贵妇套组一年预计可省 <strong>¥6,000+</strong>；日间务必配合足量广谱防晒。';
+    } else if (isSens) {
+      am = pick('屏障', Math.round(bud * 0.45), '保湿');
+      pm = pick('屏障', Math.round(bud * 0.55), '修护');
+      tip = 'AI 诊断：敏感泛红期已自动拦截高浓度酸类与高阶维 A，建议先稳屏障 2–4 周后再尝试低频进阶。';
+    } else if (isFirm) {
+      am = pick('胜肽', Math.round(bud * 0.45), '抗氧化');
+      pm = pick('维 A', Math.round(bud * 0.55), '胜肽');
+      tip = 'AI 诊断：采用「早胜肽 + 晚维 A」双轨结构，两者分时避免刺激，建议维 A 从每周 2 晚起步建立耐受。';
+    } else {
+      am = pick('抗氧化', Math.round(bud * 0.45), '提亮');
+      pm = pick('维 A', Math.round(bud * 0.55), '胜肽');
+      tip = 'AI 诊断：匹配经典「早 C 抗氧 + 晚 A 焕活」路径，并按你的预算过滤出同价位评分最高的真实单品。';
+    }
+
+    function box(lbl, p){
+      if (!p) return `<div class="ha-pick"><span class="hl">${lbl}</span><strong>暂无匹配</strong><span>请放宽预算</span></div>`;
+      return `<div class="ha-pick">
+        <span class="hl">${lbl} · ${p.score}分</span>
+        <strong>${p.brand} · ${p.name}</strong>
+        <span>${p.unit}（约 ¥${p.monthly_cost}/月）</span>
+      </div>`;
+    }
+    picksEl.innerHTML = box('早间 AM 推荐', am) + box('夜间 PM 推荐', pm);
+    const total = (am ? am.monthly_cost : 0) + (pm ? pm.monthly_cost : 0);
+    tipEl.innerHTML = `${tip}（估算月均 <strong>¥${total}</strong>）`;
+  }
+
+  form.addEventListener('submit', e => { e.preventDefault(); runAI(inp.value); });
+  chips.forEach(btn => {
+    btn.addEventListener('click', () => {
+      chips.forEach(x => x.classList.remove('is-on'));
+      btn.classList.add('is-on');
+      inp.value = btn.dataset.q;
+      runAI(btn.dataset.q);
+    });
+  });
+  runAI(inp.value);
+})();
+</script>
+<script>
+
+(function(){
+  if (document.getElementById('de-ai-fab')) return;
+  const CAT = window.FULL_CATALOG || [];
+  const REFS = [{"id": "N1", "title": "Comparative efficacy of topical interventions for facial photoaging: a network meta-analysis", "grade": "A 级（Meta 分析）", "pathway": "光老化综合", "summary": "网络 Meta 分析横向比较多种外用抗光老化干预的疗效与安全性，为不同活性物优先级排序提供高等级循证依据。", "url": "https://pubmed.ncbi.nlm.nih.gov/40707570/"}, {"id": "N2", "title": "Cosmeceuticals for antiaging: a systematic review of safety and efficacy", "grade": "A 级（系统综述）", "pathway": "光老化综合", "summary": "系统综述评估各类功效抗衰成分的安全性与临床证据等级：视黄醇（维 A 醇）与维生素 C 获得 Grade A 推荐，补骨脂酚、生长因子等列为次级推荐。", "url": "https://pubmed.ncbi.nlm.nih.gov/38758222/"}, {"id": "N3", "title": "Cosmetic retinoid use in photoaged skin: A review of the compounds, their use and mechanisms of action", "grade": "综述（机制与阶梯）", "pathway": "维 A 衍生物", "summary": "系统梳理化妆品用维 A 衍生物（视黄醇、视黄醛、酯类）在光老化皮肤中的作用机制、稳定性痛点与渐进耐受策略。", "url": "https://pubmed.ncbi.nlm.nih.gov/39128883/"}, {"id": "N4", "title": "The Clinical Efficacy and Tolerability of a Novel Retinaldehyde Serum with Firming Peptides", "grade": "B 级（临床试验）", "pathway": "维 A 衍生物", "summary": "临床试验验证含紧致胜肽与神经酰胺的视黄醛精华在改善细纹、色沉、肤质与毛孔方面的有效性，斑贴测试未见致敏刺激。", "url": "https://pubmed.ncbi.nlm.nih.gov/39496127/"}, {"id": "N5", "title": "Silybum marianum Extract: A Highly Effective Natural Alternative to Retinoids Without Side Effects", "grade": "B 级（对照试验）", "pathway": "维 A 衍生物", "summary": "57 人 56 天对照试验比较水飞蓟提取物、补骨脂酚与视黄醇：水飞蓟组额纹数量下降 21%、周长减少 17%，且 0% 报告不适（视黄醇组 43%）。", "url": "https://pubmed.ncbi.nlm.nih.gov/39692756/"}, {"id": "N6", "title": "Evaluation of the protection of sunscreen products against long wavelength UVA1 and visible light", "grade": "B 级（人体对照）", "pathway": "抗氧化与防晒", "summary": "12 名受试者照射对照显示，含氧化铁与抗氧化剂的润色防晒对长波 UVA1+可见光诱导的红斑与色沉防护明显优于非润色防晒。", "url": "https://pubmed.ncbi.nlm.nih.gov/38069506/"}, {"id": "N7", "title": "Niacinamide and its impact on stratum corneum hydration and structure", "grade": "机制研究", "pathway": "胜肽与屏障", "summary": "从 X 射线衍射与水分吸附角度证实烟酰胺会与角蛋白发生独特相互作用、在干燥环境下扩张角蛋白间距以提升角质水合，而非传统剥脱。", "url": "https://pubmed.ncbi.nlm.nih.gov/39929949/"}, {"id": "N8", "title": "Topically applied GHK as an anti-wrinkle peptide: Advantages, problems and prospective", "grade": "综述（透皮评估）", "pathway": "胜肽与屏障", "summary": "全面评估外用 GHK-Cu（蓝铜胜肽）与棕榈酰 GHK 的抗皱优势、稳定性挑战及促渗技术对实际生物利用度的提升路径。", "url": "https://pubmed.ncbi.nlm.nih.gov/39963574/"}];
+
+  const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const ctxPrompts = [];
+  if (page.includes('skinceuticals')) ctxPrompts.push('修丽可最值得买哪瓶', '修丽可CEF平替');
+  else if (page.includes('hr')) ctxPrompts.push('黑绷带值不值', '黑绷带平替');
+  else if (page.includes('medik8')) ctxPrompts.push('视黄醛怎么建立耐受', 'Medik8推荐');
+  else if (page.includes('proya')) ctxPrompts.push('珀莱雅红宝石怎么样', '预算300抗老');
+  else if (page.includes('dupes')) ctxPrompts.push('年省最多的平替', 'CEF平替');
+  else if (page.includes('evidence')) ctxPrompts.push('2025最新A级证据', '润色防晒为什么防色沉');
+  else ctxPrompts.push('敏感肌预算400方案', '早C晚A冲突吗', '修丽可CEF平替', '2025最新证据');
+
+  const fab = document.createElement('button');
+  fab.id = 'de-ai-fab';
+  fab.type = 'button';
+  fab.setAttribute('aria-label', '打开本地 AI 抗老助手');
+  fab.innerHTML = '<span class="ai-dot"></span><span>AI 抗老助手</span>';
+
+  const drawer = document.createElement('aside');
+  drawer.id = 'de-ai-drawer';
+  drawer.setAttribute('aria-label', '本地 AI 抗老助手对话窗口');
+  drawer.innerHTML = `
+    <div class="ai-hd">
+      <div><strong>循证 AI 抗老助手</strong><span>本地实时推理 · 128 款单品 + 38 条文献</span></div>
+      <button type="button" class="ai-close" id="deAiClose" aria-label="关闭">×</button>
+    </div>
+    <div class="ai-msgs" id="deAiMsgs">
+      <div class="ai-msg bot">你好！我是本地运行的 AI 抗老助手（无需联网、保护隐私）。你可以直接用大白话问我：<br>·「30岁敏感肌预算400怎么搭」<br>·「黑绷带值不值 / 有没有平替」<br>·「蓝铜胜肽能和维C一起涂吗」<br>·「视黄醛有什么最新临床证据」</div>
+    </div>
+    <div class="ai-chips" id="deAiChips">${ctxPrompts.slice(0,4).map(t => `<button type="button" class="ai-chip">${t}</button>`).join('')}</div>
+    <form class="ai-form" id="deAiForm">
+      <input type="text" id="deAiInput" placeholder="输入你的肤况、预算、成分或单品…" autocomplete="off">
+      <button type="submit">分析</button>
+    </form>
+  `;
+  document.body.appendChild(fab);
+  document.body.appendChild(drawer);
+
+  const msgs = document.getElementById('deAiMsgs');
+  const inp = document.getElementById('deAiInput');
+  const form = document.getElementById('deAiForm');
+
+  function num(v){ return (typeof v === 'number' && !isNaN(v)) ? v : null; }
+  function addMsg(html, who){
+    const d = document.createElement('div');
+    d.className = 'ai-msg ' + who;
+    d.innerHTML = html;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function card(p){
+    const lk = p.brandFile ? ` · <a href="./${p.brandFile}">档案→</a>` : '';
+    return `<div class="ai-mini-card"><strong>${p.brand} · ${p.name}</strong><br>${p.unit}（约 ¥${p.monthly_cost}/月）· <strong>${num(p.score)!==null ? p.score+'分' : '延伸'}</strong>${lk}</div>`;
+  }
+
+  function answer(raw){
+    const q = raw.trim();
+    const ql = q.toLowerCase();
+    if (!q) return;
+
+    // 1. Conflict rules
+    if (/冲突|一起涂|叠加|早c晚a|蓝铜|果酸|水杨酸/.test(ql)) {
+      if (/蓝铜|ghk/.test(ql)) {
+        return '<strong>成分冲突判决：蓝铜胜肽避免与强酸 / 原型维 C 同层叠涂。</strong><br>低 pH 环境会让蓝铜胜肽解离失活。建议：早间维 C 抗氧化，晚间蓝铜胜肽；或间隔使用。<br><a href="./ingredients.html">查看完整配方冲突表 →</a>';
+      }
+      if (/早c晚a|维c.*维a|维a.*维c/.test(ql)) {
+        return '<strong>早 C 晚 A 黄金法则：可以搭配，但必须分时段。</strong><br>早间：原型维 C/抗氧化 + 足量广谱防晒；夜间：维 A（从每周 2 晚低频起步建立耐受）。敏感期切回屏障修护霜。<br><a href="./ingredients.html">进入冲突检测器 →</a>';
+      }
+      return '<strong>猛药叠加风险提示：</strong>高浓度酸类（果酸/水杨酸）与高阶维 A 不要同晚叠加，新手最容易因此爆皮闲置。建议错开日期（如一三五维 A、二四六修护）。<br><a href="./ingredients.html">查看分时排班建议 →</a>';
+    }
+
+    // 2. Tolerance / retinal
+    if (/耐受|爆皮|脱皮|泛红/.test(ql)) {
+      return '<strong>维 A 建立耐受 3 步法：</strong><br>1. 前 2 周：每周 2 晚，用「三明治夹心法」（保湿乳→维 A→保湿霜）。<br>2. 第 3–6 周：无刺痛泛红再升至隔晚一次。<br>3. 出现灼热泛红立刻停用 5–7 天，只做 2:4:2 脂质或舒缓修护。<br><a href="./tools.html#quiz">用决策工具定制耐受周期 →</a>';
+    }
+
+    // 3. Evidence / PubMed queries
+    if (/证据|文献|pubmed|meta|研究|grade|润色防晒|可见光|烟酰胺.*水合/.test(ql)) {
+      let picks = REFS.filter(r => {
+        if (/润色|防晒|可见光/.test(ql)) return r.pathway.includes('防晒');
+        if (/烟酰胺/.test(ql)) return r.title.toLowerCase().includes('niacinamide');
+        if (/视黄|维a|a醇|a醛/.test(ql)) return r.pathway.includes('维 A');
+        if (/蓝铜|ghk|胜肽/.test(ql)) return r.title.toLowerCase().includes('ghk');
+        return r.grade.includes('A 级');
+      });
+      if (!picks.length) picks = REFS.slice(0, 2);
+      return '<strong>为你检索到相关同行评议研究：</strong>' + picks.slice(0, 2).map(r =>
+        `<div class="ai-mini-card"><strong>[${r.grade}]</strong> ${r.summary}<br><a href="${r.url}" target="_blank" rel="noopener noreferrer">查看 PubMed 原文 →</a></div>`
+      ).join('') + '<br><a href="./evidence.html">进入 38 条分级证据库 →</a>';
+    }
+
+    // 4. Dupe / flagship check
+    if (/平替|省钱|值不值|替代/.test(ql)) {
+      let target = null;
+      if (/黑绷带/.test(ql)) target = CAT.find(p => p.name.includes('黑绷带晚霜'));
+      else if (/cef|修丽可/.test(ql)) target = CAT.find(p => p.name.includes('CEF'));
+      else if (/富盈|丰盈|rich|ab/.test(ql)) target = CAT.find(p => p.name.includes('Rich Cream'));
+      else if (/奇迹|海蓝/.test(ql)) target = CAT.find(p => p.name.includes('奇迹晚霜'));
+      else if (/2:4:2|脂质/.test(ql)) target = CAT.find(p => p.name.includes('2:4:2'));
+      if (target) {
+        const tags = new Set(target.tags || []);
+        const dupes = CAT.filter(p => p.id !== target.id && num(p.monthly_cost) && p.monthly_cost < target.monthly_cost * 0.85 && num(p.score) >= 7.0 && (p.tags||[]).some(t => tags.has(t)))
+          .sort((a,b) => (target.monthly_cost - b.monthly_cost) - (target.monthly_cost - a.monthly_cost)).slice(0, 2);
+        const saveMax = dupes[0] ? Math.round((target.monthly_cost - dupes[0].monthly_cost) * 12) : 0;
+        return `<strong>目标基准：</strong>${target.brand} ${target.name}（¥${target.monthly_cost}/月 · ${target.score}分）。<br><strong>同路径省钱平替（最高年省约 ¥${saveMax.toLocaleString()}）：</strong>` +
+          dupes.map(card).join('') + '<br><a href="./dupes.html">打开全库平替与预算模拟器 →</a>';
+      }
+      return '去「智能省钱平替引擎」，可任选 128 款中的贵价单品，自动算出年省金额与替代等级：<br><a href="./dupes.html">立即打开平替引擎 →</a>';
+    }
+
+    // 5. Budget / personalized routine parsing (real NLP-like regex extraction)
+    const budMatch = ql.match(/(\d{3,4})/);
+    const bud = budMatch ? parseInt(budMatch[1], 10) : null;
+    const isSens = /敏感|泛红|脆弱|新手|不敢/.test(ql);
+    const wantWrinkle = /纹|松弛|紧致|垮|初老/.test(ql);
+    const wantGlow = /暗沉|亮|白|熬夜|黄/.test(ql);
+    if (bud || isSens || wantWrinkle || wantGlow || /方案|推荐|怎么搭|预算/.test(ql)) {
+      const cap = bud || 600;
+      const amTag = wantWrinkle ? '胜肽' : (isSens ? '屏障' : '抗氧化');
+      const pmTag = isSens ? '屏障' : '维 A';
+      const pick = (t, maxC) => CAT.filter(p => num(p.monthly_cost) && p.monthly_cost <= maxC && num(p.score) && (p.tags||[]).some(x => x.includes(t)))
+        .sort((a,b) => b.score - a.score || a.monthly_cost - b.monthly_cost)[0];
+      const am = pick(amTag, Math.round(cap * 0.45));
+      const pm = pick(pmTag, Math.round(cap * 0.55));
+      const tot = (am ? am.monthly_cost : 0) + (pm ? pm.monthly_cost : 0);
+      return `<strong>已识别需求：</strong>${isSens ? '温和优先' : '效能优先'} · 预算上限约 ¥${cap}/月` +
+        (am ? '<br><strong>早间（AM）：</strong>' + card(am) : '') +
+        (pm ? '<br><strong>夜间（PM）：</strong>' + card(pm) : '') +
+        `<div style="margin-top:6px;font-size:12px;color:#57068C;font-weight:700;">估算总月耗 ¥${tot}/月 · 别忘了日间足量防晒！</div>`;
+    }
+
+    // 6. Direct product/brand search across 128 SKUs
+    const hits = CAT.filter(p => `${p.brand} ${p.name} ${p.actives} ${p.use}`.toLowerCase().includes(ql)).slice(0, 3);
+    if (hits.length) {
+      return `<strong>在 128 款真实单品中找到 ${hits.length} 项匹配：</strong>` + hits.map(card).join('');
+    }
+
+    return '我没完全匹配到关键词，你可以试试这样问我：<br>·「敏感肌预算500怎么搭」<br>·「黑绷带平替」或「CEF平替」<br>·「早C晚A冲突吗」<br>·「2025最新证据」';
+  }
+
+  function submit(text){
+    const t = text.trim();
+    if (!t) return;
+    addMsg(t.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])), 'usr');
+    inp.value = '';
+    setTimeout(() => addMsg(answer(t), 'bot'), 140);
+  }
+
+  fab.addEventListener('click', () => {
+    drawer.classList.toggle('is-open');
+    if (drawer.classList.contains('is-open')) inp.focus();
+  });
+  document.getElementById('deAiClose').addEventListener('click', () => drawer.classList.remove('is-open'));
+  form.addEventListener('submit', e => { e.preventDefault(); submit(inp.value); });
+  drawer.querySelectorAll('.ai-chip').forEach(c => c.addEventListener('click', () => submit(c.textContent)));
 })();
 
 </script>

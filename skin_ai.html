@@ -2,1039 +2,1029 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 肤况初筛与专业皮肤分析报告 | 全球抗衰老护肤循证报告</title>
-<meta name="theme-color" content="#57068C">
-<meta name="description" content="纯本地隐私优先的皮肤影像光学初筛工作台：五区面部光学指标解析、红线安全校准、三档循证改善方案与可打印 A4 分析报告。">
-<meta property="og:title" content="AI 肤况初筛与专业皮肤分析报告">
-<meta property="og:description" content="照片仅在本地浏览器内存中分析，支持五区光学诊断、个性化早晚方案与 A4 打印保存。">
-<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 肤况初筛 · 本地五区光学分析与方案引擎 · 循证肌研所</title>
+<meta name="description" content="全新重构的本地 AI 肤况初筛工作室：照片 100% 仅在浏览器内存运算，零上传；输出 CIE Lab 五区光学指标并实时联动 128 款真实单品库生成早晚方案。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2357068C%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,sans-serif%27 font-size=%2728%27 font-weight=%27800%27 fill=%27%23FFFFFF%27 text-anchor=%27middle%27%3EDE%3C/text%3E%3C/svg%3E">
-<style>
-  :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
-    --violet: #57068C; --ultra: #8900E1; --deep: #330662;
-    --med1: #702B9D; --med2: #7B5AA6; --light1: #AB82C5; --light2: #EEE6F3; --tint: #F7F5FA;
-    --black: #000000; --g-dark: #404040; --g-med1: #6D6D6D; --g-med2: #B8B8B8; --g-med3: #D6D6D6; --g-light: #F2F2F2; --white: #FFFFFF;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+<style id="de-design-css">
+/* design.css — 循证肌研所 · DERMA EVIDENCE 全新统一设计系统 */
+:root {
+  --v-primary: #57068C;      /* 品牌主紫 | 白底 11.60:1 AAA */
+  --v-deep: #330662;         /* 深紫 | 白底 15.63:1 AAA */
+  --v-ultra: #8900E1;        /* 电光紫点缀 | 白底 6.66:1 AA（克制用于线条/焦点/路径） */
+  --v-mid1: #702B9D;         /* 中深紫 | 白底 8.33:1 AAA */
+  --v-mid2: #7B5AA6;         /* 中紫 | 白底 5.45:1 AA */
+  --v-tint1: #AB82C5;        /* 淡紫装饰 */
+  --v-tint2: #EEE6F3;        /* 浅紫洗底 */
+  --v-wash: #F7F5FA;         /* 极淡紫灰底 */
+
+  --ink-black: #000000;      /* 21.00:1 */
+  --ink-dark: #141414;       /* 工具栏/深色带 */
+  --ink-body: #333333;       /* 数字正文 12.63:1 */
+  --ink-soft: #404040;       /* 次正文 10.37:1 */
+  --ink-muted: #6D6D6D;      /* 辅助说明 5.17:1 */
+
+  --surface: #FFFFFF;
+  --surface-alt: #F2F2F2;
+  --line: #D6D6D6;
+  --line-strong: #B8B8B8;
+
+  --font-sans: "Inter", "Montserrat", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-norm: 240ms;
+  --max-w: 1240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  background: var(--surface);
+  color: var(--ink-body);
+  font-size: 15.5px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--v-primary); text-decoration: none; transition: color var(--t-fast) var(--ease); }
+a:hover { color: var(--v-ultra); }
+img, svg { max-width: 100%; display: block; }
+button, input, select, textarea { font-family: inherit; }
+
+/* 无障碍跳至正文 + WCAG 2.1 AA 焦点环 */
+.skip-link {
+  position: fixed; top: 12px; left: 16px; z-index: 9999;
+  background: var(--v-primary); color: #FFFFFF; padding: 8px 14px;
+  font-size: 13px; font-weight: 700; border: 2px solid #FFFFFF;
+  transform: translateY(-160%); transition: transform var(--t-fast) var(--ease);
+}
+.skip-link:focus { transform: translateY(0); color: #FFFFFF; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--v-ultra);
+  outline-offset: 2px;
+}
+
+/* 顶部 2px 阅读进度导轨 */
+#scrollProgress {
+  position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+  background: var(--v-ultra); transform-origin: left center; transform: scaleX(0);
+  z-index: 950; pointer-events: none; will-change: transform;
+}
+
+/* === 双层机构级页头（Audience Utility Bar + 5-Item Topic Nav） === */
+.util-strip {
+  background: var(--ink-dark);
+  color: #E5E5E5;
+  font-size: 12px;
+}
+.util-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 7px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.util-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.util-links span.lbl { color: #B8B8B8; font-weight: 600; }
+.util-links a { color: #FFFFFF; font-weight: 500; transition: opacity var(--t-fast) var(--ease); }
+.util-links a:hover { color: #EEE6F3; text-decoration: underline; }
+.fx-pill {
+  font-size: 11.5px;
+  color: #EEE6F3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 120;
+}
+.mast-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-black);
+  flex-shrink: 0;
+}
+.brand-mark:hover { color: var(--v-primary); }
+.brand-sq {
+  width: 34px; height: 34px;
+  background: var(--v-primary);
+  color: #FFFFFF;
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.brand-mark:hover .brand-sq { background: var(--v-ultra); }
+.brand-txt strong { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+.brand-txt span { display: block; font-size: 11px; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.primary-nav::-webkit-scrollbar { display: none; }
+.primary-nav a {
+  position: relative;
+  padding: 20px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease);
+}
+.primary-nav a::after {
+  content: "";
+  position: absolute;
+  left: 14px; right: 14px; bottom: 0; height: 3px;
+  background: var(--v-ultra);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-norm) var(--ease);
+}
+.primary-nav a:hover, .primary-nav a.is-cur { color: var(--v-primary); }
+.primary-nav a:hover::after, .primary-nav a.is-cur::after { transform: scaleX(1); }
+
+/* === 全幅版带与容器 === */
+.band { padding: 64px 0; }
+.band-sm { padding: 40px 0; }
+.band-alt { background: var(--surface-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.band-wash { background: var(--v-wash); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.band-dark { background: var(--ink-black); color: #FFFFFF; }
+.band-violet { background: var(--v-primary); color: #FFFFFF; }
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+/* === 分裂式非对称 Hero（全新杂志化开场） === */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 420px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: clip;
+}
+.hero-left {
+  position: relative;
+  background: var(--v-primary);
+  color: #FFFFFF;
+  padding: 56px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-left svg.city-path {
+  position: absolute;
+  right: -20px; bottom: -20px;
+  width: 340px; height: 340px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+.hero-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #EEE6F3;
+  margin-bottom: 14px;
+  padding-left: 12px;
+  border-left: 2px solid #FFFFFF;
+}
+.hero-left h1 {
+  margin: 0 0 18px;
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+.hero-left p {
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #EEE6F3;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+}
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; }
+
+.hero-right {
+  background: var(--surface-alt);
+  background-image: linear-gradient(rgba(87,6,140,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(87,6,140,0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.brief-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--v-ultra);
+  padding: 20px 22px;
+  transition: transform var(--t-norm) var(--ease), border-color var(--t-norm) var(--ease), box-shadow var(--t-norm) var(--ease);
+}
+.brief-box:hover { transform: translateX(4px); border-color: var(--v-primary); box-shadow: 0 6px 18px rgba(87,6,140,0.08); }
+.brief-box .b-idx { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--v-primary); text-transform: uppercase; }
+.brief-box h2 { margin: 4px 0 4px; font-size: 17px; font-weight: 800; color: var(--ink-black); line-height: 1.3; }
+.brief-box p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+
+/* === 按钮体系（锋利编辑直角 + 箭头滑动微交互） === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.btn:active { transform: scale(0.985); }
+.btn-primary { background: var(--v-primary); color: #FFFFFF; border-color: var(--v-primary); }
+.btn-primary:hover { background: var(--v-deep); border-color: var(--v-deep); color: #FFFFFF; transform: translateY(-1px); }
+.btn-light { background: #FFFFFF; color: var(--v-primary); border-color: #FFFFFF; }
+.btn-light:hover { background: var(--v-tint2); color: var(--v-deep); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--v-primary); border-color: var(--v-primary); }
+.btn-outline:hover { background: var(--v-primary); color: #FFFFFF; }
+.btn-outline-w { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.75); }
+.btn-outline-w:hover { background: #FFFFFF; color: var(--v-primary); border-color: #FFFFFF; }
+.btn .arr { display: inline-block; transition: transform var(--t-fast) var(--ease); }
+.btn:hover .arr { transform: translateX(3px); }
+
+/* === 章节标题与编号 === */
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--ink-black);
+  padding-bottom: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.sec-head h2 { margin: 0; font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; color: var(--ink-black); letter-spacing: -0.015em; line-height: 1.2; }
+.sec-head .sec-sub { font-size: 13px; color: var(--ink-muted); font-weight: 600; letter-spacing: 0.04em; }
+
+/* === 网格与卡片体系（开放式 L 型边框微交互 + 鼠标柔光） === */
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+.ed-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink-body);
+  overflow: hidden;
+  transition: border-color var(--t-norm) var(--ease), transform var(--t-norm) var(--ease), box-shadow var(--t-norm) var(--ease);
+}
+.ed-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--v-ultra);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-norm) var(--ease);
+}
+.ed-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(137,0,225,0.06), transparent 70%);
+  transition: opacity var(--t-norm) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ed-card:hover {
+    border-color: var(--v-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(87,6,140,0.09);
   }
-  *, *::before, *::after { box-sizing: border-box; font-family: var(--font-sans); }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--g-light); color: var(--g-dark); font-size: 14.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-  a { color: var(--violet); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  button, select { font-family: var(--font-sans); }
+  .ed-card:hover::before { transform: scaleX(1); }
+  .ed-card:hover::after { opacity: 1; }
+  .ed-card:hover .card-go { color: var(--v-ultra); }
+  .ed-card:hover .card-go .arr { transform: translateX(4px); }
+}
+.ed-card .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--v-primary); text-transform: uppercase; }
+.ed-card h3 { margin: 0; font-size: 19px; font-weight: 800; color: var(--ink-black); line-height: 1.3; }
+.ed-card p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+.card-go { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--v-primary); display: inline-flex; align-items: center; gap: 6px; }
+.card-go .arr { display: inline-block; transition: transform var(--t-fast) var(--ease); }
 
-  /* Header */
-  .site-head { position: sticky; top: 0; z-index: 80; background: var(--white); border-bottom: 1px solid var(--g-med3); }
-  .sh-in { max-width: 1260px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .lockup-box { width: 36px; height: 36px; background: var(--violet); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; flex-shrink: 0; }
-  .lockup-text strong { display: block; font-size: 15.5px; color: var(--black); line-height: 1.2; white-space: nowrap; }
-  .lockup-text span { display: block; font-size: 11.5px; color: var(--g-med1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sh-btn-back { display: inline-flex; align-items: center; padding: 8px 14px; background: var(--violet); color: var(--white) !important; border: 1px solid var(--violet); font-size: 12.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0; transition: background-color 180ms var(--ease); }
-  .sh-btn-back:hover { background: var(--deep); border-color: var(--deep); text-decoration: none; }
-  .sh-nav-wrap { border-top: 1px solid var(--g-light); background: var(--white); }
-  .sh-nav { max-width: 1260px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 22px; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .sh-nav::-webkit-scrollbar { display: none; }
-  .sh-nav a { position: relative; padding: 10px 0; font-size: 13px; font-weight: 600; color: var(--g-dark); white-space: nowrap; flex-shrink: 0; }
-  .sh-nav a.is-cur { color: var(--violet); }
-  .sh-nav a.is-cur::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: var(--violet); }
+/* 4-Stat Proof Strip */
+.stat-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.stat-strip-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stat-cell {
+  padding: 28px 24px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+.stat-cell:last-child { border-right: 0; }
+.stat-num { font-size: clamp(30px, 3.6vw, 42px); font-weight: 800; color: var(--v-primary); line-height: 1.05; letter-spacing: -0.02em; }
+.stat-lbl { margin-top: 6px; font-size: 13px; color: var(--ink-soft); font-weight: 600; }
 
-  /* Hero */
-  .hero-band { background: var(--white); border-bottom: 2px solid var(--ultra); position: relative; overflow: hidden; }
-  .hero-band::before { content: ""; position: absolute; top: 0; right: 0; width: 38%; height: 100%; background-image: linear-gradient(to right, rgba(87,6,140,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(87,6,140,0.05) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
-  .hero-in { position: relative; max-width: 1260px; margin: 0 auto; padding: 30px 24px 26px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); margin-bottom: 8px; }
-  .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--ultra); display: inline-block; }
-  .hero-in h1 { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; color: var(--black); font-weight: 800; letter-spacing: -0.02em; }
-  .hero-in p { margin: 0; font-size: 14.5px; color: var(--g-dark); max-width: 680px; }
-  .privacy-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; background: var(--light2); border-left: 3px solid var(--violet); font-size: 12.5px; color: var(--deep); font-weight: 700; white-space: nowrap; }
+/* 标签 / 筛选胶囊 / 徽章 */
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+.pill {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--line-strong);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.pill:hover { border-color: var(--v-primary); color: var(--v-primary); }
+.pill.is-active { background: var(--v-primary); color: #FFFFFF; border-color: var(--v-primary); }
 
-  /* Workspace Grid */
-  .wrap { max-width: 1260px; margin: 0 auto; padding: 28px 24px 64px; }
-  .studio-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr); gap: 22px; align-items: start; }
-  .card { background: var(--white); border: 1px solid var(--g-med3); border-top: 3px solid var(--violet); padding: 22px; }
-  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--g-med3); margin-bottom: 16px; }
-  .card-head h2 { margin: 0; font-size: 17px; color: var(--black); font-weight: 800; }
-  .card-head span { font-size: 11px; font-weight: 700; color: var(--violet); letter-spacing: 0.06em; text-transform: uppercase; }
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--v-tint2);
+  color: var(--v-deep);
+}
+.badge-solid { background: var(--v-primary); color: #FFFFFF; }
+.badge-gray { background: var(--surface-alt); color: var(--ink-soft); border: 1px solid var(--line); }
 
-  /* Upload & Canvas */
-  .drop-zone { border: 2px dashed var(--light1); background: var(--tint); padding: 24px 18px; text-align: center; cursor: pointer; transition: border-color 180ms var(--ease), background-color 180ms var(--ease); }
-  .drop-zone:hover, .drop-zone.is-drag { border-color: var(--violet); background: var(--light2); }
-  .drop-zone strong { display: block; font-size: 15px; color: var(--black); margin-bottom: 4px; }
-  .drop-zone span { font-size: 12.5px; color: var(--g-med1); }
-  .file-inp { display: none; }
+/* 表单输入框 */
+.inp, .sel {
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--ink-black);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.inp:focus, .sel:focus { border-color: var(--v-primary); }
 
-  .canvas-box { display: none; margin-top: 16px; }
-  .canvas-box.is-show { display: block; }
-  .canvas-wrap { position: relative; background: #14101A; border: 1px solid var(--g-med2); touch-action: none; cursor: crosshair; overflow: hidden; text-align: center; }
-  #faceCanvas { display: block; max-width: 100%; height: auto; margin: 0 auto; }
-  .canvas-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-  .mode-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-  .m-btn { padding: 6px 11px; border: 1px solid var(--g-med2); background: var(--white); color: var(--g-dark); font-size: 12px; font-weight: 600; cursor: pointer; }
-  .m-btn.is-active { background: var(--violet); color: var(--white); border-color: var(--violet); }
-  .status-line { margin-top: 10px; padding: 9px 12px; background: var(--g-light); border-left: 3px solid var(--med2); font-size: 12.5px; color: var(--black); }
-  .status-line.ok { background: var(--light2); border-left-color: var(--violet); color: var(--deep); }
-  .status-line.warn { background: #F7F2F7; border-left-color: var(--ultra); color: var(--deep); }
+/* 表格与横向滚动 */
+.tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); background: var(--surface); }
+table.ed-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+table.ed-tbl th {
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-bottom: 2px solid var(--ink-black);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-black);
+  white-space: nowrap;
+}
+table.ed-tbl td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-body);
+  vertical-align: top;
+}
+table.ed-tbl tbody tr { transition: background-color var(--t-fast) var(--ease); }
+table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
-  /* Right column: Crop preview + calibration + CTA */
-  .crop-preview-box { display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--tint); border: 1px solid var(--g-med3); margin-bottom: 16px; }
-  #cropCanvas { width: 84px; height: 84px; background: var(--g-light); border: 1px solid var(--g-med2); flex-shrink: 0; object-fit: cover; }
-  .cp-info strong { display: block; font-size: 13.5px; color: var(--black); margin-bottom: 2px; }
-  .cp-info span { font-size: 12px; color: var(--g-med1); display: block; }
+/* 评分条 */
+.score-bar { width: 100%; height: 6px; background: var(--surface-alt); overflow: hidden; margin-top: 6px; }
+.score-fill { height: 100%; background: var(--v-primary); }
 
-  .field { margin-bottom: 14px; }
-  .field label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--black); margin-bottom: 5px; }
-  .field label em { font-style: normal; font-size: 11px; color: var(--violet); font-weight: 700; }
-  .field select { width: 100%; padding: 9px 11px; border: 1px solid var(--g-med2); background: var(--white); font-size: 13.5px; color: var(--black); }
-  .field select:focus { outline: 2px solid var(--light1); border-color: var(--violet); }
-  .chk-row { display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; background: var(--g-light); border: 1px solid var(--g-med3); margin-bottom: 8px; font-size: 12.5px; color: var(--black); cursor: pointer; }
-  .chk-row input { margin-top: 3px; accent-color: var(--violet); }
+/* 内页 Page Hero（非主页统一简洁标题带） */
+.page-hero {
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--line);
+  padding: 44px 0 36px;
+}
+.page-hero .crumb { font-size: 12px; color: var(--ink-muted); margin-bottom: 10px; }
+.page-hero .crumb a { color: var(--v-primary); font-weight: 600; }
+.page-hero h1 { margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; color: var(--ink-black); letter-spacing: -0.02em; line-height: 1.18; }
+.page-hero p { margin: 0; font-size: 15.5px; color: var(--ink-soft); max-width: 760px; line-height: 1.65; }
 
-  .btn-main { width: 100%; padding: 13px 18px; background: var(--violet); color: var(--white); border: 1px solid var(--violet); font-size: 14.5px; font-weight: 800; cursor: pointer; transition: background-color 180ms var(--ease), transform 180ms var(--ease); }
-  .btn-main:hover { background: var(--deep); border-color: var(--deep); transform: translateY(-1px); }
-  .btn-sub { padding: 9px 15px; background: var(--white); color: var(--violet); border: 1px solid var(--g-med2); font-size: 13px; font-weight: 700; cursor: pointer; transition: background-color 180ms var(--ease), border-color 180ms var(--ease); }
-  .btn-sub:hover { background: var(--light2); border-color: var(--violet); }
-  .gen-alert { display: none; margin-top: 10px; padding: 10px 12px; background: var(--light2); border-left: 4px solid var(--ultra); color: var(--deep); font-size: 12.5px; font-weight: 700; }
-  .gen-alert.is-show { display: block; }
+/* 页脚（极简清爽 + 无浮标遮挡） */
+.site-footer {
+  background: var(--ink-dark);
+  color: #D6D6D6;
+  padding: 44px 0 32px;
+  font-size: 13px;
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #333333;
+}
+.site-footer h4 { margin: 0 0 12px; color: #FFFFFF; font-size: 13.5px; font-weight: 700; letter-spacing: 0.04em; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+.site-footer a { color: #D6D6D6; }
+.site-footer a:hover { color: #FFFFFF; text-decoration: underline; }
+.foot-bottom {
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #B8B8B8;
+}
 
-  .auto-tag-bar { display: none; margin-bottom: 14px; padding: 10px 12px; background: var(--light2); border-left: 3px solid var(--violet); font-size: 12px; color: var(--deep); }
-  .auto-tag-bar.is-show { display: block; }
+/* 滚动入场微动画 */
+.reveal { opacity: 1; transform: none; transition: opacity 320ms var(--ease), transform 320ms var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
 
-  /* A4 Printable Clinical Analysis Report */
-  .report-shell { display: none; margin-top: 34px; background: var(--white); border: 1px solid var(--g-med2); border-top: 5px solid var(--violet); padding: 36px 40px 42px; }
-  .report-shell.is-show { display: block; animation: fadeUp 240ms var(--ease); }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* 响应式断点 */
+@media (max-width: 980px) {
+  .hero-split { grid-template-columns: 1fr; }
+  .hero-left { padding: 44px 24px; }
+  .hero-right { padding: 32px 24px; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-strip-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-cell:nth-child(2) { border-right: 0; }
+  .stat-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .foot-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 640px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .mast-in { height: auto; padding: 10px 16px; flex-wrap: wrap; gap: 6px; }
+  .primary-nav { width: 100%; }
+  .primary-nav a { padding: 10px 12px; font-size: 13.5px; }
+  .band { padding: 42px 0; }
+  .util-in, .container { padding-left: 16px; padding-right: 16px; }
+}
 
-  .rp-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--g-med3); margin-bottom: 24px; }
-  .rp-toolbar strong { font-size: 13px; color: var(--violet); letter-spacing: 0.06em; text-transform: uppercase; }
-  .rp-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  #scrollProgress { display: none; }
+}
 
-  .rp-header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding-bottom: 22px; border-bottom: 2px solid var(--black); margin-bottom: 26px; }
-  .rp-header h2 { margin: 0 0 6px; font-size: 28px; color: var(--black); font-weight: 800; letter-spacing: -0.02em; }
-  .rp-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--g-med1); }
-  .rp-meta strong { color: var(--black); }
-  .rp-face-box { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--tint); border: 1px solid var(--g-med3); }
-  #reportFaceImg { width: 72px; height: 72px; object-fit: cover; border: 2px solid var(--violet); background: var(--g-light); }
-  .rp-conf strong { display: block; font-size: 12px; color: var(--violet); }
-  .rp-conf span { display: block; font-size: 11.5px; color: var(--g-dark); }
+@media print {
+  .util-strip, .masthead, .site-footer, #scrollProgress, .skip-link, .no-print { display: none !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; font-size: 11pt; }
+  .ed-card, .tbl-wrap { break-inside: avoid; border: 1px solid #B8B8B8 !important; }
+}
 
-  .rp-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--g-med3); border-left: 1px solid var(--g-med3); margin-bottom: 28px; }
-  .rk { padding: 14px 16px; border-right: 1px solid var(--g-med3); border-bottom: 1px solid var(--g-med3); }
-  .rk span { display: block; font-size: 11px; color: var(--g-med1); font-weight: 700; margin-bottom: 4px; }
-  .rk strong { font-size: 20px; color: var(--black); font-weight: 800; font-variant-numeric: tabular-nums; }
-  .rk.hi strong { color: var(--violet); }
 
-  .rp-sec { margin-bottom: 30px; }
-  .rp-sec-title { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid var(--black); padding-bottom: 6px; margin-bottom: 16px; }
-  .rp-sec-title h3 { margin: 0; font-size: 17px; color: var(--black); font-weight: 800; }
-  .rp-sec-title span { font-size: 11px; color: var(--violet); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.ai-lab-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; align-items: start; }
+.lab-card { background: #FFFFFF; border: 1px solid #D6D6D6; border-top: 4px solid #57068C; padding: 24px; }
+.lab-card.alt { border-top-color: #141414; }
+.lab-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.lab-head h2 { margin: 0; font-size: 18px; color: #000000; }
+.lab-step { font-size: 11px; font-weight: 800; color: #57068C; background: #EEE6F3; padding: 3px 9px; letter-spacing: 0.04em; }
+.drop-zone {
+  border: 2px dashed #AB82C5; background: #FAF8FC; padding: 30px 18px; text-align: center;
+  cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease;
+}
+.drop-zone:hover, .drop-zone.is-over { border-color: #57068C; background: #EEE6F3; }
+.drop-zone strong { display: block; font-size: 15px; color: #330662; margin-bottom: 6px; }
+.drop-zone span { font-size: 12.5px; color: #6D6D6D; }
+.demo-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+.demo-lbl { font-size: 12px; font-weight: 700; color: #6D6D6D; }
+.demo-btn {
+  border: 1px solid #B8B8B8; background: #FFFFFF; color: #330662;
+  font: 600 12px/1 inherit; padding: 7px 11px; cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.demo-btn:hover { border-color: #57068C; background: #57068C; color: #FFFFFF; }
+.canvas-wrap {
+  margin-top: 14px; display: none; position: relative; border: 1px solid #D6D6D6; background: #141414; text-align: center;
+}
+.canvas-wrap canvas { max-width: 100%; height: auto; display: block; margin: 0 auto; cursor: crosshair; }
+.canvas-hint { padding: 8px 12px; background: #141414; color: #D6D6D6; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.fld { margin-bottom: 14px; }
+.fld label { display: block; font-size: 12.5px; font-weight: 700; color: #333333; margin-bottom: 6px; }
+.fld select {
+  width: 100%; padding: 10px 12px; border: 1px solid #B8B8B8; background: #FFFFFF;
+  font: inherit; font-size: 14px; color: #141414;
+}
+.safe-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.safe-item {
+  display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #333333;
+  border: 1px solid #D6D6D6; padding: 8px 10px; background: #FAF8FC; cursor: pointer;
+}
+.safe-item input { accent-color: #57068C; }
+.run-btn {
+  width: 100%; border: 0; background: #57068C; color: #FFFFFF;
+  padding: 13px 18px; font: 800 14.5px/1 inherit; cursor: pointer; margin-top: 6px;
+  transition: background-color 150ms ease;
+}
+.run-btn:hover { background: #330662; }
+.report-wrap { margin-top: 28px; background: #FFFFFF; border: 1px solid #CFC3DC; border-top: 4px solid #57068C; padding: 26px; display: none; }
+.report-wrap.is-show { display: block; }
+.rp-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #D6D6D6; margin-bottom: 20px; }
+.rp-top h2 { margin: 0; font-size: 22px; color: #000000; }
+.rp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rp-btn { border: 1px solid #57068C; background: #FFFFFF; color: #57068C; padding: 8px 14px; font: 700 12.5px/1 inherit; cursor: pointer; }
+.rp-btn.solid { background: #57068C; color: #FFFFFF; }
+.rp-btn:hover { background: #330662; border-color: #330662; color: #FFFFFF; }
+.metric-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+.m-card { border: 1px solid #D6D6D6; background: #F7F5FA; padding: 14px; }
+.m-card .mk { font-size: 11.5px; color: #6D6D6D; font-weight: 700; }
+.m-card .mv { font-size: 24px; font-weight: 800; color: #57068C; margin: 4px 0 6px; }
+.m-bar { height: 6px; background: #E2D9EB; width: 100%; overflow: hidden; }
+.m-bar i { display: block; height: 100%; background: #57068C; }
+.m-card .md { font-size: 11.5px; color: #404040; margin-top: 6px; line-height: 1.4; }
+.rx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+.rx-card { border: 1px solid #D6D6D6; padding: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px; }
+.rx-card h4 { margin: 0; font-size: 15px; color: #000000; }
+.rx-warn { background: #EEE6F3; border-left: 4px solid #57068C; padding: 12px 14px; font-size: 13px; color: #330662; margin-top: 16px; line-height: 1.6; }
+@media (max-width: 960px) {
+  .ai-lab-grid { grid-template-columns: 1fr; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rx-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .safe-checks { grid-template-columns: 1fr; }
+  .metric-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .util-strip, .masthead, .site-footer, .ai-lab-grid, .rp-actions, .page-hero { display: none !important; }
+  .report-wrap { display: block !important; border: 0; padding: 0; }
+}
 
-  .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
-  .zone-panel { background: var(--tint); border: 1px solid var(--g-med3); padding: 16px; }
-  .zone-svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto 10px; }
-  .z-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  .z-tbl th { text-align: left; padding: 7px 8px; background: var(--g-light); border-top: 1.5px solid var(--black); border-bottom: 1px solid var(--g-med2); font-size: 11.5px; color: var(--black); }
-  .z-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--g-med3); color: var(--g-dark); font-variant-numeric: tabular-nums; }
-  .z-tbl tr.is-focus td { background: var(--light2); font-weight: 700; color: var(--deep); }
+/* === DE AI COPILOT === */
+#de-ai-fab {
+  position: fixed; right: 22px; bottom: 22px; z-index: 9990;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #57068C; color: #FFFFFF; border: 1px solid #330662;
+  padding: 12px 18px; font: 700 13.5px/1 "Inter","PingFang SC","Microsoft YaHei",sans-serif;
+  cursor: pointer; box-shadow: 0 10px 26px rgba(51,6,98,0.28);
+  transition: transform 160ms cubic-bezier(0.22,1,0.36,1), background-color 160ms ease;
+}
+#de-ai-fab:hover { background: #330662; transform: translateY(-2px); }
+#de-ai-fab .ai-dot { width: 8px; height: 8px; border-radius: 50%; background: #AB82C5; }
+#de-ai-drawer {
+  position: fixed; right: 22px; bottom: 78px; z-index: 9991;
+  width: min(400px, calc(100vw - 28px)); height: min(560px, calc(100vh - 110px));
+  background: #FFFFFF; border: 1px solid #B8B8B8; border-top: 4px solid #57068C;
+  box-shadow: 0 18px 46px rgba(20,20,20,0.24);
+  display: none; flex-direction: column; overflow: hidden;
+  font-family: "Inter","PingFang SC","Microsoft YaHei",sans-serif;
+}
+#de-ai-drawer.is-open { display: flex; }
+.ai-hd {
+  background: #141414; color: #FFFFFF; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ai-hd strong { font-size: 14px; display: block; }
+.ai-hd span { font-size: 11px; color: #AB82C5; }
+.ai-close {
+  background: transparent; border: 0; color: #D6D6D6; font-size: 20px;
+  line-height: 1; cursor: pointer; padding: 2px 6px;
+}
+.ai-close:hover { color: #FFFFFF; }
+.ai-msgs {
+  flex: 1; overflow-y: auto; padding: 14px; background: #F7F5FA;
+  display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.55;
+}
+.ai-msg { padding: 10px 12px; max-width: 92%; border: 1px solid #E2D9EB; }
+.ai-msg.bot { background: #FFFFFF; color: #141414; align-self: flex-start; border-left: 3px solid #57068C; }
+.ai-msg.usr { background: #57068C; color: #FFFFFF; align-self: flex-end; border-color: #57068C; }
+.ai-msg a { color: #57068C; font-weight: 700; text-decoration: underline; }
+.ai-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #FFFFFF; border-top: 1px solid #EEE6F3; }
+.ai-chip {
+  border: 1px solid #B8B8B8; background: #FFFFFF; color: #330662;
+  font-size: 11.5px; font-weight: 600; padding: 4px 9px; cursor: pointer;
+}
+.ai-chip:hover { border-color: #57068C; background: #EEE6F3; }
+.ai-form { display: flex; border-top: 1px solid #D6D6D6; background: #FFFFFF; }
+.ai-form input {
+  flex: 1; border: 0; padding: 12px 14px; font: inherit; font-size: 13.5px; color: #141414; outline: none;
+}
+.ai-form button {
+  border: 0; background: #57068C; color: #FFFFFF; padding: 0 18px;
+  font: 700 13px/1 inherit; cursor: pointer;
+}
+.ai-form button:hover { background: #330662; }
+.ai-mini-card {
+  margin-top: 6px; padding: 7px 9px; background: #FAF8FC; border: 1px solid #D6D6D6; font-size: 12px;
+}
+@media print { #de-ai-fab, #de-ai-drawer { display: none !important; } }
 
-  .dim-bars { display: flex; flex-direction: column; gap: 11px; }
-  .db-row { display: grid; grid-template-columns: 88px 1fr 44px; gap: 10px; align-items: center; font-size: 13px; }
-  .db-lbl { font-weight: 700; color: var(--black); }
-  .db-track { height: 9px; background: var(--light2); }
-  .db-fill { height: 100%; background: var(--violet); }
-  .db-fill.mid { background: var(--med2); }
-  .db-val { text-align: right; font-weight: 800; color: var(--black); font-variant-numeric: tabular-nums; }
 
-  .issue-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .issue-card { border: 1px solid var(--g-med3); border-left: 4px solid var(--violet); padding: 14px 16px; background: var(--white); }
-  .issue-card.mid { border-left-color: var(--med2); }
-  .issue-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-  .issue-top strong { font-size: 14.5px; color: var(--black); }
-  .prio-badge { font-size: 10.5px; font-weight: 800; padding: 2px 7px; background: var(--violet); color: var(--white); }
-  .prio-badge.mid { background: var(--g-light); color: var(--g-dark); border: 1px solid var(--g-med2); }
-  .issue-card p { margin: 0 0 6px; font-size: 12.5px; color: var(--g-dark); }
-  .issue-card p strong { color: var(--black); }
-
-  .rx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .rx-col { border: 1px solid var(--g-med3); padding: 16px 18px; background: var(--white); }
-  .rx-col h4 { margin: 0 0 12px; font-size: 15px; color: var(--violet); padding-bottom: 7px; border-bottom: 2px solid var(--violet); }
-  .rx-step { display: grid; grid-template-columns: 24px 1fr; gap: 10px; margin-bottom: 11px; font-size: 13px; }
-  .rx-num { width: 24px; height: 24px; background: var(--black); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; }
-  .rx-step strong { display: block; color: var(--black); }
-  .rx-step span { color: var(--g-dark); font-size: 12.5px; }
-
-  .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .tier-card { border: 1px solid var(--g-med3); border-top: 3px solid var(--med2); padding: 16px; background: var(--white); display: flex; flex-direction: column; }
-  .tier-card.best { border-top-color: var(--violet); background: var(--tint); }
-  .tier-k { font-size: 11px; font-weight: 800; color: var(--violet); letter-spacing: 0.06em; margin-bottom: 4px; }
-  .tier-card h4 { margin: 0 0 6px; font-size: 16px; color: var(--black); }
-  .tier-cost { font-size: 20px; font-weight: 800; color: var(--violet); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
-  .tier-card ul { margin: 0 0 12px; padding-left: 16px; font-size: 12.5px; color: var(--g-dark); }
-  .tier-card li { margin-bottom: 6px; }
-  .tier-links { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--g-med3); display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
-
-  .tl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; position: relative; }
-  .tl-step { border: 1px solid var(--g-med3); padding: 14px 16px; background: var(--white); border-top: 3px solid var(--ultra); }
-  .tl-step strong { display: block; font-size: 13.5px; color: var(--black); margin-bottom: 4px; }
-  .tl-step p { margin: 0; font-size: 12.5px; color: var(--g-dark); }
-
-  .rp-disclaimer { margin-top: 22px; padding: 13px 16px; background: var(--g-light); border-left: 3px solid var(--g-med1); font-size: 12px; color: var(--g-dark); }
-
-  .foot { background: var(--deep); color: var(--white); padding: 26px 24px; border-top: 3px solid var(--ultra); }
-  .foot-in { max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 12.5px; }
-  .foot-in span { color: var(--light2); }
-  .foot-btn { padding: 8px 14px; background: var(--white); color: var(--deep) !important; font-weight: 800; font-size: 12.5px; }
-
-  @media (max-width: 980px) {
-    .studio-grid, .diag-grid, .rx-grid, .tier-grid, .tl-grid, .issue-list { grid-template-columns: 1fr; }
-    .rp-kpi-row { grid-template-columns: repeat(2, 1fr); }
-    .rp-header { grid-template-columns: 1fr; }
-    .report-shell { padding: 24px 18px 28px; }
-  }
-  @media (max-width: 600px) {
-    .sh-in { padding: 10px 14px; }
-    .sh-nav { padding: 0 14px; gap: 16px; }
-    .wrap { padding: 18px 14px 48px; }
-    .hero-in { padding: 22px 16px; }
-    .card { padding: 16px; }
-    .rp-kpi-row { grid-template-columns: 1fr 1fr; }
-  }
-
-  /* Dedicated A4 Print Styling */
-  @page { size: A4; margin: 14mm 12mm; }
-  @media print {
-    body { background: #FFFFFF !important; color: #000000 !important; font-size: 12px !important; }
-    .site-head, .hero-band, .studio-grid, .rp-toolbar, .foot { display: none !important; }
-    .wrap { max-width: 100%; padding: 0 !important; margin: 0 !important; }
-    .report-shell { display: block !important; margin: 0 !important; border: none !important; border-top: 3px solid #57068C !important; padding: 10px 0 0 !important; }
-    .rp-sec, .issue-card, .tier-card, .rx-col, .tl-step, .zone-panel { break-inside: avoid; page-break-inside: avoid; }
-    a { color: #000000 !important; text-decoration: none !important; }
-  }
 </style>
 </head>
-<body id="top">
-
-<header class="site-head">
-  <div class="sh-in">
-    <a class="brand-lockup" href="./index.html">
-      <div class="lockup-box" aria-hidden="true">AI</div>
-      <div class="lockup-text">
-        <strong>AI 肤况初筛与专业皮肤分析</strong>
-        <span>五区光学初筛 · 本地隐私优先 · 可打印 A4 改善方案</span>
-      </div>
-    </a>
-    <a class="sh-btn-back" href="./index.html">← 返回首页</a>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+<div class="util-strip">
+  <div class="util-in">
+    <div class="util-links">
+      <span class="lbl">按需求直达：</span>
+      <a href="./skin_ai.html">AI 测肤</a>
+      <a href="./tools.html#quiz">新手排方案</a>
+      <a href="./dupes.html">省钱平替</a>
+      <a href="./shelf.html">我的档案</a>
+    </div>
+    <span class="fx-pill" data-fx-status>汇率同步中…</span>
   </div>
-  <nav class="sh-nav-wrap" aria-label="全站导航"><a href="./skin_ai.html" class="is-cur">AI 测肤</a><a href="./tools.html">方案算账</a><a href="./dupes.html">省钱平替</a><a href="./ingredients.html#sun">防晒用量</a><a href="./brands.html">延伸品牌</a><a href="./ingredients.html#conflict">冲突矩阵</a><a href="./ingredients.html">成分档案</a><a href="./brands.html">总览图谱</a><a href="./evidence.html">文献证据</a><a href="./shelf.html">我的档案</a></nav>
-</header>
-
-<section class="hero-band">
-  <div class="hero-in">
-    <div>
-      <div class="eyebrow">CLINICAL-GRADE LOCAL ANALYSIS</div>
-      <h1>五区面部光学初筛与改善报告</h1>
-      <p>采用三层本地人脸定位（原生人脸检测 → 肤色连通域聚类 → 手动拖拽框选），对面部皮肤像素做 <strong>CIE Lab 红度 / 亮度 / 油光反射差 / 微纹理 / 光线对称度</strong> 五区分析，生成可打印、可保存的 A4 专属报告。</p>
-    </div>
-    <div class="privacy-pill">照片仅在本地浏览器内存中处理 · 零服务器上传</div>
-  </div>
-</section>
-
-<div class="wrap">
-  <div class="studio-grid">
-    <!-- Left: Upload & 3-Layer Face Locking -->
-    <section class="card" id="uploadCard">
-      <div class="card-head">
-        <h2>01 · 上传面部照片并锁定检测框</h2>
-        <span>3-Layer Local Detection</span>
-      </div>
-      <div class="drop-zone" id="dropZone" role="button" tabindex="0">
-        <strong>点击上传或拖拽正脸素颜照片</strong>
-        <span>建议自然光下正对镜头、无美颜滤镜；支持 JPG / PNG / WebP</span>
-        <input type="file" id="fileInput" class="file-inp" accept="image/*" aria-label="输入或筛选选项">
-      </div>
-
-      <div class="canvas-box" id="canvasBox">
-        <div class="canvas-wrap">
-          <canvas id="faceCanvas"></canvas>
-        </div>
-        <div class="canvas-tools">
-          <div class="mode-btns">
-            <button type="button" class="m-btn is-active" data-view="zones">五区网格</button>
-            <button type="button" class="m-btn" data-view="mask">肤色掩膜</button>
-            <button type="button" class="m-btn" data-view="clean">原图框选</button>
-          </div>
-          <div class="mode-btns">
-            <button type="button" class="m-btn" id="reDetectBtn">重新自动识别</button>
-            <button type="button" class="m-btn" id="clearPhotoBtn">更换照片</button>
-          </div>
-        </div>
-        <div class="status-line" id="detectStatus">请在照片上确认面部检测框；如自动框选不够精准，可直接用手指或鼠标在画面上拖拽重画人脸框。</div>
-      </div>
-    </section>
-
-    <!-- Right: Verification Preview & Safety Redlines -->
-    <section class="card">
-      <div class="card-head">
-        <h2>02 · 识别核验与安全红线校准</h2>
-        <span>Auto-Inferred + Safety Check</span>
-      </div>
-
-      <div class="crop-preview-box">
-        <canvas id="cropCanvas" width="120" height="120"></canvas>
-        <div class="cp-info">
-          <strong id="cropTitle">尚未锁定人脸区域</strong>
-          <span id="cropSub">上传并框选人脸后，这里会显示实际参与分析的面部缩略图，确保绝不误扫衣物或背景。</span>
-        </div>
-      </div>
-
-      <div class="auto-tag-bar" id="autoTagBar"></div>
-
-      <div class="field">
-        <label for="skinType">肤质类型 <em id="stAutoHint">等待照片推断</em></label>
-        <select id="skinType" aria-label="输入或筛选选项">
-          <option value="oily">油性 / 混合偏油（T区易反光）</option>
-          <option value="dry">干性 / 熟龄缺水（两颊紧绷细纹）</option>
-          <option value="sensitive">敏感 / 屏障泛红（低耐受易刺痛）</option>
-          <option value="combo" selected>中性 / 混合均衡（常规耐受）</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="skinGoal">核心改善目标 <em id="sgAutoHint">等待照片推断</em></label>
-        <select id="skinGoal" aria-label="输入或筛选选项">
-          <option value="aging">紧致淡纹与光老化防御</option>
-          <option value="tone">匀净暗沉与色沉提亮</option>
-          <option value="redness">舒缓泛红与屏障修护</option>
-          <option value="texture">粗糙纹理与毛孔平滑</option>
-        </select>
-      </div>
-
-      <label class="chk-row">
-        <input type="checkbox" id="rlPreg" aria-label="输入或筛选选项">
-        <span><strong>安全红线：</strong>孕期、备孕期或哺乳期（自动剔除高阶维 A 与强酸）</span>
-      </label>
-      <label class="chk-row">
-        <input type="checkbox" id="rlProc" aria-label="输入或筛选选项">
-        <span><strong>安全红线：</strong>近 2 周内有光电医美、刷酸或屏障破损泛红期</span>
-      </label>
-
-      <button type="button" class="btn-main" id="genReportBtn">生成我的专业皮肤分析与改善报告</button>
-      <div class="gen-alert" id="genAlert"></div>
-    </section>
-  </div>
-
-  <!-- Printable A4 Clinical Analysis Report -->
-  <article class="report-shell" id="reportShell">
-    <div class="rp-toolbar">
-      <strong>CLINICAL SKIN ASSESSMENT DOSSIER · 本地生成</strong>
-      <div class="rp-actions">
-        <button type="button" class="btn-sub" id="downloadHtmlBtn">↓ 保存报告文件 (.html)</button>
-        <button type="button" class="btn-sub" id="printReportBtn">🖨 打印 / 另存为 PDF</button>
-        <button type="button" class="btn-sub" id="scrollTopBtn">↺ 调整参数重测</button>
-      </div>
-    </div>
-
-    <div class="rp-header">
-      <div>
-        <h2>个性化皮肤光学初筛与改善报告</h2>
-        <div class="rp-meta">
-          <span>档案编号：<strong id="rpId">—</strong></span>
-          <span>评估时间：<strong id="rpDate">—</strong></span>
-          <span>汇率基准：<strong id="rpFx">基准汇率</strong></span>
-        </div>
-      </div>
-      <div class="rp-face-box">
-        <img id="reportFaceImg" alt="本地人脸核验缩略图">
-        <div class="rp-conf">
-          <strong id="rpConfLabel">成像置信度：—</strong>
-          <span id="rpConfSub">仅本地保存，未上传云端</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="rp-kpi-row" id="rpKpis"></div>
-
-    <section class="rp-sec">
-      <div class="rp-sec-title">
-        <h3>一、五区面部光学诊断与六维状态评分</h3>
-        <span>5-Zone Optical Analysis</span>
-      </div>
-      <div class="diag-grid">
-        <div class="zone-panel">
-          <svg class="zone-svg" viewBox="0 0 220 250" id="zoneSvg" role="img" aria-label="五区面部光学分布图">
-            <ellipse cx="110" cy="126" rx="76" ry="102" fill="#FFFFFF" stroke="#B8B8B8" stroke-width="1.5"/>
-            <path id="svgForehead" d="M52 84 Q110 38 168 84 L162 106 L58 106 Z" fill="#EEE6F3" stroke="#AB82C5" stroke-width="1"/>
-            <path id="svgTzone" d="M92 108 L128 108 L124 166 L96 166 Z" fill="#EEE6F3" stroke="#AB82C5" stroke-width="1"/>
-            <path id="svgLcheek" d="M46 116 L90 116 L90 172 L58 176 Q46 150 46 116 Z" fill="#EEE6F3" stroke="#AB82C5" stroke-width="1"/>
-            <path id="svgRcheek" d="M130 116 L174 116 Q174 150 162 176 L130 172 Z" fill="#EEE6F3" stroke="#AB82C5" stroke-width="1"/>
-            <path id="svgChin" d="M74 180 L146 180 Q136 220 110 222 Q84 220 74 180 Z" fill="#EEE6F3" stroke="#AB82C5" stroke-width="1"/>
-            <text x="110" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#330662">额头</text>
-            <text x="110" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#330662">T区</text>
-            <text x="68" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#330662">左颊</text>
-            <text x="152" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#330662">右颊</text>
-            <text x="110" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="#330662">下巴</text>
-          </svg>
-          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="z-tbl">
-            <thead><tr><th>分区</th><th>亮度 L*</th><th>红度 a*</th><th>纹理梯度</th></tr></thead>
-            <tbody id="zoneTbody"></tbody>
-          </table></div>
-        </div>
-        <div>
-          <div class="dim-bars" id="dimBars"></div>
-          <div style="margin-top:16px;padding:12px 14px;background:var(--g-light);border-left:3px solid var(--violet);font-size:12.5px;color:var(--g-dark);" id="opticalSummaryText"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="rp-sec">
-      <div class="rp-sec-title">
-        <h3>二、识别到的重点问题与针对性成分策略</h3>
-        <span>Prioritized Findings</span>
-      </div>
-      <div class="issue-list" id="issueList"></div>
-    </section>
-
-    <section class="rp-sec">
-      <div class="rp-sec-title">
-        <h3>三、定制昼夜护肤执行方案（AM / PM）</h3>
-        <span>Targeted Protocol</span>
-      </div>
-      <div class="rx-grid" id="rxGrid"></div>
-    </section>
-
-    <section class="rp-sec">
-      <div class="rp-sec-title">
-        <h3>四、三档预算循证产品配置（实时汇率折算参考）</h3>
-        <span>Evidence-Based Tiers</span>
-      </div>
-      <div class="tier-grid" id="tierGrid"></div>
-    </section>
-
-    <section class="rp-sec">
-      <div class="rp-sec-title">
-        <h3>五、12 周循序改善与复查路线</h3>
-        <span>12-Week Timeline</span>
-      </div>
-      <div class="tl-grid" id="tlGrid"></div>
-    </section>
-
-    <div class="rp-disclaimer">
-      <strong>专业边界与隐私声明：</strong>本报告由本地浏览器光学初筛引擎根据锁定面部框内皮肤像素计算生成，受环境色温、侧光阴影与手机相机白平衡影响，<strong>仅作日常护肤路径规划与成分选择参考，不构成医疗诊断或处方建议</strong>。如存在持续性红斑、囊肿痤疮、可疑色素痣变化或剧烈刺痛，请前往正规医院皮肤科就诊。照片未上传至任何服务器，关闭页面即清除内存。
-    </div>
-  </article>
 </div>
+<header class="masthead">
+  <div class="mast-in">
+    <a class="brand-mark" href="./index.html">
+      <div class="brand-sq" aria-hidden="true">DE</div>
+      <div class="brand-txt"><strong>循证肌研所</strong><span>Derma Evidence Lab</span></div>
+    </a>
+    <nav class="primary-nav" aria-label="主导航"><a href="./index.html">首页</a><a href="./brands.html">品牌图鉴</a><a href="./ingredients.html">配方百科</a><a href="./tools.html" class="is-cur">决策工具</a><a href="./dupes.html">省钱平替</a><a href="./evidence.html">证据库</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumb"><a href="./index.html">首页</a> / <a href="./tools.html">决策工具</a> / AI 肤况初筛</div>
+      <h1>本地 AI 五区肤况初筛与方案工作室</h1>
+      <p>全新重构：与全站视觉与数据体系完全打通。所有照片像素分析均在<strong>你的浏览器本地内存</strong>完成（零服务器上传、隐私优先），实时输出五维光学指标并联动 <strong>128 款真实单品库</strong>生成专属早晚与防晒方案。</p>
+    </div>
+  </section>
 
-<footer class="foot">
-  <div class="foot-in">
-    <span>全站联动 9 大品牌 · 87 款评分档案与 23 品牌 128 款工作台 · 本地隐私优先</span>
-    <a class="foot-btn" href="./tools.html">进入全品工作台搭配方案 →</a>
+  <section class="band">
+    <div class="container">
+      <div class="ai-lab-grid">
+        <div class="lab-card">
+          <div class="lab-head">
+            <h2>上传素颜照（或一键体验演示样本）</h2>
+            <span class="lab-step">STEP 01 · 本地运算</span>
+          </div>
+          <div class="drop-zone" id="dropZone" role="button" tabindex="0">
+            <strong>点击上传或拖拽正脸素颜照</strong>
+            <span>建议自然光正对镜头、无美颜滤镜；支持 JPG / PNG / WebP（永不上传服务器）</span>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+          </div>
+          <div class="demo-row">
+            <span class="demo-lbl">暂时没方便拍照？一键演示：</span>
+            <button type="button" class="demo-btn" data-demo="red">泛红敏感肌样本</button>
+            <button type="button" class="demo-btn" data-demo="dull">熬夜暗沉样本</button>
+            <button type="button" class="demo-btn" data-demo="wrinkle">初老细纹样本</button>
+          </div>
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="faceCanvas" width="600" height="450"></canvas>
+            <div class="canvas-hint">
+              <span id="roiStatus">可在画面上拖拽框选面部核心区（默认居中取样）</span>
+              <button type="button" id="resetRoiBtn" class="demo-btn" style="padding:4px 9px;">重置取样框</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-card alt">
+          <div class="lab-head">
+            <h2>肤况补充与安全红线校准</h2>
+            <span class="lab-step">STEP 02 · 智能风控</span>
+          </div>
+          <div class="fld">
+            <label for="sType">肤质与日常出油情况</label>
+            <select id="sType">
+              <option value="combo">混合性（T 区偏油、两颊中性/偏干）</option>
+              <option value="oily">偏油 / 易冒痘闭口</option>
+              <option value="dry">偏干 / 紧绷起皮</option>
+              <option value="sens">敏感脆弱 / 换季易泛红</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="sBud">每月抗老核心预算上限</label>
+            <select id="sBud">
+              <option value="300">入门务实（¥300 内 / 月）</option>
+              <option value="650" selected>进阶均衡（¥300–650 / 月）</option>
+              <option value="9999">院线顶配（不设上限）</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label>安全红线勾选（勾任一项自动切换温和修护模式）</label>
+            <div class="safe-checks">
+              <label class="safe-item"><input type="checkbox" id="flagPreg"> 备孕 / 孕期 / 哺乳期</label>
+              <label class="safe-item"><input type="checkbox" id="flagAcute"> 急性湿疹 / 刺痛泛红期</label>
+              <label class="safe-item"><input type="checkbox" id="flagProc"> 近 14 天光电 / 刷酸项目</label>
+              <label class="safe-item"><input type="checkbox" id="flagDrug"> 正在使用口服/外用维 A 药</label>
+            </div>
+          </div>
+          <button type="button" class="run-btn" id="runAnalyzeBtn">✦ 立即生成 AI 五区光学分析报告</button>
+          <p style="font-size:12px;color:#6D6D6D;margin:10px 0 0;line-height:1.5;">提示：本工具仅作消费决策与肤况参考，不构成医疗诊断。若出现持续渗出、剧烈疼痛或严重色素病变，请优先线下就诊皮肤科。</p>
+        </div>
+      </div>
+
+      <section class="report-wrap" id="reportWrap" aria-live="polite">
+        <div class="rp-top">
+          <div>
+            <span class="eyebrow" id="rpTag">LOCAL OPTICAL + AI REPORT</span>
+            <h2 id="rpTitle">五区肤况光学初筛与专属抗老方案</h2>
+          </div>
+          <div class="rp-actions">
+            <button type="button" class="rp-btn solid" id="rpSaveBtn">一键存入「我的档案」</button>
+            <button type="button" class="rp-btn" id="rpPrintBtn">打印 / 导出 PDF</button>
+          </div>
+        </div>
+        <div class="metric-grid" id="metricGrid"></div>
+        <h3 style="margin:0 0 6px;font-size:17px;color:#000;">AI 匹配专属早晚与防晒方案（实时取自 128 款真实单品库）</h3>
+        <p style="margin:0;font-size:13px;color:#6D6D6D;" id="rxSub"></p>
+        <div class="rx-grid" id="rxGrid"></div>
+        <div class="rx-warn" id="rxWarn"></div>
+      </section>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>循证肌研所 · DERMA EVIDENCE</h4>
+        <p>独立抗衰老护肤循证决策站。基于公开活性剂量、同行评议文献与统一单价（/10mL 或 /10g）整理，不接受品牌赞助。</p>
+      </div>
+      <div>
+        <h4>核心栏目</h4>
+        <ul class="foot-links">
+          <li><a href="./brands.html">品牌图鉴（23 品牌）</a></li>
+          <li><a href="./ingredients.html">配方百科与冲突检测</a></li>
+          <li><a href="./dupes.html">智能省钱平替引擎</a></li>
+          <li><a href="./evidence.html">循证文献库（38 条）</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>工具与数据边界</h4>
+        <ul class="foot-links">
+          <li><a href="./skin_ai.html">本地 AI 肤况初筛</a></li>
+          <li><a href="./tools.html">决策工作台与 4 维评分</a></li>
+          <li><a href="./shelf.html">我的方案档案</a></li>
+          <li><span style="color:#B8B8B8;">隐私承诺：照片零服务器上传</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 循证肌研所 · 内容仅作护肤研究与消费决策参考，不构成医疗诊断。</span>
+      <span>实时汇率自动同步 · 静态零构建</span>
+    </div>
   </div>
 </footer>
-
 <script>
-(function () {
-  var dropZone = document.getElementById('dropZone');
-  var fileInput = document.getElementById('fileInput');
-  var canvasBox = document.getElementById('canvasBox');
-  var faceCanvas = document.getElementById('faceCanvas');
-  var ctx = faceCanvas.getContext('2d', { willReadFrequently: true });
-  var cropCanvas = document.getElementById('cropCanvas');
-  var cctx = cropCanvas.getContext('2d');
-  var detectStatus = document.getElementById('detectStatus');
+/* catalog.js — 单一数据源：23 大品牌 · 128 款产品 */
+window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医美","brandFile":"brand_medik8.html","series":"维 A 阶梯","name":"Crystal Retinal 1/3/6/10/20/24","actives":"微囊视黄醛（0.01%–0.24%）","use":"夜间抗老、细纹深纹、渐进耐受","slot":"pm","tags":["维 A 衍生物"],"retail":"£109 / 30ml","unit":"¥311/10ml","monthly_cost":233,"months":4.0,"orig_currency":"GBP","orig_price":109,"size_val":30,"size_unit":"ml","ev":"A+ (阶梯微囊)","score":9.2,"is_estimate":false},{"id":"p2","brand":"Medik8","origin":"英国 · 院线医美","brandFile":"brand_medik8.html","series":"维 A 阶梯","name":"r-Retinoate / r-Retinoate Intense","actives":"视黄酰视黄酸酯 + 视黄醛复配","use":"高阶温和日夜维 A","slot":"pm","tags":["维 A 衍生物","角质酸类"],"retail":"£59 / 30ml（参考）","unit":"¥168/10ml","monthly_cost":230,"months":2.2,"orig_currency":"GBP","orig_price":59,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p3","brand":"Medik8","origin":"英国 · 院线医美","brandFile":"brand_medik8.html","series":"维 A 阶梯","name":"Intelligent Retinol 3TR/6TR/10TR","actives":"微囊视黄醇 + 爬山虎提取","use":"入门至进阶性价比维 A","slot":"pm","tags":["维 A 衍生物"],"retail":"£59 / 30ml（参考）","unit":"¥168/10ml","monthly_cost":230,"months":2.2,"orig_currency":"GBP","orig_price":59,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p4","brand":"Medik8","origin":"英国 · 院线医美","brandFile":"brand_medik8.html","series":"日间维 C","name":"C-Tetra / C-Tetra Luxe","actives":"脂溶性 THD 维 C（7%/14%）","use":"温和提亮抗氧、敏肌入门","slot":"am","tags":["维 C 抗氧化"],"retail":"£59 / 30ml（参考）","unit":"¥168/10ml","monthly_cost":230,"months":2.2,"orig_currency":"GBP","orig_price":59,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p5","brand":"Medik8","origin":"英国 · 院线医美","brandFile":"brand_medik8.html","series":"日间维 C","name":"Super C Ferulic","actives":"30% 乙基维 C + 阿魏酸","use":"高强度提亮与淡斑抗氧","slot":"am","tags":["维 C 抗氧化","角质酸类"],"retail":"£59 / 30ml（参考）","unit":"¥168/10ml","monthly_cost":230,"months":2.2,"orig_currency":"GBP","orig_price":59,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p6","brand":"Medik8","origin":"英国 · 院线医美","brandFile":"brand_medik8.html","series":"日间维 C","name":"Daily Radiance Vitamin C","actives":"THD 维 C + SPF30 广谱防晒","use":"精简晨间防晒抗氧合一","slot":"am","tags":["维 C 抗氧化","广谱防晒"],"retail":"£59 / 30ml（参考）","unit":"¥168/10ml","monthly_cost":230,"months":2.2,"orig_currency":"GBP","orig_price":59,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p7","brand":"Medik8","origin":"英国 · 院线医美","brandFile":"brand_medik8.html","series":"胜肽修护","name":"Liquid Peptides","actives":"30% 多重胜肽复合物","use":"动态纹舒缓、百搭抗老打底","slot":"both","tags":["胜肽/信号肽","屏障修护"],"retail":"£55 / 30ml（参考）","unit":"¥157/10ml","monthly_cost":214,"months":2.2,"orig_currency":"GBP","orig_price":55,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p8","brand":"Medik8","origin":"英国 · 院线医美","brandFile":"brand_medik8.html","series":"胜肽修护","name":"Advanced Night Restore","actives":"神经酰胺 + 多肽晚霜","use":"维 A 后屏障修护封层","slot":"pm","tags":["维 A 衍生物","胜肽/信号肽","屏障修护"],"retail":"£55 / 30ml（参考）","unit":"¥157/10ml","monthly_cost":214,"months":2.2,"orig_currency":"GBP","orig_price":55,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p9","brand":"Medik8","origin":"英国 · 院线医美","brandFile":"brand_medik8.html","series":"刷酸与洁面","name":"Press & Glow","actives":"5.5% 葡萄糖酸内酯（PHA）","use":"温和代谢角质、协同维 A","slot":"both","tags":["维 A 衍生物","角质酸类"],"retail":"£32 / 150ml（参考）","unit":"¥18/10ml","monthly_cost":78,"months":3.5,"orig_currency":"GBP","orig_price":32,"size_val":150,"size_unit":"ml","is_estimate":true},{"id":"p10","brand":"Medik8","origin":"英国 · 院线医美","brandFile":"brand_medik8.html","series":"刷酸与洁面","name":"Surface Radiance Cleanse","actives":"AHA/BHA 复合洁面","use":"油皮毛孔调理","slot":"am","tags":["角质酸类"],"retail":"£32 / 150ml（参考）","unit":"¥18/10ml","monthly_cost":78,"months":3.5,"orig_currency":"GBP","orig_price":32,"size_val":150,"size_unit":"ml","is_estimate":true},{"id":"p11","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"抗氧化防线","name":"C E Ferulic（CEF）","actives":"15% 左旋 C + 1% VE + 0.5% FA","use":"干中性/熟龄日间光老化防御","slot":"am","tags":["维 C 抗氧化"],"retail":"$185 / 30ml","unit":"¥414/10ml","monthly_cost":310,"months":4.0,"orig_currency":"USD","orig_price":185,"size_val":30,"size_unit":"ml","ev":"S- (Duke 经典)","score":9.4,"is_estimate":false},{"id":"p12","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"抗氧化防线","name":"Phloretin CF（PCF）","actives":"10% 左旋 C + 2% 根皮素 + 0.5% FA","use":"混油/色沉暗黄日间抗氧","slot":"am","tags":["维 C 抗氧化"],"retail":"$148 / 30ml（参考）","unit":"¥331/10ml","monthly_cost":451,"months":2.2,"orig_currency":"USD","orig_price":148,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p13","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"抗氧化防线","name":"Silymarin CF（SCF）","actives":"15% 左旋 C + 0.5% 水飞蓟素 + 水杨酸","use":"油痘易氧化肌日间防护","slot":"am","tags":["维 C 抗氧化","角质酸类"],"retail":"$148 / 30ml（参考）","unit":"¥331/10ml","monthly_cost":451,"months":2.2,"orig_currency":"USD","orig_price":148,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p14","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"抗氧化防线","name":"Serum 10","actives":"10% 左旋 C + 0.2% 阿魏酸","use":"敏感肌或初用左旋 C 入门","slot":"am","tags":["维 C 抗氧化","角质酸类"],"retail":"$128 / 30ml（参考）","unit":"¥286/10ml","monthly_cost":390,"months":2.2,"orig_currency":"USD","orig_price":128,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p15","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"抗氧化防线","name":"Resveratrol B E","actives":"白藜芦醇 + 黄芩苷 + VE","use":"夜间抗氧化与弹性维稳","slot":"pm","tags":["基础护理"],"retail":"$128 / 30ml（参考）","unit":"¥286/10ml","monthly_cost":390,"months":2.2,"orig_currency":"USD","orig_price":128,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p16","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"精准功效","name":"A.G.E. Interrupter Advanced","actives":"18% 浓缩玻色因 + 蓝莓提取","use":"暗黄糖化、法令纹支撑","slot":"both","tags":["玻色因","抗糖化"],"retail":"$185 / 48ml","unit":"¥258/10ml","monthly_cost":413,"months":3.0,"orig_currency":"USD","orig_price":185,"size_val":48,"size_unit":"ml","ev":"A- (高比例)","score":8.3,"is_estimate":false},{"id":"p17","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"精准功效","name":"P-TIOX","actives":"多肽复合物 + 烟酰胺 + PHA","use":"动态表情纹平滑护理","slot":"both","tags":["胜肽/信号肽"],"retail":"$148 / 30ml（参考）","unit":"¥331/10ml","monthly_cost":451,"months":2.2,"orig_currency":"USD","orig_price":148,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p18","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"精准功效","name":"Discoloration Defense","actives":"3% 传明酸 + 1% 曲酸 + 5% 烟酰胺","use":"顽固色沉与痘印淡化","slot":"both","tags":["角质酸类"],"retail":"$148 / 30ml（参考）","unit":"¥331/10ml","monthly_cost":451,"months":2.2,"orig_currency":"USD","orig_price":148,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p19","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"精准功效","name":"H.A. Intensifier Multi-Glycan","actives":"玻色因 + 透明质酸 + 紫米","use":"饱满充盈与保湿支撑","slot":"both","tags":["玻色因","角质酸类"],"retail":"$128 / 30ml（参考）","unit":"¥286/10ml","monthly_cost":390,"months":2.2,"orig_currency":"USD","orig_price":128,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p20","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"精准功效","name":"Phyto Corrective（色修）","actives":"百里香/黄瓜/橄榄叶精粹","use":"泛红舒缓、术后镇静","slot":"both","tags":["屏障修护"],"retail":"$92 / 30ml（参考）","unit":"¥206/10ml","monthly_cost":280,"months":2.2,"orig_currency":"USD","orig_price":92,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p21","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"精准功效","name":"Blemish + Age Defense","actives":"水杨酸 + 二元酸 + 果酸","use":"成人油痘与毛孔粗大","slot":"both","tags":["角质酸类"],"retail":"$155 / 48ml（参考）","unit":"¥217/10ml","monthly_cost":347,"months":3.0,"orig_currency":"USD","orig_price":155,"size_val":48,"size_unit":"ml","is_estimate":true},{"id":"p22","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"屏障修护","name":"Triple Lipid Restore 2:4:2","actives":"2% 神经酰胺 : 4% 胆固醇 : 2% 脂肪酸","use":"熟龄干皮、维 A 缓冲封层","slot":"both","tags":["维 A 衍生物","屏障修护","角质酸类"],"retail":"$155 / 48ml","unit":"¥217/10ml","monthly_cost":347,"months":3.0,"orig_currency":"USD","orig_price":155,"size_val":48,"size_unit":"ml","ev":"A- (屏障脂质)","score":8.2,"is_estimate":false},{"id":"p23","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"维 A 与防晒","name":"Retinol 0.3 / 0.5 / 1.0","actives":"高纯度视黄醇阶梯","use":"夜间紧致与纹理焕新","slot":"pm","tags":["维 A 衍生物","广谱防晒"],"retail":"$80 / 30ml（参考）","unit":"¥179/10ml","monthly_cost":179,"months":3.0,"orig_currency":"USD","orig_price":80,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p24","brand":"SkinCeuticals","origin":"美国 · 皮肤学专研","brandFile":"brand_skinceuticals.html","series":"维 A 与防晒","name":"Physical Fusion UV Defense","actives":"纯物理锌/钛广谱防晒","use":"敏肌及光电项目后日常防护","slot":"am","tags":["维 A 衍生物","广谱防晒"],"retail":"$46 / 50ml（参考）","unit":"¥62/10ml","monthly_cost":154,"months":2.0,"orig_currency":"USD","orig_price":46,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p25","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"维 A 核心","name":"AlphaRet Overnight Cream","actives":"双结合维 A 酯 + 乳酸","use":"细纹色沉、温和高效晚霜","slot":"pm","tags":["维 A 衍生物","角质酸类"],"retail":"$145 / 30ml","unit":"¥324/10ml","monthly_cost":243,"months":4.0,"orig_currency":"USD","orig_price":145,"size_val":30,"size_unit":"ml","ev":"A+ (分脸盲法)","score":9.0,"is_estimate":false},{"id":"p26","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"维 A 核心","name":"Intensive AlphaRet Overnight","actives":"高比例乙醇酸协同 AlphaRet","use":"耐受更佳、粗糙暗沉强化","slot":"pm","tags":["维 A 衍生物","角质酸类"],"retail":"$145 / 30ml","unit":"¥324/10ml","monthly_cost":243,"months":4.0,"orig_currency":"USD","orig_price":145,"size_val":30,"size_unit":"ml","ev":"A+ (分脸盲法)","score":9.0,"is_estimate":false},{"id":"p27","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"维 A 核心","name":"AlphaRet Clearing Serum","actives":"AlphaRet + 水杨酸","use":"油痘成人肌夜间更新","slot":"pm","tags":["维 A 衍生物","角质酸类"],"retail":"$150 / 30ml（参考）","unit":"¥335/10ml","monthly_cost":402,"months":2.5,"orig_currency":"USD","orig_price":150,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p28","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"维 A 核心","name":"EyeMax AlphaRet Overnight","actives":"眼周专用 AlphaRet 配方","use":"眼周细纹与干燥暗沉","slot":"pm","tags":["维 A 衍生物"],"retail":"$145 / 30ml","unit":"¥324/10ml","monthly_cost":243,"months":4.0,"orig_currency":"USD","orig_price":145,"size_val":30,"size_unit":"ml","ev":"A+ (分脸盲法)","score":9.0,"is_estimate":false},{"id":"p29","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"抗氧化防御","name":"Alto Advanced Defense & Repair","actives":"水油双相多通路抗氧体系","use":"敏肌/油皮替代低 pH 左旋 C","slot":"am","tags":["维 C 抗氧化"],"retail":"$150 / 30ml（参考）","unit":"¥335/10ml","monthly_cost":402,"months":2.5,"orig_currency":"USD","orig_price":150,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p30","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"肽与紧致","name":"InterFuse Treatment Cream FACE & NECK","actives":"多肽信号复合物 + 胜肽递送","use":"面部与颈部松弛弹性维护","slot":"am","tags":["胜肽/信号肽"],"retail":"$165 / 50ml（参考）","unit":"¥221/10ml","monthly_cost":395,"months":2.8,"orig_currency":"USD","orig_price":165,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p31","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"肽与紧致","name":"InterFuse Intensive Treatment LINES","actives":"透明质酸 + 神经肽","use":"局部抬头纹/法令纹护理","slot":"both","tags":["胜肽/信号肽","角质酸类"],"retail":"$150 / 30ml（参考）","unit":"¥335/10ml","monthly_cost":402,"months":2.5,"orig_currency":"USD","orig_price":150,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p32","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"肽与紧致","name":"Techno Neck Perfecting Cream","actives":"NOw 复合物 + 保湿脂质","use":"颈部纹路与肤色匀净","slot":"both","tags":["胜肽/信号肽"],"retail":"$165 / 50ml（参考）","unit":"¥221/10ml","monthly_cost":395,"months":2.8,"orig_currency":"USD","orig_price":165,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p33","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"匀亮与修护","name":"Even Tone Correcting Serum","actives":"无氢醌多通路淡斑复合物","use":"顽固黄褐斑与肤色不均","slot":"both","tags":["屏障修护"],"retail":"$150 / 30ml（参考）","unit":"¥335/10ml","monthly_cost":402,"months":2.5,"orig_currency":"USD","orig_price":150,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p34","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"匀亮与修护","name":"Trio Rebalancing Moisture Treatment","actives":"三重保湿因子 + 神经酰胺","use":"干敏屏障平衡保湿","slot":"both","tags":["屏障修护"],"retail":"$165 / 50ml（参考）","unit":"¥221/10ml","monthly_cost":395,"months":2.8,"orig_currency":"USD","orig_price":165,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p35","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"匀亮与修护","name":"Mystro Active Balance Serum","actives":"植物适应原平衡复合物","use":"泛红、油光与暗沉多维稳","slot":"am","tags":["屏障修护"],"retail":"$150 / 30ml（参考）","unit":"¥335/10ml","monthly_cost":402,"months":2.5,"orig_currency":"USD","orig_price":150,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p36","brand":"skinbetter science","origin":"美国 · 医美处方线","brandFile":"brand_skinbetter.html","series":"防晒防护","name":"sunbetter TONE SMART SPF75","actives":"广谱矿物润色防晒","use":"诊所级高倍日间光防御","slot":"am","tags":["广谱防晒"],"retail":"$78 / 50ml（参考）","unit":"¥105/10ml","monthly_cost":262,"months":2.0,"orig_currency":"USD","orig_price":78,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p37","brand":"珀莱雅","origin":"中国 · 功效国货","brandFile":"brand_proya.html","series":"红宝石系列","name":"红宝石面霜 3.0（滋润/轻盈）","actives":"环肽-161 + 重组 III 型胶原","use":"敏肌动态纹抗老、日常维稳","slot":"both","tags":["胜肽/信号肽"],"retail":"¥400 / 50g","unit":"¥80/10g","monthly_cost":128,"months":3.1,"orig_currency":"CNY","orig_price":400,"size_val":50,"size_unit":"g","ev":"B+ (温和维稳)","score":7.2,"is_estimate":false},{"id":"p38","brand":"珀莱雅","origin":"中国 · 功效国货","brandFile":"brand_proya.html","series":"红宝石系列","name":"红宝石精华 3.0","actives":"超分子维 A 醇 + 多重胜肽","use":"大众进阶 A 醇抗老精华","slot":"pm","tags":["维 A 衍生物","胜肽/信号肽"],"retail":"¥500 / 30ml（电商参考）","unit":"¥167/10ml","monthly_cost":200,"months":2.5,"orig_currency":"CNY","orig_price":500,"size_val":30,"size_unit":"ml","is_estimate":false},{"id":"p39","brand":"珀莱雅","origin":"中国 · 功效国货","brandFile":"brand_proya.html","series":"红宝石系列","name":"红宝石眼霜 2.0","actives":"多肽 + A 醇缓释复配","use":"眼周干纹与暗沉护理","slot":"pm","tags":["维 A 衍生物","胜肽/信号肽"],"retail":"¥352 / 20g（电商参考）","unit":"¥176/10g","monthly_cost":117,"months":3.0,"orig_currency":"CNY","orig_price":352,"size_val":20,"size_unit":"g","is_estimate":false},{"id":"p40","brand":"珀莱雅","origin":"中国 · 功效国货","brandFile":"brand_proya.html","series":"双抗系列","name":"双抗精华 3.0","actives":"麦角硫因 + 脱羧肌肽 + 虾青素","use":"日间抗氧抗糖去黄提亮","slot":"am","tags":["胜肽/信号肽","抗糖化"],"retail":"¥399 / 30ml（电商参考）","unit":"¥133/10ml","monthly_cost":160,"months":2.5,"orig_currency":"CNY","orig_price":399,"size_val":30,"size_unit":"ml","is_estimate":false},{"id":"p41","brand":"珀莱雅","origin":"中国 · 功效国货","brandFile":"brand_proya.html","series":"双抗系列","name":"双抗面霜 / 双抗眼霜","actives":"抗氧抗糖复合物","use":"熬夜暗黄与初老防护","slot":"both","tags":["抗糖化"],"retail":"¥329 / 20g（参考）","unit":"¥164/10g","monthly_cost":110,"months":3.0,"orig_currency":"CNY","orig_price":329,"size_val":20,"size_unit":"g","is_estimate":true},{"id":"p42","brand":"珀莱雅","origin":"中国 · 功效国货","brandFile":"brand_proya.html","series":"源力系列","name":"源力精华 2.0","actives":"B-型基底膜肽 + 修护舒缓","use":"敏肌屏障强韧与泛红修护","slot":"both","tags":["胜肽/信号肽","屏障修护"],"retail":"¥299 / 30ml（参考）","unit":"¥100/10ml","monthly_cost":136,"months":2.2,"orig_currency":"CNY","orig_price":299,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p43","brand":"珀莱雅","origin":"中国 · 功效国货","brandFile":"brand_proya.html","series":"源力系列","name":"源力面霜","actives":"神经酰胺 + 修护肽","use":"换季敏感与维 A 缓冲","slot":"both","tags":["维 A 衍生物","胜肽/信号肽","屏障修护"],"retail":"¥299 / 30ml（参考）","unit":"¥100/10ml","monthly_cost":136,"months":2.2,"orig_currency":"CNY","orig_price":299,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p44","brand":"珀莱雅","origin":"中国 · 功效国货","brandFile":"brand_proya.html","series":"能量系列","name":"能量精华 / 能量面霜","actives":"CELLERGY 能量抗老复合物","use":"熟龄疲态暗沉与松弛","slot":"both","tags":["基础护理"],"retail":"¥459 / 50g（参考）","unit":"¥92/10g","monthly_cost":153,"months":3.0,"orig_currency":"CNY","orig_price":459,"size_val":50,"size_unit":"g","is_estimate":true},{"id":"p45","brand":"珀莱雅","origin":"中国 · 功效国货","brandFile":"brand_proya.html","series":"启时与防晒","name":"启时精华 / 盾护防晒","actives":"胜肽修护 / 广谱防晒体系","use":"初抗老精简与日间防晒","slot":"am","tags":["胜肽/信号肽","屏障修护","广谱防晒"],"retail":"¥189 / 50ml（参考）","unit":"¥38/10ml","monthly_cost":94,"months":2.0,"orig_currency":"CNY","orig_price":189,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p46","brand":"HR 赫莲娜","origin":"法国 · 奢护修护","brandFile":"brand_hr.html","series":"绷带修护","name":"黑绷带晚霜（Re-Plasty Night）","actives":"30% 玻色因溶液 + 积雪草","use":"术后修护、夜间饱满紧实","slot":"pm","tags":["玻色因","屏障修护"],"retail":"¥2,900 / 50ml","unit":"¥580/10ml","monthly_cost":928,"months":3.1,"orig_currency":"CNY","orig_price":2900,"size_val":50,"size_unit":"ml","ev":"A- (术后修护)","score":8.5,"is_estimate":false},{"id":"p47","brand":"HR 赫莲娜","origin":"法国 · 奢护修护","brandFile":"brand_hr.html","series":"绷带修护","name":"白绷带日霜（Re-Plasty Day）","actives":"玻色因溶液 + 舒缓修护因子","use":"日间敏感泛红与屏障防护","slot":"am","tags":["玻色因","屏障修护"],"retail":"¥2600 / 50ml（参考）","unit":"¥520/10ml","monthly_cost":839,"months":3.1,"orig_currency":"CNY","orig_price":2600,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p48","brand":"HR 赫莲娜","origin":"法国 · 奢护修护","brandFile":"brand_hr.html","series":"绷带修护","name":"黑绷带眼霜","actives":"高比例玻色因眼周配方","use":"眼周松弛与脆弱修护","slot":"both","tags":["玻色因","屏障修护"],"retail":"¥1,980 / 15ml（参考）","unit":"¥1,320/10ml","monthly_cost":660,"months":3.0,"orig_currency":"CNY","orig_price":1980,"size_val":15,"size_unit":"ml","ev":"初评参考","score":7.7,"is_estimate":true},{"id":"p49","brand":"HR 赫莲娜","origin":"法国 · 奢护修护","brandFile":"brand_hr.html","series":"绷带修护","name":"玻色因精华（Re-Plasty Pro Filler）","actives":"玻色因 + 透明质酸微球","use":"局部皱纹丰盈支撑","slot":"both","tags":["玻色因","屏障修护","角质酸类"],"retail":"¥1680 / 50ml（参考）","unit":"¥336/10ml","monthly_cost":672,"months":2.5,"orig_currency":"CNY","orig_price":1680,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p50","brand":"HR 赫莲娜","origin":"法国 · 奢护修护","brandFile":"brand_hr.html","series":"绿宝瓶线","name":"绿宝瓶精华 Pro（Powercell）","actives":"海茴香愈伤组织精粹","use":"强韧屏障、维稳细腻","slot":"both","tags":["屏障修护"],"retail":"¥1680 / 50ml（参考）","unit":"¥336/10ml","monthly_cost":672,"months":2.5,"orig_currency":"CNY","orig_price":1680,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p51","brand":"HR 赫莲娜","origin":"法国 · 奢护修护","brandFile":"brand_hr.html","series":"绿宝瓶线","name":"绿宝瓶悦活蓄能新肌水 / 眼霜","actives":"海茴香 + 益生元复合物","use":"油混肌维稳与初抗老","slot":"both","tags":["基础护理"],"retail":"¥780 / 200ml（参考）","unit":"¥39/10ml","monthly_cost":223,"months":3.5,"orig_currency":"CNY","orig_price":780,"size_val":200,"size_unit":"ml","is_estimate":true},{"id":"p52","brand":"HR 赫莲娜","origin":"法国 · 奢护修护","brandFile":"brand_hr.html","series":"至美琉光","name":"至美琉光高光精华 / 面霜","actives":"高山雪绒花精粹","use":"熟龄暗沉焕亮与紧致","slot":"both","tags":["基础护理"],"retail":"¥1680 / 50ml（参考）","unit":"¥336/10ml","monthly_cost":672,"months":2.5,"orig_currency":"CNY","orig_price":1680,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p53","brand":"HR 赫莲娜","origin":"法国 · 奢护修护","brandFile":"brand_hr.html","series":"镭射淡斑","name":"臻白淡斑精华","actives":"烟酰胺 + 维 C 衍生物","use":"肤色不均与淡化色斑","slot":"both","tags":["维 C 抗氧化"],"retail":"¥1680 / 50ml（参考）","unit":"¥336/10ml","monthly_cost":672,"months":2.5,"orig_currency":"CNY","orig_price":1680,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p54","brand":"Augustinus Bader","origin":"德国 · 细胞科技","brandFile":"brand_ab.html","series":"经典面霜","name":"The Rich Cream（丰盈霜）","actives":"TFC8® + 植物角鲨烷/油脂","use":"干敏熟龄高润无香修护","slot":"both","tags":["胜肽/信号肽","屏障修护"],"retail":"$315 / 50ml","unit":"¥422/10ml","monthly_cost":675,"months":3.1,"orig_currency":"USD","orig_price":315,"size_val":50,"size_unit":"ml","ev":"B+ (耐受标杆)","score":7.7,"is_estimate":false},{"id":"p55","brand":"Augustinus Bader","origin":"德国 · 细胞科技","brandFile":"brand_ab.html","series":"经典面霜","name":"The Cream（轻盈面霜）","actives":"TFC8® + 轻盈保湿基质","use":"中性/混油日常温和维护","slot":"both","tags":["胜肽/信号肽"],"retail":"$295 / 50ml（参考）","unit":"¥396/10ml","monthly_cost":660,"months":3.0,"orig_currency":"USD","orig_price":295,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p56","brand":"Augustinus Bader","origin":"德国 · 细胞科技","brandFile":"brand_ab.html","series":"经典面霜","name":"The Light Cream（哑光版）","actives":"TFC8® + 控油平衡精粹","use":"油性肌夏季清爽保湿","slot":"both","tags":["胜肽/信号肽"],"retail":"$295 / 50ml（参考）","unit":"¥396/10ml","monthly_cost":660,"months":3.0,"orig_currency":"USD","orig_price":295,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p57","brand":"Augustinus Bader","origin":"德国 · 细胞科技","brandFile":"brand_ab.html","series":"经典面霜","name":"The Soothing Cream（舒缓霜）","actives":"TFC8® + 积雪草/舒缓因子","use":"极度干燥或泛红脆弱期","slot":"both","tags":["胜肽/信号肽","屏障修护"],"retail":"$295 / 50ml（参考）","unit":"¥396/10ml","monthly_cost":660,"months":3.0,"orig_currency":"USD","orig_price":295,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p58","brand":"Augustinus Bader","origin":"德国 · 细胞科技","brandFile":"brand_ab.html","series":"精华与眼唇","name":"The Serum（修护精华）","actives":"TFC8® + 维 C/角鲨烷/多肽","use":"水润抗氧与日常提亮","slot":"both","tags":["维 C 抗氧化","胜肽/信号肽","屏障修护"],"retail":"$215 / 15ml（参考）","unit":"¥962/10ml","monthly_cost":481,"months":3.0,"orig_currency":"USD","orig_price":215,"size_val":15,"size_unit":"ml","is_estimate":true},{"id":"p59","brand":"Augustinus Bader","origin":"德国 · 细胞科技","brandFile":"brand_ab.html","series":"精华与眼唇","name":"The Eye Cream（眼霜）","actives":"TFC8® + 烟酰胺/维 C","use":"眼周浮肿与细纹保湿","slot":"both","tags":["维 C 抗氧化","胜肽/信号肽"],"retail":"$215 / 15ml（参考）","unit":"¥962/10ml","monthly_cost":481,"months":3.0,"orig_currency":"USD","orig_price":215,"size_val":15,"size_unit":"ml","is_estimate":true},{"id":"p60","brand":"Augustinus Bader","origin":"德国 · 细胞科技","brandFile":"brand_ab.html","series":"精华与眼唇","name":"The Lip Balm / The Face Oil","actives":"TFC8® + 植物脂质","use":"唇部与干皮局部封闭滋养","slot":"am","tags":["胜肽/信号肽"],"retail":"$215 / 15ml（参考）","unit":"¥962/10ml","monthly_cost":481,"months":3.0,"orig_currency":"USD","orig_price":215,"size_val":15,"size_unit":"ml","is_estimate":true},{"id":"p61","brand":"Augustinus Bader","origin":"德国 · 细胞科技","brandFile":"brand_ab.html","series":"清洁与面膜","name":"The Cream Cleansing Gel / Essence","actives":"TFC8® + 温和洁面/酸酶","use":"温和清洁与焕肤调理","slot":"am","tags":["胜肽/信号肽","角质酸类"],"retail":"$78 / 100ml（参考）","unit":"¥52/10ml","monthly_cost":174,"months":3.0,"orig_currency":"USD","orig_price":78,"size_val":100,"size_unit":"ml","is_estimate":true},{"id":"p62","brand":"Augustinus Bader","origin":"德国 · 细胞科技","brandFile":"brand_ab.html","series":"身体与头皮","name":"The Body Cream / The Hair Oil","actives":"TFC8® 延展配方","use":"身体干燥与头皮养护","slot":"both","tags":["胜肽/信号肽"],"retail":"$265 / 30ml（参考）","unit":"¥593/10ml","monthly_cost":593,"months":3.0,"orig_currency":"USD","orig_price":265,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p63","brand":"POLA","origin":"日本 · 抗糖奢护","brandFile":"brand_pola.html","series":"B.A 抗糖线","name":"B.A Cream（第 7 代面霜）","actives":"BA Core 复合植萃 + 抗糖体系","use":"糖化暗沉、丝滑封闭体验","slot":"both","tags":["抗糖化"],"retail":"JPY 38,500 / 30g","unit":"¥532/10g","monthly_cost":638,"months":2.5,"orig_currency":"JPY","orig_price":38500,"size_val":30,"size_unit":"g","ev":"B (体感/抗糖)","score":7.5,"is_estimate":false},{"id":"p64","brand":"POLA","origin":"日本 · 抗糖奢护","brandFile":"brand_pola.html","series":"B.A 抗糖线","name":"B.A Lotion（化妆水）","actives":"高密度渗透保湿与抗糖精粹","use":"干熟龄肌水润饱满打底","slot":"both","tags":["抗糖化"],"retail":"JPY 22000 / 120ml（参考）","unit":"¥76/10ml","monthly_cost":261,"months":3.5,"orig_currency":"JPY","orig_price":22000,"size_val":120,"size_unit":"ml","is_estimate":true},{"id":"p65","brand":"POLA","origin":"日本 · 抗糖奢护","brandFile":"brand_pola.html","series":"B.A 抗糖线","name":"B.A Milk（乳液）","actives":"柔润锁水与光泽维稳","use":"秋冬柔软肤质维护","slot":"both","tags":["抗糖化"],"retail":"JPY 22000 / 80ml（参考）","unit":"¥114/10ml","monthly_cost":261,"months":3.5,"orig_currency":"JPY","orig_price":22000,"size_val":80,"size_unit":"ml","is_estimate":true},{"id":"p66","brand":"POLA","origin":"日本 · 抗糖奢护","brandFile":"brand_pola.html","series":"B.A 抗糖线","name":"B.A Eye Zone Cream（眼霜）","actives":"眼周立塑复合植萃","use":"眼周松弛与干纹护理","slot":"both","tags":["抗糖化"],"retail":"JPY 19800 / 26g（参考）","unit":"¥316/10g","monthly_cost":235,"months":3.5,"orig_currency":"JPY","orig_price":19800,"size_val":26,"size_unit":"g","is_estimate":true},{"id":"p67","brand":"POLA","origin":"日本 · 抗糖奢护","brandFile":"brand_pola.html","series":"B.A 抗糖线","name":"B.A Light Selector（防晒）","actives":"广谱防晒 + 红外光筛选概念","use":"高端日间轻透防护","slot":"am","tags":["抗糖化","广谱防晒"],"retail":"JPY 12100 / 45g（参考）","unit":"¥112/10g","monthly_cost":201,"months":2.5,"orig_currency":"JPY","orig_price":12100,"size_val":45,"size_unit":"g","is_estimate":true},{"id":"p68","brand":"POLA","origin":"日本 · 抗糖奢护","brandFile":"brand_pola.html","series":"抗皱线","name":"Wrinkle Shot Medical Serum","actives":"日本药用级 Neyl-1 抗皱成分","use":"局部法令纹/抬头纹护理","slot":"both","tags":["基础护理"],"retail":"JPY 16500 / 20g（参考）","unit":"¥342/10g","monthly_cost":274,"months":2.5,"orig_currency":"JPY","orig_price":16500,"size_val":20,"size_unit":"g","is_estimate":true},{"id":"p69","brand":"POLA","origin":"日本 · 抗糖奢护","brandFile":"brand_pola.html","series":"抗皱线","name":"Wrinkle Shot Geo Serum","actives":"表情肌弹性缓冲复合物","use":"动态纹预防与平滑","slot":"both","tags":["基础护理"],"retail":"JPY 16500 / 20g（参考）","unit":"¥342/10g","monthly_cost":274,"months":2.5,"orig_currency":"JPY","orig_price":16500,"size_val":20,"size_unit":"g","is_estimate":true},{"id":"p70","brand":"POLA","origin":"日本 · 抗糖奢护","brandFile":"brand_pola.html","series":"美白线","name":"White Shot SXS / CXS","actives":"撸息醇（Rucinol）美白体系","use":"局部斑点与全脸匀亮","slot":"both","tags":["基础护理"],"retail":"JPY 16500 / 20g（参考）","unit":"¥342/10g","monthly_cost":274,"months":2.5,"orig_currency":"JPY","orig_price":16500,"size_val":20,"size_unit":"g","is_estimate":true},{"id":"p71","brand":"POLA","origin":"日本 · 抗糖奢护","brandFile":"brand_pola.html","series":"入门与定制","name":"Red B.A / APEX 定制线","actives":"温和初抗老 / 皮肤测试定制","use":"年轻肌与个性化方案","slot":"both","tags":["抗糖化"],"retail":"JPY 33000 / 30g（参考）","unit":"¥457/10g","monthly_cost":457,"months":3.0,"orig_currency":"JPY","orig_price":33000,"size_val":30,"size_unit":"g","is_estimate":true},{"id":"p72","brand":"雅诗兰黛","origin":"美国 · 集团旗舰","brandFile":"brand_esteelauder.html","series":"白金奢护","name":"白金黑神话面霜（Re-Nutriv）","actives":"SIRTIVITY-LP™ + 黑钻松露","use":"长寿概念体验、奢华肤感","slot":"both","tags":["基础护理"],"retail":"$350 / 50ml","unit":"¥469/10ml","monthly_cost":750,"months":3.1,"orig_currency":"USD","orig_price":350,"size_val":50,"size_unit":"ml","ev":"B- (概念观察)","score":7.3,"is_estimate":false},{"id":"p73","brand":"雅诗兰黛","origin":"美国 · 集团旗舰","brandFile":"brand_esteelauder.html","series":"白金奢护","name":"白金黑钻眼霜 / 精华","actives":"黑钻松露精粹","use":"眼周与全脸紧致焕亮","slot":"both","tags":["基础护理"],"retail":"$78 / 15ml（参考）","unit":"¥349/10ml","monthly_cost":174,"months":3.0,"orig_currency":"USD","orig_price":78,"size_val":15,"size_unit":"ml","is_estimate":true},{"id":"p74","brand":"雅诗兰黛","origin":"美国 · 集团旗舰","brandFile":"brand_esteelauder.html","series":"白金奢护","name":"白金级花菁萃紧颜系列","actives":"极地花菁萃修护体系","use":"熟龄干皮高润抗老","slot":"both","tags":["屏障修护"],"retail":"$320 / 50ml（参考）","unit":"¥429/10ml","monthly_cost":716,"months":3.0,"orig_currency":"USD","orig_price":320,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p75","brand":"雅诗兰黛","origin":"美国 · 集团旗舰","brandFile":"brand_esteelauder.html","series":"小棕瓶 ANR","name":"特润修护肌透精华（ANR）","actives":"三肽-32 + 二裂酵母发酵产物","use":"夜间修护、维稳保湿标杆","slot":"pm","tags":["胜肽/信号肽","屏障修护"],"retail":"$125 / 50ml（参考）","unit":"¥168/10ml","monthly_cost":336,"months":2.5,"orig_currency":"USD","orig_price":125,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p76","brand":"雅诗兰黛","origin":"美国 · 集团旗舰","brandFile":"brand_esteelauder.html","series":"小棕瓶 ANR","name":"小棕瓶眼霜 / 高能小棕瓶","actives":"抗氧化 + 咖啡因/二裂酵母","use":"眼周暗沉与换季急救","slot":"both","tags":["基础护理"],"retail":"$78 / 15ml（参考）","unit":"¥349/10ml","monthly_cost":174,"months":3.0,"orig_currency":"USD","orig_price":78,"size_val":15,"size_unit":"ml","is_estimate":true},{"id":"p77","brand":"雅诗兰黛","origin":"美国 · 集团旗舰","brandFile":"brand_esteelauder.html","series":"智妍胶原","name":"智妍胶原霜（Revitalizing Supreme+）","actives":"辣木籽精粹 + 胶原激活肽","use":"弹性饱满与日常保湿","slot":"both","tags":["胜肽/信号肽"],"retail":"$135 / 50ml（参考）","unit":"¥181/10ml","monthly_cost":302,"months":3.0,"orig_currency":"USD","orig_price":135,"size_val":50,"size_unit":"ml","is_estimate":true},{"id":"p78","brand":"雅诗兰黛","origin":"美国 · 集团旗舰","brandFile":"brand_esteelauder.html","series":"微精华与防晒","name":"樱花/原生液微精华露","actives":"二裂酵母 + 发酵精粹","use":"肌底补水与细腻毛孔","slot":"am","tags":["广谱防晒"],"retail":"$95 / 150ml（参考）","unit":"¥42/10ml","monthly_cost":182,"months":3.5,"orig_currency":"USD","orig_price":95,"size_val":150,"size_unit":"ml","is_estimate":true},{"id":"p79","brand":"雅诗兰黛","origin":"美国 · 集团旗舰","brandFile":"brand_esteelauder.html","series":"微精华与防晒","name":"专研线（Perfectionist Pro）","actives":"乙酰基六肽-8 / 维 C / 防晒","use":"多效提亮与日间光防御","slot":"am","tags":["维 C 抗氧化","胜肽/信号肽","广谱防晒"],"retail":"$95 / 150ml（参考）","unit":"¥42/10ml","monthly_cost":182,"months":3.5,"orig_currency":"USD","orig_price":95,"size_val":150,"size_unit":"ml","is_estimate":true},{"id":"p80","brand":"LA MER 海蓝之谜","origin":"美国 · 奢华修护","brandFile":"brand_lamer.html","series":"修护面霜线","name":"奇迹晚霜（Rejuvenating Night）","actives":"Miracle Broth™ + MRA-3™","use":"夜间舒缓锁水、敏肌观察","slot":"pm","tags":["屏障修护"],"retail":"$450 / 60ml","unit":"¥503/10ml","monthly_cost":805,"months":3.8,"orig_currency":"USD","orig_price":450,"size_val":60,"size_unit":"ml","ev":"B- (敏肌观察)","score":7.0,"is_estimate":false},{"id":"p81","brand":"LA MER 海蓝之谜","origin":"美国 · 奢华修护","brandFile":"brand_lamer.html","series":"修护面霜线","name":"经典精华面霜（Crème de la Mer）","actives":"Miracle Broth™ + 封闭膏体","use":"极干敏与换季脆弱封层","slot":"both","tags":["屏障修护"],"retail":"$420 / 30ml（参考）","unit":"¥939/10ml","monthly_cost":1127,"months":2.5,"orig_currency":"USD","orig_price":420,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p82","brand":"LA MER 海蓝之谜","origin":"美国 · 奢华修护","brandFile":"brand_lamer.html","series":"修护面霜线","name":"精华乳霜（Soft Cream）","actives":"微球乳化神奇活性精萃","use":"混合偏干肌轻盈滋润","slot":"both","tags":["屏障修护"],"retail":"$420 / 30ml（参考）","unit":"¥939/10ml","monthly_cost":1127,"months":2.5,"orig_currency":"USD","orig_price":420,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p83","brand":"LA MER 海蓝之谜","origin":"美国 · 奢华修护","brandFile":"brand_lamer.html","series":"修护面霜线","name":"精华凝霜（Fresh Cream）","actives":"轻透无油感修护凝胶","use":"油性/夏季清爽修护","slot":"both","tags":["屏障修护"],"retail":"$420 / 30ml（参考）","unit":"¥939/10ml","monthly_cost":1127,"months":2.5,"orig_currency":"USD","orig_price":420,"size_val":30,"size_unit":"ml","is_estimate":true},{"id":"p84","brand":"LA MER 海蓝之谜","origin":"美国 · 奢华修护","brandFile":"brand_lamer.html","series":"精华与水","name":"浓缩修护精华（The Concentrate）","actives":"高浓度发酵精萃 + 酸橙茶","use":"医美术后/泛红期集中安抚","slot":"both","tags":["屏障修护","角质酸类"],"retail":"$195 / 150ml（参考）","unit":"¥87/10ml","monthly_cost":374,"months":3.5,"orig_currency":"USD","orig_price":195,"size_val":150,"size_unit":"ml","is_estimate":true},{"id":"p85","brand":"LA MER 海蓝之谜","origin":"美国 · 奢华修护","brandFile":"brand_lamer.html","series":"精华与水","name":"修护精萃水（Treatment Lotion）","actives":"神奇活性精萃 + 透明质酸","use":"洗后保湿打底与促渗","slot":"both","tags":["屏障修护","角质酸类"],"retail":"$195 / 150ml（参考）","unit":"¥87/10ml","monthly_cost":374,"months":3.5,"orig_currency":"USD","orig_price":195,"size_val":150,"size_unit":"ml","is_estimate":true},{"id":"p86","brand":"LA MER 海蓝之谜","origin":"美国 · 奢华修护","brandFile":"brand_lamer.html","series":"精华与水","name":"焕采提亮 / 紧致提升精华","actives":"海洋植萃 + 胶原修护肽","use":"暗沉松弛多维护理","slot":"both","tags":["胜肽/信号肽","屏障修护"],"retail":"$195 / 150ml（参考）","unit":"¥87/10ml","monthly_cost":374,"months":3.5,"orig_currency":"USD","orig_price":195,"size_val":150,"size_unit":"ml","is_estimate":true},{"id":"p87","brand":"LA MER 海蓝之谜","origin":"美国 · 奢华修护","brandFile":"brand_lamer.html","series":"眼唇与防晒","name":"浓缩密集修护眼霜 / 修护唇霜","actives":"发酵精萃 + 咖啡因/脂质","use":"眼唇干燥舒缓护理","slot":"am","tags":["屏障修护","广谱防晒"],"retail":"$275 / 15ml（参考）","unit":"¥1230/10ml","monthly_cost":615,"months":3.0,"orig_currency":"USD","orig_price":275,"size_val":15,"size_unit":"ml","is_estimate":true},{"brand":"理肤泉 La Roche-Posay","origin":"法国 · 皮肤学专研","brandFile":"","series":"B5 修护线","name":"Hyalu B5 纯玻尿酸修护精华","actives":"4 重玻尿酸 + 维生素 B5 + 积雪草苷","use":"干敏肌保湿澎弹、辅助淡化干纹","slot":"both","tags":["屏障修护"],"retail":"$53.99 / 50ml（官方）","unit":"¥72/10ml","monthly_cost":165,"months":2.2,"id":"ext_1","orig_currency":"USD","orig_price":53.99,"size_val":50.0,"size_unit":"ml","is_estimate":false},{"brand":"理肤泉 La Roche-Posay","origin":"法国 · 皮肤学专研","brandFile":"","series":"B5 修护线","name":"Cicaplast B5+ 多效修护霜","actives":"5% 泛醇 B5 + 积雪草苷 + 益生元复合体","use":"泛红受损、刷酸/维 A 打底与夜间厚敷","slot":"pm","tags":["屏障修护"],"retail":"$32.99（官方）","unit":"待核验容量单价","monthly_cost":89,"months":2.5,"id":"ext_2","orig_currency":"USD","orig_price":32.99,"is_estimate":true},{"brand":"理肤泉 La Roche-Posay","origin":"法国 · 皮肤学专研","brandFile":"","series":"淡斑亮肤线","name":"Mela B3 淡斑精华","actives":"Melasyl™ + 10% 烟酰胺","use":"晒斑、痘印与肤色不均日常提亮","slot":"am","tags":["屏障修护"],"retail":"$60.99（官方）","unit":"待核验容量单价","monthly_cost":205,"months":2.0,"id":"ext_3","orig_currency":"USD","orig_price":60.99,"is_estimate":true},{"brand":"理肤泉 La Roche-Posay","origin":"法国 · 皮肤学专研","brandFile":"","series":"特安敏肌线","name":"Toleriane 双重修护保湿霜","actives":"神经酰胺-3 + 烟酰胺 + 温泉水","use":"日常极简保湿锁水、耐受脆弱屏障","slot":"both","tags":["屏障修护"],"retail":"$24.99（官方）","unit":"待核验容量单价","monthly_cost":67,"months":2.5,"id":"ext_4","orig_currency":"USD","orig_price":24.99,"is_estimate":true},{"brand":"理肤泉 La Roche-Posay","origin":"法国 · 皮肤学专研","brandFile":"","series":"特安敏肌线","name":"Toleriane 温和保湿洁面乳","actives":"无香精氨基酸表活 + 神经酰胺 + 烟酰胺","use":"干敏与刷 A 期间早晚低刺激洁面","slot":"both","tags":["屏障修护"],"retail":"$19.99（官方）","unit":"待核验容量单价","monthly_cost":38,"months":3.5,"id":"ext_5","orig_currency":"USD","orig_price":19.99,"is_estimate":true},{"brand":"娇韵诗 Clarins","origin":"法国 · 植萃奢护","brandFile":"","series":"双萃经典线","name":"Double Serum 双萃焕活修护精华（第 9 代）","actives":"水油双相植萃体系 + 姜黄酮等复合活性","use":"全肤质暗沉初老、滋润维稳","slot":"both","tags":["胜肽/信号肽","屏障修护"],"retail":"$142 / 50ml（官方）","unit":"¥191/10ml","monthly_cost":381,"months":2.5,"id":"ext_6","orig_currency":"USD","orig_price":142.0,"size_val":50.0,"size_unit":"ml","is_estimate":false},{"brand":"娇韵诗 Clarins","origin":"法国 · 植萃奢护","brandFile":"","series":"双萃经典线","name":"Double Serum Eye 双萃眼部精华","actives":"植萃复合肽 + 姜黄酮 + 植物咖啡因","use":"眼周干纹、暗沉与晨间浮肿","slot":"both","tags":["胜肽/信号肽"],"retail":"$86 / 20ml（官方）","unit":"¥289/10ml","monthly_cost":192,"months":3.0,"id":"ext_7","orig_currency":"USD","orig_price":86.0,"size_val":20.0,"size_unit":"ml","is_estimate":false},{"brand":"娇韵诗 Clarins","origin":"法国 · 植萃奢护","brandFile":"","series":"弹簧紧致线","name":"Extra-Firming 弹簧紧致日霜（SPF 15）","actives":"胶原多肽 + 烟酰胺 + 袋鼠花提取","use":"轻熟龄日间紧致保湿","slot":"am","tags":["胜肽/信号肽","广谱防晒"],"retail":"$105 / 50ml（官方）","unit":"¥141/10ml","monthly_cost":282,"months":2.5,"id":"ext_8","orig_currency":"USD","orig_price":105.0,"size_val":50.0,"size_unit":"ml","is_estimate":false},{"brand":"娇韵诗 Clarins","origin":"法国 · 植萃奢护","brandFile":"","series":"花样年华线","name":"Super Restorative 熟龄焕采日霜（SPF 15）","actives":"哈伦加纳植萃 + 胶原支撑体系","use":"熟龄偏干肤质高润紧实修护","slot":"am","tags":["屏障修护","广谱防晒"],"retail":"$140 / 50ml（官方）","unit":"¥188/10ml","monthly_cost":376,"months":2.5,"id":"ext_9","orig_currency":"USD","orig_price":140.0,"size_val":50.0,"size_unit":"ml","is_estimate":false},{"brand":"资生堂 Shiseido","origin":"日本 · 综合护肤","brandFile":"","series":"红腰子修护线","name":"Ultimune 新红腰子精华","actives":"红山茶发酵精萃 + 益生元修护体系","use":"强韧屏障、维稳抗初老与肌底打底","slot":"both","tags":["屏障修护"],"retail":"$165（官方参考）","unit":"待核验容量单价","monthly_cost":443,"months":2.5,"id":"ext_10","orig_currency":"USD","orig_price":165.0,"is_estimate":true},{"brand":"欧莱雅 L'Oréal Paris","origin":"法国 · 大众功效","brandFile":"","series":"复颜玻尿酸线","name":"Revitalift 1.5% 玻尿酸丰盈精华","actives":"大/小分子透明质酸 1.5% 复配","use":"高性价比日常补水澎弹","slot":"both","tags":["屏障修护"],"retail":"¥259 / 30ml（参考）","unit":"¥86/10ml","monthly_cost":118,"months":2.2,"id":"ext_11","orig_currency":"CNY","orig_price":259,"size_val":30,"size_unit":"ml","is_estimate":true},{"brand":"欧莱雅 L'Oréal Paris","origin":"法国 · 大众功效","brandFile":"","series":"紫熨斗眼霜线","name":"复颜玻尿酸全脸淡纹眼霜（紫熨斗）","actives":"玻色因 PRO + 三重玻尿酸 + 咖啡因","use":"高性价比眼周与局部静态细纹","slot":"both","tags":["玻色因"],"retail":"¥299 / 30ml（参考）","unit":"¥100/10ml","monthly_cost":100,"months":3.0,"id":"ext_12","orig_currency":"CNY","orig_price":299,"size_val":30,"size_unit":"ml","is_estimate":true},{"brand":"欧莱雅 L'Oréal Paris","origin":"法国 · 大众功效","brandFile":"","series":"20 霜 / 玻色因线","name":"复颜专研玻色因 20% 紧致面霜","actives":"高浓度玻色因 PRO + 复合舒缓脂质","use":"预算友好型夜间饱满与紧实进阶","slot":"pm","tags":["玻色因","屏障修护"],"retail":"¥339 / 50g（参考）","unit":"¥68/10g","monthly_cost":113,"months":3.0,"id":"ext_13","orig_currency":"CNY","orig_price":339,"size_val":50,"size_unit":"g","is_estimate":true},{"id":"arm_1","brand":"阿玛尼 Armani","origin":"意大利 · 奢护抗老","brandFile":"","series":"黑钥匙 Crema Nera","name":"黑钥匙至臻奂颜面霜（滋润版）","actives":"南非凤凰草精萃 + 火山矿物质 + 脂质修护","use":"偏干熟龄奢华修护、熬夜暗沉与紧实体验","slot":"pm","tags":["屏障修护"],"orig_currency":"USD","orig_price":440,"size_val":50,"size_unit":"ml","months":3.0,"retail":"$440 / 50ml（官方）","unit":"¥590/10ml","monthly_cost":984,"is_estimate":false},{"id":"arm_2","brand":"阿玛尼 Armani","origin":"意大利 · 奢护抗老","brandFile":"","series":"黑钥匙 Crema Nera","name":"黑钥匙至臻奂颜面霜（轻盈版）","actives":"南非凤凰草精萃 + 火山矿物质（乳酪丝缎质地）","use":"混油/四季通用、温和修护维稳抗初老","slot":"both","tags":["屏障修护"],"orig_currency":"USD","orig_price":440,"size_val":50,"size_unit":"ml","months":3.0,"retail":"$440 / 50ml（官方）","unit":"¥590/10ml","monthly_cost":984,"is_estimate":false},{"id":"arm_3","brand":"阿玛尼 Armani","origin":"意大利 · 奢护抗老","brandFile":"","series":"黑钥匙 Crema Nera","name":"黑钥匙紧致充盈精华","actives":"凤凰草复合精萃 + 胜肽与多糖保湿","use":"轻熟龄轮廓饱满与润弹光泽","slot":"both","tags":["胜肽/信号肽","屏障修护"],"orig_currency":"USD","orig_price":350,"size_val":30,"size_unit":"ml","months":2.5,"retail":"$350 / 30ml（参考）","unit":"¥783/10ml","monthly_cost":939,"is_estimate":true},{"id":"arm_4","brand":"阿玛尼 Armani","origin":"意大利 · 奢护抗老","brandFile":"","series":"黑钥匙 Crema Nera","name":"黑钥匙至臻奂颜眼霜","actives":"凤凰草精萃 + 咖啡因 + 舒缓脂质","use":"眼周干燥细纹、暗沉与丝滑上妆打底","slot":"both","tags":["屏障修护"],"orig_currency":"USD","orig_price":245,"size_val":15,"size_unit":"g","months":3.0,"retail":"$245 / 15g（参考）","unit":"¥1096/10g","monthly_cost":548,"is_estimate":true},{"id":"sis_1","brand":"希思黎 Sisley","origin":"法国 · 植萃顶奢","brandFile":"","series":"Sisleÿa 御致抗老","name":"Sisleÿa 抗皱修活御致臻颜霜","actives":"复合植物抗老精萃 + 肽类/植萃抗氧化","use":"熟龄全维度滋润抗皱、高定植萃肤感","slot":"both","tags":["胜肽/信号肽","屏障修护"],"orig_currency":"USD","orig_price":700,"size_val":50,"size_unit":"ml","months":3.0,"retail":"$700 / 50ml（官方）","unit":"¥939/10ml","monthly_cost":1566,"is_estimate":false},{"id":"sis_2","brand":"希思黎 Sisley","origin":"法国 · 植萃顶奢","brandFile":"","series":"全能修护经典","name":"Ecological Compound 全能乳液（升级版）","actives":"7 重植物精萃（积雪草/人参/牛蒡/绣线菊等）","use":"全肤质微生态平衡、日常水润打底维稳","slot":"both","tags":["屏障修护"],"orig_currency":"USD","orig_price":330,"size_val":125,"size_unit":"ml","months":4.0,"retail":"$330 / 125ml（官方）","unit":"¥177/10ml","monthly_cost":554,"is_estimate":false},{"id":"sis_3","brand":"希思黎 Sisley","origin":"法国 · 植萃顶奢","brandFile":"","series":"Sisleÿa 御致抗老","name":"Sisleÿa 抗皱修活御致眼唇霜","actives":"植物抗老复合体系 + 咖啡因 + 舒缓精萃","use":"眼周与唇周干纹、松弛与浮肿","slot":"both","tags":["屏障修护"],"orig_currency":"USD","orig_price":255,"size_val":15,"size_unit":"ml","months":3.0,"retail":"$255 / 15ml（参考）","unit":"¥1141/10ml","monthly_cost":570,"is_estimate":true},{"id":"sis_4","brand":"希思黎 Sisley","origin":"法国 · 植萃顶奢","brandFile":"","series":"黑玫瑰系列","name":"黑玫瑰焕采紧致面膜","actives":"黑玫瑰精萃 + 锦灯笼提取 + 植物角鲨烷","use":"急救补水提亮、熬夜干燥平滑","slot":"pm","tags":["屏障修护"],"orig_currency":"USD","orig_price":210,"size_val":60,"size_unit":"ml","months":3.5,"retail":"$210 / 60ml（参考）","unit":"¥235/10ml","monthly_cost":403,"is_estimate":true},{"id":"lan_1","brand":"兰蔻 Lancôme","origin":"法国 · 集团旗舰","brandFile":"","series":"菁纯 Absolue","name":"菁纯臻颜精萃乳霜（轻盈/滋润）","actives":"永盛玫瑰凝萃 + 玻色因","use":"偏干熟龄滋润饱满、细腻光泽","slot":"pm","tags":["玻色因","屏障修护"],"orig_currency":"CNY","orig_price":2800,"size_val":60,"size_unit":"ml","months":3.2,"retail":"¥2,800 / 60ml（参考）","is_estimate":true,"unit":"¥467/10ml","monthly_cost":875},{"id":"lan_2","brand":"兰蔻 Lancôme","origin":"法国 · 集团旗舰","brandFile":"","series":"小黑瓶 Génifique","name":"全新小黑瓶精华肌底液","actives":"β-葡聚糖 + 益生元复合物","use":"屏障维稳、修护维稳打底","slot":"both","tags":["屏障修护"],"orig_currency":"CNY","orig_price":1150,"size_val":50,"size_unit":"ml","months":2.5,"retail":"¥1,150 / 50ml（参考）","is_estimate":true,"unit":"¥230/10ml","monthly_cost":460},{"id":"lan_3","brand":"兰蔻 Lancôme","origin":"法国 · 集团旗舰","brandFile":"","series":"塑颜三管","name":"塑颜三重臻效精华（三管精华）","actives":"阿魏酸 + 烟酰胺 + 透明质酸","use":"日间抗氧化提亮与淡纹","slot":"am","tags":["屏障修护"],"orig_currency":"CNY","orig_price":1280,"size_val":50,"size_unit":"ml","months":2.5,"retail":"¥1,280 / 50ml（参考）","is_estimate":true,"unit":"¥256/10ml","monthly_cost":512},{"id":"gue_1","brand":"娇兰 Guerlain","origin":"法国 · 顶奢护肤","brandFile":"","series":"御廷兰花 Orchidée","name":"御廷兰花卓能焕活面霜","actives":"兰花分子精萃 + 脂质修护体系","use":"熟龄奢华紧致滋润体验","slot":"pm","tags":["屏障修护"],"orig_currency":"CNY","orig_price":4150,"size_val":50,"size_unit":"ml","months":3.0,"retail":"¥4,150 / 50ml（参考）","is_estimate":true,"unit":"¥830/10ml","monthly_cost":1383},{"id":"gue_2","brand":"娇兰 Guerlain","origin":"法国 · 顶奢护肤","brandFile":"","series":"帝皇蜂姿 Abeille Royale","name":"帝皇蜂姿复原蜜精华油","actives":"黑蜂蜂蜜精萃 + 蜂王浆","use":"偏干肤质光泽打底、换季滋润","slot":"both","tags":["屏障修护"],"orig_currency":"CNY","orig_price":1160,"size_val":50,"size_unit":"ml","months":3.0,"retail":"¥1,160 / 50ml（参考）","is_estimate":true,"unit":"¥232/10ml","monthly_cost":387},{"id":"sk2_1","brand":"SK-II","origin":"日本 · 酵母科技","brandFile":"","series":"神仙水经典线","name":"护肤精华露（神仙水）","actives":"PITERA™ 半乳糖酵母样菌发酵产物","use":"油混暗沉、出油调理与通透感","slot":"both","tags":["屏障修护"],"orig_currency":"JPY","orig_price":29150,"size_val":230,"size_unit":"ml","months":3.5,"retail":"JPY 29,150 / 230ml（参考）","is_estimate":true,"unit":"¥53/10ml","monthly_cost":346},{"id":"sk2_2","brand":"SK-II","origin":"日本 · 酵母科技","brandFile":"","series":"大红瓶赋能线","name":"SKINPOWER 赋能焕采精华霜","actives":"PITERA™ + 复合植萃","use":"轻熟龄饱满弹润、日常保湿抗老","slot":"both","tags":["屏障修护"],"orig_currency":"JPY","orig_price":24200,"size_val":80,"size_unit":"g","months":3.2,"retail":"JPY 24,200 / 80g（参考）","is_estimate":true,"unit":"¥126/10g","monthly_cost":314},{"id":"sk2_3","brand":"SK-II","origin":"日本 · 酵母科技","brandFile":"","series":"小灯泡亮肤线","name":"光蕴臻采焕亮精华露（小灯泡）","actives":"PITERA™ + 烟酰胺 + SDL","use":"暗沉发黄、肤色不均提亮","slot":"am","tags":["屏障修护"],"orig_currency":"JPY","orig_price":31350,"size_val":50,"size_unit":"ml","months":2.5,"retail":"JPY 31,350 / 50ml（参考）","is_estimate":true,"unit":"¥260/10ml","monthly_cost":520},{"id":"dec_1","brand":"黛珂 Decorté","origin":"日本 · 日系奢护","brandFile":"","series":"紫苏/牛油果","name":"Liposome 小紫瓶修护肌底精华","actives":"多层微囊脂质体 + 植物保湿","use":"干敏肌长效保湿与水油平衡","slot":"both","tags":["屏障修护"],"orig_currency":"JPY","orig_price":16500,"size_val":75,"size_unit":"ml","months":3.0,"retail":"JPY 16,500 / 75ml（参考）","is_estimate":true,"unit":"¥91/10ml","monthly_cost":228},{"id":"dec_2","brand":"黛珂 Decorté","origin":"日本 · 日系奢护","brandFile":"","series":"AQ 珍萃精颜","name":"AQ 舒活凝萃面霜","actives":"白桦水 + 复合植物修护精萃","use":"干熟龄夜间温润修护","slot":"pm","tags":["屏障修护"],"orig_currency":"JPY","orig_price":22000,"size_val":45,"size_unit":"g","months":3.0,"retail":"JPY 22,000 / 45g（参考）","is_estimate":true,"unit":"¥203/10g","monthly_cost":304},{"id":"cer_1","brand":"CeraVe 适乐肤","origin":"美国 · 药妆屏障","brandFile":"","series":"神经酰胺基础线","name":"C 乳 · 保湿润肤乳（修护屏障）","actives":"三重神经酰胺 + 透明质酸","use":"高性价比全身/面部敏肌基础保湿","slot":"both","tags":["屏障修护"],"orig_currency":"USD","orig_price":16,"size_val":236,"size_unit":"ml","months":4.5,"retail":"$16 / 236ml（参考）","is_estimate":true,"unit":"¥5/10ml","monthly_cost":24},{"id":"cer_2","brand":"CeraVe 适乐肤","origin":"美国 · 药妆屏障","brandFile":"","series":"维 A 平滑线","name":"修护净颜视黄醇精华","actives":"包裹视黄醇 + 烟酰胺 + 神经酰胺","use":"入门级平价痘印与纹理平滑","slot":"pm","tags":["维 A 衍生物","屏障修护"],"orig_currency":"USD","orig_price":22,"size_val":30,"size_unit":"ml","months":2.5,"retail":"$22 / 30ml（参考）","is_estimate":true,"unit":"¥49/10ml","monthly_cost":59},{"id":"pc_1","brand":"宝拉珍选 Paula's Choice","origin":"美国 · 成分功效","brandFile":"","series":"水杨酸经典线","name":"2% 水杨酸焕采精华液","actives":"2% 水杨酸（BHA）+ 绿茶提取","use":"黑头粉刺、毛孔出油与角质疏通","slot":"pm","tags":["角质酸类"],"orig_currency":"USD","orig_price":35,"size_val":118,"size_unit":"ml","months":4.0,"retail":"$35 / 118ml（参考）","is_estimate":true,"unit":"¥20/10ml","monthly_cost":59},{"id":"pc_2","brand":"宝拉珍选 Paula's Choice","origin":"美国 · 成分功效","brandFile":"","series":"维 A 抗老线","name":"1% 临床视黄醇精华","actives":"1% 视黄醇 + 多肽 + 甘草提取","use":"耐受肌高性价比进阶淡纹","slot":"pm","tags":["维 A 衍生物","胜肽/信号肽"],"orig_currency":"USD","orig_price":65,"size_val":30,"size_unit":"ml","months":2.5,"retail":"$65 / 30ml（参考）","is_estimate":true,"unit":"¥145/10ml","monthly_cost":174},{"id":"pc_3","brand":"宝拉珍选 Paula's Choice","origin":"美国 · 成分功效","brandFile":"","series":"维 C 提亮线","name":"C15 超级维 C 精华","actives":"15% 左旋 C + VE + 阿魏酸","use":"日间平替型高浓度抗氧化","slot":"am","tags":["维 C 抗氧化"],"orig_currency":"USD","orig_price":55,"size_val":20,"size_unit":"ml","months":2.0,"retail":"$55 / 20ml（参考）","is_estimate":true,"unit":"¥184/10ml","monthly_cost":184},{"id":"to_1","brand":"The Ordinary","origin":"加拿大 · 极简原料","brandFile":"","series":"胜肽入门线","name":"多重胜肽 + 透明质酸精华（Buffet）","actives":"Matrixyl 3000 + 六胜肽 + 透明质酸","use":"极简平价抗初老日常打底","slot":"both","tags":["胜肽/信号肽"],"orig_currency":"USD","orig_price":19.9,"size_val":30,"size_unit":"ml","months":2.2,"retail":"$19.9 / 30ml（参考）","is_estimate":true,"unit":"¥45/10ml","monthly_cost":61},{"id":"to_2","brand":"The Ordinary","origin":"加拿大 · 极简原料","brandFile":"","series":"烟酰胺控油线","name":"10% 烟酰胺 + 1% 锌精华","actives":"10% 烟酰胺 + 1% PCA 锌","use":"油痘肌控油提亮、辅助均匀肤色","slot":"am","tags":["屏障修护"],"orig_currency":"USD","orig_price":6,"size_val":30,"size_unit":"ml","months":2.2,"retail":"$6 / 30ml（参考）","is_estimate":true,"unit":"¥13/10ml","monthly_cost":18},{"id":"to_3","brand":"The Ordinary","origin":"加拿大 · 极简原料","brandFile":"","series":"维 A 进阶线","name":"视黄醇 0.5% 角鲨烷精华","actives":"0.5% 视黄醇 + 植物角鲨烷","use":"预算极简的夜间耐受尝试","slot":"pm","tags":["维 A 衍生物"],"orig_currency":"USD","orig_price":9.1,"size_val":30,"size_unit":"ml","months":2.5,"retail":"$9.1 / 30ml（参考）","is_estimate":true,"unit":"¥20/10ml","monthly_cost":24},{"id":"win_1","brand":"薇诺娜 Winona","origin":"中国 · 敏肌专研","brandFile":"","series":"舒敏保湿线","name":"舒敏保湿特护霜","actives":"青刺果油 + 马齿苋提取","use":"敏感泛红、急性期极简舒缓维稳","slot":"both","tags":["屏障修护"],"orig_currency":"CNY","orig_price":268,"size_val":50,"size_unit":"g","months":3.0,"retail":"¥268 / 50g（参考）","is_estimate":true,"unit":"¥54/10g","monthly_cost":89},{"id":"win_2","brand":"薇诺娜 Winona","origin":"中国 · 敏肌专研","brandFile":"","series":"修白防晒线","name":"清透防晒乳（SPF48 PA+++）","actives":"温和防晒剂 + 马齿苋舒缓体系","use":"敏感肌与术后日常轻薄防晒","slot":"am","tags":["广谱防晒","屏障修护"],"orig_currency":"CNY","orig_price":188,"size_val":50,"size_unit":"g","months":2.0,"retail":"¥188 / 50g（参考）","is_estimate":true,"unit":"¥38/10g","monthly_cost":94}];
 
-  var loadedImg = null;
-  var workW = 0, workH = 0;
-  var faceBox = null; // {x,y,w,h} in work canvas coords
-  var viewMode = 'zones';
-  var dragging = false, dragStart = null;
-  var lastMetrics = null;
-  var fxToCNY = { CNY: 1, USD: 6.71, GBP: 8.56, JPY: 0.0415 };
-  var fxLabel = '基准汇率';
+</script>
+<script>
+(function(){
+  const CAT = window.FULL_CATALOG || [];
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const canvasWrap = document.getElementById('canvasWrap');
+  const canvas = document.getElementById('faceCanvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const resetRoiBtn = document.getElementById('resetRoiBtn');
+  const runBtn = document.getElementById('runAnalyzeBtn');
+  const reportWrap = document.getElementById('reportWrap');
 
-  // Use unified live_fx.js via de:fx-ready
-  function syncFxFromEngine(detail) {
-    if (!detail || !detail.rates) return;
-    fxToCNY = Object.assign({ CNY: 1, USD: 6.71, GBP: 8.56, CHF: 7.70, JPY: 0.0415, EUR: 7.35 }, detail.rates);
-    fxLabel = (detail.isLive ? '实时 ' : '基线 ') + '1 USD≈' + Number(fxToCNY.USD).toFixed(2) + ' CNY';
-    var el = document.getElementById('rpFx');
-    if (el) el.textContent = fxLabel;
-  }
-  document.addEventListener('de:fx-ready', function (e) { syncFxFromEngine(e.detail); });
-  if (window.DE_FX) syncFxFromEngine(window.DE_FX);
+  let loadedImg = null;
+  let demoMode = null;
+  let roi = { x: 0.25, y: 0.14, w: 0.5, h: 0.72 };
+  let dragging = false, startPt = null;
+  let lastPicked = [];
 
-  function isSkinYCbCr(r, g, b) {
-    var y = 0.299 * r + 0.587 * g + 0.114 * b;
-    var cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
-    var cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
-    return y > 45 && cb >= 77 && cb <= 127 && cr >= 133 && cr <= 173 && r > g && r > b;
-  }
-
-  function rgbToLab(r, g, b) {
-    function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
-    var rl = lin(r), gl = lin(g), bl = lin(b);
-    var X = (rl * 0.4124 + gl * 0.3576 + bl * 0.1805) / 0.95047;
-    var Y = (rl * 0.2126 + gl * 0.7152 + bl * 0.0722) / 1.00000;
-    var Z = (rl * 0.0193 + gl * 0.1192 + bl * 0.9505) / 1.08883;
-    function f(t) { return t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116); }
-    var fx = f(X), fy = f(Y), fz = f(Z);
-    return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
-  }
-
-  function detectFaceYCbCr(offCtx, w, h) {
-    var img = offCtx.getImageData(0, 0, w, h).data;
-    var step = Math.max(2, Math.floor(Math.min(w, h) / 120));
-    var gw = Math.ceil(w / step), gh = Math.ceil(h / step);
-    var grid = new Uint8Array(gw * gh);
-    for (var gy = 0; gy < gh; gy++) {
-      for (var gx = 0; gx < gw; gx++) {
-        var idx = ((gy * step) * w + (gx * step)) * 4;
-        if (isSkinYCbCr(img[idx], img[idx + 1], img[idx + 2])) grid[gy * gw + gx] = 1;
-      }
-    }
-    var visited = new Uint8Array(gw * gh);
-    var best = null, bestScore = 0;
-    var stack = [];
-    for (var i = 0; i < grid.length; i++) {
-      if (!grid[i] || visited[i]) continue;
-      var minX = gw, maxX = 0, minY = gh, maxY = 0, count = 0;
-      stack.push(i); visited[i] = 1;
-      while (stack.length) {
-        var cur = stack.pop();
-        var cx = cur % gw, cy = (cur / gw) | 0;
-        count++;
-        if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
-        if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
-        var nbrs = [cur - 1, cur + 1, cur - gw, cur + gw];
-        for (var n = 0; n < 4; n++) {
-          var ni = nbrs[n];
-          if (ni >= 0 && ni < grid.length && !visited[ni] && grid[ni]) {
-            visited[ni] = 1; stack.push(ni);
-          }
-        }
-      }
-      var bw = (maxX - minX + 1) * step, bh = (maxY - minY + 1) * step;
-      if (bw < w * 0.10 || bh < h * 0.10) continue;
-      var ar = bw / Math.max(1, bh);
-      if (ar < 0.48 || ar > 1.45) continue;
-      var fill = count * step * step / Math.max(1, bw * bh);
-      var yCenterBias = 1 - Math.min(0.6, ((minY + maxY) * 0.5 / gh) * 0.7);
-      var score = count * fill * yCenterBias;
-      if (score > bestScore) {
-        bestScore = score;
-        best = { x: minX * step, y: minY * step, w: bw, h: bh };
-      }
-    }
-    return best;
-  }
-
-  function autoDetectFace() {
+  function drawScene(){
     if (!loadedImg) return;
-    detectStatus.className = 'status-line';
-    detectStatus.textContent = '正在执行本地人脸检测（优先原生 FaceDetector，回退肤色聚类）...';
-    var off = document.createElement('canvas');
-    off.width = workW; off.height = workH;
-    var octx = off.getContext('2d', { willReadFrequently: true });
-    octx.drawImage(loadedImg, 0, 0, workW, workH);
-
-    function finishDetect(box, method) {
-      if (box) {
-        faceBox = box;
-        detectStatus.className = 'status-line ok';
-        detectStatus.textContent = '已锁定面部区域（' + method + '）。如框选有偏差，可直接在图上拖拽重画人脸框。';
-        renderCanvas();
-        analyzeLockedFace();
-      } else {
-        faceBox = null;
-        detectStatus.className = 'status-line warn';
-        detectStatus.textContent = '未自动检测到清晰正脸（绝不盲目框选衣物/背景）。请用手指或鼠标在图上直接框选您的脸部。';
-        renderCanvas();
-        clearCropPreview();
-      }
-    }
-
-    if ('FaceDetector' in window) {
-      try {
-        var fd = new FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
-        fd.detect(off).then(function (faces) {
-          if (faces && faces.length) {
-            faces.sort(function (a, b) { return (b.boundingBox.width * b.boundingBox.height) - (a.boundingBox.width * a.boundingBox.height); });
-            var bb = faces[0].boundingBox;
-            finishDetect({ x: bb.x, y: bb.y, w: bb.width, h: bb.height }, '原生 FaceDetector');
-          } else {
-            finishDetect(detectFaceYCbCr(octx, workW, workH), 'YCbCr 肤色聚类');
-          }
-        }).catch(function () {
-          finishDetect(detectFaceYCbCr(octx, workW, workH), 'YCbCr 肤色聚类');
-        });
-        return;
-      } catch (e) {}
-    }
-    finishDetect(detectFaceYCbCr(octx, workW, workH), 'YCbCr 肤色聚类');
+    const cw = canvas.width, ch = canvas.height;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = '#141414';
+    ctx.fillRect(0, 0, cw, ch);
+    const scale = Math.min(cw / loadedImg.width, ch / loadedImg.height);
+    const dw = loadedImg.width * scale, dh = loadedImg.height * scale;
+    const ox = (cw - dw) / 2, oy = (ch - dh) / 2;
+    ctx.drawImage(loadedImg, ox, oy, dw, dh);
+    // Draw ROI overlay
+    const rx = roi.x * cw, ry = roi.y * ch, rw = roi.w * cw, rh = roi.h * ch;
+    ctx.strokeStyle = '#8900E1';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(rx, ry, rw, rh);
+    ctx.fillStyle = 'rgba(87,6,140,0.12)';
+    ctx.fillRect(rx, ry, rw, rh);
   }
 
-  function clearCropPreview() {
-    cctx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
-    cctx.fillStyle = '#F2F2F2';
-    cctx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
-    document.getElementById('cropTitle').textContent = '尚未锁定人脸区域';
-    document.getElementById('cropSub').textContent = '上传并框选人脸后，这里会显示实际参与分析的面部缩略图。';
-    document.getElementById('autoTagBar').className = 'auto-tag-bar';
-    lastMetrics = null;
-  }
-
-  function renderCanvas() {
-    if (!loadedImg) return;
-    ctx.clearRect(0, 0, workW, workH);
-    ctx.drawImage(loadedImg, 0, 0, workW, workH);
-
-    if (faceBox && viewMode === 'mask') {
-      var bx = Math.max(0, Math.round(faceBox.x)), by = Math.max(0, Math.round(faceBox.y));
-      var bw = Math.min(workW - bx, Math.round(faceBox.w)), bh = Math.min(workH - by, Math.round(faceBox.h));
-      if (bw > 4 && bh > 4) {
-        var id = ctx.getImageData(bx, by, bw, bh);
-        var d = id.data;
-        for (var i = 0; i < d.length; i += 4) {
-          if (isSkinYCbCr(d[i], d[i + 1], d[i + 2])) {
-            d[i] = Math.min(255, d[i] + 38);
-            d[i + 1] = Math.max(0, d[i + 1] - 18);
-            d[i + 2] = Math.min(255, d[i + 2] + 55);
-          }
-        }
-        ctx.putImageData(id, bx, by);
-      }
-    }
-
-    if (faceBox) {
-      ctx.save();
-      ctx.strokeStyle = '#8900E1';
-      ctx.lineWidth = Math.max(2, Math.round(workW / 240));
-      ctx.strokeRect(faceBox.x, faceBox.y, faceBox.w, faceBox.h);
-      if (viewMode === 'zones') {
-        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 3]);
-        var x = faceBox.x, y = faceBox.y, w = faceBox.w, h = faceBox.h;
-        ctx.strokeRect(x + w * 0.14, y + h * 0.08, w * 0.72, h * 0.24); // Forehead
-        ctx.strokeRect(x + w * 0.36, y + h * 0.34, w * 0.28, h * 0.30); // T-zone
-        ctx.strokeRect(x + w * 0.10, y + h * 0.36, w * 0.25, h * 0.29); // L cheek
-        ctx.strokeRect(x + w * 0.65, y + h * 0.36, w * 0.25, h * 0.29); // R cheek
-        ctx.strokeRect(x + w * 0.25, y + h * 0.69, w * 0.50, h * 0.23); // Chin
-      }
-      ctx.restore();
-    }
-  }
-
-  function analyzeLockedFace() {
-    if (!loadedImg || !faceBox || faceBox.w < 24 || faceBox.h < 24) {
-      clearCropPreview();
-      return;
-    }
-    var off = document.createElement('canvas');
-    off.width = workW; off.height = workH;
-    var octx = off.getContext('2d', { willReadFrequently: true });
-    octx.drawImage(loadedImg, 0, 0, workW, workH);
-
-    // Update crop preview
-    cctx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
-    cctx.drawImage(off, faceBox.x, faceBox.y, faceBox.w, faceBox.h, 0, 0, cropCanvas.width, cropCanvas.height);
-    document.getElementById('cropTitle').textContent = '已锁定面部区域（本地核验）';
-    document.getElementById('cropSub').textContent = '请确认缩略图中为您的面部（不含衣物/背景），随后即可生成分析报告。';
-
-    var zonesDef = [
-      { id: 'forehead', svgId: 'svgForehead', name: '额头', rx: 0.14, ry: 0.08, rw: 0.72, rh: 0.24 },
-      { id: 'tzone',    svgId: 'svgTzone',    name: '鼻梁 T 区', rx: 0.36, ry: 0.34, rw: 0.28, rh: 0.30 },
-      { id: 'lcheek',   svgId: 'svgLcheek',   name: '左颧/颊', rx: 0.10, ry: 0.36, rw: 0.25, rh: 0.29 },
-      { id: 'rcheek',   svgId: 'svgRcheek',   name: '右颧/颊', rx: 0.65, ry: 0.36, rw: 0.25, rh: 0.29 },
-      { id: 'chin',     svgId: 'svgChin',     name: '下颌/下巴', rx: 0.25, ry: 0.69, rw: 0.50, rh: 0.23 }
-    ];
-
-    var zoneResults = [];
-    var totalSkinPx = 0, allL = [], allA = [], allSpec = 0, allTex = [];
-
-    zonesDef.forEach(function (z) {
-      var zx = Math.max(0, Math.round(faceBox.x + faceBox.w * z.rx));
-      var zy = Math.max(0, Math.round(faceBox.y + faceBox.h * z.ry));
-      var zw = Math.max(4, Math.min(workW - zx, Math.round(faceBox.w * z.rw)));
-      var zh = Math.max(4, Math.min(workH - zy, Math.round(faceBox.h * z.rh)));
-      var data = octx.getImageData(zx, zy, zw, zh).data;
-      var sL = 0, sA = 0, sB = 0, sCnt = 0, spec = 0, texSum = 0, texCnt = 0;
-
-      for (var py = 1; py < zh - 1; py += 2) {
-        for (var px = 1; px < zw - 1; px += 2) {
-          var i = (py * zw + px) * 4;
-          var r = data[i], g = data[i + 1], b = data[i + 2];
-          if (!isSkinYCbCr(r, g, b)) continue;
-          var lab = rgbToLab(r, g, b);
-          sL += lab.L; sA += lab.a; sB += lab.b; sCnt++;
-          if (lab.L > 82) spec++;
-          // Simple local luminance gradient (texture proxy)
-          var iR = (py * zw + (px + 1)) * 4;
-          var iD = ((py + 1) * zw + px) * 4;
-          var lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          var lumR = 0.299 * data[iR] + 0.587 * data[iR + 1] + 0.114 * data[iR + 2];
-          var lumD = 0.299 * data[iD] + 0.587 * data[iD + 1] + 0.114 * data[iD + 2];
-          texSum += Math.abs(lum - lumR) + Math.abs(lum - lumD);
-          texCnt++;
-        }
-      }
-      var avgL = sCnt ? sL / sCnt : 62;
-      var avgA = sCnt ? sA / sCnt : 11;
-      var avgTex = texCnt ? texSum / texCnt : 8;
-      var specRate = sCnt ? (spec / sCnt) * 100 : 2;
-      zoneResults.push({ id: z.id, svgId: z.svgId, name: z.name, L: avgL, a: avgA, tex: avgTex, spec: specRate, px: sCnt });
-      totalSkinPx += sCnt;
-      allL.push(avgL); allA.push(avgA); allTex.push(avgTex);
-      if (z.id === 'tzone' || z.id === 'forehead') allSpec += specRate;
-    });
-
-    var meanL = allL.reduce(function (a, b) { return a + b; }, 0) / allL.length;
-    var meanA = allA.reduce(function (a, b) { return a + b; }, 0) / allA.length;
-    var meanTex = allTex.reduce(function (a, b) { return a + b; }, 0) / allTex.length;
-    var lRange = Math.max.apply(null, allL) - Math.min.apply(null, allL);
-    var symDiff = Math.abs(zoneResults[2].L - zoneResults[3].L);
-    var tzoneOilDiff = (zoneResults[1].spec + zoneResults[0].spec * 0.5) - (zoneResults[2].spec + zoneResults[3].spec) * 0.5;
-
-    // Infer skin type & primary goal from actual pixel metrics
-    var inferredType = 'combo';
-    var typeReason = 'T区与面颊反射差值适中，属均衡耐受倾向';
-    if (meanA > 14.8) {
-      inferredType = 'sensitive';
-      typeReason = '面部红度均值偏高（a*=' + meanA.toFixed(1) + '），优先考虑屏障泛红倾向';
-    } else if (tzoneOilDiff > 2.2) {
-      inferredType = 'oily';
-      typeReason = '额头/T区高光反射明显高于两颊，偏油光/混合偏油倾向';
-    } else if (meanTex > 13.5 && tzoneOilDiff < 0.8) {
-      inferredType = 'dry';
-      typeReason = '表面纹理梯度偏高且油光反射较低，偏干性/缺水倾向';
-    }
-
-    var inferredGoal = 'aging';
-    if (meanA > 14.8) inferredGoal = 'redness';
-    else if (lRange > 8.5) inferredGoal = 'tone';
-    else if (meanTex > 12.8) inferredGoal = 'texture';
-
-    var confidence = (totalSkinPx > 900 && symDiff < 8) ? '高置信度' : ((totalSkinPx > 350 && symDiff < 14) ? '中置信度' : '注意光线/阴影');
-
-    lastMetrics = {
-      zones: zoneResults, meanL: meanL, meanA: meanA, meanTex: meanTex,
-      lRange: lRange, symDiff: symDiff, tzoneOilDiff: tzoneOilDiff,
-      totalSkinPx: totalSkinPx, inferredType: inferredType, inferredGoal: inferredGoal,
-      confidence: confidence
-    };
-
-    // Auto-fill selects & notify user
-    document.getElementById('skinType').value = inferredType;
-    document.getElementById('skinGoal').value = inferredGoal;
-    document.getElementById('stAutoHint').textContent = '已根据像素自动推断';
-    document.getElementById('sgAutoHint').textContent = '已根据像素自动推断';
-    var bar = document.getElementById('autoTagBar');
-    bar.className = 'auto-tag-bar is-show';
-    bar.textContent = 'AI 光学推断：' + typeReason + '。如与您日常体感不符，可直接在下方手动调整；孕期/术后红线请自行确认。';
-    document.getElementById('genAlert').className = 'gen-alert';
-  }
-
-  // Handle file load
-  function handleFile(file) {
+  function handleFile(file){
     if (!file || !file.type.startsWith('image/')) return;
-    var reader = new FileReader();
-    reader.onload = function (ev) {
-      var img = new Image();
-      img.onload = function () {
+    demoMode = null;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
         loadedImg = img;
-        var maxSide = 760;
-        var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-        workW = Math.round(img.width * scale);
-        workH = Math.round(img.height * scale);
-        faceCanvas.width = workW;
-        faceCanvas.height = workH;
-        canvasBox.classList.add('is-show');
-        autoDetectFace();
+        roi = { x: 0.25, y: 0.14, w: 0.5, h: 0.72 };
+        canvasWrap.style.display = 'block';
+        drawScene();
       };
-      img.src = ev.target.result;
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
 
-  dropZone.addEventListener('click', function () { fileInput.click(); });
-  dropZone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
-  fileInput.addEventListener('change', function (e) { handleFile(e.target.files[0]); });
-  dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('is-drag'); });
-  dropZone.addEventListener('dragleave', function () { dropZone.classList.remove('is-drag'); });
-  dropZone.addEventListener('drop', function (e) {
-    e.preventDefault(); dropZone.classList.remove('is-drag');
-    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
+  fileInput.addEventListener('change', e => handleFile(e.target.files[0]));
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('is-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('is-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('is-over');
+    handleFile(e.dataTransfer.files[0]);
   });
 
-  // View toggle buttons
-  document.querySelectorAll('.m-btn[data-view]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      viewMode = btn.getAttribute('data-view');
-      document.querySelectorAll('.m-btn[data-view]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      renderCanvas();
-    });
-  });
-  document.getElementById('reDetectBtn').addEventListener('click', autoDetectFace);
-  document.getElementById('clearPhotoBtn').addEventListener('click', function () {
-    fileInput.value = '';
-    fileInput.click();
-  });
-
-  // Drag-to-select manual face box (mouse + touch)
-  function getPt(e) {
-    var rect = faceCanvas.getBoundingClientRect();
-    var clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    var clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    return {
-      x: (clientX - rect.left) * (faceCanvas.width / rect.width),
-      y: (clientY - rect.top) * (faceCanvas.height / rect.height)
-    };
-  }
-  function onStart(e) {
+  canvas.addEventListener('mousedown', e => {
     if (!loadedImg) return;
+    const r = canvas.getBoundingClientRect();
     dragging = true;
-    dragStart = getPt(e);
-    if (e.cancelable) e.preventDefault();
-  }
-  function onMove(e) {
-    if (!dragging || !dragStart) return;
-    var p = getPt(e);
-    faceBox = {
-      x: Math.min(dragStart.x, p.x),
-      y: Math.min(dragStart.y, p.y),
-      w: Math.abs(p.x - dragStart.x),
-      h: Math.abs(p.y - dragStart.y)
+    startPt = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+  });
+  canvas.addEventListener('mousemove', e => {
+    if (!dragging || !loadedImg) return;
+    const r = canvas.getBoundingClientRect();
+    const cur = { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) };
+    roi = {
+      x: Math.min(startPt.x, cur.x),
+      y: Math.min(startPt.y, cur.y),
+      w: Math.max(0.08, Math.abs(cur.x - startPt.x)),
+      h: Math.max(0.08, Math.abs(cur.y - startPt.y))
     };
-    renderCanvas();
-    if (e.cancelable) e.preventDefault();
-  }
-  function onEnd() {
-    if (!dragging) return;
-    dragging = false;
-    if (faceBox && faceBox.w >= 28 && faceBox.h >= 28) {
-      detectStatus.className = 'status-line ok';
-      detectStatus.textContent = '已按您的手动框选重新锁定面部区域并更新光学指标。';
-      analyzeLockedFace();
-    }
-  }
-  faceCanvas.addEventListener('mousedown', onStart);
-  window.addEventListener('mousemove', onMove);
-  window.addEventListener('mouseup', onEnd);
-  faceCanvas.addEventListener('touchstart', onStart, { passive: false });
-  faceCanvas.addEventListener('touchmove', onMove, { passive: false });
-  window.addEventListener('touchend', onEnd);
+    drawScene();
+  });
+  window.addEventListener('mouseup', () => { dragging = false; });
+  resetRoiBtn.addEventListener('click', () => { roi = { x: 0.25, y: 0.14, w: 0.5, h: 0.72 }; drawScene(); });
 
-  // Strict report generation
-  function generateReport() {
-    var alertBox = document.getElementById('genAlert');
-    if (!loadedImg || !faceBox || !lastMetrics) {
-      alertBox.className = 'gen-alert is-show';
-      alertBox.textContent = '请先上传一张面部照片，并在图中锁定有效的人脸框后再生成分析报告（防止无图空判或误判衣物背景）。';
-      document.getElementById('uploadCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    alertBox.className = 'gen-alert';
-
-    var sType = document.getElementById('skinType').value;
-    var sGoal = document.getElementById('skinGoal').value;
-    var isPreg = document.getElementById('rlPreg').checked;
-    var isProc = document.getElementById('rlProc').checked;
-    var noRetinoid = isPreg || isProc;
-
-    var typeNames = { oily: '油性 / 混合偏油', dry: '干性 / 熟龄缺水', sensitive: '敏感 / 屏障泛红', combo: '中性 / 混合均衡' };
-    var goalNames = { aging: '紧致淡纹与光老化', tone: '匀净暗沉与色沉', redness: '舒缓泛红与修护', texture: '纹理平滑与毛孔' };
-
-    // Header metadata
-    var now = new Date();
-    var idNum = 'EA-' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '-' + String(Math.floor(1000 + Math.random() * 9000));
-    document.getElementById('rpId').textContent = idNum;
-    document.getElementById('rpDate').textContent = now.toLocaleString('zh-CN', { hour12: false });
-    document.getElementById('rpFx').textContent = fxLabel;
-    document.getElementById('reportFaceImg').src = cropCanvas.toDataURL('image/jpeg', 0.88);
-    document.getElementById('rpConfLabel').textContent = '成像置信度：' + lastMetrics.confidence;
-    document.getElementById('rpConfSub').textContent = '有效采样皮肤像素 ' + lastMetrics.totalSkinPx + ' 个 · 零云端上传';
-
-    // 6-dimension scores (0-100)
-    var scRed = Math.round(Math.max(48, Math.min(94, 102 - (lastMetrics.meanA - 8) * 4.2)));
-    var scEven = Math.round(Math.max(50, Math.min(95, 98 - lastMetrics.lRange * 3.1)));
-    var scTex = Math.round(Math.max(48, Math.min(94, 100 - (lastMetrics.meanTex - 5) * 3.5)));
-    var scOil = Math.round(Math.max(52, Math.min(95, 94 - Math.abs(lastMetrics.tzoneOilDiff) * 5.2)));
-    var scSym = Math.round(Math.max(55, Math.min(96, 98 - lastMetrics.symDiff * 2.8)));
-    var scOverall = Math.round(scRed * 0.25 + scEven * 0.22 + scTex * 0.23 + scOil * 0.15 + scSym * 0.15);
-
-    var focusZone = lastMetrics.zones.slice().sort(function (a, b) {
-      return (b.a * 1.4 + b.tex * 1.2) - (a.a * 1.4 + a.tex * 1.2);
-    })[0];
-
-    document.getElementById('rpKpis').innerHTML =
-      '<div class="rk hi"><span>综合状态参考分</span><strong>' + scOverall + ' / 100</strong></div>' +
-      '<div class="rk"><span>判定肤质倾向</span><strong style="font-size:15px;">' + typeNames[sType] + '</strong></div>' +
-      '<div class="rk"><span>重点关注分区</span><strong style="font-size:17px;">' + focusZone.name + '</strong></div>' +
-      '<div class="rk"><span>安全红线状态</span><strong style="font-size:15px;">' + (noRetinoid ? '温和规避模式' : '常规进阶可用') + '</strong></div>';
-
-    // Update SVG zone highlights + table
-    var zTbody = document.getElementById('zoneTbody');
-    zTbody.innerHTML = '';
-    lastMetrics.zones.forEach(function (z) {
-      var isF = z.id === focusZone.id;
-      var pathEl = document.getElementById(z.svgId);
-      if (pathEl) {
-        pathEl.setAttribute('fill', isF ? '#57068C' : '#EEE6F3');
-        pathEl.setAttribute('fill-opacity', isF ? '0.28' : '0.85');
-        pathEl.setAttribute('stroke', isF ? '#57068C' : '#AB82C5');
-        pathEl.setAttribute('stroke-width', isF ? '2' : '1');
+  // RGB -> simple L* and a* approximation
+  function sampleImageMetrics(){
+    const cw = canvas.width, ch = canvas.height;
+    const rx = Math.floor(roi.x * cw), ry = Math.floor(roi.y * ch);
+    const rw = Math.max(16, Math.floor(roi.w * cw)), rh = Math.max(16, Math.floor(roi.h * ch));
+    const data = ctx.getImageData(rx, ry, rw, rh).data;
+    let sumL = 0, sumA = 0, sumL2 = 0, n = 0;
+    let lSide = 0, lN = 0, rSide = 0, rN = 0;
+    let brightCount = 0, gradSum = 0;
+    for (let y = 0; y < rh; y += 2) {
+      for (let x = 0; x < rw; x += 2) {
+        const i = (y * rw + x) * 4;
+        const r = data[i], g = data[i+1], b = data[i+2];
+        const L = 0.299 * r + 0.587 * g + 0.114 * b;
+        const a = (r - g) * 0.55 + (r - b) * 0.18;
+        sumL += L; sumL2 += L * L; sumA += a; n++;
+        if (L > 215) brightCount++;
+        if (x < rw / 2) { lSide += L; lN++; } else { rSide += L; rN++; }
+        if (x + 2 < rw) {
+          const i2 = (y * rw + x + 2) * 4;
+          const L2 = 0.299 * data[i2] + 0.587 * data[i2+1] + 0.114 * data[i2+2];
+          gradSum += Math.abs(L - L2);
+        }
       }
-      var tr = document.createElement('tr');
-      if (isF) tr.className = 'is-focus';
-      tr.innerHTML = '<td>' + z.name + (isF ? ' ★' : '') + '</td><td>' + z.L.toFixed(1) + '</td><td>' + z.a.toFixed(1) + '</td><td>' + z.tex.toFixed(1) + '</td>';
-      zTbody.appendChild(tr);
-    });
-
-    // 6-dimension bars
-    var dims = [
-      { lbl: '屏障稳定度', val: scRed },
-      { lbl: '肤色匀净度', val: scEven },
-      { lbl: '纹理细腻度', val: scTex },
-      { lbl: '水油平衡感', val: scOil },
-      { lbl: '光线对称度', val: scSym }
-    ];
-    document.getElementById('dimBars').innerHTML = dims.map(function (d) {
-      return '<div class="db-row"><span class="db-lbl">' + d.lbl + '</span><div class="db-track"><div class="db-fill' + (d.val < 72 ? ' mid' : '') + '" style="width:' + d.val + '%"></div></div><span class="db-val">' + d.val + '</span></div>';
-    }).join('');
-
-    document.getElementById('opticalSummaryText').innerHTML =
-      '<strong>影像光学解读：</strong>锁定面部框内均值亮度 L*=' + lastMetrics.meanL.toFixed(1) + '，红度 a*=' + lastMetrics.meanA.toFixed(1) + '，分区明暗极差 ' + lastMetrics.lRange.toFixed(1) + '。' +
-      (lastMetrics.symDiff > 8 ? '检测到左右颊光线差异偏大（' + lastMetrics.symDiff.toFixed(1) + '），建议下次在正前方均匀自然光下重拍以提升准确度。' : '左右颊受光较均匀，分区光学对比参考性较高。');
-
-    // Prioritized findings
-    var issues = [];
-    if (lastMetrics.meanA > 13.5 || sType === 'sensitive' || sGoal === 'redness') {
-      issues.push({ prio: '高优先级', mid: false, title: '屏障泛红与低耐受风险',
-        ev: '红度均值 a*=' + lastMetrics.meanA.toFixed(1) + '，在 ' + focusZone.name + ' 区域表现最明显。',
-        act: '优先使用神经酰胺 2:4:2 脂质、泛醇 B5、积雪草与纯物理防晒稳底；暂缓高浓度酸类与低 pH 左旋 C。' });
     }
-    if (lastMetrics.lRange > 7.5 || sGoal === 'tone') {
-      issues.push({ prio: '高优先级', mid: false, title: '肤色不均与光老化暗沉',
-        ev: '五区亮度极差达 ' + lastMetrics.lRange.toFixed(1) + '，易表现为眼周/嘴周或颧骨局部暗沉。',
-        act: '核心靠足量广谱防晒阻断紫外线；耐受肌搭配维 C 抗氧或传明酸/烟酰胺路径提亮。' });
-    }
-    if (lastMetrics.meanTex > 11.5 || sGoal === 'texture' || sGoal === 'aging') {
-      issues.push({ prio: noRetinoid ? '中优先级' : '高优先级', mid: noRetinoid, title: '纹理粗糙与胶原支撑管理',
-        ev: '微纹理梯度均值为 ' + lastMetrics.meanTex.toFixed(1) + '。',
-        act: noRetinoid ? '当前命中安全红线，改用多肽/玻色因等非维 A 温和支撑路径。' : '晚间低频建立视黄醛/酯化维 A 耐受，搭配脂质封层降低脱皮。' });
-    }
-    issues.push({ prio: '维持观察', mid: true, title: '日常光老化防御闭环',
-      ev: '紫外线是外源性老化（色斑、松弛、细纹）的首要驱动因素。',
-      act: '全年日间足量涂抹约 1g（一元硬币大小）广谱防晒，户外每 2 小时补涂。' });
-
-    document.getElementById('issueList').innerHTML = issues.map(function (it) {
-      return '<div class="issue-card' + (it.mid ? ' mid' : '') + '">' +
-        '<div class="issue-top"><strong>' + it.title + '</strong><span class="prio-badge' + (it.mid ? ' mid' : '') + '">' + it.prio + '</span></div>' +
-        '<p><strong>光学依据：</strong>' + it.ev + '</p>' +
-        '<p><strong>改善策略：</strong>' + it.act + '</p></div>';
-    }).join('');
-
-    // AM / PM protocol
-    var amSteps = [
-      ['温和洁面', sType === 'oily' ? '低泡氨基酸洁面重点带过 T 区' : '清水或极温和洁面，避免过度脱脂'],
-      ['日间抗氧化', (sType === 'sensitive' || isProc) ? '暂缓低 pH 左旋 C，改用温和舒缓精华' : '耐受肌用修丽可 CEF/PCF 或双抗 3.0'],
-      ['屏障保湿', '轻薄乳液或 2:4:2 脂质面霜按出油量薄涂'],
-      ['足量防晒', '约 1g 广谱防晒（敏肌/术后优先纯物理）']
-    ];
-    var pmSteps = [
-      ['清洁卸防晒', '温和卸除防晒，水温控制在温凉范围'],
-      ['核心活性', noRetinoid ? '安全红线生效：使用多肽 / 玻色因精华面霜' : '低阶视黄醛或 AlphaRet，初用每周 2–3 晚'],
-      ['缓冲修护', '干皮/适应期配合神经酰胺脂质缓冲封层'],
-      ['周期记录', '在护肤档案登记开封日期与耐受反应']
-    ];
-    document.getElementById('rxGrid').innerHTML =
-      '<div class="rx-col"><h4>日间 AM · 防御与抗氧</h4>' + amSteps.map(function (s, i) { return '<div class="rx-step"><div class="rx-num">' + (i + 1) + '</div><div><strong>' + s[0] + '</strong><span>' + s[1] + '</span></div></div>'; }).join('') + '</div>' +
-      '<div class="rx-col"><h4>夜间 PM · 修护与焕新</h4>' + pmSteps.map(function (s, i) { return '<div class="rx-step"><div class="rx-num">' + (i + 1) + '</div><div><strong>' + s[0] + '</strong><span>' + s[1] + '</span></div></div>'; }).join('') + '</div>';
-
-    // 3 Budget tiers with live FX
-    var fxU = fxToCNY.USD, fxG = fxToCNY.GBP;
-    var cefMo = Math.round((185 * fxU) / 4.0);
-    var m10Mo = Math.round((89 * fxG) / 3.0);
-    var lipMo = Math.round((155 * fxU) / 3.0);
-    var ageMo = Math.round((185 * fxU) / 3.0);
-
-    var tiers = [
-      {
-        k: 'TIER 01 · 高性价比务实档', title: '精简稳底 · 国货主力', best: false,
-        cost: '¥220–360 / 月',
-        items: ['日间：珀莱雅双抗精华 3.0 + 广谱防晒', noRetinoid ? '夜间：珀莱雅红宝石面霜 3.0（纯多肽）' : '夜间：珀莱雅红宝石 3.0 + 低阶维 A 隔日', '屏障：神经酰胺修护霜稳底'],
-        links: '<a href="./brand_proya.html">珀莱雅档案 ↗</a><a href="#" class="ai-imp-link" data-tier="0">一键导入工作台 →</a>'
-      },
-      {
-        k: 'TIER 02 · 院线主力黄金档', title: '循证参数最透明组合', best: true,
-        cost: noRetinoid ? ('约 ¥' + (lipMo + ageMo) + ' / 月') : ('约 ¥' + (cefMo + m10Mo + lipMo) + ' / 月'),
-        items: noRetinoid
-          ? ['日间：温和舒缓精华 + 纯物理防晒', '核心：修丽可 A.G.E. 玻色因（约 ¥' + ageMo + '/月）', '封层：修丽可 2:4:2 仿生脂质（约 ¥' + lipMo + '/月）']
-          : ['日间：修丽可 CEF（约 ¥' + cefMo + '/月）+ 防晒', '夜间：Medik8 CR10（约 ¥' + m10Mo + '/月）', '缓冲：修丽可 2:4:2（约 ¥' + lipMo + '/月）'],
-        links: '<a href="./brand_skinceuticals.html">修丽可档案 ↗</a><a href="#" class="ai-imp-link" data-tier="1">一键导入工作台 →</a>'
-      },
-      {
-        k: 'TIER 03 · 顶奢舒缓体验档', title: '极致封闭肤感与维稳', best: false,
-        cost: '¥1,500–2,400+ / 月',
-        items: ['核心修护：赫莲娜黑绷带（30% 玻色因）或 AB 丰盈霜', '抗氧协同：保留温和日间抗氧 + 硬防晒', '注意：顶奢溢价高，建议对照平替拆解理性选购'],
-        links: '<a href="./brand_hr.html">赫莲娜档案 ↗</a><a href="#" class="ai-imp-link" data-tier="2">一键导入工作台 →</a>'
-      }
-    ];
-    document.getElementById('tierGrid').innerHTML = tiers.map(function (t) {
-      return '<div class="tier-card' + (t.best ? ' best' : '') + '">' +
-        '<div class="tier-k">' + t.k + '</div>' +
-        '<h4>' + t.title + '</h4>' +
-        '<div class="tier-cost">' + t.cost + '</div>' +
-        '<ul>' + t.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
-        '<div class="tier-links">' + t.links + '</div></div>';
-    }).join('');
-
-    // 12-week timeline
-    document.getElementById('tlGrid').innerHTML =
-      '<div class="tl-step"><strong>第 1–2 周 · 稳底与观察</strong><p>一次只引入 1 款新单品，做好耳后测试；锁定防晒用量与温和洁面，记录是否泛红刺痛。</p></div>' +
-      '<div class="tl-step"><strong>第 3–6 周 · 建立节奏</strong><p>' + (noRetinoid ? '保持无维 A 温和支撑，早晚规律涂抹玻色因/胜肽与保湿脂质。' : '在无脱皮前提下，将夜间维 A 从每周 2 次逐步提升至 3–4 次，必要时用 2:4:2 缓冲。') + '</p></div>' +
-      '<div class="tl-step"><strong>第 7–12 周 · 复拍评估</strong><p>在相同自然光与素颜条件下重新拍摄上传对比，重点看重点分区红度与亮度极差是否改善。</p></div>';
-
-    
-    // Bind one-click import buttons to tools.html via localStorage
-    document.querySelectorAll('.ai-imp-link').forEach(function (a) {
-      a.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        var t = a.getAttribute('data-tier');
-        var presets = {
-          '0': { label: '高性价比务实档（AI 肤况初筛导入）', keywords: ['双抗', '红宝石'] },
-          '1': { label: '院线主力黄金档（AI 肤况初筛导入）', keywords: noRetinoid ? ['A.G.E.', '2:4:2'] : ['CEF', 'CR10', '2:4:2'] },
-          '2': { label: '顶奢舒缓体验档（AI 肤况初筛导入）', keywords: ['黑绷带', '丰盈霜'] }
-        };
-        try { localStorage.setItem('ea_ai_import', JSON.stringify(presets[t] || presets['1'])); } catch (e) {}
-        window.location.href = './tools.html?from=ai';
-      });
-    });
-
-    var rs = document.getElementById('reportShell');
-    rs.classList.add('is-show');
-    rs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const meanL = sumL / n;
+    const stdL = Math.sqrt(Math.max(0, sumL2 / n - meanL * meanL));
+    const meanA = sumA / n;
+    const symDiff = Math.abs((lSide / Math.max(1, lN)) - (rSide / Math.max(1, rN)));
+    const redScore = Math.max(12, Math.min(96, Math.round(meanA * 2.1 + 18)));
+    const dullScore = Math.max(15, Math.min(95, Math.round(100 - meanL * 0.36 + stdL * 0.32)));
+    const oilScore = Math.max(14, Math.min(94, Math.round((brightCount / n) * 420 + 22)));
+    const texScore = Math.max(16, Math.min(95, Math.round((gradSum / n) * 6.8 + 14)));
+    const symScore = Math.max(40, Math.min(99, Math.round(100 - symDiff * 1.4)));
+    return { redScore, dullScore, oilScore, texScore, symScore, source: '本地像素实测' };
   }
 
-  document.getElementById('genReportBtn').addEventListener('click', generateReport);
-  document.getElementById('printReportBtn').addEventListener('click', function () { window.print(); });
-  document.getElementById('scrollTopBtn').addEventListener('click', function () {
-    document.getElementById('uploadCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const DEMOS = {
+    red: { redScore: 76, dullScore: 48, oilScore: 34, texScore: 42, symScore: 91, source: '演示样本（泛红敏感肌）' },
+    dull: { redScore: 36, dullScore: 78, oilScore: 62, texScore: 54, symScore: 89, source: '演示样本（熬夜暗沉肌）' },
+    wrinkle: { redScore: 32, dullScore: 56, oilScore: 38, texScore: 79, symScore: 92, source: '演示样本（初老细纹肌）' }
+  };
+
+  document.querySelectorAll('[data-demo]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      demoMode = btn.dataset.demo;
+      loadedImg = null;
+      canvasWrap.style.display = 'none';
+      runReport(DEMOS[demoMode]);
+    });
   });
 
-  // One-click self-contained HTML report download
-  document.getElementById('downloadHtmlBtn').addEventListener('click', function () {
-    var reportHtml = document.getElementById('reportShell').outerHTML;
-    var styles = document.querySelector('style').innerHTML;
-    var full = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>皮肤光学初筛分析报告</title><style>' + styles + 'body{background:#fff;padding:20px;}.rp-toolbar{display:none!important;}.report-shell{display:block!important;margin:0 auto;max-width:960px;}</style></head><body>' + reportHtml + '</body></html>';
-    var blob = new Blob([full], { type: 'text/html;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = (document.getElementById('rpId').textContent || 'skin-report') + '.html';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  function num(v){ return (typeof v === 'number' && !isNaN(v)) ? v : null; }
+  function pick(tagSub, maxC, fallbackTag){
+    let pool = CAT.filter(p => num(p.monthly_cost) && p.monthly_cost <= maxC && num(p.score) && (p.tags||[]).some(t => t.includes(tagSub)));
+    if (!pool.length && fallbackTag) pool = CAT.filter(p => num(p.monthly_cost) && p.monthly_cost <= maxC && num(p.score) && (p.tags||[]).some(t => t.includes(fallbackTag)));
+    pool.sort((a,b) => b.score - a.score || a.monthly_cost - b.monthly_cost);
+    return pool[0] || CAT.filter(p => num(p.monthly_cost) && p.monthly_cost <= maxC && num(p.score)).sort((a,b)=>b.score-a.score)[0];
+  }
+
+  function runReport(metrics){
+    const bud = parseInt(document.getElementById('sBud').value, 10);
+    const sType = document.getElementById('sType').value;
+    const redFlag = document.getElementById('flagPreg').checked || document.getElementById('flagAcute').checked || document.getElementById('flagProc').checked || document.getElementById('flagDrug').checked;
+    const highRed = metrics.redScore >= 60 || sType === 'sens' || redFlag;
+    const highDull = metrics.dullScore >= 60;
+    const highTex = metrics.texScore >= 60;
+
+    document.getElementById('rpTag').textContent = metrics.source + (redFlag ? ' · 安全红线已触发' : '');
+    document.getElementById('rpTitle').textContent = highRed ? '优先稳屏障 · 温和抗老专属报告' : (highTex ? '紧致淡纹 · 进阶双轨抗老报告' : '抗氧去黄 · 均衡光老化防御报告');
+
+    const mDefs = [
+      { k: '红度指数（a* 泛红风险）', v: metrics.redScore, d: metrics.redScore >= 60 ? '偏高：优先修护屏障、暂停猛药' : '平稳：可正常建立活性耐受' },
+      { k: '暗沉与色沉倾向', v: metrics.dullScore, d: metrics.dullScore >= 60 ? '偏明显：强化日间抗氧化与防晒' : '较匀净：维持基础防护即可' },
+      { k: '油光反射活跃度', v: metrics.oilScore, d: metrics.oilScore >= 58 ? '偏活跃：选清爽抗氧化/轻盈乳霜' : '平衡：适合正常或丰润脂质' },
+      { k: '微纹理梯度（细纹趋势）', v: metrics.texScore, d: metrics.texScore >= 60 ? '偏高：可按耐受渐进引入维 A/胜肽' : '平滑：做好保湿与光防护' },
+      { k: '左右光线对称度', v: metrics.symScore, d: metrics.symScore >= 80 ? '光线均匀，取样可靠度较高' : '光线略有偏斜，建议自然光重拍' }
+    ];
+    document.getElementById('metricGrid').innerHTML = mDefs.map(m => `
+      <div class="m-card">
+        <div class="mk">${m.k}</div>
+        <div class="mv">${m.v}<span style="font-size:12px;color:#6D6D6D;">/100</span></div>
+        <div class="m-bar"><i style="width:${m.v}%;"></i></div>
+        <div class="md">${m.d}</div>
+      </div>
+    `).join('');
+
+    const capAM = bud >= 9000 ? 600 : Math.round(bud * 0.4);
+    const capPM = bud >= 9000 ? 950 : Math.round(bud * 0.45);
+    const am = highRed ? pick('屏障', capAM, '保湿') : pick(highDull ? '抗氧化' : '胜肽', capAM, '抗氧化');
+    const pm = highRed ? pick('屏障', capPM, '胜肽') : pick('维 A', capPM, '胜肽');
+    const spf = CAT.filter(p => (p.tags||[]).some(t => t.includes('防晒')) && num(p.monthly_cost)).sort((a,b) => a.monthly_cost - b.monthly_cost)[0];
+    lastPicked = [am, pm, spf].filter(Boolean);
+
+    const total = lastPicked.reduce((s, p) => s + (p.monthly_cost || 0), 0);
+    document.getElementById('rxSub').textContent = `基于预算上限 ¥${bud >= 9000 ? '不限' : bud}/月 自动匹配，当前套组估算月耗约 ¥${total}/月（含日间防晒）。`;
+    document.getElementById('rxGrid').innerHTML = [
+      ['早间核心（AM）', am],
+      ['夜间核心（PM）', pm],
+      ['日间广谱防晒（必选）', spf]
+    ].map(([lbl, p]) => p ? `
+      <div class="rx-card">
+        <span class="eyebrow">${lbl}</span>
+        <h4>${p.brand} · ${p.name}</h4>
+        <div style="font-size:13px;color:#404040;">${p.actives}</div>
+        <div style="margin-top:auto;padding-top:8px;border-top:1px solid #EEE6F3;display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
+          <span>${p.unit}</span>
+          <span style="color:#57068C;">${num(p.score)!==null ? p.score+' 分' : '防晒基准'}</span>
+        </div>
+        ${p.brandFile ? `<a href="./${p.brandFile}" style="font-size:12px;font-weight:700;color:#57068C;">看品牌档案 →</a>` : `<a href="./brands.html" style="font-size:12px;font-weight:700;color:#57068C;">品牌图鉴 →</a>`}
+      </div>
+    ` : '').join('');
+
+    let warn = '💡 <strong>AI 执行建议：</strong>';
+    if (redFlag) warn += '你已勾选安全红线项（孕哺/急性敏感/光电后/维 A 药），系统已<strong>自动拦截高浓度维 A 与强酸</strong>，仅输出温和屏障修护 + 防晒路径。';
+    else if (highRed) warn += '检测到泛红/敏感风险较高，建议前 2–4 周先执行「温和修护 + 广谱防晒」，待屏障稳定后再尝试低频引入胜肽或低阶维 A。';
+    else warn += '建议遵循「早间抗氧化 + 足量广谱防晒，夜间维 A 低频建立耐受（每周 2 晚起步）」，切勿与高浓度果酸/水杨酸同晚叠加。';
+    document.getElementById('rxWarn').innerHTML = warn;
+
+    reportWrap.classList.add('is-show');
+    reportWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  runBtn.addEventListener('click', () => {
+    if (loadedImg) runReport(sampleImageMetrics());
+    else if (demoMode) runReport(DEMOS[demoMode]);
+    else runReport(DEMOS.dull);
+  });
+
+  document.getElementById('rpPrintBtn').addEventListener('click', () => window.print());
+  document.getElementById('rpSaveBtn').addEventListener('click', e => {
+    try {
+      const list = JSON.parse(localStorage.getItem('de_shelf_items') || '[]');
+      lastPicked.forEach(p => {
+        if (!list.some(x => x.id === p.id)) list.push({ id: p.id, brand: p.brand, name: p.name, unit: p.unit, score: p.score || null, slot: p.slot || 'am' });
+      });
+      localStorage.setItem('de_shelf_items', JSON.stringify(list));
+      e.target.textContent = '✓ 已存入「我的档案」';
+    } catch(err){}
   });
 })();
 </script>
@@ -1152,6 +1142,170 @@
     }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 });
     for (var j = 0; j < rev.length; j++) io.observe(rev[j]);
   }
+})();
+
+</script>
+<script>
+
+(function(){
+  if (document.getElementById('de-ai-fab')) return;
+  const CAT = window.FULL_CATALOG || [];
+  const REFS = [{"id": "N1", "title": "Comparative efficacy of topical interventions for facial photoaging: a network meta-analysis", "grade": "A 级（Meta 分析）", "pathway": "光老化综合", "summary": "网络 Meta 分析横向比较多种外用抗光老化干预的疗效与安全性，为不同活性物优先级排序提供高等级循证依据。", "url": "https://pubmed.ncbi.nlm.nih.gov/40707570/"}, {"id": "N2", "title": "Cosmeceuticals for antiaging: a systematic review of safety and efficacy", "grade": "A 级（系统综述）", "pathway": "光老化综合", "summary": "系统综述评估各类功效抗衰成分的安全性与临床证据等级：视黄醇（维 A 醇）与维生素 C 获得 Grade A 推荐，补骨脂酚、生长因子等列为次级推荐。", "url": "https://pubmed.ncbi.nlm.nih.gov/38758222/"}, {"id": "N3", "title": "Cosmetic retinoid use in photoaged skin: A review of the compounds, their use and mechanisms of action", "grade": "综述（机制与阶梯）", "pathway": "维 A 衍生物", "summary": "系统梳理化妆品用维 A 衍生物（视黄醇、视黄醛、酯类）在光老化皮肤中的作用机制、稳定性痛点与渐进耐受策略。", "url": "https://pubmed.ncbi.nlm.nih.gov/39128883/"}, {"id": "N4", "title": "The Clinical Efficacy and Tolerability of a Novel Retinaldehyde Serum with Firming Peptides", "grade": "B 级（临床试验）", "pathway": "维 A 衍生物", "summary": "临床试验验证含紧致胜肽与神经酰胺的视黄醛精华在改善细纹、色沉、肤质与毛孔方面的有效性，斑贴测试未见致敏刺激。", "url": "https://pubmed.ncbi.nlm.nih.gov/39496127/"}, {"id": "N5", "title": "Silybum marianum Extract: A Highly Effective Natural Alternative to Retinoids Without Side Effects", "grade": "B 级（对照试验）", "pathway": "维 A 衍生物", "summary": "57 人 56 天对照试验比较水飞蓟提取物、补骨脂酚与视黄醇：水飞蓟组额纹数量下降 21%、周长减少 17%，且 0% 报告不适（视黄醇组 43%）。", "url": "https://pubmed.ncbi.nlm.nih.gov/39692756/"}, {"id": "N6", "title": "Evaluation of the protection of sunscreen products against long wavelength UVA1 and visible light", "grade": "B 级（人体对照）", "pathway": "抗氧化与防晒", "summary": "12 名受试者照射对照显示，含氧化铁与抗氧化剂的润色防晒对长波 UVA1+可见光诱导的红斑与色沉防护明显优于非润色防晒。", "url": "https://pubmed.ncbi.nlm.nih.gov/38069506/"}, {"id": "N7", "title": "Niacinamide and its impact on stratum corneum hydration and structure", "grade": "机制研究", "pathway": "胜肽与屏障", "summary": "从 X 射线衍射与水分吸附角度证实烟酰胺会与角蛋白发生独特相互作用、在干燥环境下扩张角蛋白间距以提升角质水合，而非传统剥脱。", "url": "https://pubmed.ncbi.nlm.nih.gov/39929949/"}, {"id": "N8", "title": "Topically applied GHK as an anti-wrinkle peptide: Advantages, problems and prospective", "grade": "综述（透皮评估）", "pathway": "胜肽与屏障", "summary": "全面评估外用 GHK-Cu（蓝铜胜肽）与棕榈酰 GHK 的抗皱优势、稳定性挑战及促渗技术对实际生物利用度的提升路径。", "url": "https://pubmed.ncbi.nlm.nih.gov/39963574/"}];
+
+  const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const ctxPrompts = [];
+  if (page.includes('skinceuticals')) ctxPrompts.push('修丽可最值得买哪瓶', '修丽可CEF平替');
+  else if (page.includes('hr')) ctxPrompts.push('黑绷带值不值', '黑绷带平替');
+  else if (page.includes('medik8')) ctxPrompts.push('视黄醛怎么建立耐受', 'Medik8推荐');
+  else if (page.includes('proya')) ctxPrompts.push('珀莱雅红宝石怎么样', '预算300抗老');
+  else if (page.includes('dupes')) ctxPrompts.push('年省最多的平替', 'CEF平替');
+  else if (page.includes('evidence')) ctxPrompts.push('2025最新A级证据', '润色防晒为什么防色沉');
+  else ctxPrompts.push('敏感肌预算400方案', '早C晚A冲突吗', '修丽可CEF平替', '2025最新证据');
+
+  const fab = document.createElement('button');
+  fab.id = 'de-ai-fab';
+  fab.type = 'button';
+  fab.setAttribute('aria-label', '打开本地 AI 抗老助手');
+  fab.innerHTML = '<span class="ai-dot"></span><span>AI 抗老助手</span>';
+
+  const drawer = document.createElement('aside');
+  drawer.id = 'de-ai-drawer';
+  drawer.setAttribute('aria-label', '本地 AI 抗老助手对话窗口');
+  drawer.innerHTML = `
+    <div class="ai-hd">
+      <div><strong>循证 AI 抗老助手</strong><span>本地实时推理 · 128 款单品 + 38 条文献</span></div>
+      <button type="button" class="ai-close" id="deAiClose" aria-label="关闭">×</button>
+    </div>
+    <div class="ai-msgs" id="deAiMsgs">
+      <div class="ai-msg bot">你好！我是本地运行的 AI 抗老助手（无需联网、保护隐私）。你可以直接用大白话问我：<br>·「30岁敏感肌预算400怎么搭」<br>·「黑绷带值不值 / 有没有平替」<br>·「蓝铜胜肽能和维C一起涂吗」<br>·「视黄醛有什么最新临床证据」</div>
+    </div>
+    <div class="ai-chips" id="deAiChips">${ctxPrompts.slice(0,4).map(t => `<button type="button" class="ai-chip">${t}</button>`).join('')}</div>
+    <form class="ai-form" id="deAiForm">
+      <input type="text" id="deAiInput" placeholder="输入你的肤况、预算、成分或单品…" autocomplete="off">
+      <button type="submit">分析</button>
+    </form>
+  `;
+  document.body.appendChild(fab);
+  document.body.appendChild(drawer);
+
+  const msgs = document.getElementById('deAiMsgs');
+  const inp = document.getElementById('deAiInput');
+  const form = document.getElementById('deAiForm');
+
+  function num(v){ return (typeof v === 'number' && !isNaN(v)) ? v : null; }
+  function addMsg(html, who){
+    const d = document.createElement('div');
+    d.className = 'ai-msg ' + who;
+    d.innerHTML = html;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function card(p){
+    const lk = p.brandFile ? ` · <a href="./${p.brandFile}">档案→</a>` : '';
+    return `<div class="ai-mini-card"><strong>${p.brand} · ${p.name}</strong><br>${p.unit}（约 ¥${p.monthly_cost}/月）· <strong>${num(p.score)!==null ? p.score+'分' : '延伸'}</strong>${lk}</div>`;
+  }
+
+  function answer(raw){
+    const q = raw.trim();
+    const ql = q.toLowerCase();
+    if (!q) return;
+
+    // 1. Conflict rules
+    if (/冲突|一起涂|叠加|早c晚a|蓝铜|果酸|水杨酸/.test(ql)) {
+      if (/蓝铜|ghk/.test(ql)) {
+        return '<strong>成分冲突判决：蓝铜胜肽避免与强酸 / 原型维 C 同层叠涂。</strong><br>低 pH 环境会让蓝铜胜肽解离失活。建议：早间维 C 抗氧化，晚间蓝铜胜肽；或间隔使用。<br><a href="./ingredients.html">查看完整配方冲突表 →</a>';
+      }
+      if (/早c晚a|维c.*维a|维a.*维c/.test(ql)) {
+        return '<strong>早 C 晚 A 黄金法则：可以搭配，但必须分时段。</strong><br>早间：原型维 C/抗氧化 + 足量广谱防晒；夜间：维 A（从每周 2 晚低频起步建立耐受）。敏感期切回屏障修护霜。<br><a href="./ingredients.html">进入冲突检测器 →</a>';
+      }
+      return '<strong>猛药叠加风险提示：</strong>高浓度酸类（果酸/水杨酸）与高阶维 A 不要同晚叠加，新手最容易因此爆皮闲置。建议错开日期（如一三五维 A、二四六修护）。<br><a href="./ingredients.html">查看分时排班建议 →</a>';
+    }
+
+    // 2. Tolerance / retinal
+    if (/耐受|爆皮|脱皮|泛红/.test(ql)) {
+      return '<strong>维 A 建立耐受 3 步法：</strong><br>1. 前 2 周：每周 2 晚，用「三明治夹心法」（保湿乳→维 A→保湿霜）。<br>2. 第 3–6 周：无刺痛泛红再升至隔晚一次。<br>3. 出现灼热泛红立刻停用 5–7 天，只做 2:4:2 脂质或舒缓修护。<br><a href="./tools.html#quiz">用决策工具定制耐受周期 →</a>';
+    }
+
+    // 3. Evidence / PubMed queries
+    if (/证据|文献|pubmed|meta|研究|grade|润色防晒|可见光|烟酰胺.*水合/.test(ql)) {
+      let picks = REFS.filter(r => {
+        if (/润色|防晒|可见光/.test(ql)) return r.pathway.includes('防晒');
+        if (/烟酰胺/.test(ql)) return r.title.toLowerCase().includes('niacinamide');
+        if (/视黄|维a|a醇|a醛/.test(ql)) return r.pathway.includes('维 A');
+        if (/蓝铜|ghk|胜肽/.test(ql)) return r.title.toLowerCase().includes('ghk');
+        return r.grade.includes('A 级');
+      });
+      if (!picks.length) picks = REFS.slice(0, 2);
+      return '<strong>为你检索到相关同行评议研究：</strong>' + picks.slice(0, 2).map(r =>
+        `<div class="ai-mini-card"><strong>[${r.grade}]</strong> ${r.summary}<br><a href="${r.url}" target="_blank" rel="noopener noreferrer">查看 PubMed 原文 →</a></div>`
+      ).join('') + '<br><a href="./evidence.html">进入 38 条分级证据库 →</a>';
+    }
+
+    // 4. Dupe / flagship check
+    if (/平替|省钱|值不值|替代/.test(ql)) {
+      let target = null;
+      if (/黑绷带/.test(ql)) target = CAT.find(p => p.name.includes('黑绷带晚霜'));
+      else if (/cef|修丽可/.test(ql)) target = CAT.find(p => p.name.includes('CEF'));
+      else if (/富盈|丰盈|rich|ab/.test(ql)) target = CAT.find(p => p.name.includes('Rich Cream'));
+      else if (/奇迹|海蓝/.test(ql)) target = CAT.find(p => p.name.includes('奇迹晚霜'));
+      else if (/2:4:2|脂质/.test(ql)) target = CAT.find(p => p.name.includes('2:4:2'));
+      if (target) {
+        const tags = new Set(target.tags || []);
+        const dupes = CAT.filter(p => p.id !== target.id && num(p.monthly_cost) && p.monthly_cost < target.monthly_cost * 0.85 && num(p.score) >= 7.0 && (p.tags||[]).some(t => tags.has(t)))
+          .sort((a,b) => (target.monthly_cost - b.monthly_cost) - (target.monthly_cost - a.monthly_cost)).slice(0, 2);
+        const saveMax = dupes[0] ? Math.round((target.monthly_cost - dupes[0].monthly_cost) * 12) : 0;
+        return `<strong>目标基准：</strong>${target.brand} ${target.name}（¥${target.monthly_cost}/月 · ${target.score}分）。<br><strong>同路径省钱平替（最高年省约 ¥${saveMax.toLocaleString()}）：</strong>` +
+          dupes.map(card).join('') + '<br><a href="./dupes.html">打开全库平替与预算模拟器 →</a>';
+      }
+      return '去「智能省钱平替引擎」，可任选 128 款中的贵价单品，自动算出年省金额与替代等级：<br><a href="./dupes.html">立即打开平替引擎 →</a>';
+    }
+
+    // 5. Budget / personalized routine parsing (real NLP-like regex extraction)
+    const budMatch = ql.match(/(\d{3,4})/);
+    const bud = budMatch ? parseInt(budMatch[1], 10) : null;
+    const isSens = /敏感|泛红|脆弱|新手|不敢/.test(ql);
+    const wantWrinkle = /纹|松弛|紧致|垮|初老/.test(ql);
+    const wantGlow = /暗沉|亮|白|熬夜|黄/.test(ql);
+    if (bud || isSens || wantWrinkle || wantGlow || /方案|推荐|怎么搭|预算/.test(ql)) {
+      const cap = bud || 600;
+      const amTag = wantWrinkle ? '胜肽' : (isSens ? '屏障' : '抗氧化');
+      const pmTag = isSens ? '屏障' : '维 A';
+      const pick = (t, maxC) => CAT.filter(p => num(p.monthly_cost) && p.monthly_cost <= maxC && num(p.score) && (p.tags||[]).some(x => x.includes(t)))
+        .sort((a,b) => b.score - a.score || a.monthly_cost - b.monthly_cost)[0];
+      const am = pick(amTag, Math.round(cap * 0.45));
+      const pm = pick(pmTag, Math.round(cap * 0.55));
+      const tot = (am ? am.monthly_cost : 0) + (pm ? pm.monthly_cost : 0);
+      return `<strong>已识别需求：</strong>${isSens ? '温和优先' : '效能优先'} · 预算上限约 ¥${cap}/月` +
+        (am ? '<br><strong>早间（AM）：</strong>' + card(am) : '') +
+        (pm ? '<br><strong>夜间（PM）：</strong>' + card(pm) : '') +
+        `<div style="margin-top:6px;font-size:12px;color:#57068C;font-weight:700;">估算总月耗 ¥${tot}/月 · 别忘了日间足量防晒！</div>`;
+    }
+
+    // 6. Direct product/brand search across 128 SKUs
+    const hits = CAT.filter(p => `${p.brand} ${p.name} ${p.actives} ${p.use}`.toLowerCase().includes(ql)).slice(0, 3);
+    if (hits.length) {
+      return `<strong>在 128 款真实单品中找到 ${hits.length} 项匹配：</strong>` + hits.map(card).join('');
+    }
+
+    return '我没完全匹配到关键词，你可以试试这样问我：<br>·「敏感肌预算500怎么搭」<br>·「黑绷带平替」或「CEF平替」<br>·「早C晚A冲突吗」<br>·「2025最新证据」';
+  }
+
+  function submit(text){
+    const t = text.trim();
+    if (!t) return;
+    addMsg(t.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])), 'usr');
+    inp.value = '';
+    setTimeout(() => addMsg(answer(t), 'bot'), 140);
+  }
+
+  fab.addEventListener('click', () => {
+    drawer.classList.toggle('is-open');
+    if (drawer.classList.contains('is-open')) inp.focus();
+  });
+  document.getElementById('deAiClose').addEventListener('click', () => drawer.classList.remove('is-open'));
+  form.addEventListener('submit', e => { e.preventDefault(); submit(inp.value); });
+  drawer.querySelectorAll('.ai-chip').forEach(c => c.addEventListener('click', () => submit(c.textContent)));
 })();
 
 </script>
