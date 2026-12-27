@@ -1067,7 +1067,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     var prompt = '请帮我诊断以下个人护肤档案（分「成分冲突/重复提醒」「早晚顺序建议」「精简省钱建议」3段，控制在220字内，简明直接）：\n在用中：' + lines(active) + '\n待购/未开封：' + lines(wish);
     var ctrl = new AbortController();
     var tmr = setTimeout(function(){ ctrl.abort(); }, 25000);
-    fetch('https://anti-aging.kevinshan1991.workers.dev', {
+    fetch('https://anti-aging-proxy.netlify.app', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ prompt: prompt, context: '' }), signal: ctrl.signal
     }).then(function(r){ return r.json(); }).then(function(j){
@@ -1078,7 +1078,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       clearTimeout(tmr);
       var isTo = err && err.name === 'AbortError';
       tag.textContent = isTo ? 'TIMEOUT' : 'NETWORK ERROR';
-      body.textContent = isTo ? '连接 Gemini 代理超时（25 秒）。若处于国内直连网络，*.workers.dev 可能受影响，可稍后或切换网络重试。' : '无法连接 Gemini 代理（' + (err && err.message ? err.message : '网络或跨域拦截') + '）。请核对 Worker 的 ALLOWED_ORIGIN 是否为 https://wanghaofuture.github.io（无末尾斜杠）。';
+      body.textContent = isTo ? '连接 Gemini 代理超时（25 秒）。若处于国内直连网络，代理网络可能临时波动，可稍后或切换网络重试。' : '无法连接 Gemini 代理（' + (err && err.message ? err.message : '网络或跨域拦截') + '）。请稍后重试或检查代理服务状态。';
     });
   };
   document.getElementById('clrShelf').onclick=function(){
@@ -1440,7 +1440,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     }
 
     // 2.5 Default zero-config server-side Gemini proxy (API key safely hidden on Cloudflare)
-    const PROXY_ENDPOINT = 'https://anti-aging.kevinshan1991.workers.dev';
+    const PROXY_ENDPOINT = 'https://anti-aging-proxy.netlify.app';
     if (PROXY_ENDPOINT) {
       const waitEl = addMsg('Gemini AI 正在结合站内 128 款真实单品与文献为你分析…', 'bot');
       const ctrl = new AbortController();
