@@ -513,7 +513,15 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .lab-card.alt { border-top-color: #141414; }
 .lab-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
 .lab-head h2 { margin: 0; font-size: 18px; color: #000000; }
-.lab-step { font-size: 11px; font-weight: 800; color: #57068C; background: #EEE6F3; padding: 3px 9px; letter-spacing: 0.04em; }
+.lab-step { font-size: 11px; font-weight: 800; color: #57068C; background: #EEE6F3; padding: 3px 9px; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0; }
+.drop-zone.is-warn { border-color: #8900E1 !important; background: #F7F0FC !important; box-shadow: 0 0 0 3px rgba(137,0,225,0.2); }
+.no-photo-warn { display:none; margin-top:10px; padding:10px 12px; background:#F7F0FC; border-left:3px solid #8900E1; color:#330662; font-size:12.5px; font-weight:700; line-height:1.5; }
+.no-photo-warn.is-show { display:block; }
+.gemini-insight { margin-top:16px; padding:16px 18px; background:#F7F5FA; border:1px solid #D8C8E6; border-left:4px solid #57068C; }
+.gemini-insight-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+.gemini-badge { display:inline-block; background:#57068C; color:#FFFFFF; font-size:11px; font-weight:800; padding:2px 8px; letter-spacing:0.04em; white-space:nowrap; }
+.gemini-insight-body { font-size:13.5px; line-height:1.7; color:#141414; white-space:pre-wrap; }
+@media (max-width: 600px) { .lab-head { flex-wrap: wrap; align-items: flex-start; } }
 .drop-zone {
   border: 2px dashed #AB82C5; background: #FAF8FC; padding: 30px 18px; text-align: center;
   cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease;
@@ -768,6 +776,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
             </div>
           </div>
           <button type="button" class="run-btn" id="runAnalyzeBtn">✦ 立即生成 AI 五区光学分析报告</button>
+          <div class="no-photo-warn" id="noPhotoWarn" role="alert"></div>
           <p style="font-size:12px;color:#6D6D6D;margin:10px 0 0;line-height:1.5;">提示：本工具仅作消费决策与肤况参考，不构成医疗诊断。若出现持续渗出、剧烈疼痛或严重色素病变，请优先线下就诊皮肤科。</p>
         </div>
       </div>
@@ -788,6 +797,13 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         <p style="margin:0;font-size:13px;color:#6D6D6D;" id="rxSub"></p>
         <div class="rx-grid" id="rxGrid"></div>
         <div class="rx-warn" id="rxWarn"></div>
+        <div class="gemini-insight" id="geminiInsightBox" style="display:none;">
+          <div class="gemini-insight-head">
+            <strong style="font-size:14px;color:#330662;">✦ Gemini AI 实时个性化深度解读</strong>
+            <span class="gemini-badge" id="geminiInsightTag">GEMINI LIVE</span>
+          </div>
+          <div class="gemini-insight-body" id="geminiInsightBody"></div>
+        </div>
       </section>
     </div>
   </section>
@@ -963,6 +979,9 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
       demoMode = btn.dataset.demo;
       loadedImg = null;
       canvasWrap.style.display = 'none';
+      const nw = document.getElementById('noPhotoWarn');
+      if (nw) nw.classList.remove('is-show');
+      dropZone.classList.remove('is-warn');
       runReport(DEMOS[demoMode]);
     });
   });
@@ -1036,22 +1055,89 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
 
     reportWrap.classList.add('is-show');
     reportWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // 真实调用云端 Gemini AI 代理生成个性化临床解读（不伪造固定文案）
+    const gBox = document.getElementById('geminiInsightBox');
+    const gBody = document.getElementById('geminiInsightBody');
+    const gTag = document.getElementById('geminiInsightTag');
+    if (gBox && gBody && gTag) {
+      gBox.style.display = 'block';
+      gTag.textContent = 'GEMINI ANALYZING…';
+      gBody.textContent = '正在结合你的五区实测光学指标、肤质与安全红线，调用 Gemini AI 生成个性化分析…';
+      const flags = [];
+      if (document.getElementById('flagPreg').checked) flags.push('备孕/孕哺期');
+      if (document.getElementById('flagAcute').checked) flags.push('急性湿疹/刺痛泛红期');
+      if (document.getElementById('flagProc').checked) flags.push('近14天光电/刷酸');
+      if (document.getElementById('flagDrug').checked) flags.push('使用维A处方药');
+      const sTypeLabel = document.getElementById('sType').selectedOptions[0]?.textContent || sType;
+      const prodCtx = lastPicked.map(p => `${p.brand} ${p.name}（${p.unit}，${p.actives}）`).join('；');
+      const aiPrompt = `请根据以下真实肤况初筛数据，给出一份简明、专业、无废话的个性化抗衰老执行建议（分「核心判断」「早晚搭配与建立耐受」「风险与复查建议」3段，不超过220字，严禁虚构医学诊断）：
+数据来源：${metrics.source}
+红度指数：${metrics.redScore}/100，暗沉指数：${metrics.dullScore}/100，油光反射：${metrics.oilScore}/100，微纹理梯度：${metrics.texScore}/100，光线对称度：${metrics.symScore}/100
+用户肤质：${sTypeLabel}
+每月预算上限：¥${bud >= 9000 ? '不限' : bud}
+安全红线勾选：${flags.length ? flags.join('、') : '无'}
+站内初筛匹配单品：${prodCtx}`;
+      const ctrl = new AbortController();
+      const tmr = setTimeout(() => ctrl.abort(), 16000);
+      fetch('https://anti-aging.kevinshan1991.workers.dev', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: aiPrompt, context: prodCtx }),
+        signal: ctrl.signal
+      }).then(r => r.json()).then(data => {
+        clearTimeout(tmr);
+        if (data && data.reply) {
+          gTag.textContent = 'GEMINI LIVE';
+          gBody.textContent = data.reply.trim();
+        } else {
+          gTag.textContent = 'OFFLINE FALLBACK';
+          gBody.textContent = '当前未能连上 Gemini 云端代理，以上五区光学指标与 128 品库匹配方案均为真实本地计算结果。可稍后重试或点击右下角「AI 抗老助手」追问。';
+        }
+      }).catch(() => {
+        clearTimeout(tmr);
+        gTag.textContent = 'OFFLINE FALLBACK';
+        gBody.textContent = '网络超时或暂未连接 Gemini 代理；以上光学指标与早晚方案均基于真实像素运算与 128 品库生成。可稍后重新点击分析按钮。';
+      });
+    }
   }
 
+  // Clear missing-photo warning when user chooses a real photo
+  fileInput.addEventListener('change', () => {
+    const nw = document.getElementById('noPhotoWarn');
+    if (nw) nw.classList.remove('is-show');
+    dropZone.classList.remove('is-warn');
+  });
+
   runBtn.addEventListener('click', () => {
-    if (loadedImg) runReport(sampleImageMetrics());
-    else if (demoMode) runReport(DEMOS[demoMode]);
-    else runReport(DEMOS.dull);
+    const nw = document.getElementById('noPhotoWarn');
+    if (loadedImg) {
+      if (nw) nw.classList.remove('is-show');
+      dropZone.classList.remove('is-warn');
+      runReport(sampleImageMetrics());
+    } else if (demoMode) {
+      if (nw) nw.classList.remove('is-show');
+      dropZone.classList.remove('is-warn');
+      runReport(DEMOS[demoMode]);
+    } else {
+      if (nw) {
+        nw.textContent = '⚠️ 请先上传一张正脸素颜照，或主动点击上方「一键演示样本」再生成报告。为避免虚假分析，未提供照片时不会自动生成报告。';
+        nw.classList.add('is-show');
+      }
+      dropZone.classList.add('is-warn');
+      dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => dropZone.classList.remove('is-warn'), 2200);
+    }
   });
 
   document.getElementById('rpPrintBtn').addEventListener('click', () => window.print());
   document.getElementById('rpSaveBtn').addEventListener('click', e => {
     try {
-      const list = JSON.parse(localStorage.getItem('de_shelf_items') || '[]');
+      const list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]');
       lastPicked.forEach(p => {
-        if (!list.some(x => x.id === p.id)) list.push({ id: p.id, brand: p.brand, name: p.name, unit: p.unit, score: p.score || null, slot: p.slot || 'am' });
+        if (!list.some(x => x.id === p.id)) list.push({ id: p.id, brand: p.brand, name: p.name, unit: p.unit, monthly_cost: p.monthly_cost || 0, status: 'wishlist', opened: '', added_at: new Date().toISOString().slice(0,10), score: p.score || null, slot: p.slot || 'am' });
       });
-      localStorage.setItem('de_shelf_items', JSON.stringify(list));
+      localStorage.setItem('de_my_shelf_v1', JSON.stringify(list));
       e.target.textContent = '✓ 已存入「我的档案」';
     } catch(err){}
   });

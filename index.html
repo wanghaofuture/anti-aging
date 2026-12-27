@@ -1026,26 +1026,133 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     `;
     document.getElementById('hSaveBtn').addEventListener('click', (e) => {
       try {
-        const list = JSON.parse(localStorage.getItem('de_shelf_items') || '[]');
+        const list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]');
         [am, pm].filter(Boolean).forEach(item => {
           if(!list.some(x => x.id === item.id)){
             list.push({ id:item.id, brand:item.brand, name:item.name, unit:item.unit, score:item.score, slot:item.slot || 'am' });
           }
         });
-        localStorage.setItem('de_shelf_items', JSON.stringify(list));
+        localStorage.setItem('de_my_shelf_v1', JSON.stringify(list));
         e.target.textContent = '✓ 已存入「我的档案」';
       } catch(err){}
     });
   }
   renderHub();
 
-  // Instant search across all 128 products
+  // Instant search across 128 products + AUTOMATIC live web & Gemini AI expansion
   const qsInput = document.getElementById('qsInput');
   const qsOut = document.getElementById('qsOut');
+  let qsTimer = null;
+  let qsSeq = 0;
+  function escQS(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  async function runExternalQS(rawQ, appendMode){
+    const mySeq = ++qsSeq;
+    const cleanQ = rawQ.trim();
+    if (!cleanQ) return;
+    let host = document.getElementById('qsExtWrap');
+    if (!appendMode) {
+      qsOut.innerHTML = '<div id="qsExtWrap" style="grid-column:1/-1;background:#F7F5FA;border:1px solid #D8C8E6;border-left:4px solid #57068C;padding:16px 18px;font-size:13.5px;color:#330662;">本站 128 款库暂无直接匹配，已自动为你扩展至 <strong>Gemini AI + 全网公开数据库</strong>（PubMed / OpenBeautyFacts / 维基百科）实时检索「' + escQS(cleanQ) + '」…</div>';
+      host = document.getElementById('qsExtWrap');
+    } else if (!host) {
+      qsOut.insertAdjacentHTML('beforeend', '<div id="qsExtWrap" style="grid-column:1/-1;background:#F7F5FA;border:1px solid #D8C8E6;border-left:4px solid #57068C;padding:16px 18px;font-size:13.5px;color:#330662;">正在全网与 Gemini AI 实时扩展检索「' + escQS(cleanQ) + '」…</div>');
+      host = document.getElementById('qsExtWrap');
+    }
+
+    const withTimeout = (url, ms) => {
+      const c = new AbortController();
+      const t = setTimeout(() => c.abort(), ms);
+      return fetch(url, { signal: c.signal }).finally(() => clearTimeout(t));
+    };
+
+    const geminiReq = (() => {
+      const c = new AbortController();
+      const t = setTimeout(() => c.abort(), 14000);
+      return fetch('https://anti-aging.kevinshan1991.workers.dev', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: `用户在抗衰老护肤网站首页搜索「${cleanQ}」，站内 128 款库未直接收录或用户想进一步了解。请用简明客观中文介绍它的抗老功效、核心成分/作用机制、证据等级与避雷提醒（控制在 180 字以内，不要虚构未核实的具体价格）。`,
+          context: ''
+        }),
+        signal: c.signal
+      }).then(r => r.json()).then(j => (j && j.reply) ? j.reply.trim() : null).catch(() => null).finally(() => clearTimeout(t));
+    })();
+
+    const pmReq = (async () => {
+      try {
+        const sr = await withTimeout(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=3&sort=pub+date&term=${encodeURIComponent(cleanQ + ' skin OR skincare OR aging')}`, 6000);
+        const sj = await sr.json();
+        const ids = (sj.esearchresult && sj.esearchresult.idlist) || [];
+        if (!ids.length) return [];
+        const er = await withTimeout(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=${ids.join(',')}`, 6000);
+        const ej = await er.json();
+        return ids.map(id => {
+          const it = (ej.result && ej.result[id]) || {};
+          return it.title ? { title: it.title, src: it.source || 'PubMed', year: (it.pubdate||'').slice(0,4), url: `https://pubmed.ncbi.nlm.nih.gov/${id}/` } : null;
+        }).filter(Boolean);
+      } catch(e) { return []; }
+    })();
+
+    const obfReq = (async () => {
+      try {
+        const r = await withTimeout(`https://world.openbeautyfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(cleanQ)}&search_simple=1&action=process&json=1&page_size=3`, 6000);
+        const j = await r.json();
+        return (j.products || []).filter(p => p.product_name).slice(0, 3).map(p => ({
+          name: p.product_name, brand: p.brands || '', ing: (p.ingredients_text || '').slice(0, 90), url: p.url || `https://world.openbeautyfacts.org/product/${p.code}`
+        }));
+      } catch(e) { return []; }
+    })();
+
+    const wikiReq = (async () => {
+      try {
+        const r = await withTimeout(`https://zh.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&utf8=&format=json&origin=*&srlimit=1`, 5000);
+        const j = await r.json();
+        const hit = (j.query && j.query.search || [])[0];
+        if (!hit) return null;
+        return { title: hit.title, snippet: hit.snippet.replace(/<[^>]+>/g,''), url: `https://zh.wikipedia.org/wiki/${encodeURIComponent(hit.title)}` };
+      } catch(e) { return null; }
+    })();
+
+    const [aiReply, pmList, obfList, wiki] = await Promise.all([geminiReq, pmReq, obfReq, wikiReq]);
+    if (mySeq !== qsSeq) return;
+    host = document.getElementById('qsExtWrap');
+    if (!host) return;
+
+    let parts = [];
+    if (aiReply) {
+      parts.push(`<div style="margin-bottom:12px;"><span style="display:inline-block;background:#57068C;color:#FFFFFF;font-size:11px;font-weight:800;padding:2px 8px;margin-bottom:6px;">GEMINI AI 实时解读</span><div style="color:#141414;line-height:1.7;white-space:pre-wrap;">${escQS(aiReply)}</div></div>`);
+    }
+    if (obfList.length) {
+      parts.push(`<div style="margin-bottom:12px;"><strong style="font-size:12.5px;color:#57068C;">OpenBeautyFacts 外部美妆库</strong><ul style="margin:6px 0 0 18px;padding:0;line-height:1.65;">` +
+        obfList.map(p => `<li><a href="${escQS(p.url)}" target="_blank" rel="noopener" style="color:#330662;font-weight:700;">${escQS(p.name)}</a>${p.brand ? ' · ' + escQS(p.brand) : ''}${p.ing ? `<div style="font-size:12px;color:#6D6D6D;">${escQS(p.ing)}…</div>` : ''}</li>`).join('') +
+        `</ul></div>`);
+    }
+    if (pmList.length) {
+      parts.push(`<div style="margin-bottom:12px;"><strong style="font-size:12.5px;color:#57068C;">PubMed 实时临床文献</strong><ul style="margin:6px 0 0 18px;padding:0;line-height:1.65;">` +
+        pmList.map(p => `<li><a href="${escQS(p.url)}" target="_blank" rel="noopener" style="color:#330662;font-weight:600;">${escQS(p.title)}</a> <span style="font-size:12px;color:#6D6D6D;">(${escQS(p.src)} ${escQS(p.year)})</span></li>`).join('') +
+        `</ul></div>`);
+    }
+    if (wiki) {
+      parts.push(`<div style="margin-bottom:8px;"><strong style="font-size:12.5px;color:#57068C;">维基百科词条</strong>：<a href="${escQS(wiki.url)}" target="_blank" rel="noopener" style="color:#330662;font-weight:700;">${escQS(wiki.title)}</a> — <span style="color:#404040;font-size:12.5px;">${escQS(wiki.snippet)}…</span></div>`);
+    }
+    if (!parts.length) {
+      parts.push(`<div style="color:#404040;">暂时未能从外部接口返回「${escQS(cleanQ)}」的实时数据，请检查网络或尝试换个中英文关键词（如成分英文名）。</div>`);
+    }
+    parts.push(`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">` +
+      `<a href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(cleanQ + ' skin')}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#57068C;">在 PubMed 查看更多 →</a>` +
+      `<a href="https://www.google.com/search?q=${encodeURIComponent(cleanQ + ' 成分 护肤 循证')}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#57068C;">Google 全网搜索 →</a>` +
+      `<a href="https://www.bing.com/search?q=${encodeURIComponent(cleanQ + ' 护肤 成分')}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#57068C;">Bing 搜索 →</a></div>`);
+    host.innerHTML = parts.join('');
+  }
+
   function renderQS(){
-    const q = (qsInput.value || '').trim().toLowerCase();
+    clearTimeout(qsTimer);
+    const rawQ = (qsInput.value || '').trim();
+    const q = rawQ.toLowerCase();
     if(!q){
-      qsOut.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#6D6D6D;font-size:13px;">输入任意关键词即可实时检索 128 款真实单品（不会跳转或刷新页面）。</div>';
+      qsSeq++;
+      qsOut.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#6D6D6D;font-size:13px;">输入任意关键词即可检索 128 款真实单品；<strong>本站未收录时自动扩展至 Gemini AI + 全网实时检索</strong>。</div>';
       return;
     }
     const hits = CAT.filter(p => {
@@ -1053,9 +1160,11 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
       return hay.includes(q);
     }).slice(0, 9);
     if(!hits.length){
-      qsOut.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#6D6D6D;font-size:13px;">未找到匹配单品，试试「维 A」「维 C」「胜肽」「玻色因」或品牌名。</div>';
+      qsOut.innerHTML = '<div id="qsExtWrap" style="grid-column:1/-1;background:#F7F5FA;border:1px solid #D8C8E6;border-left:4px solid #57068C;padding:14px 18px;font-size:13.5px;color:#330662;">本站 128 款库未直接收录「' + escQS(rawQ) + '」，即将自动扩展至全网与 Gemini AI 实时检索…</div>';
+      qsTimer = setTimeout(() => runExternalQS(rawQ, false), 550);
       return;
     }
+    qsSeq++;
     qsOut.innerHTML = hits.map(p => `
       <div class="qs-item">
         <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#6D6D6D;margin-bottom:4px;">
@@ -1066,9 +1175,21 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
         <div style="color:#404040;font-size:12px;margin-bottom:6px;">${p.unit} · ${p.actives}</div>
         ${p.brandFile ? `<a href="./${p.brandFile}" style="font-size:12px;font-weight:700;color:#57068C;">进入品牌档案 →</a>` : `<a href="./brands.html" style="font-size:12px;font-weight:700;color:#57068C;">在品牌图鉴查看 →</a>`}
       </div>
-    `).join('');
+    `).join('') + `<div style="grid-column:1/-1;text-align:center;margin-top:6px;"><button type="button" id="qsMoreWebBtn" style="background:#FFFFFF;border:1px solid #57068C;color:#57068C;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;">✦ 还想查更多？扩展至 Gemini AI + 全网实时检索「${escQS(rawQ)}」</button></div>`;
+    const mb = document.getElementById('qsMoreWebBtn');
+    if (mb) mb.addEventListener('click', () => { mb.style.display = 'none'; runExternalQS(rawQ, true); });
   }
   qsInput.addEventListener('input', renderQS);
+  qsInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      clearTimeout(qsTimer);
+      const rawQ = (qsInput.value || '').trim();
+      if (!rawQ) return;
+      const hasLocal = CAT.some(p => `${p.brand} ${p.name} ${p.actives} ${p.use} ${(p.tags||[]).join(' ')}`.toLowerCase().includes(rawQ.toLowerCase()));
+      runExternalQS(rawQ, hasLocal);
+    }
+  });
   renderQS();
 })();
 </script>

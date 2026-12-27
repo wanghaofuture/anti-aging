@@ -1576,10 +1576,10 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
         const item = CAT.find(x => x.id === sb.dataset.save);
         if (!item) return;
         try {
-          const list = JSON.parse(localStorage.getItem('de_shelf_items') || '[]');
+          const list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]');
           if (!list.some(x => x.id === item.id)) {
             list.push({ id:item.id, brand:item.brand, name:item.name, unit:item.unit, score:item.score||null, slot:item.slot||'am' });
-            localStorage.setItem('de_shelf_items', JSON.stringify(list));
+            localStorage.setItem('de_my_shelf_v1', JSON.stringify(list));
           }
           sb.textContent = '✓ 已存档案';
         } catch(e){}

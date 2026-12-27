@@ -807,7 +807,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   function num(v){ return (typeof v === 'number' && !isNaN(v)) ? v : null; }
   function saveToShelf(item){
     try {
-      const key = 'de_shelf_items';
+      const key = 'de_my_shelf_v1';
       const list = JSON.parse(localStorage.getItem(key) || '[]');
       if(!list.some(x => x.id === item.id)){
         list.push({ id: item.id, brand: item.brand, name: item.name, unit: item.unit, score: item.score || null, slot: item.slot || 'am' });

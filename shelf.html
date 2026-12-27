@@ -630,9 +630,10 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   <div class="container">
     <div class="crumb"><a href="./index.html">首页</a> / 我的档案</div>
     <h1>个人护肤档案（开封保鲜与月度总开销）</h1>
-    <p>数据仅保存在你本机浏览器中（零上传）。可在「决策工具」中把产品一键加入这里，随时统计月均总花费。</p>
+    <p>数据仅保存在你本机浏览器中（零上传）。新加入的产品默认为<strong>「待购 / 未开封」</strong>，不会虚构开封日期；等你实际开封后再填入日期即可自动计算保鲜期与在用月账单。</p>
     <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
       <a class="btn btn-primary" href="./tools.html#catalog">去 128 品库添加产品 <span class="arr">→</span></a>
+      <button type="button" class="btn btn-outline" id="shelfAiBtn">✦ 让 Gemini 分析我的护肤柜</button>
       <button type="button" class="btn btn-outline" onclick="window.print()">打印我的档案</button>
       <button type="button" class="btn btn-outline" id="clrShelf">清空档案</button>
     </div>
@@ -640,7 +641,20 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 </section>
 <section class="band">
   <div class="container">
-    <div id="shelfSummary" style="background:#57068C;color:#FFFFFF;padding:22px 26px;margin-bottom:20px;font-size:15px;font-weight:700;"></div>
+    <div id="shelfSummary" style="background:#57068C;color:#FFFFFF;padding:22px 26px;margin-bottom:16px;font-size:14.5px;line-height:1.7;"></div>
+    <div id="shelfAiOut" style="display:none;background:#F7F5FA;border:1px solid #D8C8E6;border-left:4px solid #57068C;padding:16px 20px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <strong style="color:#330662;font-size:14px;">✦ Gemini AI 护肤柜诊断</strong>
+        <span id="shelfAiTag" style="background:#57068C;color:#FFFFFF;font-size:11px;font-weight:800;padding:2px 8px;">GEMINI LIVE</span>
+      </div>
+      <div id="shelfAiBody" style="font-size:13.5px;color:#141414;line-height:1.7;white-space:pre-wrap;"></div>
+    </div>
+    <div class="pill-row no-print" id="shelfTabs" style="margin-bottom:16px;">
+      <button type="button" class="pill is-active" data-st="all">全部</button>
+      <button type="button" class="pill" data-st="active">在用中</button>
+      <button type="button" class="pill" data-st="wishlist">待购 / 未开封</button>
+      <button type="button" class="pill" data-st="finished">已空瓶 / 停用</button>
+    </div>
     <div id="shelfList" class="grid-3"></div>
   </div>
 </section>
@@ -797,23 +811,218 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 <script>
 (function(){
   var KEY='de_my_shelf_v1';
-  function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];} }
-  function save(a){ try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){} }
-  function render(){
-    var list=load();
-    var tot=list.reduce(function(s,x){return s+(x.monthly_cost||0);},0);
-    document.getElementById('shelfSummary').innerHTML = '当前在用 <strong>'+list.length+'</strong> 件产品 · 估算月均总投入 <strong>¥'+Math.round(tot).toLocaleString()+'</strong>（折合年度约 ¥'+Math.round(tot*12).toLocaleString()+'）';
-    var h=document.getElementById('shelfList');
-    if(!list.length){ h.innerHTML='<div class="ed-card"><h3>档案还是空的</h3><p>去「决策工具 → 128 品库」点击任意产品旁的「+ 档案」，即可在此追踪开封日期与月均账单。</p><a class="card-go" href="./tools.html#catalog">立即添加 <span class="arr">→</span></a></div>'; return; }
-    h.innerHTML=list.map(function(x){
-      return '<div class="ed-card"><span class="eyebrow">开封于 '+(x.opened||'—')+'</span><h3>'+x.name+'</h3><p>'+x.brand+' · 约 ¥'+(x.monthly_cost||0)+'/月</p>' +
-        '<button type="button" class="pill rm-it no-print" data-id="'+x.id+'" style="align-self:flex-start;margin-top:auto;">移除</button></div>';
-    }).join('');
-    h.querySelectorAll('.rm-it').forEach(function(b){ b.onclick=function(){
-      save(load().filter(function(i){return i.id!==b.getAttribute('data-id');})); render();
-    }; });
+  var curFilter='all';
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function guessPao(item){
+    if (item.pao_months) return parseInt(item.pao_months,10) || 12;
+    var txt = ((item.name||'') + ' ' + (item.brand||'')).toLowerCase();
+    if (/左旋|维 ?c|ce ?ferulic|pcf|scf|serum 10/.test(txt)) return 3;
+    if (/视黄|retinal|retinol|alpharet|维 ?a/.test(txt)) return 6;
+    return 12;
   }
-  document.getElementById('clrShelf').onclick=function(){ save([]); render(); };
+  function normItem(it){
+    var o = Object.assign({}, it);
+    if (!o.status) o.status = o.opened ? 'active' : 'wishlist';
+    if (!o.pao_months) o.pao_months = guessPao(o);
+    if (typeof o.opened !== 'string') o.opened = '';
+    if (typeof o.note !== 'string') o.note = '';
+    return o;
+  }
+  function load(){
+    try{
+      var cur = JSON.parse(localStorage.getItem(KEY)||'[]');
+      var old = JSON.parse(localStorage.getItem('de_shelf_items')||'[]');
+      if (old && old.length) {
+        old.forEach(function(it){
+          if (it && it.id && !cur.some(function(x){return x.id===it.id;})) {
+            if (!it.status) it.status = it.opened ? 'active' : 'wishlist';
+            if (!it.added_at) it.added_at = new Date().toISOString().slice(0,10);
+            cur.push(it);
+          }
+        });
+        localStorage.setItem(KEY, JSON.stringify(cur));
+        localStorage.removeItem('de_shelf_items');
+      }
+      return cur.map(normItem);
+    }catch(e){return [];}
+  }
+  function save(a){ try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){} }
+  function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function calcFreshness(opened, pao){
+    if (!opened) return { label: '未填写开封日期', detail: '开封后再填写实际日期即可自动倒计时', warn: false, level: 'none' };
+    var d0 = new Date(opened + 'T00:00:00');
+    if (isNaN(d0.getTime())) return { label: '日期格式有误', detail: '请重新选择开封日期', warn: false, level: 'none' };
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var elapsed = Math.floor((today - d0) / 86400000);
+    if (elapsed < 0) return { label: '计划开封日 ' + opened, detail: '距离开封还有 ' + Math.abs(elapsed) + ' 天', warn: false, level: 'future' };
+    var exp = new Date(d0.getTime());
+    exp.setMonth(exp.getMonth() + (parseInt(pao,10)||12));
+    var left = Math.floor((exp - today) / 86400000);
+    var expStr = exp.toISOString().slice(0,10);
+    if (left < 0) return { label: '已超期 ' + Math.abs(left) + ' 天', detail: '已开封 ' + elapsed + ' 天（原建议 ' + expStr + ' 前用完）', warn: true, level: 'expired' };
+    if (left <= 30) return { label: '临期提醒 · 剩 ' + left + ' 天', detail: '已开封 ' + elapsed + ' 天 · 建议 ' + expStr + ' 前用完', warn: true, level: 'soon' };
+    return { label: '保鲜期内 · 剩 ' + left + ' 天', detail: '已开封 ' + elapsed + ' 天 · 建议 ' + expStr + ' 前用完', warn: false, level: 'ok' };
+  }
+  function statusName(st){
+    if (st === 'active') return '在用中';
+    if (st === 'finished') return '已空瓶';
+    return '待购 / 未开封';
+  }
+  function lookupCost(item){
+    if (item.monthly_cost && item.monthly_cost > 0) return item.monthly_cost;
+    var cat = window.FULL_CATALOG || [];
+    for (var i=0;i<cat.length;i++){
+      if (cat[i].id === item.id && cat[i].monthly_cost) return cat[i].monthly_cost;
+    }
+    return 0;
+  }
+  function updateItem(id, patch){
+    var list = load().map(function(x){
+      if (x.id !== id) return x;
+      return Object.assign({}, x, patch);
+    });
+    save(list);
+    render();
+  }
+  function render(){
+    var all = load();
+    var active = all.filter(function(x){ return x.status === 'active'; });
+    var wish = all.filter(function(x){ return x.status === 'wishlist'; });
+    var done = all.filter(function(x){ return x.status === 'finished'; });
+    var activeTot = active.reduce(function(s,x){ return s + lookupCost(x); }, 0);
+    var wishTot = wish.reduce(function(s,x){ return s + lookupCost(x); }, 0);
+    var warnCnt = active.filter(function(x){ return x.opened && calcFreshness(x.opened, x.pao_months).warn; }).length;
+
+    document.getElementById('shelfSummary').innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;">' +
+        '<div>在用中 <strong style="font-size:20px;">'+active.length+'</strong> 件 · 月均总投入 <strong style="font-size:20px;">¥'+Math.round(activeTot).toLocaleString()+'</strong>（折合年账约 ¥'+Math.round(activeTot*12).toLocaleString()+'）</div>' +
+        '<div style="font-size:13.5px;opacity:.92;">待购 / 未开封 <strong>'+wish.length+'</strong> 件（预估 ¥'+Math.round(wishTot).toLocaleString()+'/月） · 已空瓶 <strong>'+done.length+'</strong> 件' +
+        (warnCnt ? ' · <span style="background:#FFFFFF;color:#57068C;padding:2px 8px;font-weight:800;font-size:12px;">⚠ '+warnCnt+' 件临期/超期</span>' : '') + '</div>' +
+      '</div>';
+
+    document.querySelectorAll('#shelfTabs .pill').forEach(function(b){
+      var st = b.getAttribute('data-st');
+      var cnt = st==='all' ? all.length : (st==='active' ? active.length : (st==='wishlist' ? wish.length : done.length));
+      var base = st==='all' ? '全部' : (st==='active' ? '在用中' : (st==='wishlist' ? '待购 / 未开封' : '已空瓶 / 停用'));
+      b.textContent = base + ' (' + cnt + ')';
+      b.classList.toggle('is-active', st === curFilter);
+    });
+
+    var list = curFilter==='all' ? all : all.filter(function(x){ return x.status === curFilter; });
+    var h = document.getElementById('shelfList');
+    if (!all.length) {
+      h.innerHTML='<div class="ed-card"><h3>档案还是空的</h3><p>去「决策工具 → 128 品库」、品牌页或 AI 肤况初筛点击「+ 档案」，新导入产品会默认放在「待购 / 未开封」，不虚构开封日期。</p><a class="card-go" href="./tools.html#catalog">立即添加 <span class="arr">→</span></a></div>';
+      return;
+    }
+    if (!list.length) {
+      h.innerHTML='<div class="ed-card"><h3>当前分类暂无产品</h3><p>切换上方筛选标签，或在「全部」里更新产品状态即可。</p></div>';
+      return;
+    }
+    h.innerHTML = list.map(function(x){
+      var mc = lookupCost(x);
+      var fr = x.status === 'active' ? calcFreshness(x.opened, x.pao_months) : null;
+      var badgeBg = x.status === 'active' ? (fr && fr.warn ? '#8900E1' : '#57068C') : (x.status === 'finished' ? '#6D6D6D' : '#EEE6F3');
+      var badgeColor = x.status === 'wishlist' ? '#330662' : '#FFFFFF';
+      var freshHtml = '';
+      if (x.status === 'active') {
+        freshHtml =
+          '<div style="background:#F7F5FA;border:1px solid #D8C8E6;padding:10px 12px;margin:8px 0;font-size:12.5px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+              '<label style="font-weight:700;color:#330662;">实际开封日</label>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<button type="button" class="today-btn" data-id="'+esc(x.id)+'" style="background:#FFFFFF;border:1px solid #57068C;color:#57068C;font-size:11px;font-weight:700;padding:2px 7px;cursor:pointer;">设为今天</button>' +
+                (x.opened ? '<button type="button" class="clr-dt-btn" data-id="'+esc(x.id)+'" style="background:#FFFFFF;border:1px solid #B8B8B8;color:#6D6D6D;font-size:11px;padding:2px 7px;cursor:pointer;">清除</button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+              '<input type="date" class="dt-in" data-id="'+esc(x.id)+'" value="'+esc(x.opened)+'" style="flex:1;min-width:130px;padding:5px 7px;border:1px solid #B8B8B8;font:inherit;font-size:12.5px;">' +
+              '<select class="pao-sel" data-id="'+esc(x.id)+'" aria-label="保鲜月数" style="padding:5px 6px;border:1px solid #B8B8B8;font:inherit;font-size:12px;">' +
+                [3,6,9,12].map(function(m){ return '<option value="'+m+'"'+((parseInt(x.pao_months,10)||12)===m?' selected':'')+'>保鲜 '+m+' 个月</option>'; }).join('') +
+              '</select>' +
+            '</div>' +
+            '<div style="margin-top:6px;font-weight:700;color:'+(fr.warn?'#8900E1':'#330662')+';">'+esc(fr.label)+'</div>' +
+            '<div style="font-size:11.5px;color:#6D6D6D;margin-top:2px;">'+esc(fr.detail)+'</div>' +
+          '</div>';
+      } else if (x.status === 'wishlist') {
+        freshHtml = '<div style="background:#F7F5FA;padding:8px 10px;margin:8px 0;font-size:12px;color:#404040;">尚未开封，暂不计入在用月账单。' + (x.added_at ? '（加入于 '+esc(x.added_at)+'）' : '') + '</div>';
+      } else {
+        freshHtml = '<div style="background:#F2F2F2;padding:8px 10px;margin:8px 0;font-size:12px;color:#6D6D6D;">已归档为空瓶/停用，不计入在用月账单。' + (x.opened ? '（曾开封于 '+esc(x.opened)+'）' : '') + '</div>';
+      }
+      return '<div class="ed-card" style="display:flex;flex-direction:column;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">' +
+          '<span style="display:inline-block;background:'+badgeBg+';color:'+badgeColor+';font-size:11px;font-weight:800;padding:3px 8px;">'+statusName(x.status)+'</span>' +
+          '<select class="st-sel no-print" data-id="'+esc(x.id)+'" aria-label="切换状态" style="padding:3px 6px;border:1px solid #AB82C5;font:inherit;font-size:12px;color:#330662;font-weight:700;">' +
+            '<option value="wishlist"'+(x.status==='wishlist'?' selected':'')+'>待购 / 未开封</option>' +
+            '<option value="active"'+(x.status==='active'?' selected':'')+'>在用中</option>' +
+            '<option value="finished"'+(x.status==='finished'?' selected':'')+'>已空瓶 / 停用</option>' +
+          '</select>' +
+        '</div>' +
+        '<h3 style="margin:0 0 4px;">'+esc(x.name)+'</h3>' +
+        '<p style="margin:0 0 4px;font-size:13px;color:#404040;">'+esc(x.brand)+' · '+(mc ? '约 ¥'+mc+'/月' : (x.unit||'待核验单价'))+'</p>' +
+        freshHtml +
+        '<input type="text" class="note-in no-print" data-id="'+esc(x.id)+'" value="'+esc(x.note)+'" placeholder="备注（如：每周 2 晚 / 敏肌期暂停）" style="width:100%;padding:6px 8px;border:1px solid #D6D6D6;font:inherit;font-size:12px;margin:4px 0 10px;">' +
+        '<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;" class="no-print">' +
+          (x.status==='wishlist' ? '<button type="button" class="pill open-now-btn" data-id="'+esc(x.id)+'" style="padding:4px 10px;font-size:12px;background:#57068C;color:#FFFFFF;border-color:#57068C;">开始使用</button>' : '<span></span>') +
+          '<button type="button" class="pill rm-it" data-id="'+esc(x.id)+'" style="padding:4px 10px;font-size:12px;">移除</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    h.querySelectorAll('.st-sel').forEach(function(sel){ sel.onchange=function(){ updateItem(sel.getAttribute('data-id'), { status: sel.value }); }; });
+    h.querySelectorAll('.open-now-btn').forEach(function(b){ b.onclick=function(){ updateItem(b.getAttribute('data-id'), { status: 'active' }); }; });
+    h.querySelectorAll('.today-btn').forEach(function(b){ b.onclick=function(){ updateItem(b.getAttribute('data-id'), { status: 'active', opened: todayStr() }); }; });
+    h.querySelectorAll('.clr-dt-btn').forEach(function(b){ b.onclick=function(){ updateItem(b.getAttribute('data-id'), { opened: '' }); }; });
+    h.querySelectorAll('.dt-in').forEach(function(inp){ inp.onchange=function(){ updateItem(inp.getAttribute('data-id'), { opened: inp.value || '' }); }; });
+    h.querySelectorAll('.pao-sel').forEach(function(sel){ sel.onchange=function(){ updateItem(sel.getAttribute('data-id'), { pao_months: parseInt(sel.value,10)||12 }); }; });
+    h.querySelectorAll('.note-in').forEach(function(inp){ inp.onchange=function(){
+      var id = inp.getAttribute('data-id');
+      var list = load().map(function(x){ return x.id===id ? Object.assign({}, x, { note: inp.value }) : x; });
+      save(list);
+    }; });
+    h.querySelectorAll('.rm-it').forEach(function(b){ b.onclick=function(){ save(load().filter(function(i){return i.id!==b.getAttribute('data-id');})); render(); }; });
+  }
+
+  document.querySelectorAll('#shelfTabs .pill').forEach(function(b){
+    b.onclick = function(){ curFilter = b.getAttribute('data-st'); render(); };
+  });
+  var aiBtn = document.getElementById('shelfAiBtn');
+  if (aiBtn) aiBtn.onclick = function(){
+    var all = load();
+    var box = document.getElementById('shelfAiOut');
+    var tag = document.getElementById('shelfAiTag');
+    var body = document.getElementById('shelfAiBody');
+    box.style.display = 'block';
+    if (!all.length) {
+      tag.textContent = '提示';
+      body.textContent = '你的档案目前还是空的，先去 128 品库或品牌页加入几款在用或想买的产品，再来让 Gemini 帮你诊断搭配冲突与精简省钱吧。';
+      return;
+    }
+    tag.textContent = 'GEMINI ANALYZING…';
+    body.textContent = '正在分析你在用与待购清单中的活性成分重叠、早晚冲突与预算分配…';
+    var active = all.filter(function(x){ return x.status === 'active'; });
+    var wish = all.filter(function(x){ return x.status === 'wishlist'; });
+    var lines = function(arr){ return arr.length ? arr.map(function(x){ return x.brand+' '+x.name+'（¥'+lookupCost(x)+'/月'+(x.opened?', 开封:'+x.opened:', 未开封')+(x.note?', 备注:'+x.note:'')+'）'; }).join('；') : '无'; };
+    var prompt = '请帮我诊断以下个人护肤档案（分「成分冲突/重复提醒」「早晚顺序建议」「精简省钱建议」3段，控制在220字内，简明直接）：\n在用中：' + lines(active) + '\n待购/未开封：' + lines(wish);
+    var ctrl = new AbortController();
+    var tmr = setTimeout(function(){ ctrl.abort(); }, 16000);
+    fetch('https://anti-aging.kevinshan1991.workers.dev', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: prompt, context: '' }), signal: ctrl.signal
+    }).then(function(r){ return r.json(); }).then(function(j){
+      clearTimeout(tmr);
+      if (j && j.reply) { tag.textContent = 'GEMINI LIVE'; body.textContent = j.reply.trim(); }
+      else { tag.textContent = 'OFFLINE FALLBACK'; body.textContent = '暂时未能连上 Gemini 云端代理，请稍后重试。'; }
+    }).catch(function(){
+      clearTimeout(tmr);
+      tag.textContent = 'OFFLINE FALLBACK';
+      body.textContent = '网络超时或暂未连接 Gemini 代理，请稍后重试。';
+    });
+  };
+  document.getElementById('clrShelf').onclick=function(){
+    if (!load().length) return;
+    if (confirm('确定清空「我的档案」里的全部产品吗？此操作无法撤销。')) { save([]); render(); }
+  };
   render();
 })();
 </script>
