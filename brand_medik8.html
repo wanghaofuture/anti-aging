@@ -748,7 +748,31 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
 .pv-ok:hover{background:#330662;}
 @media print{.site-footer.de-footer-v12,#dePrivacyBackdrop{display:none!important;}}
 </style>
-<style id="v12-bdpanel-fix">#bdPanel{margin-top:16px;width:100%;}</style></head>
+<style id="v12-bdpanel-fix">#bdPanel{margin-top:16px;width:100%;}</style>
+<style id="v13-world-clocks-css">
+.de-ft-clocks{margin-top:30px;padding:16px 0;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;}
+.de-wc-item{padding:4px 16px;border-left:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;gap:3px;}
+.de-wc-item:first-child{padding-left:0;border-left:0;}
+.de-wc-city{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#AB82C5;}
+.de-wc-dot{width:5px;height:5px;background:#8900E1;display:inline-block;flex-shrink:0;animation:deWcPulse 2.4s ease-in-out infinite;}
+@keyframes deWcPulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.de-wc-time{font-family:"SFMono-Regular","Consolas","Menlo","Inter",monospace;font-size:18px;font-weight:700;color:#FFFFFF;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.2;}
+.de-wc-meta{font-size:11px;color:#8E8E98;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+@media (max-width:1024px){
+  .de-ft-clocks{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 0;}
+  .de-wc-item:nth-child(4){padding-left:0;border-left:0;}
+}
+@media (max-width:600px){
+  .de-ft-clocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0;}
+  .de-wc-item:nth-child(odd){padding-left:0;border-left:0;}
+  .de-wc-item:nth-child(4){padding-left:16px;border-left:1px solid rgba(255,255,255,.10);}
+  .de-wc-time{font-size:16px;}
+}
+/* Adjust bottom border since clocks bar provides the divider right above it */
+.site-footer.de-footer-v12 .de-ft-bottom{margin-top:18px;padding-top:0;border-top:0;}
+@media print{.de-ft-clocks{display:none!important;}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
 <div class="util-strip">
@@ -1043,6 +1067,13 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
           <button type="button" class="de-ft-privacy-btn" data-open-privacy="1">查看完整隐私声明 →</button>
         </div>
       </div>
+    </div>
+    <div class="de-ft-clocks" id="deWorldClocks" aria-label="全球主要城市实时时间">
+      <div class="de-wc-item" data-tz="Asia/Shanghai"><span class="de-wc-city"><i class="de-wc-dot" aria-hidden="true"></i>上海 · SHA</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">UTC+8</span></div>
+      <div class="de-wc-item" data-tz="Asia/Tokyo"><span class="de-wc-city">东京 · TYO</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">UTC+9</span></div>
+      <div class="de-wc-item" data-tz="Europe/Paris"><span class="de-wc-city">巴黎 · PAR</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">CET/CEST</span></div>
+      <div class="de-wc-item" data-tz="Europe/London"><span class="de-wc-city">伦敦 · LON</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">GMT/BST</span></div>
+      <div class="de-wc-item" data-tz="America/New_York"><span class="de-wc-city">纽约 · NYC</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">EST/EDT</span></div>
     </div>
     <div class="de-ft-bottom">
       <span>© <span class="de-auto-year">2026</span> 循证肌研所 · 内容仅作护肤研究与消费决策参考，不构成医疗诊断。</span>
@@ -2050,5 +2081,30 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
 })();
 </script>
 <script id="v12-auto-year">(function(){var y=new Date().getFullYear();document.querySelectorAll(".de-auto-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script id="v13-world-clocks-js">
+(function(){
+  var wrap = document.getElementById('deWorldClocks');
+  if (!wrap) return;
+  var items = wrap.querySelectorAll('.de-wc-item[data-tz]');
+  function tick(){
+    var now = new Date();
+    items.forEach(function(el){
+      var tz = el.getAttribute('data-tz');
+      try {
+        var tStr = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+        var dStr = new Intl.DateTimeFormat('zh-CN', { timeZone: tz, month: '2-digit', day: '2-digit', weekday: 'short' }).format(now);
+        var tEl = el.querySelector('.de-wc-time');
+        var mEl = el.querySelector('.de-wc-meta');
+        if (tEl) tEl.textContent = tStr;
+        if (mEl) mEl.textContent = dStr;
+      } catch(e){}
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+
 </body>
 </html>

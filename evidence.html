@@ -680,6 +680,30 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .pv-ok:hover{background:#330662;}
 @media print{.site-footer.de-footer-v12,#dePrivacyBackdrop{display:none!important;}}
 </style>
+
+<style id="v13-world-clocks-css">
+.de-ft-clocks{margin-top:30px;padding:16px 0;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;}
+.de-wc-item{padding:4px 16px;border-left:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;gap:3px;}
+.de-wc-item:first-child{padding-left:0;border-left:0;}
+.de-wc-city{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#AB82C5;}
+.de-wc-dot{width:5px;height:5px;background:#8900E1;display:inline-block;flex-shrink:0;animation:deWcPulse 2.4s ease-in-out infinite;}
+@keyframes deWcPulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.de-wc-time{font-family:"SFMono-Regular","Consolas","Menlo","Inter",monospace;font-size:18px;font-weight:700;color:#FFFFFF;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.2;}
+.de-wc-meta{font-size:11px;color:#8E8E98;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+@media (max-width:1024px){
+  .de-ft-clocks{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 0;}
+  .de-wc-item:nth-child(4){padding-left:0;border-left:0;}
+}
+@media (max-width:600px){
+  .de-ft-clocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0;}
+  .de-wc-item:nth-child(odd){padding-left:0;border-left:0;}
+  .de-wc-item:nth-child(4){padding-left:16px;border-left:1px solid rgba(255,255,255,.10);}
+  .de-wc-time{font-size:16px;}
+}
+/* Adjust bottom border since clocks bar provides the divider right above it */
+.site-footer.de-footer-v12 .de-ft-bottom{margin-top:18px;padding-top:0;border-top:0;}
+@media print{.de-ft-clocks{display:none!important;}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -1123,6 +1147,13 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
           <button type="button" class="de-ft-privacy-btn" data-open-privacy="1">查看完整隐私声明 →</button>
         </div>
       </div>
+    </div>
+    <div class="de-ft-clocks" id="deWorldClocks" aria-label="全球主要城市实时时间">
+      <div class="de-wc-item" data-tz="Asia/Shanghai"><span class="de-wc-city"><i class="de-wc-dot" aria-hidden="true"></i>上海 · SHA</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">UTC+8</span></div>
+      <div class="de-wc-item" data-tz="Asia/Tokyo"><span class="de-wc-city">东京 · TYO</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">UTC+9</span></div>
+      <div class="de-wc-item" data-tz="Europe/Paris"><span class="de-wc-city">巴黎 · PAR</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">CET/CEST</span></div>
+      <div class="de-wc-item" data-tz="Europe/London"><span class="de-wc-city">伦敦 · LON</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">GMT/BST</span></div>
+      <div class="de-wc-item" data-tz="America/New_York"><span class="de-wc-city">纽约 · NYC</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">EST/EDT</span></div>
     </div>
     <div class="de-ft-bottom">
       <span>© <span class="de-auto-year">2026</span> 循证肌研所 · 内容仅作护肤研究与消费决策参考，不构成医疗诊断。</span>
@@ -1870,5 +1901,112 @@ document.getElementById('evGeminiBtn').addEventListener('click', () => {
 })();
 </script>
 <script id="v12-auto-year">(function(){var y=new Date().getFullYear();document.querySelectorAll(".de-auto-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script id="v13-ev-autosync">
+(function(){
+  var grid = document.getElementById('evGrid');
+  if (!grid || !window.fetch) return;
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function existingPmids(){
+    var set = {};
+    grid.querySelectorAll('a[href*="pubmed.ncbi.nlm.nih.gov/"]').forEach(function(a){
+      var m = a.getAttribute('href').match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/);
+      if (m) set[m[1]] = true;
+    });
+    return set;
+  }
+  var dayKey = new Date().toISOString().slice(0,10);
+  fetch('./data/refs.json?d=' + dayKey, { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(list){
+      if (!Array.isArray(list) || !list.length) return;
+      var seen = existingPmids();
+      var fresh = list.filter(function(it){
+        var pmid = String(it.pmid || '').trim();
+        return pmid && !seen[pmid];
+      });
+      if (!fresh.length) return;
+      var html = fresh.map(function(it){
+        var title = it.title || '';
+        var sum = it.summary || '';
+        var path = it.pathway || '光老化综合';
+        var jr = it.journal || 'PubMed';
+        var gr = it.grade || '新收录 · 待人工分级';
+        var q = (title + ' ' + sum + ' ' + path + ' ' + jr).replace(/"/g, '');
+        return '<article class="ev-card is-new" data-cat="new" data-path="' + esc(path) + '" data-q="' + esc(q) + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<span class="badge-solid badge">' + esc(gr) + '</span>' +
+            '<span class="badge-gray badge">自动追踪 · ' + esc(it.year || '') + '</span>' +
+          '</div>' +
+          '<h3 style="margin:2px 0 0;font-size:15.5px;line-height:1.4;color:#000;">' + esc(title) + '</h3>' +
+          '<div style="font-size:12px;color:#57068C;font-weight:700;">' + esc(jr) + ' · ' + esc(path) + '</div>' +
+          '<p style="margin:0;font-size:13px;color:#333;line-height:1.6;">' + esc(sum) + '</p>' +
+          '<div style="margin-top:auto;padding-top:8px;border-top:1px solid #EEE6F3;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;">' +
+            '<a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="color:#57068C;font-weight:700;text-decoration:none;">查看 PubMed 原文 ↗</a>' +
+            '<button type="button" class="ev-ai-btn" data-ev-title="' + esc(title) + '" data-ev-path="' + esc(path) + '">✦ 用大白话讲</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+      grid.insertAdjacentHTML('afterbegin', html);
+      var cntEl = grid.previousElementSibling;
+      if (cntEl && /当前显示/.test(cntEl.textContent)){
+        var total = grid.querySelectorAll('.ev-card').length;
+        cntEl.textContent = '当前显示 ' + total + ' 条文献记录（含后台自动追踪新收录 ' + fresh.length + ' 条）';
+      }
+      // Wire up delegated Gemini plain-language button for dynamically inserted cards
+      grid.querySelectorAll('.ev-ai-btn[data-ev-title]').forEach(function(btn){
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', function(){
+          var t = btn.getAttribute('data-ev-title');
+          var p = btn.getAttribute('data-ev-path');
+          var prompt = '请用通俗大白话总结这篇抗衰皮肤科学文献的核心关注点、可能的临床价值和阅读注意（不超过160字，不要编造论文里未出现的数字）：\n路径：' + p + '\n标题：' + t;
+          var aiDrawer = document.getElementById('de-ai-drawer');
+          var aiFab = document.getElementById('de-ai-fab');
+          var inp = document.getElementById('deAiInput');
+          var aiForm = document.getElementById('deAiForm');
+          if (aiDrawer && inp){
+            if (!aiDrawer.classList.contains('is-open')){
+              if (aiFab) aiFab.click(); else aiDrawer.classList.add('is-open');
+            }
+            setTimeout(function(){
+              inp.value = prompt;
+              inp.focus();
+              if (aiForm && aiForm.requestSubmit) aiForm.requestSubmit();
+              else if (aiForm) aiForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+            }, 100);
+          }
+        });
+      });
+    })
+    .catch(function(){});
+})();
+</script>
+
+
+<script id="v13-world-clocks-js">
+(function(){
+  var wrap = document.getElementById('deWorldClocks');
+  if (!wrap) return;
+  var items = wrap.querySelectorAll('.de-wc-item[data-tz]');
+  function tick(){
+    var now = new Date();
+    items.forEach(function(el){
+      var tz = el.getAttribute('data-tz');
+      try {
+        var tStr = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+        var dStr = new Intl.DateTimeFormat('zh-CN', { timeZone: tz, month: '2-digit', day: '2-digit', weekday: 'short' }).format(now);
+        var tEl = el.querySelector('.de-wc-time');
+        var mEl = el.querySelector('.de-wc-meta');
+        if (tEl) tEl.textContent = tStr;
+        if (mEl) mEl.textContent = dStr;
+      } catch(e){}
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+
 </body>
 </html>
