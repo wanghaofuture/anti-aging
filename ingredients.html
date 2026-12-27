@@ -603,6 +603,10 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 </style>
 
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#57068C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="循证肌研所">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -702,6 +706,31 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       </div>
       <div id="sunOut" style="background:#57068C;color:#FFFFFF;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;"></div>
     </div>
+  </div>
+</section>
+
+
+<section class="band band-alt" id="multiSchedSec">
+  <div class="container">
+    <div class="sec-head"><h2>多瓶动态排班器（联动你的档案）</h2><span class="sec-sub">AI ROUTINE SCHEDULER</span></div>
+    <p style="margin:0 0 12px;font-size:13.5px;color:#404040;">勾选你手头正在用或打算一起买的多款产品，AI 会结合你的肤况档案给出<strong>早/晚顺序、隔晚交替周历与冲突预警</strong>。</p>
+    <div id="msList" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn btn-primary" id="msRunBtn">✦ 生成多瓶早晚排班表</button>
+      <a class="btn btn-outline" href="./tools.html#calendar">前往 7 天维 A 打卡表 →</a>
+    </div>
+    <div id="msOut" style="display:none;margin-top:14px;background:#FFFFFF;border:1px solid #D8C8E6;border-left:4px solid #57068C;padding:16px 18px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#141414;"></div>
+  </div>
+</section>
+<section class="band" id="inciScanSec">
+  <div class="container">
+    <div class="sec-head"><h2>拍瓶身 INCI 成分表 · AI 秒查冲突</h2><span class="sec-sub">MULTIMODAL INCI SCAN</span></div>
+    <div style="border:2px dashed #AB82C5;background:#FAF8FC;padding:22px;text-align:center;">
+      <p style="margin:0 0 10px;font-size:14px;color:#330662;font-weight:700;">上传产品背面成分表照片（或拍照），Gemini 识别活性成分、香精酒精并比对你的在用清单</p>
+      <label class="btn btn-primary" style="cursor:pointer;display:inline-block;">📷 选择 / 拍摄成分表照片<input type="file" id="inciFileIn" accept="image/*" hidden></label>
+      <div id="inciPreview" style="margin-top:12px;display:none;"><img id="inciImg" alt="成分表预览" style="max-width:260px;max-height:220px;border:1px solid #D6D6D6;"></div>
+    </div>
+    <div id="inciOut" style="display:none;margin-top:14px;background:#FFFFFF;border:1px solid #D8C8E6;border-left:4px solid #57068C;padding:16px 18px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#141414;"></div>
   </div>
 </section>
 
@@ -1243,7 +1272,8 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
           return t.toLowerCase().split(/\s+/).some(w => w.length >= 2 && s.includes(w));
         }).slice(0, 12);
         const pool = ctxItems.length ? ctxItems : CAT.slice(0, 14);
-        const ctxStr = pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
+        const profCtx = (window.DEProfile && DEProfile.contextText()) ? ('【用户肤况与在用档案】\n' + DEProfile.contextText() + '\n\n') : '';
+        const ctxStr = profCtx + pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
         const pr = await fetch(PROXY_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -1290,6 +1320,161 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   document.getElementById('deAiClose').addEventListener('click', () => drawer.classList.remove('is-open'));
   form.addEventListener('submit', e => { e.preventDefault(); submit(inp.value); });
   drawer.querySelectorAll('.ai-chip').forEach(c => c.addEventListener('click', () => submit(c.textContent)));
+})();
+</script>
+<script id="deProfileScript">
+/* DEProfile — 全站统一本地肤况记忆 + 搜索别名扩展（零上传，仅存本机浏览器） */
+(function(){
+  var PKEY = 'de_user_profile_v1';
+  var SKEY = 'de_my_shelf_v1';
+  var SKIN_MAP = { combo:'混合性', oily:'偏油易痘', dry:'偏干', sens:'敏感脆弱' };
+  var FLAG_MAP = { preg:'备孕/孕哺期', acute:'急性敏感泛红', proc:'近14天光电/刷酸', drug:'在用维A处方药' };
+  function load(){
+    try { return JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch(e){ return {}; }
+  }
+  function save(patch){
+    var cur = load();
+    var next = Object.assign({}, cur, patch || {}, { updatedAt: new Date().toISOString().slice(0,10) });
+    try { localStorage.setItem(PKEY, JSON.stringify(next)); } catch(e){}
+    return next;
+  }
+  function shelfItems(){
+    try { return JSON.parse(localStorage.getItem(SKEY) || '[]') || []; } catch(e){ return []; }
+  }
+  function activeShelf(){
+    return shelfItems().filter(function(x){ return (x.status || (x.opened ? 'active' : 'wishlist')) === 'active'; });
+  }
+  function summaryLabel(){
+    var p = load();
+    var act = activeShelf();
+    var parts = [];
+    if (p.skinType && SKIN_MAP[p.skinType]) parts.push(SKIN_MAP[p.skinType]);
+    if (p.budget) parts.push(p.budget >= 9000 ? '预算不限' : ('¥' + p.budget + '/月'));
+    if (p.redFlags && p.redFlags.length) parts.push('红线:' + p.redFlags.length);
+    if (act.length) parts.push('在用' + act.length + '件');
+    return parts.join(' · ');
+  }
+  function contextText(){
+    var p = load();
+    var lines = [];
+    if (p.skinType && SKIN_MAP[p.skinType]) lines.push('用户肤质：' + SKIN_MAP[p.skinType]);
+    if (p.budget) lines.push('每月预算上限：' + (p.budget >= 9000 ? '不限' : ('¥' + p.budget)));
+    if (p.tolerance) lines.push('维A耐受阶段：' + p.tolerance);
+    if (p.redFlags && p.redFlags.length) {
+      lines.push('安全红线：' + p.redFlags.map(function(k){ return FLAG_MAP[k] || k; }).join('、'));
+    }
+    var act = activeShelf();
+    if (act.length) {
+      lines.push('当前在用护肤品：' + act.slice(0, 8).map(function(x){ return (x.brand||'') + ' ' + (x.name||''); }).join('；'));
+    }
+    return lines.join('\n');
+  }
+  var ALIASES = {
+    'a醇':['视黄醇','retinol','维a'],
+    'va':['维 a','维a','视黄醇','视黄醛','retinol','retinal'],
+    'a醛':['视黄醛','retinal','cr'],
+    'vc':['维 c','维c','左旋 c','左旋c','vitamin c','cef','pcf'],
+    '早c':['维 c','维c','左旋 c','cef','pcf','scf'],
+    'vb3':['烟酰胺','niacinamide'],
+    'b3':['烟酰胺','niacinamide'],
+    'b5':['泛醇','积雪草','cicaplast'],
+    '黑绷带':['re-plasty','玻色因','赫莲娜'],
+    '白绷带':['re-plasty day','玻色因','赫莲娜'],
+    '小棕瓶':['anr','特润修护','雅诗兰黛'],
+    '红宝石':['珀莱雅','环肽'],
+    '双抗':['珀莱雅','麦角硫因'],
+    '色修':['phyto corrective','修丽可'],
+    'cef':['c e ferulic','修丽可','左旋 c'],
+    'pcf':['phloretin','修丽可'],
+    'scf':['silymarin','修丽可'],
+    '补骨脂酚':['bakuchiol'],
+    '蓝铜':['ghk','铜肽','胜肽'],
+    '玻色因':['pro-xylane','普拉西因']
+  };
+  function expandQuery(rawQ){
+    var q = String(rawQ || '').trim().toLowerCase();
+    if (!q) return [];
+    var out = [q];
+    Object.keys(ALIASES).forEach(function(k){
+      if (q === k || q.indexOf(k) >= 0) {
+        ALIASES[k].forEach(function(a){ if (out.indexOf(a) < 0) out.push(a); });
+      }
+    });
+    return out;
+  }
+  window.DEProfile = {
+    load: load, save: save, shelfItems: shelfItems, activeShelf: activeShelf,
+    summaryLabel: summaryLabel, contextText: contextText, expandQuery: expandQuery,
+    SKIN_MAP: SKIN_MAP, FLAG_MAP: FLAG_MAP
+  };
+})();
+</script>
+<script>
+(function(){
+  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+  var msList = document.getElementById('msList');
+  var msOut = document.getElementById('msOut');
+  var items = (window.DEProfile ? DEProfile.shelfItems() : []);
+  if (!items.length) {
+    msList.innerHTML = '<div style="font-size:13px;color:#6D6D6D;">你的「我的档案」里暂时没有产品。可以先去 <a href="./tools.html#catalog" style="color:#57068C;font-weight:700;">128 品库</a> 添加几款，这里会自动同步。</div>';
+  } else {
+    msList.innerHTML = items.map(function(x){
+      var chk = (x.status === 'active' || x.opened) ? ' checked' : '';
+      return '<label style="display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #AB82C5;padding:6px 10px;font-size:12.5px;cursor:pointer;">' +
+        '<input type="checkbox" class="ms-ck" value="'+(x.brand||'')+' '+(x.name||'')+'"'+chk+'> ' + (x.brand||'') + ' · ' + (x.name||'') + '</label>';
+    }).join('');
+  }
+  document.getElementById('msRunBtn').onclick = function(){
+    var picked = Array.from(document.querySelectorAll('.ms-ck:checked')).map(function(el){ return el.value; });
+    msOut.style.display = 'block';
+    if (!picked.length) { msOut.textContent = '请先勾选至少 1 款产品（或先去 128 品库加入我的档案）。'; return; }
+    msOut.textContent = '正在结合你的肤况档案与活性成分冲突规则生成早晚排班表…';
+    var ctx = window.DEProfile ? DEProfile.contextText() : '';
+    var prompt = '请为以下护肤品生成一份实用、可执行的「多瓶早晚动态排班表」（包含：①早间AM顺序 ②夜间PM交替周历/隔晚建议 ③必须错开的冲突成分提醒，280字以内，直给结论）：\n已选产品：' + picked.join('；');
+    fetch(PROXY, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({ prompt: prompt, context: ctx })
+    }).then(function(r){ return r.json(); }).then(function(j){
+      msOut.textContent = (j && j.reply) ? j.reply.trim() : ('生成失败：' + (j && j.error || '未知错误'));
+    }).catch(function(err){ msOut.textContent = '网络请求失败：' + (err && err.message || err); });
+  };
+
+  // INCI photo scanner (client-side resize to max 1024px JPEG -> Netlify Gemini Vision)
+  var fin = document.getElementById('inciFileIn');
+  var prev = document.getElementById('inciPreview');
+  var imgEl = document.getElementById('inciImg');
+  var inciOut = document.getElementById('inciOut');
+  fin.onchange = function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var maxW = 1024, scale = Math.min(1, maxW / im.width);
+        var c = document.createElement('canvas');
+        c.width = Math.round(im.width * scale);
+        c.height = Math.round(im.height * scale);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        var dataUrl = c.toDataURL('image/jpeg', 0.82);
+        var b64 = dataUrl.split(',')[1];
+        imgEl.src = dataUrl;
+        prev.style.display = 'block';
+        inciOut.style.display = 'block';
+        inciOut.textContent = '正在调用 Gemini 多模态视觉识别成分表并比对你的在用清单…';
+        var ctx = window.DEProfile ? DEProfile.contextText() : '';
+        var prompt = '这是一张护肤品背面成分表（INCI）照片。请按 4 点简洁输出（不超过 260 字）：①识别出的核心抗老/功效活性成分 ②香精、酒精、高刺激防腐或致敏提醒 ③与我「当前在用护肤品」是否功能重复或早晚冲突 ④综合建议（推荐/慎选/更适合早间还是夜间）。若图片模糊看不清请如实说明。';
+        fetch(PROXY, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({ prompt: prompt, context: ctx, imageBase64: b64, mimeType: 'image/jpeg' })
+        }).then(function(r){ return r.json(); }).then(function(j){
+          inciOut.textContent = (j && j.reply) ? j.reply.trim() : ('识别失败：' + (j && j.error || '未知错误'));
+        }).catch(function(err){ inciOut.textContent = '识别请求失败：' + (err && err.message || err); });
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  };
 })();
 </script>
 </body>

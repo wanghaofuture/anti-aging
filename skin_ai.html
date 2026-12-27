@@ -741,6 +741,10 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 }
 
 </style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#57068C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="循证肌研所">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -808,6 +812,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
             <span class="lab-step">STEP 02 · 智能风控</span>
           </div>
           <div class="fld">
+            <div id="skinProfileHint" style="font-size:11.5px;color:#57068C;font-weight:700;margin-bottom:6px;display:none;"></div>
             <label for="sType">肤质与日常出油情况</label>
             <select id="sType">
               <option value="combo">混合性（T 区偏油、两颊中性/偏干）</option>
@@ -862,6 +867,13 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
             <span class="gemini-badge" id="geminiInsightTag">GEMINI LIVE</span>
           </div>
           <div class="gemini-insight-body" id="geminiInsightBody"></div>
+        </div>
+        <div id="skinHistBox" class="no-print" style="display:none;margin-top:16px;padding:16px 18px;background:#FAF8FC;border:1px solid #D8C8E6;border-left:4px solid #330662;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:14px;color:#330662;">历次肤况趋势对比（仅存 5 项数值，零存照片）</strong>
+            <button type="button" id="clrHistBtn" style="background:#FFFFFF;border:1px solid #B8B8B8;color:#6D6D6D;font-size:11.5px;padding:3px 9px;cursor:pointer;">清空历史</button>
+          </div>
+          <div id="skinHistBody" style="font-size:13px;color:#141414;"></div>
         </div>
         <div class="print-only print-doc-foot"><span>本报告基于本地像素运算与公开配方数据生成，不构成医疗诊断。如有持续渗出、剧痛或异常色斑请线下就诊皮肤科。</span><span>wanghaofuture.github.io/anti-aging</span></div>
       </section>
@@ -1201,6 +1213,85 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
 
   document.getElementById('rpPrintBtn').addEventListener('click', () => { document.querySelectorAll('.print-date').forEach(el => el.textContent = new Date().toLocaleString('zh-CN')); window.print(); });
   window.addEventListener('beforeprint', () => { document.querySelectorAll('.print-date').forEach(el => el.textContent = new Date().toLocaleString('zh-CN')); });
+  
+  // 统一肤况档案预填与自动同步（DEProfile）
+  function loadSkinProfile(){
+    if (!window.DEProfile) return;
+    const p = DEProfile.load();
+    if (p.skinType && document.getElementById('sType')) document.getElementById('sType').value = p.skinType;
+    if (p.budget && document.getElementById('sBud')) document.getElementById('sBud').value = String(p.budget);
+    const rf = new Set(p.redFlags || []);
+    ['preg','acute','proc','drug'].forEach(k => {
+      const id = 'flag' + k.charAt(0).toUpperCase() + k.slice(1);
+      const el = document.getElementById(id);
+      if (el) el.checked = rf.has(k);
+    });
+    const hint = document.getElementById('skinProfileHint');
+    const lbl = DEProfile.summaryLabel();
+    if (hint && lbl) { hint.style.display = 'block'; hint.textContent = '✓ 已自动同步本机档案：' + lbl; }
+  }
+  function saveSkinProfile(){
+    if (!window.DEProfile) return;
+    const flags = [];
+    if (document.getElementById('flagPreg').checked) flags.push('preg');
+    if (document.getElementById('flagAcute').checked) flags.push('acute');
+    if (document.getElementById('flagProc').checked) flags.push('proc');
+    if (document.getElementById('flagDrug').checked) flags.push('drug');
+    DEProfile.save({
+      skinType: document.getElementById('sType').value,
+      budget: parseInt(document.getElementById('sBud').value, 10) || 650,
+      redFlags: flags
+    });
+    const hint = document.getElementById('skinProfileHint');
+    if (hint) { hint.style.display = 'block'; hint.textContent = '✓ 已记住肤况档案：' + DEProfile.summaryLabel(); }
+  }
+  ['sType','sBud','flagPreg','flagAcute','flagProc','flagDrug'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', saveSkinProfile);
+  });
+  loadSkinProfile();
+
+  // 历次测肤趋势对比（只存 5 项数值，绝不存照片）
+  const HKEY = 'de_skin_history_v1';
+  function saveAndRenderHistory(metrics){
+    const box = document.getElementById('skinHistBox');
+    const body = document.getElementById('skinHistBody');
+    if (!box || !body) return;
+    let hist = [];
+    try { hist = JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch(e){}
+    if (metrics && metrics.source && metrics.source.indexOf('本地像素实测') >= 0) {
+      hist.unshift({
+        dt: new Date().toLocaleDateString('zh-CN') + ' ' + new Date().toTimeString().slice(0,5),
+        red: metrics.redScore, dull: metrics.dullScore, oil: metrics.oilScore, tex: metrics.texScore, sym: metrics.symScore
+      });
+      hist = hist.slice(0, 12);
+      try { localStorage.setItem(HKEY, JSON.stringify(hist)); } catch(e){}
+    }
+    if (!hist.length) { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    const dStr = (a, b) => {
+      const d = a - b;
+      if (d === 0) return '<span style="color:#6D6D6D;">持平</span>';
+      return `<span style="color:${d < 0 ? '#57068C' : '#330662'};font-weight:700;">${d > 0 ? '+' + d : d}</span>`;
+    };
+    let compareHtml = '';
+    if (hist.length >= 2) {
+      const cur = hist[0], prev = hist[1];
+      compareHtml = `<div style="margin-bottom:8px;font-weight:700;color:#330662;">本次 vs 上次（${prev.dt}）：红度 ${dStr(cur.red,prev.red)} · 暗沉 ${dStr(cur.dull,prev.dull)} · 油光 ${dStr(cur.oil,prev.oil)} · 纹理 ${dStr(cur.tex,prev.tex)}（风险分越低越稳）</div>`;
+    } else {
+      compareHtml = '<div style="margin-bottom:8px;color:#6D6D6D;">已记录第 1 次真实像素基线数值；下次同一光线下重拍即可自动对比进步曲线。</div>';
+    }
+    body.innerHTML = compareHtml + '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;"><thead><tr style="background:#EEE6F3;color:#330662;"><th style="padding:5px 7px;text-align:left;border:1px solid #D8C8E6;">日期</th><th style="padding:5px 7px;border:1px solid #D8C8E6;">红度</th><th style="padding:5px 7px;border:1px solid #D8C8E6;">暗沉</th><th style="padding:5px 7px;border:1px solid #D8C8E6;">油光</th><th style="padding:5px 7px;border:1px solid #D8C8E6;">纹理</th><th style="padding:5px 7px;border:1px solid #D8C8E6;">对称度</th></tr></thead><tbody>' +
+      hist.slice(0,6).map(r => `<tr><td style="padding:5px 7px;border:1px solid #D6D6D6;">${r.dt}</td><td style="padding:5px 7px;border:1px solid #D6D6D6;text-align:center;">${r.red}</td><td style="padding:5px 7px;border:1px solid #D6D6D6;text-align:center;">${r.dull}</td><td style="padding:5px 7px;border:1px solid #D6D6D6;text-align:center;">${r.oil}</td><td style="padding:5px 7px;border:1px solid #D6D6D6;text-align:center;">${r.tex}</td><td style="padding:5px 7px;border:1px solid #D6D6D6;text-align:center;">${r.sym}</td></tr>`).join('') +
+      '</tbody></table></div>';
+  }
+  const clrHB = document.getElementById('clrHistBtn');
+  if (clrHB) clrHB.addEventListener('click', () => {
+    try { localStorage.removeItem(HKEY); } catch(e){}
+    saveAndRenderHistory(null);
+  });
+  saveAndRenderHistory(null);
+
   document.getElementById('rpSaveBtn').addEventListener('click', e => {
     try {
       const list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]');
@@ -1688,7 +1779,8 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
           return t.toLowerCase().split(/\s+/).some(w => w.length >= 2 && s.includes(w));
         }).slice(0, 12);
         const pool = ctxItems.length ? ctxItems : CAT.slice(0, 14);
-        const ctxStr = pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
+        const profCtx = (window.DEProfile && DEProfile.contextText()) ? ('【用户肤况与在用档案】\n' + DEProfile.contextText() + '\n\n') : '';
+        const ctxStr = profCtx + pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
         const pr = await fetch(PROXY_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -1735,6 +1827,93 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   document.getElementById('deAiClose').addEventListener('click', () => drawer.classList.remove('is-open'));
   form.addEventListener('submit', e => { e.preventDefault(); submit(inp.value); });
   drawer.querySelectorAll('.ai-chip').forEach(c => c.addEventListener('click', () => submit(c.textContent)));
+})();
+</script>
+<script id="deProfileScript">
+/* DEProfile — 全站统一本地肤况记忆 + 搜索别名扩展（零上传，仅存本机浏览器） */
+(function(){
+  var PKEY = 'de_user_profile_v1';
+  var SKEY = 'de_my_shelf_v1';
+  var SKIN_MAP = { combo:'混合性', oily:'偏油易痘', dry:'偏干', sens:'敏感脆弱' };
+  var FLAG_MAP = { preg:'备孕/孕哺期', acute:'急性敏感泛红', proc:'近14天光电/刷酸', drug:'在用维A处方药' };
+  function load(){
+    try { return JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch(e){ return {}; }
+  }
+  function save(patch){
+    var cur = load();
+    var next = Object.assign({}, cur, patch || {}, { updatedAt: new Date().toISOString().slice(0,10) });
+    try { localStorage.setItem(PKEY, JSON.stringify(next)); } catch(e){}
+    return next;
+  }
+  function shelfItems(){
+    try { return JSON.parse(localStorage.getItem(SKEY) || '[]') || []; } catch(e){ return []; }
+  }
+  function activeShelf(){
+    return shelfItems().filter(function(x){ return (x.status || (x.opened ? 'active' : 'wishlist')) === 'active'; });
+  }
+  function summaryLabel(){
+    var p = load();
+    var act = activeShelf();
+    var parts = [];
+    if (p.skinType && SKIN_MAP[p.skinType]) parts.push(SKIN_MAP[p.skinType]);
+    if (p.budget) parts.push(p.budget >= 9000 ? '预算不限' : ('¥' + p.budget + '/月'));
+    if (p.redFlags && p.redFlags.length) parts.push('红线:' + p.redFlags.length);
+    if (act.length) parts.push('在用' + act.length + '件');
+    return parts.join(' · ');
+  }
+  function contextText(){
+    var p = load();
+    var lines = [];
+    if (p.skinType && SKIN_MAP[p.skinType]) lines.push('用户肤质：' + SKIN_MAP[p.skinType]);
+    if (p.budget) lines.push('每月预算上限：' + (p.budget >= 9000 ? '不限' : ('¥' + p.budget)));
+    if (p.tolerance) lines.push('维A耐受阶段：' + p.tolerance);
+    if (p.redFlags && p.redFlags.length) {
+      lines.push('安全红线：' + p.redFlags.map(function(k){ return FLAG_MAP[k] || k; }).join('、'));
+    }
+    var act = activeShelf();
+    if (act.length) {
+      lines.push('当前在用护肤品：' + act.slice(0, 8).map(function(x){ return (x.brand||'') + ' ' + (x.name||''); }).join('；'));
+    }
+    return lines.join('\n');
+  }
+  var ALIASES = {
+    'a醇':['视黄醇','retinol','维a'],
+    'va':['维 a','维a','视黄醇','视黄醛','retinol','retinal'],
+    'a醛':['视黄醛','retinal','cr'],
+    'vc':['维 c','维c','左旋 c','左旋c','vitamin c','cef','pcf'],
+    '早c':['维 c','维c','左旋 c','cef','pcf','scf'],
+    'vb3':['烟酰胺','niacinamide'],
+    'b3':['烟酰胺','niacinamide'],
+    'b5':['泛醇','积雪草','cicaplast'],
+    '黑绷带':['re-plasty','玻色因','赫莲娜'],
+    '白绷带':['re-plasty day','玻色因','赫莲娜'],
+    '小棕瓶':['anr','特润修护','雅诗兰黛'],
+    '红宝石':['珀莱雅','环肽'],
+    '双抗':['珀莱雅','麦角硫因'],
+    '色修':['phyto corrective','修丽可'],
+    'cef':['c e ferulic','修丽可','左旋 c'],
+    'pcf':['phloretin','修丽可'],
+    'scf':['silymarin','修丽可'],
+    '补骨脂酚':['bakuchiol'],
+    '蓝铜':['ghk','铜肽','胜肽'],
+    '玻色因':['pro-xylane','普拉西因']
+  };
+  function expandQuery(rawQ){
+    var q = String(rawQ || '').trim().toLowerCase();
+    if (!q) return [];
+    var out = [q];
+    Object.keys(ALIASES).forEach(function(k){
+      if (q === k || q.indexOf(k) >= 0) {
+        ALIASES[k].forEach(function(a){ if (out.indexOf(a) < 0) out.push(a); });
+      }
+    });
+    return out;
+  }
+  window.DEProfile = {
+    load: load, save: save, shelfItems: shelfItems, activeShelf: activeShelf,
+    summaryLabel: summaryLabel, contextText: contextText, expandQuery: expandQuery,
+    SKIN_MAP: SKIN_MAP, FLAG_MAP: FLAG_MAP
+  };
 })();
 </script>
 </body>

@@ -30,7 +30,8 @@ export default async (req) => {
       service: "derma-evidence-gemini-proxy-netlify",
       hasApiKey: Boolean(apiKey),
       configuredOrigin: configured,
-      defaultModel
+      defaultModel,
+      features: ["failover-503-429", "multimodal-inci"]
     };
     if (reqUrl.searchParams.get("models") === "1" && apiKey) {
       const mr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
@@ -52,12 +53,22 @@ export default async (req) => {
   if (!apiKey) return json({ error: "Netlify 未配置 GEMINI_API_KEY 环境变量" }, 500);
 
   try {
-    const { prompt, context } = await req.json();
+    const body = await req.json();
+    const { prompt, context, imageBase64, mimeType } = body || {};
     if (!prompt || typeof prompt !== "string") return json({ error: "Missing prompt" }, 400);
 
-    const sys = "你是「循证肌研所」的独立抗衰老护肤 AI 顾问。请基于提供的站内单品数据与循证知识简洁回答，不构成医疗诊断。";
-    const fullText = `${sys}\n\n站内参考数据：\n${context || "无"}\n\n用户问题：${prompt}`;
-    const models = [...new Set([defaultModel, "gemini-3.5-flash-lite", "gemini-3.8-flash"])];
+    const sys = "你是「循证肌研所」的独立抗衰老护肤 AI 顾问。请基于提供的站内单品数据、用户肤况档案与循证知识简洁回答，不构成医疗诊断。";
+    const parts = [{ text: `${sys}\n\n站内参考与用户档案：\n${context || "无"}\n\n用户问题：${prompt}` }];
+    if (imageBase64 && typeof imageBase64 === "string" && imageBase64.length < 6000000) {
+      parts.push({
+        inline_data: {
+          mime_type: (mimeType && /^image\//.test(mimeType)) ? mimeType : "image/jpeg",
+          data: imageBase64
+        }
+      });
+    }
+
+    const models = [...new Set([defaultModel, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-helium"])];
     const errors = [];
 
     for (const model of models) {
@@ -65,7 +76,7 @@ export default async (req) => {
       const upstream = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: fullText }] }] })
+        body: JSON.stringify({ contents: [{ role: "user", parts }] })
       });
       const data = await upstream.json().catch(() => ({}));
       if (upstream.ok) {
@@ -76,7 +87,8 @@ export default async (req) => {
       }
       const msg = data?.error?.message || "未知上游错误";
       errors.push(`HTTP ${upstream.status} (${model}): ${msg}`);
-      if (upstream.status !== 404 && upstream.status !== 400 && upstream.status !== 403) break;
+      // 遇到 404/400/403/429(限流)/503(高峰) 自动切换下一个备用模型
+      if (![400, 403, 404, 429, 503].includes(upstream.status)) break;
     }
 
     return json({ error: errors.join(" | ") }, 502);

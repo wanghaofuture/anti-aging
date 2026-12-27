@@ -603,6 +603,10 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 </style>
 
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#57068C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="循证肌研所">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -1156,7 +1160,8 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
           return t.toLowerCase().split(/\s+/).some(w => w.length >= 2 && s.includes(w));
         }).slice(0, 12);
         const pool = ctxItems.length ? ctxItems : CAT.slice(0, 14);
-        const ctxStr = pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
+        const profCtx = (window.DEProfile && DEProfile.contextText()) ? ('【用户肤况与在用档案】\n' + DEProfile.contextText() + '\n\n') : '';
+        const ctxStr = profCtx + pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
         const pr = await fetch(PROXY_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -1203,6 +1208,93 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   document.getElementById('deAiClose').addEventListener('click', () => drawer.classList.remove('is-open'));
   form.addEventListener('submit', e => { e.preventDefault(); submit(inp.value); });
   drawer.querySelectorAll('.ai-chip').forEach(c => c.addEventListener('click', () => submit(c.textContent)));
+})();
+</script>
+<script id="deProfileScript">
+/* DEProfile — 全站统一本地肤况记忆 + 搜索别名扩展（零上传，仅存本机浏览器） */
+(function(){
+  var PKEY = 'de_user_profile_v1';
+  var SKEY = 'de_my_shelf_v1';
+  var SKIN_MAP = { combo:'混合性', oily:'偏油易痘', dry:'偏干', sens:'敏感脆弱' };
+  var FLAG_MAP = { preg:'备孕/孕哺期', acute:'急性敏感泛红', proc:'近14天光电/刷酸', drug:'在用维A处方药' };
+  function load(){
+    try { return JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch(e){ return {}; }
+  }
+  function save(patch){
+    var cur = load();
+    var next = Object.assign({}, cur, patch || {}, { updatedAt: new Date().toISOString().slice(0,10) });
+    try { localStorage.setItem(PKEY, JSON.stringify(next)); } catch(e){}
+    return next;
+  }
+  function shelfItems(){
+    try { return JSON.parse(localStorage.getItem(SKEY) || '[]') || []; } catch(e){ return []; }
+  }
+  function activeShelf(){
+    return shelfItems().filter(function(x){ return (x.status || (x.opened ? 'active' : 'wishlist')) === 'active'; });
+  }
+  function summaryLabel(){
+    var p = load();
+    var act = activeShelf();
+    var parts = [];
+    if (p.skinType && SKIN_MAP[p.skinType]) parts.push(SKIN_MAP[p.skinType]);
+    if (p.budget) parts.push(p.budget >= 9000 ? '预算不限' : ('¥' + p.budget + '/月'));
+    if (p.redFlags && p.redFlags.length) parts.push('红线:' + p.redFlags.length);
+    if (act.length) parts.push('在用' + act.length + '件');
+    return parts.join(' · ');
+  }
+  function contextText(){
+    var p = load();
+    var lines = [];
+    if (p.skinType && SKIN_MAP[p.skinType]) lines.push('用户肤质：' + SKIN_MAP[p.skinType]);
+    if (p.budget) lines.push('每月预算上限：' + (p.budget >= 9000 ? '不限' : ('¥' + p.budget)));
+    if (p.tolerance) lines.push('维A耐受阶段：' + p.tolerance);
+    if (p.redFlags && p.redFlags.length) {
+      lines.push('安全红线：' + p.redFlags.map(function(k){ return FLAG_MAP[k] || k; }).join('、'));
+    }
+    var act = activeShelf();
+    if (act.length) {
+      lines.push('当前在用护肤品：' + act.slice(0, 8).map(function(x){ return (x.brand||'') + ' ' + (x.name||''); }).join('；'));
+    }
+    return lines.join('\n');
+  }
+  var ALIASES = {
+    'a醇':['视黄醇','retinol','维a'],
+    'va':['维 a','维a','视黄醇','视黄醛','retinol','retinal'],
+    'a醛':['视黄醛','retinal','cr'],
+    'vc':['维 c','维c','左旋 c','左旋c','vitamin c','cef','pcf'],
+    '早c':['维 c','维c','左旋 c','cef','pcf','scf'],
+    'vb3':['烟酰胺','niacinamide'],
+    'b3':['烟酰胺','niacinamide'],
+    'b5':['泛醇','积雪草','cicaplast'],
+    '黑绷带':['re-plasty','玻色因','赫莲娜'],
+    '白绷带':['re-plasty day','玻色因','赫莲娜'],
+    '小棕瓶':['anr','特润修护','雅诗兰黛'],
+    '红宝石':['珀莱雅','环肽'],
+    '双抗':['珀莱雅','麦角硫因'],
+    '色修':['phyto corrective','修丽可'],
+    'cef':['c e ferulic','修丽可','左旋 c'],
+    'pcf':['phloretin','修丽可'],
+    'scf':['silymarin','修丽可'],
+    '补骨脂酚':['bakuchiol'],
+    '蓝铜':['ghk','铜肽','胜肽'],
+    '玻色因':['pro-xylane','普拉西因']
+  };
+  function expandQuery(rawQ){
+    var q = String(rawQ || '').trim().toLowerCase();
+    if (!q) return [];
+    var out = [q];
+    Object.keys(ALIASES).forEach(function(k){
+      if (q === k || q.indexOf(k) >= 0) {
+        ALIASES[k].forEach(function(a){ if (out.indexOf(a) < 0) out.push(a); });
+      }
+    });
+    return out;
+  }
+  window.DEProfile = {
+    load: load, save: save, shelfItems: shelfItems, activeShelf: activeShelf,
+    summaryLabel: summaryLabel, contextText: contextText, expandQuery: expandQuery,
+    SKIN_MAP: SKIN_MAP, FLAG_MAP: FLAG_MAP
+  };
 })();
 </script>
 </body>
