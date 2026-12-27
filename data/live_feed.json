@@ -52,15 +52,59 @@
       "source": "J Cosmet Dermatol",
       "pubdate": "2026 Mar",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41735774/"
+    },
+    {
+      "pmid": "43153895",
+      "pathway": "胜肽与屏障",
+      "grade": "新收录（自动初评）",
+      "title": "A Limosilactobacillus reuteri-derived tripeptide kills bacteria and suppresses virulence via membrane disruption and QseC signaling attenuation",
+      "source": "Microbiol Res",
+      "pubdate": "2027 Mar",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153895/"
+    },
+    {
+      "pmid": "42998477",
+      "pathway": "胜肽与屏障",
+      "grade": "机制研究（自动初评）",
+      "title": "Local immunoregulatory therapy of psoriasiform dermatitis using IL-10-loaded chitosan-coated PLGA nanoparticles: Modulation of langerhans cell-associated immune homeostasis and molecular mechanisms",
+      "source": "Biomater Adv",
+      "pubdate": "2027 Mar",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42998477/"
+    },
+    {
+      "pmid": "42962379",
+      "pathway": "胜肽与屏障",
+      "grade": "新收录（自动初评）",
+      "title": "Bioactive 10-nm graphene oxide modulates AhR-associated keratinocyte signaling and attenuates atopic dermatitis-like inflammation",
+      "source": "Biomater Adv",
+      "pubdate": "2027 Mar",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42962379/"
+    },
+    {
+      "pmid": "42994574",
+      "pathway": "胜肽与屏障",
+      "grade": "新收录（自动初评）",
+      "title": "Heifan Sanwei Decoction accelerates mucosal healing of acetic acid-induced oral ulceration: Potential involvement of C3/C5/C5aR1 signaling and macrophage phenotypic modulation",
+      "source": "J Ethnopharmacol",
+      "pubdate": "2027 Feb 28",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42994574/"
+    },
+    {
+      "pmid": "42957112",
+      "pathway": "胜肽与屏障",
+      "grade": "新收录（自动初评）",
+      "title": "A pectic polysaccharide from Lonicera japonica alleviates DNCB-induced atopic dermatitis-like inflammation associated with gut microbial and metabolic alterations and reduced cutaneous JAK2/STAT3 activation and Th17 responses",
+      "source": "J Ethnopharmacol",
+      "pubdate": "2027 Feb 10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42957112/"
     }
   ],
-  "added_to_refs": 0,
-  "auto_graded_existing": 40,
+  "added_to_refs": 5,
+  "auto_graded_existing": 0,
   "pubmed_errors": [
     "维 C 与抗氧化: HTTP Error 429: Too Many Requests",
     "补骨脂酚: HTTP Error 429: Too Many Requests",
     "光老化防晒: HTTP Error 429: Too Many Requests",
-    "胜肽与屏障: HTTP Error 429: Too Many Requests",
     "烟酰胺与修护: HTTP Error 429: Too Many Requests"
   ]
 }
