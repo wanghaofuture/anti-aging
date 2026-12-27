@@ -1064,7 +1064,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
         <option value="openai">OpenAI 兼容接口（自带 Key）</option>
       </select>
       <label for="aiModel">模型名（可选）</label>
-      <input type="text" id="aiModel" placeholder="如 gemini-2.5-flash 或 gpt-4o-mini">
+      <input type="text" id="aiModel" placeholder="如 gemini-3.5-flash-lite 或 gpt-4o-mini">
       <label for="aiBase">自定义 Base URL（仅 OpenAI 兼容需要）</label>
       <input type="text" id="aiBase" placeholder="https://api.openai.com/v1">
       <label for="aiKey">API Key（仅保存在你的设备）</label>
@@ -1183,7 +1183,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     const sample = CAT.slice(0, 20).map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
     const sys = `你是「循证肌研所」的独立抗衰老护肤 AI 顾问。请用简洁中文、客观循证地回答，严格依据用户需求给出早晚护肤搭配、冲突提醒与平替建议；严禁虚构医学诊断。可参考以下站内部分真实数据：\n${sample}`;
     if (cfg.provider === 'gemini') {
-      const model = cfg.model || 'gemini-2.5-flash';
+      const model = cfg.model || 'gemini-3.5-flash-lite';
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
       const r = await fetch(url, {
         method: 'POST',
