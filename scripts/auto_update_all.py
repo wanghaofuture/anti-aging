@@ -19,6 +19,25 @@ def fetch_json(url, timeout=15):
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
+
+SKIN_WHITELIST_RE = re.compile(
+    r"(?:skin|photoag|wrinkl|facial|dermal|epiderm|barrier|retin|bakuchiol|ascorb|vitamin\s*c|"
+    r"niacinamide|sunscreen|photoprotect|\buva\b|\buvb\b|melasma|hyperpigment|collagen|elastin|"
+    r"cosmeceut|dermocosmet|stratum\s*corneum|anti[\s\-]?ag|aging\s*skin|ageing\s*skin)",
+    re.I
+)
+NOISE_BLACKLIST_RE = re.compile(
+    r"(?:virulence|pathogen|biofilm|gut\s*microbi|intestinal|colitis|tumor|tumour|carcinoma|melanoma\s*cell|antibiotic)",
+    re.I
+)
+def is_skincare_relevant(title):
+    t = title or ""
+    if not SKIN_WHITELIST_RE.search(t):
+        return False
+    if NOISE_BLACKLIST_RE.search(t):
+        return False
+    return True
+
 def classify_grade(title, pubtypes=None):
     """根据 PubMed 文献类型与标题关键词进行客观自动初评（标注「自动初评」保持透明）。"""
     t = (title or "").lower()
@@ -70,6 +89,11 @@ def main():
         except Exception:
             refs = []
 
+    # Remove clearly off-topic previously auto-fetched entries (keeps all curated core/N/C refs untouched)
+    before_n = len(refs)
+    refs = [r for r in refs if not (str(r.get("id","")).startswith("A") and not is_skincare_relevant(r.get("title","")))]
+    pruned_noise = before_n - len(refs)
+    feed["pruned_offtopic"] = pruned_noise
     graded_existing = 0
     for r in refs:
         g = str(r.get("grade", ""))
@@ -126,7 +150,7 @@ def main():
                         "url": url,
                     })
 
-                if pmid and pmid not in seen_pmids and title and len(new_entries) < MAX_NEW_PER_RUN:
+                if pmid and pmid not in seen_pmids and title and is_skincare_relevant(title) and len(new_entries) < MAX_NEW_PER_RUN:
                     seen_pmids.add(pmid)
                     rid = f"A{auto_seq}"
                     while rid in existing_ids:
@@ -151,7 +175,7 @@ def main():
         except Exception as e:
             feed.setdefault("pubmed_errors", []).append(f"{pathway}: {e}")
 
-    if new_entries or graded_existing:
+    if new_entries or graded_existing or pruned_noise:
         refs = new_entries + refs
         with open(refs_path, "w", encoding="utf-8") as f:
             json.dump(refs, f, ensure_ascii=False, indent=2)
