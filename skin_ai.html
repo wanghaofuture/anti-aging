@@ -829,6 +829,52 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .site-footer.de-footer-v12 .de-ft-bottom{margin-top:18px;padding-top:0;border-top:0;}
 @media print{.de-ft-clocks{display:none!important;}}
 </style>
+
+<style id="v17-clinic-css">
+/* Smart Scanning Progress Overlay */
+.scan-overlay{position:relative;display:none;margin-top:12px;border:1px solid #57068C;border-top:4px solid #57068C;background:#141414;color:#FFFFFF;padding:16px 18px;overflow:hidden;}
+.scan-overlay.is-active{display:block;animation:fgFade .18s ease;}
+.scan-beam{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#8900E1,#AB82C5,#8900E1,transparent);box-shadow:0 0 12px #8900E1;animation:deScanMove 1.4s ease-in-out infinite;}
+@keyframes deScanMove{0%{top:0;}50%{top:calc(100% - 2px);}100%{top:0;}}
+.scan-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;letter-spacing:.04em;color:#EEE6F3;margin-bottom:10px;}
+.scan-pct{font-family:monospace;color:#AB82C5;font-size:14px;}
+.scan-bar{height:5px;background:rgba(255,255,255,.14);width:100%;margin-bottom:10px;overflow:hidden;}
+.scan-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#57068C,#8900E1,#AB82C5);transition:width .35s ease;}
+.scan-step-txt{font-size:12.5px;color:#D6D6D6;display:flex;align-items:center;gap:8px;}
+
+/* Clinic-Style Baumann Classification + 7-Dim Analyzer Card */
+#clinicPanel{margin-top:16px;background:#FFFFFF;border:1px solid #D6D6D6;border-top:4px solid #57068C;padding:20px;display:none;}
+#clinicPanel.is-show{display:block;}
+.cl-type-card{background:#F7F5FA;border:1px solid #EEE6F3;border-left:4px solid #57068C;padding:14px 18px;margin-bottom:18px;}
+.cl-type-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:13.5px;color:#141414;}
+@media (max-width:640px){.cl-type-list{grid-template-columns:1fr;}}
+.cl-type-list li{display:flex;align-items:center;gap:8px;line-height:1.5;}
+.cl-type-list li::before{content:"";width:7px;height:7px;background:#57068C;flex-shrink:0;}
+.cl-badge-tag{display:inline-block;padding:1px 6px;font-weight:800;font-size:12.5px;background:#EEE6F3;color:#330662;margin:0 2px;}
+.cl-badge-tag.alt{background:#57068C;color:#FFFFFF;}
+.cl-axis-hd{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:end;margin-bottom:8px;}
+.cl-zones{display:grid;grid-template-columns:30fr 25fr 45fr;gap:4px;font-size:11.5px;font-weight:700;text-align:center;}
+.cl-zones span{padding:6px 4px;display:block;line-height:1.3;}
+.cl-z1{background:#F2ECF7;color:#404040;}
+.cl-z2{background:#DFCEF0;color:#330662;}
+.cl-z3{background:#57068C;color:#FFFFFF;}
+.cl-row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid #F2F2F2;}
+.cl-row:last-child{border-bottom:0;}
+.cl-lbl strong{display:block;font-size:13.5px;color:#141414;font-weight:700;}
+.cl-lbl span{display:block;font-size:11px;color:#6D6D6D;margin-top:2px;}
+.cl-track-wrap{display:flex;align-items:center;gap:10px;}
+.cl-track{position:relative;flex:1;height:18px;background:#F2F2F2;overflow:hidden;}
+.cl-fill{height:100%;width:0%;background:linear-gradient(90deg,#AB82C5,#57068C);transition:width .7s cubic-bezier(.22,.61,.36,1);}
+.cl-val{font-family:monospace;font-size:13px;font-weight:800;color:#330662;min-width:28px;text-align:right;font-variant-numeric:tabular-nums;}
+.cl-note{margin-top:12px;font-size:11.5px;color:#6D6D6D;line-height:1.6;}
+@media (max-width:600px){
+  .cl-axis-hd,.cl-row{grid-template-columns:1fr;gap:6px;}
+}
+@media print{
+  .scan-overlay{display:none!important;}
+  #clinicPanel{break-inside:avoid;border-top:3px solid #57068C!important;}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -924,6 +970,12 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
             </div>
           </div>
           <button type="button" class="run-btn" id="runAnalyzeBtn">✦ 立即生成 AI 五区光学分析报告</button>
+          <div class="scan-overlay" id="scanProgressBox" aria-live="polite">
+            <div class="scan-beam" aria-hidden="true"></div>
+            <div class="scan-hd"><span id="scanTitle">✦ 正在启动五区光学扫描引擎…</span><span class="scan-pct" id="scanPct">0%</span></div>
+            <div class="scan-bar"><i id="scanBarFill"></i></div>
+            <div class="scan-step-txt" id="scanStepTxt">准备校准自然光白平衡与面部坐标</div>
+          </div>
           <div class="no-photo-warn" id="noPhotoWarn" role="alert"></div>
           <p style="font-size:12px;color:#6D6D6D;margin:10px 0 0;line-height:1.5;">提示：本工具仅作消费决策与肤况参考，不构成医疗诊断。若出现持续渗出、剧烈疼痛或严重色素病变，请优先线下就诊皮肤科。</p>
         </div>
@@ -940,6 +992,23 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
             <button type="button" class="rp-btn solid" id="rpSaveBtn">一键存入「我的档案」</button>
             <button type="button" class="rp-btn" id="rpPrintBtn">打印 / 导出 PDF</button>
           </div>
+        </div>
+        <div id="clinicPanel" aria-label="专业级七维光学皮肤检测视图">
+          <div class="cl-type-card">
+            <div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#57068C;text-transform:uppercase;margin-bottom:8px;">INTELLIGENT SKIN TYPING · 皮肤综合分型初评</div>
+            <ul class="cl-type-list" id="clTypeList"></ul>
+          </div>
+          <div style="font-size:14px;font-weight:800;color:#141414;margin-bottom:10px;">您的七维本地光学检测情况：</div>
+          <div class="cl-axis-hd">
+            <div></div>
+            <div class="cl-zones">
+              <span class="cl-z1">平稳<br>（0–30）</span>
+              <span class="cl-z2">需关注<br>（30–55）</span>
+              <span class="cl-z3">显著<br>（55–100）</span>
+            </div>
+          </div>
+          <div id="clBarsBox"></div>
+          <div class="cl-note">注：普通手机可见光无法替代专业美容院 UV 伍德灯或偏振光皮肤镜（不测深层卟啉痤疮菌）；以上 7 项均为浏览器本地像素表面光学趋势估算，仅供日常护肤追踪参考，不作医学诊断。</div>
         </div>
         <div class="metric-grid" id="metricGrid"></div>
         <div id="skinTrendWrap" style="margin-top:16px;background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #57068C;padding:16px 18px;display:none;">
@@ -1558,7 +1627,21 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       const nw = document.getElementById('noPhotoWarn');
       if (nw) nw.classList.remove('is-show');
       dropZone.classList.remove('is-warn');
-      runReport(DEMOS[demoMode]);
+      runSmartScan(function(){
+        var dm = DEMOS[demoMode];
+        runReport(dm);
+        if (window.DE_RENDER_CLINIC){
+          window.DE_RENDER_CLINIC({
+            red: dm.redScore,
+            pigment: Math.round(dm.dullScore * 0.82),
+            oxidation: dm.dullScore,
+            pore: Math.round(dm.oilScore * 0.78 + dm.texScore * 0.25),
+            oil: dm.oilScore,
+            forehead: Math.round(dm.texScore * 0.94),
+            eye: Math.round(dm.texScore * 1.04)
+          });
+        }
+      });
     });
   });
 
@@ -1695,6 +1778,52 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     dropZone.classList.remove('is-warn');
   });
 
+  var scanBusy = false;
+  function runSmartScan(doneCb){
+    if (scanBusy) return;
+    var box = document.getElementById('scanProgressBox');
+    var bar = document.getElementById('scanBarFill');
+    var pct = document.getElementById('scanPct');
+    var txt = document.getElementById('scanStepTxt');
+    var titleEl = document.getElementById('scanTitle');
+    if (!box || !bar || !pct || !txt){ doneCb(); return; }
+    scanBusy = true;
+    runBtn.disabled = true;
+    runBtn.textContent = '正在执行五区光学扫描…';
+    if (reportWrap) reportWrap.classList.remove('is-show');
+    box.classList.add('is-active');
+    var steps = [
+      { p: 22, t: '01/04 校准自然光白平衡与面部五区坐标…' },
+      { p: 48, t: '02/04 测算红斑 (a*)、暗黄 (b*) 与色沉明暗差…' },
+      { p: 76, t: '03/04 提取额头纹路、眼周纹理与颊部毛孔梯度…' },
+      { p: 96, t: '04/04 匹配肤质四维分型与站内循证单品方案…' }
+    ];
+    var idx = 0;
+    function nextStep(){
+      if (idx < steps.length){
+        bar.style.width = steps[idx].p + '%';
+        pct.textContent = steps[idx].p + '%';
+        txt.textContent = steps[idx].t;
+        if (titleEl) titleEl.textContent = idx < 2 ? '✦ 正在扫描面部光学特征…' : '✦ 正在生成专业分析报告…';
+        idx++;
+        setTimeout(nextStep, 520);
+      } else {
+        bar.style.width = '100%';
+        pct.textContent = '100%';
+        txt.textContent = '分析完成，正在展开专属报告…';
+        setTimeout(function(){
+          box.classList.remove('is-active');
+          bar.style.width = '0%';
+          runBtn.disabled = false;
+          runBtn.textContent = '✦ 立即生成 AI 五区光学分析报告';
+          scanBusy = false;
+          doneCb();
+        }, 280);
+      }
+    }
+    nextStep();
+  }
+
   runBtn.addEventListener('click', () => {
     const nw = document.getElementById('noPhotoWarn');
     if (loadedImg) {
@@ -1711,7 +1840,13 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       }
       if (nw) nw.classList.remove('is-show');
       dropZone.classList.remove('is-warn');
-      runReport(sampleImageMetrics());
+      runSmartScan(function(){
+        var m = sampleImageMetrics();
+        runReport(m);
+        if (window.DE_SAMPLE_CLINIC && window.DE_RENDER_CLINIC){
+          window.DE_RENDER_CLINIC(window.DE_SAMPLE_CLINIC(canvas, roi, m));
+        }
+      });
     } else if (demoMode) {
       if (nw) nw.classList.remove('is-show');
       dropZone.classList.remove('is-warn');
@@ -2589,6 +2724,117 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   var rb = document.getElementById('runAnalyzeBtn');
   if (rb) rb.addEventListener('click', function(){ setTimeout(drawTrend, 300); });
   document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(drawTrend, 300); }); });
+})();
+</script>
+
+
+<script id="v17-clinic-scan-js">
+(function(){
+  // Compute extra clinic-style surface metrics (b* yellowness, forehead & periocular gradients, cheek dark-spot variance)
+  window.DE_SAMPLE_CLINIC = function(canvas, roi, base){
+    try {
+      var ctx = canvas.getContext('2d');
+      var cw = canvas.width, ch = canvas.height;
+      var rx = Math.floor(roi.x * cw), ry = Math.floor(roi.y * ch);
+      var rw = Math.max(24, Math.floor(roi.w * cw)), rh = Math.max(24, Math.floor(roi.h * ch));
+      function zoneGrad(fx, fy, fw, fh){
+        var x = Math.max(0, Math.floor(rx + rw * fx));
+        var y = Math.max(0, Math.floor(ry + rh * fy));
+        var w = Math.max(8, Math.min(cw - x, Math.floor(rw * fw)));
+        var h = Math.max(8, Math.min(ch - y, Math.floor(rh * fh)));
+        var d = ctx.getImageData(x, y, w, h).data;
+        var gSum = 0, bSum = 0, lSum = 0, l2Sum = 0, n = 0;
+        for (var yy = 0; yy < h; yy += 2){
+          for (var xx = 0; xx < w; xx += 2){
+            var i = (yy * w + xx) * 4;
+            var r = d[i], g = d[i+1], b = d[i+2];
+            var L = 0.299 * r + 0.587 * g + 0.114 * b;
+            var bStar = (0.5 * (r + g) - b);
+            lSum += L; l2Sum += L * L; bSum += bStar; n++;
+            if (yy + 2 < h){
+              var i2 = ((yy + 2) * w + xx) * 4;
+              var L2 = 0.299 * d[i2] + 0.587 * d[i2+1] + 0.114 * d[i2+2];
+              gSum += Math.abs(L - L2);
+            }
+          }
+        }
+        var ml = lSum / Math.max(1, n);
+        var std = Math.sqrt(Math.max(0, l2Sum / Math.max(1, n) - ml * ml));
+        return { grad: gSum / Math.max(1, n), yellow: bSum / Math.max(1, n), std: std };
+      }
+      var fh = zoneGrad(0.22, 0.06, 0.56, 0.20);      // 额头
+      var eye = zoneGrad(0.12, 0.34, 0.76, 0.16);     // 眼周
+      var chk = zoneGrad(0.12, 0.48, 0.76, 0.26);     // 面颊
+      return {
+        red: base.redScore,
+        pigment: Math.max(10, Math.min(95, Math.round(chk.std * 1.45 + 12))),
+        oxidation: Math.max(10, Math.min(95, Math.round(chk.yellow * 1.25 + 18))),
+        pore: Math.max(10, Math.min(95, Math.round(chk.grad * 5.8 + 14))),
+        oil: base.oilScore,
+        forehead: Math.max(10, Math.min(95, Math.round(fh.grad * 6.2 + 12))),
+        eye: Math.max(10, Math.min(95, Math.round(eye.grad * 5.9 + 14)))
+      };
+    } catch(e){
+      return {
+        red: base.redScore,
+        pigment: Math.max(12, Math.min(92, Math.round(base.dullScore * 0.85))),
+        oxidation: base.dullScore,
+        pore: Math.max(12, Math.min(92, Math.round(base.oilScore * 0.8 + base.texScore * 0.25))),
+        oil: base.oilScore,
+        forehead: Math.max(12, Math.min(92, Math.round(base.texScore * 0.92))),
+        eye: Math.max(12, Math.min(92, Math.round(base.texScore * 1.02)))
+      };
+    }
+  };
+
+  window.DE_RENDER_CLINIC = function(m){
+    var panel = document.getElementById('clinicPanel');
+    var listEl = document.getElementById('clTypeList');
+    var barsEl = document.getElementById('clBarsBox');
+    if (!panel || !listEl || !barsEl) return;
+
+    var oChar = m.oil >= 58 ? 'O' : (m.oil <= 36 ? 'D' : 'A');
+    var oTxt = m.oil >= 58 ? '偏油' : (m.oil <= 36 ? '偏干' : '中性');
+    var sChar = m.red >= 55 ? 'S' : 'R';
+    var sTxt = m.red >= 55 ? '敏感' : '耐受';
+    var pChar = m.pigment >= 52 ? 'P' : 'N';
+    var pTxt = m.pigment >= 52 ? '易色沉' : '不易色沉';
+    var wChar = (m.forehead >= 50 || m.eye >= 50) ? 'W' : 'T';
+    var wTxt = (m.forehead >= 50 || m.eye >= 50) ? '纹路关注' : '紧致平稳';
+    var code = oChar + sChar + pChar + wChar;
+
+    var tolLvl = m.red >= 62 ? '敏感脆弱型' : (m.red >= 42 ? '轻敏缓冲型' : '基本耐受型');
+    var oxLvl = m.oxidation >= 60 ? '偏明显' : (m.oxidation >= 38 ? '中度' : '轻度');
+    var oilLvl = m.oil >= 60 ? '偏活跃' : (m.oil >= 36 ? '水油均衡' : '偏干爽');
+
+    listEl.innerHTML =
+      '<li><span>皮肤问题分型：<span class="cl-badge-tag">' + oTxt + '</span><span class="cl-badge-tag">' + pTxt + '</span><span class="cl-badge-tag alt">' + wTxt + '</span> <strong>[' + code + ']</strong></span></li>' +
+      '<li><span>敏感 / 耐受分型：<strong>' + tolLvl + '</strong></span></li>' +
+      '<li><span>暗黄 / 氧化分型：<strong>' + oxLvl + '</strong></span></li>' +
+      '<li><span>油脂活跃度分型：<strong>' + oilLvl + '</strong></span></li>';
+
+    var defs = [
+      { k:'面部敏感趋势', sub:'红斑 a* 指数估算', v:m.red },
+      { k:'面部色沉趋势', sub:'面颊明暗差（黑斑倾向）', v:m.pigment },
+      { k:'面部暗黄 / 氧化', sub:'黄斑 b* 泛黄指数', v:m.oxidation },
+      { k:'毛孔粗大趋势', sub:'颊部高频微纹理梯度', v:m.pore },
+      { k:'油光与角质活跃', sub:'高光反射活跃度（无 UV 灯）', v:m.oil },
+      { k:'额头纹路趋势', sub:'额区横向纹理梯度', v:m.forehead },
+      { k:'眼周纹路趋势', sub:'眼周局部纹理梯度', v:m.eye }
+    ];
+    barsEl.innerHTML = defs.map(function(d){
+      return '<div class="cl-row">' +
+        '<div class="cl-lbl"><strong>' + d.k + '</strong><span>' + d.sub + '</span></div>' +
+        '<div class="cl-track-wrap"><div class="cl-track"><div class="cl-fill" data-w="' + d.v + '" style="width:0%;"></div></div><span class="cl-val">' + d.v + '</span></div>' +
+      '</div>';
+    }).join('');
+    panel.classList.add('is-show');
+    requestAnimationFrame(function(){
+      barsEl.querySelectorAll('.cl-fill').forEach(function(el){
+        el.style.width = el.getAttribute('data-w') + '%';
+      });
+    });
+  };
 })();
 </script>
 

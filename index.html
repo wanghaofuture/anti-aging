@@ -874,7 +874,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
           </div>
         </div>
         <div class="ha-foot">
-          <span style="color:#6D6D6D;">全站 18 页常驻 · 实时汇率自动同步</span>
+          <span style="color:#6D6D6D;">实时汇率自动同步 · 跨页记忆续聊</span>
           <a href="./brands.html">浏览品牌档案 →</a>
         </div>
       </div>
@@ -882,12 +882,12 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   </div>
 </section>
 
-<div class="stat-strip">
+<div class="stat-strip" id="homeLiveStats">
   <div class="stat-strip-in">
-    <div class="stat-cell"><div class="stat-num">23</div><div class="stat-lbl">覆盖国际与国货品牌</div></div>
-    <div class="stat-cell"><div class="stat-num">128</div><div class="stat-lbl">统一折算单价单品</div></div>
-    <div class="stat-cell"><div class="stat-num">87</div><div class="stat-lbl">9 大品牌全线 4 维评分</div></div>
-    <div class="stat-cell"><div class="stat-num">38</div><div class="stat-lbl">分级文献库</div></div>
+    <div class="stat-cell"><div class="stat-num" id="stBrands">23</div><div class="stat-lbl">覆盖国际与国货品牌</div></div>
+    <div class="stat-cell"><div class="stat-num" id="stSkus">128</div><div class="stat-lbl">统一折算单价单品</div></div>
+    <div class="stat-cell"><div class="stat-num" id="stScored">87</div><div class="stat-lbl" id="stScoredLbl">全线 4 维循证评分单品</div></div>
+    <div class="stat-cell"><div class="stat-num" id="stRefs">38</div><div class="stat-lbl">分级文献库（自动同步）</div></div>
   </div>
 </div>
 
@@ -2226,6 +2226,44 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   }
   tick();
   setInterval(tick, 1000);
+})();
+</script>
+
+
+<script id="v17-live-stats-js">
+(function(){
+  var cat = window.FULL_CATALOG || [];
+  if (cat.length){
+    var brands = {};
+    var scoredBrands = {};
+    var scoredCnt = 0;
+    cat.forEach(function(p){
+      if (p.brand) brands[p.brand] = true;
+      if (typeof p.score === 'number' && !isNaN(p.score)){
+        scoredCnt++;
+        if (p.brand) scoredBrands[p.brand] = true;
+      }
+    });
+    var elB = document.getElementById('stBrands');
+    var elS = document.getElementById('stSkus');
+    var elC = document.getElementById('stScored');
+    var elCL = document.getElementById('stScoredLbl');
+    if (elB) elB.textContent = Object.keys(brands).length;
+    if (elS) elS.textContent = cat.length;
+    if (elC) elC.textContent = scoredCnt;
+    if (elCL) elCL.textContent = Object.keys(scoredBrands).length + ' 个品牌实测 4 维评分';
+  }
+  // Live-sync total literature count from ./data/refs.json (matches evidence.html live count!)
+  var dayKey = new Date().toISOString().slice(0, 10);
+  fetch('./data/refs.json?d=' + dayKey, { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(list){
+      if (Array.isArray(list) && list.length){
+        var elR = document.getElementById('stRefs');
+        if (elR) elR.textContent = list.length;
+      }
+    })
+    .catch(function(){});
 })();
 </script>
 
