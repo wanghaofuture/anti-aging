@@ -1,0 +1,99 @@
+{
+  "updated_at": "2026-12-27",
+  "fx_cny": {
+    "USD": 6.6903,
+    "GBP": 8.5553,
+    "EUR": 7.1544,
+    "JPY": 0.041303,
+    "CHF": 7.7452
+  },
+  "latest_pubmed": [
+    {
+      "pmid": "43226900",
+      "pathway": "维 A 衍生物",
+      "title": "Exploring Proteomic Changes Underlying the Clinical Anti-aging Benefits of a Retinaldehyde-Containing Dermocosmetic Cream",
+      "source": "Dermatol Ther (Heidelb)",
+      "pubdate": "2026 Dec 22",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43226900/"
+    },
+    {
+      "pmid": "42572367",
+      "pathway": "维 A 衍生物",
+      "title": "Efficacy and safety of a novel anhydrous 0.1% retinal and 10% azelaic acid concentrate for blemish-prone skin: An eight-week randomized prospective split-face, vehicle-controlled study",
+      "source": "Int J Cosmet Sci",
+      "pubdate": "2026 Aug 9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42572367/"
+    },
+    {
+      "pmid": "42250042",
+      "pathway": "维 A 衍生物",
+      "title": "In vitro evaluation of the antimicrobial, anti-oxidative, anti-inflammatory and apoptosis-regulating effects of retinaldehyde",
+      "source": "Vet Res Commun",
+      "pubdate": "2026 Jun 6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42250042/"
+    },
+    {
+      "pmid": "41923969",
+      "pathway": "维 A 衍生物",
+      "title": "Cosmeceuticals in acne vulgaris: from mechanism of action to clinical application",
+      "source": "Skin Health Dis",
+      "pubdate": "2026 Mar",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41923969/"
+    },
+    {
+      "pmid": "41735774",
+      "pathway": "维 A 衍生物",
+      "title": "A Single-Center, Open-Label Study to Evaluate the Efficacy and Tolerability of Retinal Encapsulated in a Novel Biomimetic Exosome in the Treatment of Mild-To-Moderate Facial Photodamage",
+      "source": "J Cosmet Dermatol",
+      "pubdate": "2026 Mar",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41735774/"
+    },
+    {
+      "pmid": "42627471",
+      "pathway": "光老化防晒",
+      "title": "Cutaneous Aging in Skin of Color: A Narrative Review",
+      "source": "Am J Clin Dermatol",
+      "pubdate": "2026 Nov",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42627471/"
+    },
+    {
+      "pmid": "41486327",
+      "pathway": "光老化防晒",
+      "title": "Visible Light Protection Strategies for Diverse Populations",
+      "source": "Dermatol Ther (Heidelb)",
+      "pubdate": "2026 Feb",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41486327/"
+    },
+    {
+      "pmid": "36763874",
+      "pathway": "光老化防晒",
+      "title": "Photoprotection for people with skin of colour: needs and strategies",
+      "source": "Br J Dermatol",
+      "pubdate": "2023 Feb 10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36763874/"
+    },
+    {
+      "pmid": "35229368",
+      "pathway": "光老化防晒",
+      "title": "Melasma: The need for tailored photoprotection to improve clinical outcomes",
+      "source": "Photodermatol Photoimmunol Photomed",
+      "pubdate": "2022 Nov",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35229368/"
+    },
+    {
+      "pmid": "33896049",
+      "pathway": "光老化防晒",
+      "title": "Daily photoprotection to prevent photoaging",
+      "source": "Photodermatol Photoimmunol Photomed",
+      "pubdate": "2021 Nov",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33896049/"
+    }
+  ],
+  "added_to_refs": 10,
+  "pubmed_errors": [
+    "维 C 与抗氧化: HTTP Error 429: Too Many Requests",
+    "补骨脂酚: HTTP Error 429: Too Many Requests",
+    "胜肽与屏障: HTTP Error 429: Too Many Requests",
+    "烟酰胺与修护: HTTP Error 429: Too Many Requests"
+  ]
+}
