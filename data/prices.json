@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-25",
   "fx_rates": {
     "CNY": 1.0,
-    "USD": 6.6903,
-    "GBP": 8.5553,
-    "CHF": 7.7452,
-    "JPY": 0.041303,
-    "EUR": 7.1544,
-    "JPY_100": 4.1303
+    "USD": 6.71,
+    "GBP": 8.56,
+    "CHF": 7.7,
+    "JPY": 0.0415,
+    "JPY_100": 4.15,
+    "EUR": 7.35
   },
   "note": "官方建议零售价与规格折算的每 10ml / 10g 统一单价；月均成本按常规护肤用量估算，仅供参考。",
   "products": [
@@ -86,7 +86,7 @@
       "orig_price": 89,
       "size_val": 30,
       "size_unit": "ml",
-      "price_cny": 761,
+      "price_cny": 762,
       "unit": "¥254/10ml"
     },
     {
@@ -96,7 +96,7 @@
       "cat": "抗氧化",
       "ch": "med",
       "chLbl": "院线医美",
-      "price": 413,
+      "price": 414,
       "u": "/10ml",
       "spec": "$185 / 30ml",
       "size_ml": 30,
@@ -112,8 +112,8 @@
       "orig_price": 185,
       "size_val": 30,
       "size_unit": "ml",
-      "price_cny": 1238,
-      "unit": "¥413/10ml"
+      "price_cny": 1241,
+      "unit": "¥414/10ml"
     },
     {
       "name": "AlphaRet 晚霜",
@@ -122,7 +122,7 @@
       "cat": "维A类",
       "ch": "med",
       "chLbl": "院线医美",
-      "price": 323,
+      "price": 324,
       "u": "/10ml",
       "spec": "$145 / 30ml",
       "size_ml": 30,
@@ -133,13 +133,13 @@
       "ev": "A+ (分脸盲法)",
       "core": "双结合维 A 酯 + 乳酸",
       "months": 4.0,
-      "monthly_cost": 242,
+      "monthly_cost": 243,
       "orig_currency": "USD",
       "orig_price": 145,
       "size_val": 30,
       "size_unit": "ml",
-      "price_cny": 970,
-      "unit": "¥323/10ml"
+      "price_cny": 973,
+      "unit": "¥324/10ml"
     },
     {
       "name": "修丽可 2:4:2",
@@ -148,7 +148,7 @@
       "cat": "屏障修护",
       "ch": "med",
       "chLbl": "院线医美",
-      "price": 216,
+      "price": 217,
       "u": "/10ml",
       "spec": "$155 / 48ml",
       "size_ml": 48,
@@ -159,13 +159,13 @@
       "ev": "A- (屏障脂质)",
       "core": "2:4:2 仿生细胞间脂质",
       "months": 3.0,
-      "monthly_cost": 346,
+      "monthly_cost": 347,
       "orig_currency": "USD",
       "orig_price": 155,
       "size_val": 48,
       "size_unit": "ml",
-      "price_cny": 1037,
-      "unit": "¥216/10ml"
+      "price_cny": 1040,
+      "unit": "¥217/10ml"
     },
     {
       "name": "修丽可 A.G.E.",
@@ -174,7 +174,7 @@
       "cat": "玻色因",
       "ch": "med",
       "chLbl": "院线医美",
-      "price": 258,
+      "price": 259,
       "u": "/10ml",
       "spec": "$185 / 48ml",
       "size_ml": 48,
@@ -185,13 +185,13 @@
       "ev": "A- (高比例)",
       "core": "18% 浓缩玻色因 + 蓝莓",
       "months": 3.0,
-      "monthly_cost": 413,
+      "monthly_cost": 414,
       "orig_currency": "USD",
       "orig_price": 185,
       "size_val": 48,
       "size_unit": "ml",
-      "price_cny": 1238,
-      "unit": "¥258/10ml"
+      "price_cny": 1241,
+      "unit": "¥259/10ml"
     },
     {
       "name": "HR 黑绷带",
@@ -226,7 +226,7 @@
       "cat": "长寿 / 外泌体",
       "ch": "lux",
       "chLbl": "顶级日化",
-      "price": 421,
+      "price": 423,
       "u": "/10ml",
       "spec": "$315 / 50ml",
       "size_ml": 50,
@@ -237,13 +237,13 @@
       "ev": "B+ (耐受标杆)",
       "core": "TFC8® 氨基酸肽复合物",
       "months": 3.1,
-      "monthly_cost": 674,
+      "monthly_cost": 676,
       "orig_currency": "USD",
       "orig_price": 315,
       "size_val": 50,
       "size_unit": "ml",
-      "price_cny": 2107,
-      "unit": "¥421/10ml"
+      "price_cny": 2114,
+      "unit": "¥423/10ml"
     },
     {
       "name": "POLA 第7代",
@@ -252,7 +252,7 @@
       "cat": "抗糖 / 屏障",
       "ch": "lux",
       "chLbl": "顶级日化",
-      "price": 530,
+      "price": 533,
       "u": "/10g",
       "spec": "JPY 38,500 / 30g",
       "size_ml": 30,
@@ -263,13 +263,13 @@
       "ev": "B (体感/抗糖)",
       "core": "BA Core 植萃 + 抗糖复合",
       "months": 2.5,
-      "monthly_cost": 636,
+      "monthly_cost": 639,
       "orig_currency": "JPY",
       "orig_price": 38500,
       "size_val": 30,
       "size_unit": "g",
-      "price_cny": 1590,
-      "unit": "¥530/10g"
+      "price_cny": 1598,
+      "unit": "¥533/10g"
     },
     {
       "name": "黑神话面霜",
@@ -278,7 +278,7 @@
       "cat": "长寿 / 外泌体",
       "ch": "lux",
       "chLbl": "顶级日化",
-      "price": 468,
+      "price": 470,
       "u": "/10ml",
       "spec": "$350 / 50ml",
       "size_ml": 50,
@@ -289,13 +289,13 @@
       "ev": "B- (概念观察)",
       "core": "SIRTIVITY-LP™ + 黑松露",
       "months": 3.1,
-      "monthly_cost": 749,
+      "monthly_cost": 751,
       "orig_currency": "USD",
       "orig_price": 350,
       "size_val": 50,
       "size_unit": "ml",
-      "price_cny": 2342,
-      "unit": "¥468/10ml"
+      "price_cny": 2348,
+      "unit": "¥470/10ml"
     },
     {
       "name": "奇迹晚霜",
@@ -304,7 +304,7 @@
       "cat": "抗糖 / 屏障",
       "ch": "lux",
       "chLbl": "顶级日化",
-      "price": 502,
+      "price": 503,
       "u": "/10ml",
       "spec": "$450 / 60ml",
       "size_ml": 60,
@@ -315,13 +315,13 @@
       "ev": "B- (敏肌观察)",
       "core": "Miracle Broth™ + MRA-3™",
       "months": 3.8,
-      "monthly_cost": 803,
+      "monthly_cost": 805,
       "orig_currency": "USD",
       "orig_price": 450,
       "size_val": 60,
       "size_unit": "ml",
-      "price_cny": 3011,
-      "unit": "¥502/10ml"
+      "price_cny": 3020,
+      "unit": "¥503/10ml"
     }
   ]
 }
