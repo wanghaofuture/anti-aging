@@ -983,9 +983,16 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   }
 
   function clearReport(){
-    if (reportWrap) reportWrap.style.display = 'none';
+    if (reportWrap){
+      reportWrap.classList.remove('is-show');
+      reportWrap.style.display = '';
+    }
     const gBox = document.getElementById('geminiInsightBox');
-    if (gBox) gBox.innerHTML = '';
+    const gBody = document.getElementById('geminiInsightBody');
+    const gTag = document.getElementById('geminiInsightTag');
+    if (gBox) gBox.style.display = 'none';
+    if (gBody) gBody.textContent = '';
+    if (gTag) gTag.textContent = '';
   }
 
   function drawScene(){
@@ -1513,6 +1520,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     else warn += '建议遵循「早间抗氧化 + 足量广谱防晒，夜间维 A 低频建立耐受（每周 2 晚起步）」，切勿与高浓度果酸/水杨酸同晚叠加。';
     document.getElementById('rxWarn').innerHTML = warn;
 
+    reportWrap.style.display = '';
     reportWrap.classList.add('is-show');
     reportWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
 

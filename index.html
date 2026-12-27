@@ -2007,17 +2007,20 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
       return;
     }
     // Fallback if Copilot binds directly to static buttons on load
-    var fab = document.getElementById('deAiFab') || document.querySelector('.de-ai-fab');
+    var aiDrawer = document.getElementById('de-ai-drawer');
+    var aiFab = document.getElementById('de-ai-fab');
     var inp = document.getElementById('deAiInput');
-    var send = document.getElementById('deAiSend') || document.querySelector('#deAiForm button[type="submit"]');
-    if (fab && inp){
-      var panel = document.getElementById('deAiPanel');
-      if (panel && !panel.classList.contains('is-open')) fab.click();
+    var aiForm = document.getElementById('deAiForm');
+    if (aiDrawer && inp){
+      if (!aiDrawer.classList.contains('is-open')){
+        if (aiFab) aiFab.click(); else aiDrawer.classList.add('is-open');
+      }
       setTimeout(function(){
         inp.value = q;
         inp.focus();
-        if (send) send.click();
-      }, 80);
+        if (aiForm && aiForm.requestSubmit) aiForm.requestSubmit();
+        else if (aiForm) aiForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }, 100);
     }
   });
   if (btn) btn.addEventListener('click', function(){ render(true); });

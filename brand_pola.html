@@ -652,7 +652,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 #viewCards .ed-card:hover .de-card-hint{opacity:1;}
 
 /* Desktop Hover Popover (architectural sharp panel) */
-#deProdPopover{position:fixed;z-index:940;width:360px;max-width:calc(100vw - 24px);background:#FFFFFF;border:1px solid #141414;border-top:4px solid #57068C;box-shadow:0 18px 46px rgba(20,20,20,.18);padding:16px 18px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .16s ease,transform .16s ease;display:none;}
+#deProdPopover{position:fixed;z-index:9991;width:360px;max-width:calc(100vw - 24px);background:#FFFFFF;border:1px solid #141414;border-top:4px solid #57068C;box-shadow:0 18px 46px rgba(20,20,20,.18);padding:16px 18px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .16s ease,transform .16s ease;display:none;}
 #deProdPopover.is-show{display:block;opacity:1;transform:translateY(0);}
 .dp-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#57068C;margin-bottom:6px;}
 .dp-title{font-size:16px;font-weight:800;color:#141414;line-height:1.28;margin:0 0 8px 0;}
@@ -667,10 +667,11 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .dp-foot{font-size:11px;font-weight:700;color:#57068C;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center;}
 
 /* Slide-Over Editorial Dossier Drawer (iPad/Touch tap & Desktop click) */
-#deProdBackdrop{position:fixed;inset:0;z-index:950;background:rgba(20,20,20,.46);opacity:0;pointer-events:none;transition:opacity .22s ease;}
+#deProdBackdrop{position:fixed;inset:0;z-index:9992;background:rgba(20,20,20,.46);opacity:0;pointer-events:none;transition:opacity .22s ease;}
 #deProdBackdrop.is-open{opacity:1;pointer-events:auto;}
-#deProdDrawer{position:fixed;top:0;right:0;bottom:0;z-index:960;width:440px;max-width:100vw;background:#FFFFFF;border-left:4px solid #57068C;box-shadow:-12px 0 42px rgba(20,20,20,.22);transform:translateX(102%);transition:transform .26s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column;overflow:hidden;}
+#deProdDrawer{position:fixed;top:0;right:0;bottom:0;z-index:9995;width:440px;max-width:100vw;background:#FFFFFF;border-left:4px solid #57068C;box-shadow:-12px 0 42px rgba(20,20,20,.22);transform:translateX(102%);transition:transform .26s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column;overflow:hidden;}
 #deProdDrawer.is-open{transform:translateX(0);}
+body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important;transform:translateY(12px)!important;}
 .dr-head{background:#141414;color:#FFFFFF;padding:18px 20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
 .dr-kicker{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#AB82C5;margin-bottom:5px;}
 .dr-title{font-size:20px;font-weight:800;line-height:1.25;margin:0;color:#FFFFFF;}
@@ -1832,6 +1833,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
 
     backdrop.classList.add('is-open');
     drawer.classList.add('is-open');
+    document.body.classList.add('de-drawer-open');
     document.getElementById('drCloseBtn').addEventListener('click', closeDrawer);
     document.getElementById('drShelfBtn').addEventListener('click', function(){
       var list = [];
@@ -1847,13 +1849,20 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
       var prompt = '请结合循证数据与统一单价（' + (p.unit||'') + '），帮我评估 ' + p.brand + ' ' + p.name + '（核心活性：' + p.actives + '）值不值得买、适合什么肤质以及有哪些平替？';
       closeDrawer();
       if (window.DEAiOpen){ window.DEAiOpen(prompt); return; }
-      var fab = document.getElementById('deAiFab') || document.querySelector('.de-ai-fab');
+      var aiDrawer = document.getElementById('de-ai-drawer');
+      var aiFab = document.getElementById('de-ai-fab');
       var inp = document.getElementById('deAiInput');
-      var send = document.getElementById('deAiSend') || document.querySelector('#deAiForm button[type="submit"]');
-      if (fab && inp){
-        var panel = document.getElementById('deAiPanel');
-        if (panel && !panel.classList.contains('is-open')) fab.click();
-        setTimeout(function(){ inp.value = prompt; inp.focus(); if (send) send.click(); }, 90);
+      var aiForm = document.getElementById('deAiForm');
+      if (aiDrawer && inp){
+        if (!aiDrawer.classList.contains('is-open')){
+          if (aiFab) aiFab.click(); else aiDrawer.classList.add('is-open');
+        }
+        setTimeout(function(){
+          inp.value = prompt;
+          inp.focus();
+          if (aiForm && aiForm.requestSubmit) aiForm.requestSubmit();
+          else if (aiForm) aiForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        }, 120);
       }
     });
   }
@@ -1861,6 +1870,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   function closeDrawer(){
     backdrop.classList.remove('is-open');
     drawer.classList.remove('is-open');
+    document.body.classList.remove('de-drawer-open');
     if (activeCard){ activeCard.classList.remove('is-inspected'); activeCard = null; }
   }
   backdrop.addEventListener('click', closeDrawer);
