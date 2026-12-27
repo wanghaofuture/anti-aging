@@ -778,6 +778,13 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
 .de-act-btn:disabled{opacity:.85;cursor:default;}
 .de-proactive-nudge{margin:6px 0 8px;padding:8px 11px;background:#F7F5FA;border-left:3px solid #8900E1;font-size:12px;color:#330662;line-height:1.5;}
 </style>
+<style id="de-mm-style">
+.de-mm-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:36px;flex:0 0 34px;border:1px solid #B8B8B8;background:#F7F5FA;color:#330662;font-size:15px;cursor:pointer;padding:0;transition:border-color .15s,background .15s;}
+.de-mm-btn:hover{border-color:#57068C;background:#EEE6F3;}
+.de-mm-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#F7F5FA;border-top:1px solid #EEE6F3;font-size:11.5px;color:#330662;}
+.de-mm-thumb{width:34px;height:34px;object-fit:cover;border:1px solid #D6D6D6;}
+.de-mm-bar button{margin-left:auto;border:1px solid #D6D6D6;background:#FFFFFF;color:#333333;font-size:11px;padding:2px 7px;cursor:pointer;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -1737,7 +1744,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
                   actives: btn.getAttribute('data-actives'),
                   monthly_cost: Number(btn.getAttribute('data-monthly')) || 0,
                   status: 'active',
-                  addedAt: new Date().toISOString().slice(0, 10)
+                  added_at: new Date().toISOString().slice(0, 10)
                 });
                 localStorage.setItem(key, JSON.stringify(arr));
                 btn.textContent = '✓ 已加入护肤柜';
@@ -2327,6 +2334,173 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
       }
     }, 180);
   });
+})();
+</script>
+<script id="de-agent-multimodal">
+(function(){
+  if (window._deMmInit) return;
+  window._deMmInit = true;
+  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function compressImage(file, maxSide, quality){
+    return new Promise(function(resolve, reject){
+      var fr = new FileReader();
+      fr.onerror = reject;
+      fr.onload = function(){
+        var img = new Image();
+        img.onerror = reject;
+        img.onload = function(){
+          var w = img.width, h = img.height;
+          if (Math.max(w, h) > maxSide) {
+            var r = maxSide / Math.max(w, h);
+            w = Math.round(w * r); h = Math.round(h * r);
+          }
+          var cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          var dataUrl = cv.toDataURL('image/jpeg', quality);
+          resolve({ dataUrl: dataUrl, base64: dataUrl.split(',')[1] || '', mimeType: 'image/jpeg' });
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function buildCtx(){
+    var parts = [];
+    try {
+      if (window.DEProfile && DEProfile.contextText()) parts.push('【用户肤况与在用档案】\n' + DEProfile.contextText());
+    } catch(e){}
+    try {
+      var shelf = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]').filter(function(x){ return x.status === 'active'; });
+      if (shelf.length) parts.push('【在用护肤柜】\n' + shelf.map(function(x){ return (x.brand||'') + ' ' + (x.name||'') + '（' + (x.actives||'') + '）'; }).join('；'));
+    } catch(e){}
+    try {
+      var sh = JSON.parse(localStorage.getItem('de_skin_history_v1') || '[]');
+      if (sh.length && sh[0]) {
+        var l = sh[0];
+        parts.push('【最近一次光学测肤（' + (l.dt||'近期') + '）】红度 ' + (l.red ?? '-') + '/100，暗沉 ' + (l.dull ?? '-') + '/100，油光 ' + (l.oil ?? '-') + '/100，纹理 ' + (l.tex ?? '-') + '/100');
+      }
+    } catch(e){}
+    return parts.join('\n\n');
+  }
+
+  function mount(){
+    var form = document.getElementById('deAiForm');
+    var inp = document.getElementById('deAiInput') || document.getElementById('deAiIn') || (form ? form.querySelector('input[type="text"], textarea') : null);
+    var msgs = document.getElementById('deAiMsgs');
+    if (!form || !inp || !msgs || document.getElementById('deMmBtn')) return;
+
+    var fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    fileInput.style.display = 'none';
+    fileInput.id = 'deMmFile';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'deMmBtn';
+    btn.className = 'de-mm-btn';
+    btn.title = '拍成分表/瓶身，让 AI 扒成分看值不值';
+    btn.setAttribute('aria-label', '上传成分表或瓶身图片');
+    btn.textContent = '📷';
+
+    var bar = document.createElement('div');
+    bar.className = 'de-mm-bar';
+    bar.id = 'deMmBar';
+    bar.style.display = 'none';
+    form.parentNode.insertBefore(bar, form);
+    form.insertBefore(btn, inp);
+    form.appendChild(fileInput);
+
+    var pending = null;
+    function clearPending(){
+      pending = null;
+      bar.style.display = 'none';
+      bar.innerHTML = '';
+      fileInput.value = '';
+    }
+
+    btn.addEventListener('click', function(){ fileInput.click(); });
+    fileInput.addEventListener('change', function(){
+      var f = fileInput.files && fileInput.files[0];
+      if (!f) return;
+      btn.textContent = '…';
+      compressImage(f, 1280, 0.82).then(function(res){
+        pending = res;
+        btn.textContent = '📷';
+        bar.style.display = 'flex';
+        bar.innerHTML = '<img class="de-mm-thumb" src="' + res.dataUrl + '" alt="已选图片"><span>已加载图片，直接点发送即可扒成分/看冲突</span><button type="button" id="deMmCancel">取消</button>';
+        var cbtn = document.getElementById('deMmCancel');
+        if (cbtn) cbtn.onclick = clearPending;
+        inp.focus();
+      }).catch(function(){
+        btn.textContent = '📷';
+        clearPending();
+      });
+    });
+
+    form.addEventListener('submit', function(e){
+      if (!pending) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var shot = pending;
+      var q = (inp.value || '').trim() || '帮我扒一下这张图里的成分表/产品：哪些成分真起效、哪些是概念添加？和我护肤柜里的在用产品冲不冲突？值不值得买？';
+      inp.value = '';
+      clearPending();
+
+      var ub = document.createElement('div');
+      ub.className = 'ai-msg user';
+      ub.innerHTML = '<img src="' + shot.dataUrl + '" alt="成分表图片" style="max-width:140px;max-height:140px;display:block;margin-bottom:6px;border:1px solid #D6D6D6;">' + esc(q);
+      msgs.appendChild(ub);
+
+      var wb = document.createElement('div');
+      wb.className = 'ai-msg bot';
+      wb.textContent = '正在看图扒成分 + 对照你的护肤柜，稍等几秒…';
+      msgs.appendChild(wb);
+      msgs.scrollTop = msgs.scrollHeight;
+
+      var ctrl = new AbortController();
+      var tmr = setTimeout(function(){ ctrl.abort(); }, 28000);
+      fetch(PROXY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({
+          prompt: q + '\n（请用接地气的大白话分 3 小点回答：1. 核心起效成分 vs 凑数成分；2. 跟我的护肤柜冲不冲突；3. 省流结论：值不值/先码住还是避雷。不构成医疗诊断。）',
+          context: buildCtx(),
+          imageBase64: shot.base64,
+          mimeType: shot.mimeType
+        }),
+        signal: ctrl.signal
+      }).then(function(r){ return r.json(); }).then(function(d){
+        clearTimeout(tmr);
+        if (d && d.reply) {
+          wb.innerHTML = '<span class="ai-net-badge">GEMINI VISION</span><div style="margin-top:4px;white-space:pre-wrap;">' + esc(d.reply.trim()) + '</div>';
+          try {
+            var hist = JSON.parse(sessionStorage.getItem('de_ai_hist_v1') || '[]');
+            hist.push({ role: 'user', text: '[上传成分表/产品图] ' + q.slice(0, 80) });
+            hist.push({ role: 'assistant', text: d.reply.trim().slice(0, 260) });
+            sessionStorage.setItem('de_ai_hist_v1', JSON.stringify(hist.slice(-8)));
+          } catch(err){}
+        } else {
+          wb.textContent = '识图响应异常：' + ((d && d.error) ? d.error : '请换张更清晰的正对成分表照片重试。');
+        }
+        msgs.scrollTop = msgs.scrollHeight;
+      }).catch(function(err){
+        clearTimeout(tmr);
+        wb.textContent = (err && err.name === 'AbortError') ? '识图请求超时，请检查网络后重试。' : '暂时连不上识图代理，请稍后再试。';
+      });
+    }, true);
+  }
+
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('#de-ai-fab')) setTimeout(mount, 60);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else setTimeout(mount, 120);
 })();
 </script>
 </body>

@@ -25,6 +25,6 @@ jobs:
         run: |
           git config user.name "derma-evidence-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/ *.html
+          git add --ignore-unmatch data/refs.json data/live_feed.json data/prices.json data/catalog.json data/catalog.js
           git diff --cached --quiet || git commit -m "chore: weekly auto-update FX & latest PubMed feed"
           git push

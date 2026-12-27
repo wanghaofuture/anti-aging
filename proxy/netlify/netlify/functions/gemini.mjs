@@ -31,7 +31,7 @@ export default async (req) => {
       hasApiKey: Boolean(apiKey),
       configuredOrigin: configured,
       defaultModel,
-      features: ["failover-503-429", "multimodal-inci"]
+      features: ["failover-503-429-timeout", "multimodal-inci", "input-guards"]
     };
     if (reqUrl.searchParams.get("models") === "1" && apiKey) {
       const mr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
@@ -57,9 +57,14 @@ export default async (req) => {
     const { prompt, context, imageBase64, mimeType } = body || {};
     if (!prompt || typeof prompt !== "string") return json({ error: "Missing prompt" }, 400);
 
-    const sys = "你是「循证肌研所」的独立抗衰老护肤 AI 顾问。请基于提供的站内单品数据、用户肤况档案与循证知识简洁回答，不构成医疗诊断。";
-    const parts = [{ text: `${sys}\n\n站内参考与用户档案：\n${context || "无"}\n\n用户问题：${prompt}` }];
-    if (imageBase64 && typeof imageBase64 === "string" && imageBase64.length < 6000000) {
+    // 输入长度保护，防止超大请求体消耗配额
+    const safePrompt = prompt.trim().slice(0, 6000);
+    const safeContext = (typeof context === "string" ? context : "").trim().slice(0, 14000);
+
+    // 统一为「循证护肤搭子」风格：接地气、大白话，但安全与价格事实必须严谨
+    const sys = "你是「循证肌研所」的护肤搭子 AI，说话像懂成分又会接梗的朋友，多用接地气的大白话，并自然衔接对话上下文；但涉及成分浓度、价格、孕哺/敏红/处方药安全红线时必须严谨客观，绝不编造价格或文献，不构成医疗诊断。";
+    const parts = [{ text: `${sys}\n\n站内参考与用户档案：\n${safeContext || "无"}\n\n用户问题：${safePrompt}` }];
+    if (imageBase64 && typeof imageBase64 === "string" && imageBase64.length < 4500000) {
       parts.push({
         inline_data: {
           mime_type: (mimeType && /^image\//.test(mimeType)) ? mimeType : "image/jpeg",
@@ -73,22 +78,31 @@ export default async (req) => {
 
     for (const model of models) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const upstream = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ role: "user", parts }] })
-      });
-      const data = await upstream.json().catch(() => ({}));
-      if (upstream.ok) {
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (reply) return json({ reply, model });
-        errors.push(`${model}: 返回空内容`);
-        break;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 9000);
+      try {
+        const upstream = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ role: "user", parts }] }),
+          signal: ctrl.signal
+        });
+        clearTimeout(timer);
+        const data = await upstream.json().catch(() => ({}));
+        if (upstream.ok) {
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) return json({ reply, model });
+          errors.push(`${model}: 返回空内容`);
+          break;
+        }
+        const msg = data?.error?.message || "未知上游错误";
+        errors.push(`HTTP ${upstream.status} (${model}): ${msg}`);
+        if (![400, 403, 404, 429, 503].includes(upstream.status)) break;
+      } catch (fe) {
+        clearTimeout(timer);
+        const isAbort = fe && fe.name === "AbortError";
+        errors.push(`${model}: ${isAbort ? "上游超时(>9s)，自动切换备用模型" : String(fe && fe.message || fe)}`);
       }
-      const msg = data?.error?.message || "未知上游错误";
-      errors.push(`HTTP ${upstream.status} (${model}): ${msg}`);
-      // 遇到 404/400/403/429(限流)/503(高峰) 自动切换下一个备用模型
-      if (![400, 403, 404, 429, 503].includes(upstream.status)) break;
     }
 
     return json({ error: errors.join(" | ") }, 502);
