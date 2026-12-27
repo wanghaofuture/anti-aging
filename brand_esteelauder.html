@@ -700,7 +700,55 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
 }
 @media print{#deProdPopover,#deProdBackdrop,#deProdDrawer,.de-card-hint{display:none!important;}}
 </style>
-</head>
+
+<style id="v12-footer-css">
+/* Architectural dark footer — balanced 4-col grid, safe clearance for floating AI button */
+.site-footer.de-footer-v12{background:#111114;color:#EAEAEA;border-top:3px solid #57068C;padding:48px 0 26px;margin-top:52px;font-family:"PingFang SC","Inter","Microsoft YaHei",system-ui,sans-serif;}
+.de-ft-grid{display:grid;grid-template-columns:1.45fr 0.9fr 0.9fr 1.25fr;gap:34px;align-items:start;}
+@media (max-width:1024px){.de-ft-grid{grid-template-columns:1fr 1fr;gap:28px;}}
+@media (max-width:600px){.de-ft-grid{grid-template-columns:1fr;gap:24px;}}
+.de-ft-brand-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.de-ft-logo{width:38px;height:38px;background:#57068C;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;letter-spacing:.04em;flex-shrink:0;}
+.de-ft-brand-name{font-size:15.5px;font-weight:800;color:#FFFFFF;letter-spacing:.02em;line-height:1.25;}
+.de-ft-brand-sub{font-size:10.5px;color:#AB82C5;letter-spacing:.12em;text-transform:uppercase;margin-top:2px;font-weight:700;}
+.de-ft-desc{font-size:12.5px;line-height:1.75;color:#B8B8B8;margin:0 0 14px 0;max-width:340px;}
+.de-ft-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.de-ft-pill{font-size:11px;font-weight:600;color:#EEE6F3;background:rgba(123,90,166,.22);border:1px solid rgba(171,130,197,.35);padding:3px 9px;}
+.de-ft-h{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#AB82C5;margin:0 0 14px 0;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.10);}
+.de-ft-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+.de-ft-list a,.de-ft-linkbtn{appearance:none;background:none;border:0;padding:0;font:inherit;color:#D6D6D6;text-decoration:none;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .15s ease,transform .15s ease;}
+.de-ft-list a:hover,.de-ft-linkbtn:hover{color:#FFFFFF;transform:translateX(2px);}
+.de-ft-privacy-card{background:#191920;border:1px solid rgba(255,255,255,.10);border-left:3px solid #7B5AA6;padding:14px 16px;}
+.de-ft-privacy-card ul{margin:0 0 11px 0;padding-left:15px;font-size:12px;line-height:1.68;color:#CFCFCF;}
+.de-ft-privacy-card li{margin-bottom:3px;}
+.de-ft-privacy-card strong{color:#FFFFFF;font-weight:700;}
+.de-ft-privacy-btn{appearance:none;border:1px solid #AB82C5;background:transparent;color:#EEE6F3;font:inherit;font-size:11.5px;font-weight:700;padding:6px 11px;cursor:pointer;letter-spacing:.02em;transition:all .15s ease;}
+.de-ft-privacy-btn:hover{background:#57068C;border-color:#57068C;color:#FFFFFF;}
+.de-ft-bottom{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#9A9A9A;padding-right:165px;}
+.de-ft-bottom-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.de-ft-bottom-links button,.de-ft-bottom-links a{appearance:none;background:none;border:0;padding:0;font:inherit;font-size:12px;color:#C4C4C4;text-decoration:none;cursor:pointer;transition:color .15s ease;}
+.de-ft-bottom-links button:hover,.de-ft-bottom-links a:hover{color:#FFFFFF;}
+@media (max-width:768px){.de-ft-bottom{padding-right:0;padding-bottom:64px;}}
+
+/* Editorial Privacy Statement Modal */
+#dePrivacyBackdrop{position:fixed;inset:0;z-index:9996;background:rgba(17,17,20,.68);display:none;align-items:center;justify-content:center;padding:18px;}
+#dePrivacyBackdrop.is-open{display:flex;}
+#dePrivacyModal{width:620px;max-width:100%;max-height:86vh;background:#FFFFFF;border:1px solid #141414;border-top:4px solid #57068C;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35);}
+.pv-head{background:#141414;color:#FFFFFF;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.pv-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:.02em;}
+.pv-close{appearance:none;border:1px solid rgba(255,255,255,.32);background:transparent;color:#FFFFFF;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer;}
+.pv-close:hover{background:#57068C;border-color:#57068C;}
+.pv-body{padding:20px 22px;overflow-y:auto;color:#222222;font-size:13.5px;line-height:1.75;}
+.pv-body h4{margin:16px 0 6px;font-size:13.5px;font-weight:800;color:#330662;border-left:3px solid #57068C;padding-left:9px;}
+.pv-body h4:first-child{margin-top:0;}
+.pv-body p,.pv-body ul{margin:0 0 8px 0;}
+.pv-body ul{padding-left:20px;}
+.pv-foot{padding:12px 22px;background:#F7F5FA;border-top:1px solid #D6D6D6;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#6D6D6D;}
+.pv-ok{appearance:none;border:0;background:#57068C;color:#FFFFFF;font:inherit;font-size:12.5px;font-weight:700;padding:8px 16px;cursor:pointer;}
+.pv-ok:hover{background:#330662;}
+@media print{.site-footer.de-footer-v12,#dePrivacyBackdrop{display:none!important;}}
+</style>
+<style id="v12-bdpanel-fix">#bdPanel{margin-top:16px;width:100%;}</style></head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
 <div class="util-strip">
@@ -894,10 +942,12 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
       </table>
     </div>
     <p style="margin-top:16px;font-size:12.5px;color:#6D6D6D;">评分公式：0.4×路径文献 + 0.3×临床终点 + 0.2×浓度核验 + 0.1×耐受依从。标注「参考估算」的产品按公开渠道或同类规格折算，具体以官方实时售价为准。</p>
-    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
       <a class="btn btn-primary" href="./tools.html#catalog">加入方案与年账对比 <span class="arr">→</span></a>
       <button type="button" class="btn btn-outline" id="bdToggleBtn">✦ 立即查看雅诗兰黛有没有更省钱的平替</button>
-      <div class="bd-panel" id="bdPanel" aria-live="polite">
+      <a class="btn btn-outline" href="./brands.html" style="white-space:nowrap;">← 返回品牌目录</a>
+    </div>
+    <div class="bd-panel" id="bdPanel" aria-live="polite">
         <div class="bd-head">
           <h3>雅诗兰黛 · 同路径实时平替对比（无需跳转）</h3>
           <button type="button" class="bd-ai-btn" id="bdGeminiAllBtn">✦ 让 Gemini AI 深度点评雅诗兰黛平替</button>
@@ -908,40 +958,64 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
           <a href="./dupes.html" style="color:#57068C;font-weight:700;">去完整平替引擎自定义预算 →</a>
         </div>
       </div>
-      <a class="btn btn-outline" href="./brands.html">返回 23 大品牌目录</a>
     </div>
-  </div>
-</section>
+  </section>
 
 </main>
-<footer class="site-footer">
+<footer class="site-footer de-footer-v12">
   <div class="container">
-    <div class="foot-grid">
+    <div class="de-ft-grid">
       <div>
-        <h4>循证肌研所 · DERMA EVIDENCE</h4>
-        <p style="margin:0;line-height:1.7;color:#C8C8C8;max-width:420px;">基于公开临床文献、活性成分剂量与统一单位成本（每 10ml / 10g）整理的独立抗衰老护肤研究站。价格与汇率每周自动同步，仅供理性选购参考，不构成医疗诊断。</p>
+        <div class="de-ft-brand-head">
+          <span class="de-ft-logo" aria-hidden="true">DE</span>
+          <div>
+            <div class="de-ft-brand-name">循证肌研所</div>
+            <div class="de-ft-brand-sub">DERMA EVIDENCE LAB</div>
+          </div>
+        </div>
+        <p class="de-ft-desc">独立抗衰老护肤循证决策站。基于公开活性剂量、同行评议文献与统一单价（/10mL 或 /10g）整理，价格区分为「官价核验」与「参考估算」。</p>
+        <div class="de-ft-pills">
+          <span class="de-ft-pill">无品牌赞助</span>
+          <span class="de-ft-pill">静态零构建</span>
+          <span class="de-ft-pill">实时汇率同步</span>
+        </div>
       </div>
       <div>
-        <h4>核心频道</h4>
-        <ul>
-          <li><a href="./brands.html">23 大品牌全目录</a></li>
-          <li><a href="./ingredients.html">成分百科与冲突检测</a></li>
-          <li><a href="./tools.html">早晚方案与年账工作台</a></li>
-          <li><a href="./dupes.html">贵价 vs 平替省钱判决器</a></li>
+        <h4 class="de-ft-h">核心栏目</h4>
+        <ul class="de-ft-list">
+          <li><a href="./brands.html">品牌图鉴</a></li>
+          <li><a href="./ingredients.html">配方百科与冲突检测</a></li>
+          <li><a href="./dupes.html">智能省钱平替引擎</a></li>
+          <li><a href="./evidence.html">循证文献库</a></li>
         </ul>
       </div>
       <div>
-        <h4>个人工具与方法</h4>
-        <ul>
-          <li><a href="./skin_ai.html">本地 5 区 AI 肤况初筛</a></li>
-          <li><a href="./shelf.html">个人护肤档案（开封追踪）</a></li>
-          <li><a href="./evidence.html">30 条临床文献与评分公式</a></li>
+        <h4 class="de-ft-h">工具与档案</h4>
+        <ul class="de-ft-list">
+          <li><a href="./skin_ai.html">本地 AI 肤况初筛</a></li>
+          <li><a href="./tools.html">决策工作台与比价</a></li>
+          <li><a href="./shelf.html">我的方案档案</a></li>
+          <li><button type="button" class="de-ft-linkbtn" data-open-privacy="1">隐私声明</button></li>
         </ul>
+      </div>
+      <div>
+        <h4 class="de-ft-h">隐私与数据声明</h4>
+        <div class="de-ft-privacy-card">
+          <ul>
+            <li><strong>人脸零上传：</strong>肤况初筛照片仅在浏览器本地运算与拦截校验，绝不上传或留存原图。</li>
+            <li><strong>档案本地存：</strong>护肤柜、肤质与历史分数仅存本机浏览器，支持随时导出备份或清空。</li>
+            <li><strong>AI 按需联网：</strong>仅在你主动点击问答或拍摄成分表时，发送必要脱敏内容进行解析。</li>
+          </ul>
+          <button type="button" class="de-ft-privacy-btn" data-open-privacy="1">查看完整隐私声明 →</button>
+        </div>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>基准价更新于 2026-12-25 · <span data-fx-status>基准汇率</span></span>
-      <span>区分「官价核验」与「参考估算」· 全站零服务器上传隐私承诺</span>
+    <div class="de-ft-bottom">
+      <span>© 2026 循证肌研所 · 内容仅作护肤研究与消费决策参考，不构成医疗诊断。</span>
+      <div class="de-ft-bottom-links">
+        <button type="button" data-open-privacy="1">隐私声明</button>
+        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -1322,7 +1396,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
         `<div style="margin-top:6px;font-size:12px;color:#57068C;font-weight:700;">估算总月耗 ¥${tot}/月 · 日间务必配合广谱防晒</div>`;
     }
     if (/证据|文献|pubmed|grade|meta|研究/.test(ql)) {
-      return '<strong>本地分级库精选：</strong>' + REFS.slice(0,2).map(r => `<div class="ai-mini-card"><strong>[${r.grade}]</strong> ${r.summary}<br><a href="${r.url}" target="_blank" rel="noopener noreferrer">PubMed 原文 →</a></div>`).join('') + '<br><a href="./evidence.html">查看全部 38 条分级文献 →</a>';
+      return '<strong>本地分级库精选：</strong>' + REFS.slice(0,2).map(r => `<div class="ai-mini-card"><strong>[${r.grade}]</strong> ${r.summary}<br><a href="${r.url}" target="_blank" rel="noopener noreferrer">PubMed 原文 →</a></div>`).join('') + '<br><a href="./evidence.html">查看全部 分级文献 →</a>';
     }
     const hits = CAT.filter(p => `${p.brand} ${p.name} ${p.actives} ${p.use}`.toLowerCase().includes(ql)).slice(0, 3);
     if (hits.length) return `<strong>在 128 款真实单品中找到 ${hits.length} 项：</strong>` + hits.map(card).join('');
@@ -1901,6 +1975,44 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     tr.addEventListener('mouseleave', hidePopover);
     tr.addEventListener('click', function(){ openDrawer(p, null); });
   });
+})();
+</script>
+
+<script id="v12-privacy-modal-js">
+(function(){
+  if (document.getElementById('dePrivacyBackdrop')) return;
+  var bd = document.createElement('div');
+  bd.id = 'dePrivacyBackdrop';
+  bd.setAttribute('role', 'dialog');
+  bd.setAttribute('aria-modal', 'true');
+  bd.setAttribute('aria-label', '隐私声明与数据边界');
+  bd.innerHTML =
+    '<div id="dePrivacyModal">' +
+      '<div class="pv-head"><h3>隐私声明与数据边界</h3><button type="button" class="pv-close" id="pvCloseBtn" aria-label="关闭">×</button></div>' +
+      '<div class="pv-body">' +
+        '<h4>1. 人脸照片本地处理（零上传）</h4>' +
+        '<p>在「本地 AI 肤况初筛」页面上传的照片仅在你的浏览器内存中完成人脸校验与五区光学像素计算，<strong>不会上传至本站或任何第三方服务器</strong>，关闭页面后即刻释放。</p>' +
+        '<h4>2. 个人档案与护肤柜存储</h4>' +
+        '<p>你的肤质偏好、护肤柜清单、开封日期、备份笔记及历次纯数值光学评分，仅保存在当前设备的浏览器本地存储（localStorage）中。本站不设账户系统、不建后台数据库、不追踪跨站行为。</p>' +
+        '<ul><li>你可以在「我的方案档案」随时<strong>导出 JSON 备份</strong>或<strong>一键清空所有本地数据</strong>。</li></ul>' +
+        '<h4>3. 主动触发的联网与 AI 能力</h4>' +
+        '<p>仅当你主动发起 AI 助手问答、点击文献/肤况/护肤柜深度解读，或使用「拍瓶身 INCI 成分表」功能时，必要的文字问题、数值指标或经浏览器压缩后的成分表图片才会通过加密 HTTPS 请求转发至代理接口以获取实时分析结果。</p>' +
+        '<h4>4. 免责声明与内容边界</h4>' +
+        '<p>本站信息均基于公开产品成分资料、公开价格折算与同行评议文献整理，不接受品牌赞助。所有分析、评分与方案仅作日常护肤研究与消费决策参考，不构成医疗诊断或处方建议；如存在急性皮炎、严重敏红、孕哺期或处方用药情况，请优先咨询皮肤科医师。</p>' +
+      '</div>' +
+      '<div class="pv-foot"><span>更新日期：2026 年 12 月</span><button type="button" class="pv-ok" id="pvOkBtn">我已了解</button></div>' +
+    '</div>';
+  document.body.appendChild(bd);
+  function openPv(){ bd.classList.add('is-open'); document.body.classList.add('de-drawer-open'); }
+  function closePv(){ bd.classList.remove('is-open'); document.body.classList.remove('de-drawer-open'); }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-open-privacy]') : null;
+    if (t){ e.preventDefault(); openPv(); }
+  });
+  bd.addEventListener('click', function(e){ if (e.target === bd) closePv(); });
+  document.getElementById('pvCloseBtn').addEventListener('click', closePv);
+  document.getElementById('pvOkBtn').addEventListener('click', closePv);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bd.classList.contains('is-open')) closePv(); });
 })();
 </script>
 </body>
