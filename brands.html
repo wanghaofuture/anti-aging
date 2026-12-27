@@ -878,7 +878,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       </div>
     </div>
     <div class="de-ft-bottom">
-      <span>© 2026 循证肌研所 · 内容仅作护肤研究与消费决策参考，不构成医疗诊断。</span>
+      <span>© <span class="de-auto-year">2026</span> 循证肌研所 · 内容仅作护肤研究与消费决策参考，不构成医疗诊断。</span>
       <div class="de-ft-bottom-links">
         <button type="button" data-open-privacy="1">隐私声明</button>
         <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a>
@@ -1554,5 +1554,6 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bd.classList.contains('is-open')) closePv(); });
 })();
 </script>
+<script id="v12-auto-year">(function(){var y=new Date().getFullYear();document.querySelectorAll(".de-auto-year").forEach(function(el){el.textContent=y;});})();</script>
 </body>
 </html>
