@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""全自动后台数据更新机器人：每周自动拉取最新汇率与 PubMed 6 大抗衰路径临床新论文，去重后同步至 data/refs.json 与 data/live_feed.json。"""
+"""全自动后台数据更新机器人：每周自动拉取最新汇率与 PubMed 6 大抗衰路径临床新论文，
+按研究类型/标题关键词自动初评循证等级，去重后同步至 data/refs.json 与 data/live_feed.json，
+并自动回填历史「待人工分级」条目的初评等级。"""
 import datetime, json, urllib.request, urllib.parse, os, re
 
 PATHWAY_QUERIES = [
@@ -13,14 +15,40 @@ PATHWAY_QUERIES = [
 MAX_NEW_PER_RUN = 12
 
 def fetch_json(url, timeout=15):
-    req = urllib.request.Request(url, headers={"User-Agent": "DermaEvidenceBot/1.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "DermaEvidenceBot/1.2"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+def classify_grade(title, pubtypes=None):
+    """根据 PubMed 文献类型与标题关键词进行客观自动初评（标注「自动初评」保持透明）。"""
+    t = (title or "").lower()
+    pt = " ".join(str(x).lower() for x in (pubtypes or []))
+    hay = t + " " + pt
+
+    if "network meta-analysis" in hay or "meta-analysis" in hay:
+        return "A 级（Meta 分析 · 自动初评）"
+    if "systematic review" in hay:
+        return "A 级（系统综述 · 自动初评）"
+    if ("double-blind" in hay or "double blind" in hay) and ("randomized" in hay or "randomised" in hay):
+        return "A 级（双盲 RCT · 自动初评）"
+    if "randomized controlled trial" in hay or "randomised controlled trial" in hay or re.search(r"\brct\b", t):
+        return "A 级（随机对照 · 自动初评）"
+    if "split-face" in hay or "split face" in hay or "half-face" in hay:
+        return "B 级（分脸对照 · 自动初评）"
+    if "vehicle-controlled" in hay or "placebo-controlled" in hay or "controlled study" in hay or "clinical trial" in hay or "prospective" in hay or "comparative study" in hay:
+        return "B 级（临床对照 · 自动初评）"
+    if "review" in pt or re.search(r"\breview\b", t):
+        return "综述（自动初评）"
+    if any(k in hay for k in ["proteomic", "transcriptomic", "mechanism", "molecular", "penetration", "permeation", "formulation", "stability", "stratum corneum", "in vitro", "ex vivo", "histolog"]):
+        return "机制研究（自动初评）"
+    if any(k in hay for k in ["pilot", "open-label", "open label", "case report", "case series", "survey", "observational"]):
+        return "初步观察（自动初评）"
+    return "新收录（自动初评）"
 
 def main():
     os.makedirs("data", exist_ok=True)
     today = datetime.date.today().isoformat()
-    feed = {"updated_at": today, "fx_cny": {}, "latest_pubmed": [], "added_to_refs": 0}
+    feed = {"updated_at": today, "fx_cny": {}, "latest_pubmed": [], "added_to_refs": 0, "auto_graded_existing": 0}
 
     # 1. Live FX rates relative to CNY
     try:
@@ -32,7 +60,7 @@ def main():
     except Exception as e:
         feed["fx_error"] = str(e)
 
-    # 2. Load existing refs.json for PMID deduplication
+    # 2. Load existing refs.json & retroactively auto-grade any pending items
     refs_path = os.path.join("data", "refs.json")
     refs = []
     if os.path.exists(refs_path):
@@ -41,6 +69,17 @@ def main():
                 refs = json.load(f)
         except Exception:
             refs = []
+
+    graded_existing = 0
+    for r in refs:
+        g = str(r.get("grade", ""))
+        if not g or "待人工分级" in g or "待分级" in g:
+            r["grade"] = classify_grade(r.get("title", ""), r.get("pubtypes"))
+            r["summary"] = "已由后台机器人按研究类型自动初评等级，未人工改写临床结论；可点击「查看原文」或「用大白话讲」阅读摘要要点。"
+            r["limit"] = "自动初评基于 PubMed 文献类型与标题关键词，不等同于专家全文复核。"
+            graded_existing += 1
+    feed["auto_graded_existing"] = graded_existing
+
     seen_pmids = {str(r.get("pmid", "")).strip() for r in refs if r.get("pmid")}
     existing_ids = {str(r.get("id", "")).strip() for r in refs if r.get("id")}
     auto_seq = sum(1 for r in refs if str(r.get("id", "")).startswith("A")) + 1
@@ -70,14 +109,17 @@ def main():
                 title = (it.get("title") or "").strip().rstrip(".")
                 source = (it.get("source") or "PubMed").strip()
                 pubdate = (it.get("pubdate") or today[:4]).strip()
+                pubtypes = it.get("pubtype") or []
                 ym = re.search(r"(20\d{2})", pubdate)
                 year = ym.group(1) if ym else today[:4]
                 url = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+                auto_grade = classify_grade(title, pubtypes)
 
                 if len(feed["latest_pubmed"]) < 18:
                     feed["latest_pubmed"].append({
                         "pmid": pmid,
                         "pathway": pathway,
+                        "grade": auto_grade,
                         "title": title,
                         "source": source,
                         "pubdate": pubdate,
@@ -95,21 +137,21 @@ def main():
                     new_entries.append({
                         "id": rid,
                         "year": year,
-                        "grade": "新收录 · 待人工分级",
+                        "grade": auto_grade,
                         "pathway": pathway,
                         "cat": "自动抓取 · PubMed",
                         "journal": f"{source} · {pubdate}",
                         "pmid": pmid,
                         "title": title,
-                        "summary": "由后台自动化机器人从 PubMed 实时索引抓取，未生成主观临床结论；可点击「查看原文」或「用大白话讲」阅读摘要要点。",
-                        "limit": "新收录文献尚未经过人工循证分级复核，仅供参考追踪。",
+                        "summary": "已由后台机器人从 PubMed 实时抓取并按研究类型自动初评等级，未人工改写临床结论；可点击「查看原文」或「用大白话讲」阅读摘要要点。",
+                        "limit": "自动初评基于 PubMed 文献类型与标题关键词，不等同于专家全文复核。",
                         "url": url,
                         "added_at": today,
                     })
         except Exception as e:
             feed.setdefault("pubmed_errors", []).append(f"{pathway}: {e}")
 
-    if new_entries:
+    if new_entries or graded_existing:
         refs = new_entries + refs
         with open(refs_path, "w", encoding="utf-8") as f:
             json.dump(refs, f, ensure_ascii=False, indent=2)
@@ -121,7 +163,7 @@ def main():
         f.write("\n")
     print(
         f"Updated live_feed.json ({today}): {len(feed['fx_cny'])} FX, "
-        f"{len(feed['latest_pubmed'])} feed items, +{feed['added_to_refs']} new refs in refs.json (total={len(refs)})"
+        f"+{feed['added_to_refs']} new refs, auto-graded {graded_existing} existing pending refs (total={len(refs)})"
     )
 
 if __name__ == "__main__":
