@@ -713,6 +713,13 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 <meta name="theme-color" content="#57068C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="循证肌研所">
+
+<style id="v11-index-css">
+.ha-refresh-btn{appearance:none;border:1px solid #D6D6D6;background:#FFFFFF;color:#57068C;font:inherit;font-size:11px;font-weight:700;padding:3px 9px;cursor:pointer;letter-spacing:0.02em;transition:background .16s ease,border-color .16s ease,color .16s ease;}
+.ha-refresh-btn:hover,.ha-refresh-btn:focus-visible{background:#EEE6F3;border-color:#57068C;outline:none;}
+.ha-chips.is-swapping .ha-chip{opacity:0;transform:translateY(4px);}
+#haChipsDynamic .ha-chip{transition:opacity .22s ease,transform .22s ease,background .16s ease,color .16s ease,border-color .16s ease;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -784,8 +791,11 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
           </a>
         </div>
         <div class="ag-cmd">
-          <div class="ag-cmd-lbl">点击直接唤起 AI 助手深度问答：</div>
-          <div class="ha-chips">
+          <div class="ag-cmd-lbl" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span>点击直接唤起 AI 助手深度问答：</span>
+            <button type="button" id="haRefreshBtn" class="ha-refresh-btn" aria-label="换一批推荐问题">↻ 换一批</button>
+          </div>
+          <div class="ha-chips" id="haChipsDynamic">
             <button type="button" class="ha-chip" data-aiq="早C晚A冲突吗">早C晚A冲突吗？</button>
             <button type="button" class="ha-chip" data-aiq="黑绷带平替">黑绷带值不值？</button>
             <button type="button" class="ha-chip" data-aiq="2025最新A级证据">2025 A级证据？</button>
@@ -1910,6 +1920,108 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     summaryLabel: summaryLabel, contextText: contextText, expandQuery: expandQuery,
     SKIN_MAP: SKIN_MAP, FLAG_MAP: FLAG_MAP
   };
+})();
+</script>
+
+<script id="v11-index-dynamic-q">
+(function(){
+  var POOL = [
+    { cat:'冲突', q:'早C晚A冲突吗', label:'早C晚A冲突吗？' },
+    { cat:'冲突', q:'A醇可以叠加烟酰胺吗', label:'A醇能叠烟酰胺吗？' },
+    { cat:'冲突', q:'水杨酸和胜肽能同晚用吗', label:'水杨酸+胜肽冲突？' },
+    { cat:'冲突', q:'果酸刷完怎么修护屏障', label:'刷酸后怎么修护？' },
+    { cat:'平替', q:'黑绷带平替', label:'黑绷带值不值？' },
+    { cat:'平替', q:'修丽可CEF平替', label:'修丽可 CEF 平替？' },
+    { cat:'平替', q:'Medik8视黄醛平替有哪些', label:'视黄醛有平替吗？' },
+    { cat:'平替', q:'雅诗兰黛小棕瓶值得买吗', label:'小棕瓶值不值？' },
+    { cat:'平替', q:'玻色因面霜怎么选更省钱', label:'玻色因怎么买省钱？' },
+    { cat:'证据', q:'2025最新A级证据', label:'2025 A级证据？' },
+    { cat:'证据', q:'视黄醛和视黄醇区别', label:'视黄醛 vs 视黄醇？' },
+    { cat:'证据', q:'联网查蓝铜胜肽最新文献', label:'蓝铜胜肽有证据吗？' },
+    { cat:'证据', q:'玻色因浓度多少才有效', label:'玻色因多少才有效？' },
+    { cat:'证据', q:'联网查防晒预防光老化证据', label:'防晒抗老有多重要？' },
+    { cat:'肤质', q:'敏感肌预算400方案', label:'敏感肌 ¥400 方案？' },
+    { cat:'肤质', q:'备孕期和孕期怎么抗老', label:'孕期怎么安全抗老？' },
+    { cat:'肤质', q:'油痘肌白天用什么抗氧化', label:'油痘肌用哪种 VC？' },
+    { cat:'肤质', q:'换季泛红刺痛要停哪些猛药', label:'泛红期先停什么？' },
+    { cat:'实操', q:'新手怎么建立维A耐受', label:'新手刷 A 怎么入门？' },
+    { cat:'实操', q:'¥300预算抗老精简搭配', label:'¥300 精简抗老怎么配？' },
+    { cat:'实操', q:'抗老眼霜真的有必要单买吗', label:'眼霜有必要单买吗？' },
+    { cat:'实操', q:'晚间A醇和面霜谁先涂', label:'A醇和面霜谁先涂？' },
+    { cat:'实操', q:'VC精华发黄了还能用吗', label:'VC 发黄还能用吗？' },
+    { cat:'实操', q:'如何比较两款精华的真实单价', label:'怎么算精华真实单价？' }
+  ];
+  var box = document.getElementById('haChipsDynamic');
+  var btn = document.getElementById('haRefreshBtn');
+  if (!box) return;
+  function esc(t){ return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function pickThree(avoidSet){
+    var byCat = {};
+    POOL.forEach(function(item){
+      if (!byCat[item.cat]) byCat[item.cat] = [];
+      byCat[item.cat].push(item);
+    });
+    var cats = Object.keys(byCat);
+    for (var i = cats.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = cats[i]; cats[i] = cats[j]; cats[j] = tmp;
+    }
+    var out = [];
+    for (var c = 0; c < cats.length && out.length < 3; c++){
+      var arr = byCat[cats[c]].slice();
+      for (var k = arr.length - 1; k > 0; k--){
+        var r = Math.floor(Math.random() * (k + 1));
+        var t2 = arr[k]; arr[k] = arr[r]; arr[r] = t2;
+      }
+      var chosen = arr.find(function(x){ return !avoidSet.has(x.q); }) || arr[0];
+      out.push(chosen);
+    }
+    return out;
+  }
+  function render(animate){
+    var prev = [];
+    try { prev = JSON.parse(sessionStorage.getItem('de_home_q_prev') || '[]'); } catch(e){}
+    var picked = pickThree(new Set(prev));
+    try { sessionStorage.setItem('de_home_q_prev', JSON.stringify(picked.map(function(x){ return x.q; }))); } catch(e){}
+    var apply = function(){
+      box.innerHTML = picked.map(function(x){
+        return '<button type="button" class="ha-chip" data-aiq="' + esc(x.q) + '">' + esc(x.label) + '</button>';
+      }).join('');
+      box.classList.remove('is-swapping');
+    };
+    if (animate){
+      box.classList.add('is-swapping');
+      setTimeout(apply, 170);
+    } else {
+      apply();
+    }
+  }
+  // Event delegation so rotated buttons always trigger global AI Copilot
+  box.addEventListener('click', function(e){
+    var chip = e.target.closest ? e.target.closest('.ha-chip') : null;
+    if (!chip) return;
+    var q = chip.getAttribute('data-aiq');
+    if (!q) return;
+    if (window.DEAiOpen) {
+      window.DEAiOpen(q);
+      return;
+    }
+    // Fallback if Copilot binds directly to static buttons on load
+    var fab = document.getElementById('deAiFab') || document.querySelector('.de-ai-fab');
+    var inp = document.getElementById('deAiInput');
+    var send = document.getElementById('deAiSend') || document.querySelector('#deAiForm button[type="submit"]');
+    if (fab && inp){
+      var panel = document.getElementById('deAiPanel');
+      if (panel && !panel.classList.contains('is-open')) fab.click();
+      setTimeout(function(){
+        inp.value = q;
+        inp.focus();
+        if (send) send.click();
+      }, 80);
+    }
+  });
+  if (btn) btn.addEventListener('click', function(){ render(true); });
+  render(false);
 })();
 </script>
 </body>

@@ -653,6 +653,50 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 <meta name="theme-color" content="#57068C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="循证肌研所">
+
+<style id="v11-tools-css">
+.cat-toolbar{background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #57068C;padding:14px 16px;margin-bottom:12px;}
+.cat-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.cat-row + .cat-row{margin-top:10px;padding-top:10px;border-top:1px solid #EFEFEF;}
+.cat-tags{display:flex;flex-wrap:wrap;gap:6px;flex:1;}
+.cat-tag{appearance:none;border:1px solid #D6D6D6;background:#F7F5FA;color:#333333;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;cursor:pointer;transition:all .14s ease;}
+.cat-tag:hover{border-color:#57068C;color:#57068C;background:#EEE6F3;}
+.cat-tag.is-active{background:#57068C;border-color:#57068C;color:#FFFFFF;}
+.cat-tag .cnt{opacity:.72;font-size:11px;margin-left:3px;}
+.cat-meta-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:10px 0 12px;font-size:12.5px;color:#404040;}
+.cat-view-grp{display:inline-flex;border:1px solid #D6D6D6;background:#FFFFFF;}
+.cat-view-btn{appearance:none;border:0;background:transparent;color:#404040;font:inherit;font-size:12px;font-weight:700;padding:5px 11px;cursor:pointer;}
+.cat-view-btn.is-active{background:#57068C;color:#FFFFFF;}
+.cmp-dock{position:sticky;top:64px;z-index:30;background:#EEE6F3;border:1px solid #AB82C5;border-left:4px solid #57068C;padding:12px 16px;margin-bottom:14px;font-size:13.5px;color:#330662;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 4px 16px rgba(51,6,98,.08);}
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+@media (max-width:980px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:600px){.cat-grid{grid-template-columns:1fr;}}
+.cat-card{background:#FFFFFF;border:1px solid #D6D6D6;padding:14px 15px;display:flex;flex-direction:column;gap:8px;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;position:relative;}
+.cat-card:hover{border-color:#57068C;box-shadow:0 6px 20px rgba(87,6,140,.08);transform:translateY(-1px);}
+.cat-card.is-picked{border-color:#57068C;box-shadow:inset 0 0 0 1px #57068C;background:#FBF9FD;}
+.cat-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#6D6D6D;}
+.cat-card-brand{font-weight:700;color:#57068C;letter-spacing:.02em;text-transform:uppercase;}
+.cat-card-title{font-size:14.5px;font-weight:800;color:#141414;line-height:1.35;margin:0;}
+.cat-card-act{font-size:12px;color:#404040;line-height:1.5;min-height:36px;}
+.cat-card-specs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-top:1px solid #EFEFEF;border-bottom:1px solid #EFEFEF;font-size:12px;}
+.cat-card-specs div span{display:block;font-size:10.5px;color:#6D6D6D;}
+.cat-card-specs div strong{color:#141414;font-size:13px;}
+.cat-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:2px;}
+.cat-ck-lbl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#330662;cursor:pointer;user-select:none;}
+.cat-pager{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #D6D6D6;}
+.pg-btns{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.pg-btn{appearance:none;border:1px solid #D6D6D6;background:#FFFFFF;color:#333333;font:inherit;font-size:12.5px;font-weight:700;min-width:34px;height:34px;padding:0 10px;cursor:pointer;transition:all .14s ease;}
+.pg-btn:hover:not(:disabled){border-color:#57068C;color:#57068C;background:#EEE6F3;}
+.pg-btn.is-active{background:#57068C;border-color:#57068C;color:#FFFFFF;}
+.pg-btn:disabled{opacity:.42;cursor:not-allowed;}
+.pg-ellipsis{padding:0 4px;color:#6D6D6D;font-size:12px;}
+.pg-jump{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#6D6D6D;}
+.pg-jump input{width:54px;height:32px;border:1px solid #D6D6D6;padding:0 6px;font:inherit;text-align:center;}
+.cat-empty{text-align:center;padding:34px 18px;background:#FFFFFF;border:1px dashed #AB82C5;color:#6D6D6D;font-size:13.5px;}
+.cat-badge-ev{font-size:10.5px;font-weight:700;color:#330662;background:#EEE6F3;padding:2px 6px;}
+.cat-badge-est{font-size:10.5px;font-weight:600;color:#6D6D6D;background:#F2F2F2;padding:2px 6px;}
+@media print{.cat-toolbar,.cat-meta-bar,.cat-pager{display:none!important;}.cmp-dock{position:static!important;box-shadow:none!important;}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -704,18 +748,66 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 <section class="band band-alt" id="catalog">
   <div class="container">
-    <div class="sec-head"><h2>02 · 128 品库筛选与一年差价判决</h2><span class="sec-sub">ANNUAL COST VERDICT</span></div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-      <input id="fQ" class="inp" type="search" aria-label="搜索产品或成分" placeholder="搜产品、品牌或成分（如 玻色因 / CR24）…" style="min-width:260px;flex:1;">
-      <select id="fSlot" class="sel" aria-label="按早晚时段筛选"><option value="">全部时段</option><option value="am">日间 AM</option><option value="pm">夜间 PM</option><option value="both">早晚通用</option></select>
+    <div class="sec-head"><h2>02 · 品库分面筛选与一年差价判决（支持千级扩容）</h2><span class="sec-sub" id="catScaleSub">SCALABLE CATALOG · 128 ITEMS</span></div>
+    <div class="cat-toolbar">
+      <div class="cat-row">
+        <input id="fQ" class="inp" type="search" aria-label="搜索产品或成分" placeholder="搜产品、品牌、别称或成分（如 A醇 / 玻色因 / 黑绷带 / CEF）…" style="min-width:230px;flex:2;">
+        <select id="fBrand" class="sel" aria-label="按品牌筛选" style="min-width:150px;"><option value="">全部品牌</option></select>
+        <select id="fSlot" class="sel" aria-label="按早晚时段筛选">
+          <option value="">全部时段</option>
+          <option value="am">日间 AM</option>
+          <option value="pm">夜间 PM</option>
+          <option value="both">早晚通用</option>
+        </select>
+        <select id="fPrice" class="sel" aria-label="按预估月耗筛选">
+          <option value="">全部预算</option>
+          <option value="low">≤ ¥150 / 月</option>
+          <option value="mid">¥151–400 / 月</option>
+          <option value="high">&gt; ¥400 / 月</option>
+        </select>
+        <select id="fSort" class="sel" aria-label="排序方式">
+          <option value="default">默认排序</option>
+          <option value="score_desc">循证评分 · 高→低</option>
+          <option value="cost_asc">预估月耗 · 低→高</option>
+          <option value="cost_desc">预估月耗 · 高→低</option>
+          <option value="brand_asc">品牌名称 · A–Z</option>
+        </select>
+        <button type="button" id="fReset" class="pill" style="padding:7px 12px;font-size:12px;">重置筛选</button>
+      </div>
+      <div class="cat-row">
+        <div class="cat-tags" id="fTags" aria-label="按功效标签筛选"></div>
+      </div>
     </div>
-    <div id="cmpVerdict" style="background:#EEE6F3;border-left:4px solid #57068C;padding:14px 18px;margin-bottom:14px;font-size:14px;color:#330662;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span id="cmpVerdictText">勾选下方任意 2–3 款产品，这里自动算出一年净省多少钱！</span><div id="cmpVerdictActions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div></div>
-    <div class="tbl-wrap">
+
+    <div id="cmpVerdict" class="cmp-dock"><span id="cmpVerdictText">勾选任意 2–3 款产品（支持跨页、跨品牌勾选），这里自动算出一年净省多少钱！</span><div id="cmpVerdictActions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div></div>
+
+    <div class="cat-meta-bar">
+      <div id="catCountInfo">共 128 款</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#6D6D6D;">每页
+          <select id="fPageSize" class="sel" aria-label="每页显示数量" style="padding:4px 8px;font-size:12px;">
+            <option value="18" selected>18 款</option>
+            <option value="36">36 款</option>
+            <option value="60">60 款</option>
+          </select>
+        </label>
+        <div class="cat-view-grp" role="group" aria-label="视图切换">
+          <button type="button" class="cat-view-btn is-active" id="catViewGrid">卡片网格</button>
+          <button type="button" class="cat-view-btn" id="catViewTbl">紧凑表格</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="catGridWrap" class="cat-grid"></div>
+    <div id="catTblWrap" class="tbl-wrap" style="display:none;">
       <table class="ed-tbl">
-        <thead><tr><th>对比</th><th>产品 / 品牌</th><th>核心活性</th><th>每 10ml/10g 单价</th><th>预估月耗</th><th>加入档案</th></tr></thead>
+        <thead><tr><th>对比</th><th>产品 / 品牌</th><th>核心活性</th><th>每 10ml/10g 单价</th><th>预估月耗</th><th>评分</th><th>加入档案</th></tr></thead>
         <tbody id="catBody"></tbody>
       </table>
     </div>
+    <div id="catEmpty" class="cat-empty" style="display:none;">没有找到符合当前筛选条件的产品，试试放宽关键词或点击「重置筛选」。</div>
+
+    <div class="cat-pager" id="catPager"></div>
   </div>
 </section>
 
@@ -964,44 +1056,110 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
       });
     });
   }
-  function renderCat(){
-    var q = (document.getElementById('fQ').value || '').trim().toLowerCase();
-    var sl = document.getElementById('fSlot').value;
+  var catState = { q:'', brand:'', slot:'', price:'', tag:'', sort:'default', page:1, pageSize:18, view:'grid' };
+  var scaleSub = document.getElementById('catScaleSub');
+  if (scaleSub) scaleSub.textContent = 'SCALABLE CATALOG · ' + ITEMS.length + ' ITEMS';
+
+  // Populate brand dropdown with live counts
+  (function initFacets(){
+    var bMap = {};
+    var tMap = {};
+    ITEMS.forEach(function(p){
+      if (p.brand) bMap[p.brand] = (bMap[p.brand] || 0) + 1;
+      (p.tags || []).forEach(function(tg){ tMap[tg] = (tMap[tg] || 0) + 1; });
+    });
+    var bSel = document.getElementById('fBrand');
+    if (bSel){
+      Object.keys(bMap).sort().forEach(function(b){
+        var opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = b + ' (' + bMap[b] + ')';
+        bSel.appendChild(opt);
+      });
+    }
+    var tWrap = document.getElementById('fTags');
+    if (tWrap){
+      var tags = Object.keys(tMap).sort(function(a,b){ return tMap[b] - tMap[a]; });
+      tWrap.innerHTML = '<button type="button" class="cat-tag is-active" data-tag="">全部功效<span class="cnt">' + ITEMS.length + '</span></button>' +
+        tags.map(function(tg){
+          return '<button type="button" class="cat-tag" data-tag="' + escHtml(tg) + '">' + escHtml(tg) + '<span class="cnt">' + tMap[tg] + '</span></button>';
+        }).join('');
+      tWrap.addEventListener('click', function(e){
+        var btn = e.target.closest ? e.target.closest('.cat-tag') : null;
+        if (!btn) return;
+        catState.tag = btn.getAttribute('data-tag') || '';
+        catState.page = 1;
+        tWrap.querySelectorAll('.cat-tag').forEach(function(x){ x.classList.toggle('is-active', x === btn); });
+        renderCat();
+      });
+    }
+  })();
+
+  function getFilteredItems(){
+    var q = catState.q.trim().toLowerCase();
+    var terms = q ? ((window.DEProfile && DEProfile.expandQuery) ? DEProfile.expandQuery(q) : [q]) : null;
     var rows = ITEMS.filter(function(p){
-      if (sl && p.slot !== sl) return false;
-      if (q) { var h=(p.name+' '+p.brand+' '+p.actives+' '+(p.use||'')).toLowerCase(); var ts=(window.DEProfile&&DEProfile.expandQuery)?DEProfile.expandQuery(q):[q]; if(!ts.some(function(x){return h.indexOf(x)>=0;})) return false; }
+      if (catState.brand && p.brand !== catState.brand) return false;
+      if (catState.slot && p.slot !== catState.slot) return false;
+      if (catState.tag && (!p.tags || p.tags.indexOf(catState.tag) === -1)) return false;
+      if (catState.price){
+        var mc = Number(p.monthly_cost) || 0;
+        if (catState.price === 'low' && (mc <= 0 || mc > 150)) return false;
+        if (catState.price === 'mid' && (mc <= 150 || mc > 400)) return false;
+        if (catState.price === 'high' && mc <= 400) return false;
+      }
+      if (terms){
+        var h = (p.name + ' ' + p.brand + ' ' + (p.series||'') + ' ' + p.actives + ' ' + (p.use||'')).toLowerCase();
+        if (!terms.some(function(x){ return h.indexOf(x) >= 0; })) return false;
+      }
       return true;
     });
-    document.getElementById('catBody').innerHTML = rows.slice(0, 60).map(function(p){
-      var checked = picked.some(function(x){ return x.id === p.id; }) ? ' checked' : '';
-      var mc = p.monthly_cost ? ('¥'+p.monthly_cost+'/月') : '—';
-      return '<tr><td><input type="checkbox" class="cmp-ck" data-id="'+p.id+'" aria-label="对比 '+p.name+'"'+checked+'></td>' +
-        '<td><strong>'+p.name+'</strong><div style="font-size:12px;color:#6D6D6D;">'+p.brand+'</div></td>' +
-        '<td>'+p.actives+'</td><td><strong>'+p.unit+'</strong></td><td>'+mc+'</td>' +
-        '<td><button type="button" class="pill add-shelf" data-id="'+p.id+'" style="padding:4px 10px;font-size:12px;">+ 档案</button></td></tr>';
-    }).join('');
-    document.querySelectorAll('.cmp-ck').forEach(function(ck){
+    if (catState.sort === 'score_desc'){
+      rows.sort(function(a,b){ return (Number(b.score)||0) - (Number(a.score)||0) || (Number(a.monthly_cost)||99999) - (Number(b.monthly_cost)||99999); });
+    } else if (catState.sort === 'cost_asc'){
+      rows.sort(function(a,b){ return (Number(a.monthly_cost)||99999) - (Number(b.monthly_cost)||99999); });
+    } else if (catState.sort === 'cost_desc'){
+      rows.sort(function(a,b){ return (Number(b.monthly_cost)||0) - (Number(a.monthly_cost)||0); });
+    } else if (catState.sort === 'brand_asc'){
+      rows.sort(function(a,b){ return String(a.brand||'').localeCompare(String(b.brand||''), 'zh-CN'); });
+    }
+    return rows;
+  }
+
+  function slotLabel(s){ return s === 'am' ? 'AM 日间' : (s === 'pm' ? 'PM 夜间' : '早晚通用'); }
+
+  function bindRowEvents(root){
+    root.querySelectorAll('.cmp-ck').forEach(function(ck){
       ck.addEventListener('change', function(){
-        var item = ITEMS.filter(function(x){ return x.id === ck.getAttribute('data-id'); })[0];
+        var id = ck.getAttribute('data-id');
+        var item = ITEMS.filter(function(x){ return x.id === id; })[0];
         if (!item) return;
-        if (ck.checked) {
-          if (picked.length >= 3) { ck.checked = false; cmpNotice = '最多同时对比 3 款，请先点「清空勾选」或移除其中一款。'; renderVerdict(); return; }
+        if (ck.checked){
+          if (picked.length >= 3){
+            ck.checked = false;
+            cmpNotice = '最多同时对比 3 款，请先点「清空勾选」或移除其中一款。';
+            renderVerdict();
+            return;
+          }
           cmpNotice = '';
-          picked.push(item);
+          if (!picked.some(function(x){ return x.id === item.id; })) picked.push(item);
         } else {
           cmpNotice = '';
           picked = picked.filter(function(x){ return x.id !== item.id; });
         }
         renderVerdict();
+        var card = ck.closest ? ck.closest('.cat-card') : null;
+        if (card) card.classList.toggle('is-picked', ck.checked);
       });
     });
-    document.querySelectorAll('.add-shelf').forEach(function(btn){
+    root.querySelectorAll('.add-shelf').forEach(function(btn){
       btn.addEventListener('click', function(){
-        var item = ITEMS.filter(function(x){ return x.id === btn.getAttribute('data-id'); })[0];
+        var id = btn.getAttribute('data-id');
+        var item = ITEMS.filter(function(x){ return x.id === id; })[0];
         if (!item) return;
         var list = [];
         try { list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]'); } catch(e){}
-        if (!list.some(function(x){ return x.id === item.id; })) {
+        if (!list.some(function(x){ return x.id === item.id; })){
           list.push({ id: item.id, name: item.name, brand: item.brand, monthly_cost: item.monthly_cost || 0, status: 'wishlist', opened: '', added_at: new Date().toISOString().slice(0,10) });
           try { localStorage.setItem('de_my_shelf_v1', JSON.stringify(list)); } catch(e){}
         }
@@ -1009,8 +1167,154 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
       });
     });
   }
-  document.getElementById('fQ').addEventListener('input', renderCat);
-  document.getElementById('fSlot').addEventListener('change', renderCat);
+
+  function renderPager(total, pages){
+    var pager = document.getElementById('catPager');
+    if (!pager) return;
+    if (pages <= 1){
+      pager.innerHTML = total ? '<span style="font-size:12px;color:#6D6D6D;">共 ' + total + ' 款，已全部显示</span>' : '';
+      return;
+    }
+    var cur = catState.page;
+    var btns = [];
+    btns.push('<button type="button" class="pg-btn" data-pg="' + (cur - 1) + '"' + (cur <= 1 ? ' disabled' : '') + '>上一页</button>');
+    var set = {};
+    set[1] = true; set[pages] = true;
+    for (var d = -1; d <= 1; d++){ if (cur + d >= 1 && cur + d <= pages) set[cur + d] = true; }
+    var nums = Object.keys(set).map(Number).sort(function(a,b){ return a - b; });
+    var last = 0;
+    nums.forEach(function(n){
+      if (n - last > 1) btns.push('<span class="pg-ellipsis">…</span>');
+      btns.push('<button type="button" class="pg-btn' + (n === cur ? ' is-active' : '') + '" data-pg="' + n + '">' + n + '</button>');
+      last = n;
+    });
+    btns.push('<button type="button" class="pg-btn" data-pg="' + (cur + 1) + '"' + (cur >= pages ? ' disabled' : '') + '>下一页</button>');
+    var jump = pages > 4
+      ? '<span class="pg-jump">跳至 <input type="number" id="pgJumpInp" min="1" max="' + pages + '" value="' + cur + '" aria-label="跳转页码"> 页 <button type="button" class="pg-btn" id="pgJumpBtn" style="height:32px;min-width:44px;">跳转</button></span>'
+      : '';
+    pager.innerHTML = '<div class="pg-btns">' + btns.join('') + '</div>' + jump;
+    pager.querySelectorAll('.pg-btn[data-pg]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var np = parseInt(b.getAttribute('data-pg'), 10);
+        if (!np || np < 1 || np > pages || np === catState.page) return;
+        catState.page = np;
+        renderCat();
+        var sec = document.getElementById('catalog');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    var jBtn = document.getElementById('pgJumpBtn');
+    var jInp = document.getElementById('pgJumpInp');
+    if (jBtn && jInp){
+      jBtn.addEventListener('click', function(){
+        var np = Math.max(1, Math.min(pages, parseInt(jInp.value, 10) || 1));
+        catState.page = np;
+        renderCat();
+        var sec = document.getElementById('catalog');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  function renderCat(){
+    var rows = getFilteredItems();
+    var total = rows.length;
+    var pages = Math.max(1, Math.ceil(total / catState.pageSize));
+    if (catState.page > pages) catState.page = pages;
+    var start = (catState.page - 1) * catState.pageSize;
+    var slice = rows.slice(start, start + catState.pageSize);
+
+    var info = document.getElementById('catCountInfo');
+    if (info){
+      info.innerHTML = total
+        ? '共匹配 <strong style="color:#57068C;">' + total + '</strong> 款 · 当前显示第 <strong>' + (start + 1) + '–' + (start + slice.length) + '</strong> 款（第 ' + catState.page + ' / ' + pages + ' 页）'
+        : '共匹配 0 款';
+    }
+
+    var gridWrap = document.getElementById('catGridWrap');
+    var tblWrap = document.getElementById('catTblWrap');
+    var emptyEl = document.getElementById('catEmpty');
+    if (!total){
+      gridWrap.style.display = 'none';
+      tblWrap.style.display = 'none';
+      emptyEl.style.display = 'block';
+      renderPager(0, 0);
+      return;
+    }
+    emptyEl.style.display = 'none';
+
+    if (catState.view === 'grid'){
+      gridWrap.style.display = 'grid';
+      tblWrap.style.display = 'none';
+      gridWrap.innerHTML = slice.map(function(p){
+        var isP = picked.some(function(x){ return x.id === p.id; });
+        var mc = p.monthly_cost ? ('¥' + p.monthly_cost + '/月') : '—';
+        var sc = p.score ? (p.score + ' 分') : '初评参考';
+        var verBadge = p.is_estimate ? '<span class="cat-badge-est">参考估算</span>' : '<span class="cat-badge-ev">官价核验</span>';
+        return '<article class="cat-card' + (isP ? ' is-picked' : '') + '">' +
+          '<div class="cat-card-top"><span class="cat-card-brand">' + escHtml(p.brand) + '</span><span>' + slotLabel(p.slot) + ' · ' + verBadge + '</span></div>' +
+          '<h3 class="cat-card-title">' + escHtml(p.name) + '</h3>' +
+          '<div class="cat-card-act">' + escHtml(p.actives) + '</div>' +
+          '<div class="cat-card-specs">' +
+            '<div><span>统一单价</span><strong>' + escHtml(p.unit || '—') + '</strong></div>' +
+            '<div><span>预估月耗 / 评分</span><strong>' + mc + ' · ' + sc + '</strong></div>' +
+          '</div>' +
+          '<div class="cat-card-foot">' +
+            '<label class="cat-ck-lbl"><input type="checkbox" class="cmp-ck" data-id="' + escHtml(p.id) + '"' + (isP ? ' checked' : '') + '> 加入对比</label>' +
+            '<button type="button" class="pill add-shelf" data-id="' + escHtml(p.id) + '" style="padding:4px 10px;font-size:12px;">+ 护肤柜</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+      bindRowEvents(gridWrap);
+    } else {
+      gridWrap.style.display = 'none';
+      tblWrap.style.display = 'block';
+      document.getElementById('catBody').innerHTML = slice.map(function(p){
+        var checked = picked.some(function(x){ return x.id === p.id; }) ? ' checked' : '';
+        var mc = p.monthly_cost ? ('¥' + p.monthly_cost + '/月') : '—';
+        var sc = p.score ? (p.score + ' 分') : '初评';
+        return '<tr><td><input type="checkbox" class="cmp-ck" data-id="' + escHtml(p.id) + '" aria-label="对比 ' + escHtml(p.name) + '"' + checked + '></td>' +
+          '<td><strong>' + escHtml(p.name) + '</strong><div style="font-size:12px;color:#6D6D6D;">' + escHtml(p.brand) + ' · ' + slotLabel(p.slot) + '</div></td>' +
+          '<td>' + escHtml(p.actives) + '</td><td><strong>' + escHtml(p.unit) + '</strong></td><td>' + mc + '</td><td><strong style="color:#57068C;">' + sc + '</strong></td>' +
+          '<td><button type="button" class="pill add-shelf" data-id="' + escHtml(p.id) + '" style="padding:4px 10px;font-size:12px;">+ 档案</button></td></tr>';
+      }).join('');
+      bindRowEvents(document.getElementById('catBody'));
+    }
+    renderPager(total, pages);
+  }
+
+  var qTimer = null;
+  document.getElementById('fQ').addEventListener('input', function(e){
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function(){ catState.q = e.target.value || ''; catState.page = 1; renderCat(); }, 160);
+  });
+  document.getElementById('fBrand').addEventListener('change', function(e){ catState.brand = e.target.value; catState.page = 1; renderCat(); });
+  document.getElementById('fSlot').addEventListener('change', function(e){ catState.slot = e.target.value; catState.page = 1; renderCat(); });
+  document.getElementById('fPrice').addEventListener('change', function(e){ catState.price = e.target.value; catState.page = 1; renderCat(); });
+  document.getElementById('fSort').addEventListener('change', function(e){ catState.sort = e.target.value; catState.page = 1; renderCat(); });
+  document.getElementById('fPageSize').addEventListener('change', function(e){ catState.pageSize = parseInt(e.target.value, 10) || 18; catState.page = 1; renderCat(); });
+  document.getElementById('catViewGrid').addEventListener('click', function(){
+    catState.view = 'grid';
+    this.classList.add('is-active');
+    document.getElementById('catViewTbl').classList.remove('is-active');
+    renderCat();
+  });
+  document.getElementById('catViewTbl').addEventListener('click', function(){
+    catState.view = 'tbl';
+    this.classList.add('is-active');
+    document.getElementById('catViewGrid').classList.remove('is-active');
+    renderCat();
+  });
+  document.getElementById('fReset').addEventListener('click', function(){
+    catState.q = ''; catState.brand = ''; catState.slot = ''; catState.price = ''; catState.tag = ''; catState.sort = 'default'; catState.page = 1;
+    document.getElementById('fQ').value = '';
+    document.getElementById('fBrand').value = '';
+    document.getElementById('fSlot').value = '';
+    document.getElementById('fPrice').value = '';
+    document.getElementById('fSort').value = 'default';
+    document.querySelectorAll('#fTags .cat-tag').forEach(function(b){ b.classList.toggle('is-active', !b.getAttribute('data-tag')); });
+    renderCat();
+  });
   renderCat();
 
   // 03 7-day retinoid calendar
