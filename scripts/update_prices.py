@@ -5,6 +5,7 @@ import json, re, urllib.request, datetime, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 P_JSON = ROOT / "data" / "prices.json"
 C_JS = ROOT / "data" / "catalog.js"
+C_JSON = ROOT / "data" / "catalog.json"
 
 d = json.loads(P_JSON.read_text(encoding="utf-8"))
 try:
@@ -68,6 +69,8 @@ if C_JS.exists():
                 p["unit"] = f"¥{round(tot / float(sz) * 10.0)}/10{u}"
                 if p.get("months") and float(p["months"]) > 0:
                     p["monthly_cost"] = round(tot / float(p["months"]))
+        if C_JSON.exists():
+            C_JSON.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         cat_str = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
         C_JS.write_text(f"/* catalog.js — 自动更新于 {today} */\nwindow.FULL_CATALOG = {cat_str};\n", encoding="utf-8")
 print(f"Synced prices.json & catalog.js on {today}")

@@ -1286,6 +1286,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     <div class="ai-hd">
       <div><strong>循证 AI 抗老助手</strong><span id="deAiSub">${cfgLabel()}</span></div>
       <div class="ai-hd-actions">
+        <button type="button" class="ai-gear" id="deAiClear" title="清空上下文重新聊">清空</button>
         <button type="button" class="ai-gear" id="deAiGear">⚙ 联网/API</button>
         <button type="button" class="ai-close" id="deAiClose" aria-label="关闭">×</button>
       </div>
@@ -1414,9 +1415,27 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
   }
 
   // Optional BYOK LLM call with local catalog RAG context
+  // 多轮对话上下文记忆（sessionStorage 跨页连贯，仅存当前浏览器会话）
+  var HIST_KEY = 'de_ai_hist_v1';
+  function loadHist(){
+    try { var arr = JSON.parse(sessionStorage.getItem(HIST_KEY) || '[]'); return Array.isArray(arr) ? arr.slice(-8) : []; } catch(e){ return []; }
+  }
+  function pushHist(role, text){
+    var arr = loadHist();
+    var clean = String(text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260);
+    if (!clean) return;
+    arr.push({ role: role, text: clean });
+    try { sessionStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(-8))); } catch(e){}
+  }
+  function formatHist(){
+    var arr = loadHist();
+    if (!arr.length) return '';
+    return '【最近对话记录（请自然衔接上下文）】\n' + arr.map(function(m){ return (m.role === 'user' ? '用户：' : '你：') + m.text; }).join('\n') + '\n\n';
+  }
+  var PERSONA_V15 = "【对话人设与语气】你是「循证肌研所」的护肤搭子 AI，说话像懂成分又会接梗的朋友。请务必结合下方【最近对话记录】里的上下文自然续聊，别每次都像第一次见面；少用死板的教科书腔，多用大白话和当下自然不尬的流行网络口语（如“省流”“避雷”“真香”“别交智商税”“先码住”“稳得一批”），让回答好读又有意思。但涉及成分事实、价格、孕哺/敏红/处方药安全红线时必须严谨老实，绝不瞎编、不做医疗诊断。";
   async function callLLM(userText, cfg){
     const sample = CAT.slice(0, 20).map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
-    const sys = `你是「循证肌研所」的独立抗衰老护肤 AI 顾问。请用简洁中文、客观循证地回答，严格依据用户需求给出早晚护肤搭配、冲突提醒与平替建议；严禁虚构医学诊断。可参考以下站内部分真实数据：\n${sample}`;
+    const sys = `${PERSONA_V15}\n\n${formatHist()}可参考以下站内部分真实数据：\n${sample}`;
     if (cfg.provider === 'gemini') {
       const model = cfg.model || 'gemini-3.8-flash';
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
@@ -1560,6 +1579,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     const t = text.trim();
     if (!t) return;
     addMsg(esc(t), 'usr');
+    if (typeof pushHist === 'function') pushHist('user', t);
     inp.value = '';
     const cfg = loadCfg();
 
@@ -1583,6 +1603,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
       try {
         const reply = await callLLM(t, cfg);
         waitEl.innerHTML = `<span class="ai-net-badge">${cfg.provider.toUpperCase()} LIVE</span><div style="margin-top:4px;white-space:pre-wrap;">${esc(reply)}</div>`;
+        if (typeof pushHist === 'function') pushHist('assistant', reply);
       } catch(err) {
         waitEl.innerHTML = `<strong>大模型调用失败：</strong>${esc(err.message)}<br><span style="font-size:12px;color:#6D6D6D;">已自动回退到本地引擎：</span><br>` + localAnswer(t);
       }
@@ -1603,7 +1624,8 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
         }).slice(0, 12);
         const pool = ctxItems.length ? ctxItems : CAT.slice(0, 14);
         const profCtx = (window.DEProfile && DEProfile.contextText()) ? ('【用户肤况与在用档案】\n' + DEProfile.contextText() + '\n\n') : '';
-        const ctxStr = profCtx + pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
+        const histCtx = (typeof formatHist === 'function') ? formatHist() : '';
+        const ctxStr = (typeof PERSONA_V15 !== 'undefined' ? PERSONA_V15 + '\n\n' : '') + histCtx + profCtx + pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
         const pr = await fetch(PROXY_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -1648,6 +1670,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     if (drawer.classList.contains('is-open')) inp.focus();
   });
   document.getElementById('deAiClose').addEventListener('click', () => drawer.classList.remove('is-open'));
+  var clrBtn = document.getElementById('deAiClear'); if (clrBtn) clrBtn.addEventListener('click', function(){ try{sessionStorage.removeItem('de_ai_hist_v1');}catch(e){} msgs.innerHTML = ''; addMsg('记忆已清空，重新开聊～有啥护肤纠结尽管丢过来！', 'bot'); });
   form.addEventListener('submit', e => { e.preventDefault(); submit(inp.value); });
   drawer.querySelectorAll('.ai-chip').forEach(c => c.addEventListener('click', () => submit(c.textContent)));
 })();

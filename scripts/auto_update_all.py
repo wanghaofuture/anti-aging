@@ -9,8 +9,8 @@ PATHWAY_QUERIES = [
     ("维 C 与抗氧化", "topical ascorbic acid ferulic acid skin aging clinical trial"),
     ("补骨脂酚", "bakuchiol topical skin aging clinical trial"),
     ("光老化防晒", "broad spectrum sunscreen UVA1 visible light photoaging clinical"),
-    ("胜肽与屏障", "topical peptide OR copper peptide GHK skin aging clinical"),
-    ("烟酰胺与修护", "topical niacinamide skin barrier photoaging clinical trial"),
+    ("胜肽与屏障", "(topical peptide OR GHK-Cu OR palmitoyl peptide) AND (skin aging OR wrinkle OR photoaging) AND clinical"),
+    ("烟酰胺与修护", "topical niacinamide AND (skin barrier OR photoaging OR hyperpigmentation) AND clinical trial"),
 ]
 MAX_NEW_PER_RUN = 12
 
