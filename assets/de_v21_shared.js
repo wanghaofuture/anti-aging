@@ -219,7 +219,7 @@
     var inp = document.getElementById('deCmdkIn');
     var list = document.getElementById('deCmdkList');
     var refsMem = [];
-    loadRefsCached().then(function(arr){ refsMem = arr; });
+    loadRefsCached().then(function(arr){ refsMem = arr; if (m.classList.contains('is-open') && inp.value.trim()) draw(inp.value); });
     function draw(q){
       q = String(q||'').trim().toLowerCase();
       var out = [];
@@ -275,7 +275,10 @@
     fr.onload = function(){
       try {
         var obj = JSON.parse(fr.result);
-        BACKUP_KEYS.forEach(function(k){ if (obj[k] !== undefined) localStorage.setItem(k, JSON.stringify(obj[k])); });
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('Invalid object');
+        var matched = BACKUP_KEYS.filter(function(k){ return obj[k] !== undefined; });
+        if (!matched.length) throw new Error('No known keys');
+        matched.forEach(function(k){ localStorage.setItem(k, JSON.stringify(obj[k])); });
         if (window.deShelfToast) window.deShelfToast('✓ 全站数据已恢复，即将自动刷新…');
         setTimeout(function(){ location.reload(); }, 450);
       } catch(e){
