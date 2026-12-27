@@ -598,6 +598,52 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   background:#EEE6F3; color:#330662; margin-left:4px;
 }
 
+
+/* ===== A4 PROFESSIONAL PRINT / PDF DESIGN ===== */
+.print-only { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 14mm 14mm 16mm 14mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body { background: #FFFFFF !important; color: #141414 !important; font-size: 9.5pt !important; line-height: 1.5 !important; margin: 0 !important; padding: 0 !important; }
+  .print-only { display: block !important; }
+  .no-print, .util-strip, .masthead, .site-footer, #scrollProgress, .skip-link,
+  #deAiFab, #deAiPanel, .de-ai-fab, .de-ai-panel, .ai-fab, .ai-panel,
+  button, .btn, .pill, .pill-row, .crumb { display: none !important; }
+  .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .band, .band-alt, .page-hero { background: #FFFFFF !important; padding: 0 !important; margin: 0 0 12pt 0 !important; border: none !important; }
+  .print-doc-head {
+    display: flex !important; justify-content: space-between; align-items: flex-end;
+    border-bottom: 2.5pt solid #57068C; padding-bottom: 8pt; margin-bottom: 14pt;
+  }
+  .print-doc-brand { font-size: 8.5pt; font-weight: 800; color: #57068C; letter-spacing: 0.08em; }
+  .print-doc-title { font-size: 16pt; font-weight: 800; color: #000000; margin: 2pt 0 0; }
+  .print-doc-meta { text-align: right; font-size: 8pt; color: #555555; line-height: 1.5; }
+  .print-doc-foot {
+    margin-top: 16pt; padding-top: 6pt; border-top: 0.75pt solid #D6D6D6;
+    font-size: 7.5pt; color: #666666; display: flex !important; justify-content: space-between; gap: 12pt;
+  }
+  .print-kpi-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin-bottom: 12pt; break-inside: avoid; }
+  .print-kpi { border: 0.75pt solid #D8C8E6; border-top: 2.5pt solid #57068C; background: #F7F5FA; padding: 8pt 10pt; }
+  .print-kpi-lbl { font-size: 7.5pt; color: #555555; font-weight: 700; }
+  .print-kpi-val { font-size: 13pt; font-weight: 800; color: #330662; margin-top: 2pt; }
+  table.print-tbl { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 6pt; }
+  table.print-tbl th { background: #EEE6F3; color: #330662; font-weight: 800; text-align: left; padding: 6pt 7pt; border: 0.75pt solid #CBB6DB; }
+  table.print-tbl td { padding: 6pt 7pt; border: 0.75pt solid #D6D6D6; vertical-align: top; color: #141414; }
+  table.print-tbl tr { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+}
+
+@media print {
+  #catalog .tbl-wrap, #fQ, #fSlot, #quizBox label, #quizBox select, #wkBtns, .sec-sub { display: none !important; }
+  .sec-head { border-bottom: 1.5pt solid #57068C !important; padding-bottom: 4pt !important; margin: 12pt 0 8pt !important; }
+  .sec-head h2 { font-size: 12pt !important; margin: 0 !important; }
+  #quizOut .grid-2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10pt !important; break-inside: avoid; }
+  #cmpVerdict { background: #F7F5FA !important; border: 0.75pt solid #CBB6DB !important; border-left: 3pt solid #57068C !important; padding: 8pt 10pt !important; break-inside: avoid; }
+  #wkGrid { display: grid !important; grid-template-columns: repeat(7, 1fr) !important; gap: 5pt !important; break-inside: avoid; }
+  #wkGrid > div { border: 0.75pt solid #57068C !important; padding: 8pt 4pt !important; text-align: center !important; background: #FFFFFF !important; }
+  #wkGrid > div::after { content: "☐"; display: block; font-size: 14pt; color: #57068C; margin-top: 6pt; }
+}
+
 </style>
 
 </head>
@@ -637,14 +683,15 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 <section class="band" id="quiz">
   <div class="container">
-    <div class="sec-head"><h2>01 · 今天早晚怎么涂？（直接抄作业）</h2><button type="button" class="btn btn-outline no-print" onclick="window.print()">打印当前方案</button></div>
+    <div class="print-only print-doc-head"><div><div class="print-doc-brand">DE 循证肌研所 · DERMA EVIDENCE LAB</div><div class="print-doc-title">个人早晚护肤执行单 & 7 天维 A 打卡表</div></div><div class="print-doc-meta">打印时间：<span class="print-date"></span><br>建议张贴于洗漱台按表执行</div></div>
+<div class="sec-head"><h2>01 · 今天早晚怎么涂？（直接抄作业）</h2><button type="button" class="btn btn-outline no-print" onclick="document.querySelectorAll('.print-date').forEach(function(e){e.textContent=new Date().toLocaleString('zh-CN');});window.print()">打印当前方案</button></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px;">
       <div><label for="qSkin" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;">肤质类型</label><select id="qSkin" class="sel" style="width:100%;"><option value="dry">干性 / 熟龄肌</option><option value="oily">油痘 / 混油肌</option><option value="sens">敏感 / 泛红肌</option><option value="pig">暗沉 / 色沉肌</option></select></div>
       <div><label for="qTol" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;">维 A 耐受度</label><select id="qTol" class="sel" style="width:100%;"><option value="low">新手 / 易脱皮</option><option value="mid">进阶（已适应）</option><option value="high">高阶耐受</option></select></div>
       <div><label for="qFlag" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;">特殊红线</label><select id="qFlag" class="sel" style="width:100%;"><option value="none">无特殊限制</option><option value="preg">孕期 / 备孕期</option><option value="post">医美术后 7 天内</option></select></div>
       <div><label for="qBud" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;">预算档位</label><select id="qBud" class="sel" style="width:100%;"><option value="val">务实高能</option><option value="med" selected>院线主力</option><option value="lux">顶奢体验</option></select></div>
     </div>
-    <div id="quizOut"></div>
+    <div class="print-only" id="quizPrintMeta" style="font-size:8.5pt;color:#555;margin-bottom:8pt;"></div><div id="quizOut"></div>
   </div>
 </section>
 
@@ -681,6 +728,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   </div>
 </section>
 
+<div class="print-only container print-doc-foot"><span>早 C 晚 A 严格分时段；白天足量广谱防晒是所有抗老方案的前提。本单仅供消费决策与日常打卡参考，不构成医疗诊断。</span><span>wanghaofuture.github.io/anti-aging</span></div>
 </main>
 <footer class="site-footer">
   <div class="container">
@@ -848,6 +896,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     var warn = f==='preg' ? '避雷红灯：孕期/备孕期立即停用视黄醇、视黄醛与高浓度水杨酸。'
       : (f==='post' ? '避雷红灯：术后 7 天内切忌叠加原型左旋 C 与维 A。'
       : '避雷红灯：早 C 晚 A 严格分时段；白天不涂够防晒（约 1g），抗老等于白买。');
+    var qpm = document.getElementById('quizPrintMeta'); if (qpm) { qpm.innerHTML = '当前选择：肤质 <strong>' + document.getElementById('qSkin').selectedOptions[0].textContent + '</strong> · 耐受 <strong>' + document.getElementById('qTol').selectedOptions[0].textContent + '</strong> · 特殊状态 <strong>' + document.getElementById('qFlag').selectedOptions[0].textContent + '</strong> · 预算档 <strong>' + document.getElementById('qBud').selectedOptions[0].textContent + '</strong>'; }
     document.getElementById('quizOut').innerHTML = '<div class="grid-2">' +
       '<div style="background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #57068C;padding:16px 18px;"><strong>☀️ 早上直接照这样做</strong><p style="margin:6px 0 0;font-size:14px;">'+am+'</p></div>' +
       '<div style="background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #330662;padding:16px 18px;"><strong>🌙 晚上直接照这样做</strong><p style="margin:6px 0 0;font-size:14px;">'+pm+'</p></div></div>' +
@@ -1097,7 +1146,11 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     };
     saveCfg(cfg);
     subEl.textContent = cfgLabel();
-    document.getElementById('aiCfgStatus').textContent = cfg.apiKey ? '已保存至本机浏览器！下次提问将自动结合站内数据调用大模型。' : '已切换为免费模式（本地 128 款引擎 + 实时 PubMed 联网）。';
+    const okMsg = cfg.apiKey ? '✓ 设置已保存至本机浏览器，现在可以直接开始对话。' : '✓ 已切换为默认免费联网模式，现在可以直接开始对话。';
+    document.getElementById('aiCfgStatus').textContent = okMsg;
+    cfgBox.classList.remove('is-open');
+    addMsg(okMsg, 'bot');
+    setTimeout(() => { try { input.focus(); } catch(e){} }, 60);
   });
   document.getElementById('aiCfgClear').addEventListener('click', () => {
     saveCfg({});

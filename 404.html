@@ -900,7 +900,11 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     };
     saveCfg(cfg);
     subEl.textContent = cfgLabel();
-    document.getElementById('aiCfgStatus').textContent = cfg.apiKey ? '已保存至本机浏览器！下次提问将自动结合站内数据调用大模型。' : '已切换为免费模式（本地 128 款引擎 + 实时 PubMed 联网）。';
+    const okMsg = cfg.apiKey ? '✓ 设置已保存至本机浏览器，现在可以直接开始对话。' : '✓ 已切换为默认免费联网模式，现在可以直接开始对话。';
+    document.getElementById('aiCfgStatus').textContent = okMsg;
+    cfgBox.classList.remove('is-open');
+    addMsg(okMsg, 'bot');
+    setTimeout(() => { try { input.focus(); } catch(e){} }, 60);
   });
   document.getElementById('aiCfgClear').addEventListener('click', () => {
     saveCfg({});

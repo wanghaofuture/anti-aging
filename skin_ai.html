@@ -682,6 +682,61 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   background:#EEE6F3; color:#330662; margin-left:4px;
 }
 
+
+/* ===== A4 PROFESSIONAL PRINT / PDF DESIGN ===== */
+.print-only { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 14mm 14mm 16mm 14mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body { background: #FFFFFF !important; color: #141414 !important; font-size: 9.5pt !important; line-height: 1.5 !important; margin: 0 !important; padding: 0 !important; }
+  .print-only { display: block !important; }
+  .no-print, .util-strip, .masthead, .site-footer, #scrollProgress, .skip-link,
+  #deAiFab, #deAiPanel, .de-ai-fab, .de-ai-panel, .ai-fab, .ai-panel,
+  button, .btn, .pill, .pill-row, .crumb { display: none !important; }
+  .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .band, .band-alt, .page-hero { background: #FFFFFF !important; padding: 0 !important; margin: 0 0 12pt 0 !important; border: none !important; }
+  .print-doc-head {
+    display: flex !important; justify-content: space-between; align-items: flex-end;
+    border-bottom: 2.5pt solid #57068C; padding-bottom: 8pt; margin-bottom: 14pt;
+  }
+  .print-doc-brand { font-size: 8.5pt; font-weight: 800; color: #57068C; letter-spacing: 0.08em; }
+  .print-doc-title { font-size: 16pt; font-weight: 800; color: #000000; margin: 2pt 0 0; }
+  .print-doc-meta { text-align: right; font-size: 8pt; color: #555555; line-height: 1.5; }
+  .print-doc-foot {
+    margin-top: 16pt; padding-top: 6pt; border-top: 0.75pt solid #D6D6D6;
+    font-size: 7.5pt; color: #666666; display: flex !important; justify-content: space-between; gap: 12pt;
+  }
+  .print-kpi-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin-bottom: 12pt; break-inside: avoid; }
+  .print-kpi { border: 0.75pt solid #D8C8E6; border-top: 2.5pt solid #57068C; background: #F7F5FA; padding: 8pt 10pt; }
+  .print-kpi-lbl { font-size: 7.5pt; color: #555555; font-weight: 700; }
+  .print-kpi-val { font-size: 13pt; font-weight: 800; color: #330662; margin-top: 2pt; }
+  table.print-tbl { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 6pt; }
+  table.print-tbl th { background: #EEE6F3; color: #330662; font-weight: 800; text-align: left; padding: 6pt 7pt; border: 0.75pt solid #CBB6DB; }
+  table.print-tbl td { padding: 6pt 7pt; border: 0.75pt solid #D6D6D6; vertical-align: top; color: #141414; }
+  table.print-tbl tr { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+}
+
+@media print {
+  .ai-lab-grid, .page-hero, .rp-actions { display: none !important; }
+  .report-wrap { display: block !important; border: none !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+  .rp-top { border-bottom: 1pt solid #D6D6D6; padding-bottom: 8pt; margin-bottom: 10pt; }
+  .rp-top h2 { font-size: 14pt !important; margin: 2pt 0 0 !important; }
+  .metric-grid { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 6pt !important; margin-bottom: 12pt !important; break-inside: avoid; }
+  .m-card { border: 0.75pt solid #D8C8E6 !important; padding: 7pt 8pt !important; background: #FFFFFF !important; break-inside: avoid; }
+  .m-card .mk { font-size: 7pt !important; color: #555555 !important; }
+  .m-card .mv { font-size: 12.5pt !important; color: #330662 !important; margin: 2pt 0 !important; }
+  .m-card .m-bar { height: 4pt !important; background: #EEE6F3 !important; }
+  .m-card .m-bar i { background: #57068C !important; }
+  .m-card .md { font-size: 7pt !important; line-height: 1.35 !important; }
+  .rx-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8pt !important; margin: 8pt 0 10pt !important; break-inside: avoid; }
+  .rx-card { border: 0.75pt solid #CBB6DB !important; border-top: 2.5pt solid #57068C !important; padding: 9pt 10pt !important; background: #FFFFFF !important; break-inside: avoid; }
+  .rx-card a { display: none !important; }
+  .rx-warn { background: #F7F5FA !important; border-left: 3pt solid #57068C !important; padding: 8pt 10pt !important; font-size: 8.5pt !important; break-inside: avoid; }
+  .gemini-insight { background: #FFFFFF !important; border: 0.75pt solid #CBB6DB !important; border-left: 3pt solid #57068C !important; padding: 9pt 11pt !important; margin-top: 10pt !important; break-inside: avoid; }
+  .gemini-insight-body { font-size: 9pt !important; line-height: 1.6 !important; }
+}
+
 </style>
 </head>
 <body>
@@ -782,6 +837,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       </div>
 
       <section class="report-wrap" id="reportWrap" aria-live="polite">
+        <div class="print-only print-doc-head"><div><div class="print-doc-brand">DE 循证肌研所 · DERMA EVIDENCE LAB</div><div class="print-doc-title">AI 五区肤况光学初筛与专属抗老报告单</div></div><div class="print-doc-meta">生成时间：<span class="print-date"></span><br>文档类型：个人消费决策参考报告</div></div>
         <div class="rp-top">
           <div>
             <span class="eyebrow" id="rpTag">LOCAL OPTICAL + AI REPORT</span>
@@ -804,6 +860,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
           </div>
           <div class="gemini-insight-body" id="geminiInsightBody"></div>
         </div>
+        <div class="print-only print-doc-foot"><span>本报告基于本地像素运算与公开配方数据生成，不构成医疗诊断。如有持续渗出、剧痛或异常色斑请线下就诊皮肤科。</span><span>wanghaofuture.github.io/anti-aging</span></div>
       </section>
     </div>
   </section>
@@ -1079,7 +1136,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
 安全红线勾选：${flags.length ? flags.join('、') : '无'}
 站内初筛匹配单品：${prodCtx}`;
       const ctrl = new AbortController();
-      const tmr = setTimeout(() => ctrl.abort(), 16000);
+      const tmr = setTimeout(() => ctrl.abort(), 25000);
       fetch('https://anti-aging.kevinshan1991.workers.dev', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1091,13 +1148,14 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
           gTag.textContent = 'GEMINI LIVE';
           gBody.textContent = data.reply.trim();
         } else {
-          gTag.textContent = 'OFFLINE FALLBACK';
-          gBody.textContent = '当前未能连上 Gemini 云端代理，以上五区光学指标与 128 品库匹配方案均为真实本地计算结果。可稍后重试或点击右下角「AI 抗老助手」追问。';
+          gTag.textContent = 'PROXY ERROR';
+          gBody.textContent = '代理已响应但未能生成内容：' + (data && data.error ? data.error : '未知错误') + '。以上五区光学指标与 128 品库匹配方案均为真实本地计算结果。';
         }
-      }).catch(() => {
+      }).catch(err => {
         clearTimeout(tmr);
-        gTag.textContent = 'OFFLINE FALLBACK';
-        gBody.textContent = '网络超时或暂未连接 Gemini 代理；以上光学指标与早晚方案均基于真实像素运算与 128 品库生成。可稍后重新点击分析按钮。';
+        const isTimeout = err && err.name === 'AbortError';
+        gTag.textContent = isTimeout ? 'TIMEOUT' : 'NETWORK ERROR';
+        gBody.textContent = (isTimeout ? '连接 Gemini 代理超时（25 秒）。若你在国内网络环境下访问，*.workers.dev 域名可能受网络波动影响，开启代理网络或稍后重试即可。' : '无法连接到 Gemini 代理（' + (err && err.message ? err.message : '网络或跨域被拦截') + '）。请检查 Cloudflare Worker 的 ALLOWED_ORIGIN 是否严格填写为 https://wanghaofuture.github.io（勿带末尾斜杠）。') + ' 以上五区光学指标与早晚方案均基于真实像素运算与 128 品库生成。';
       });
     }
   }
@@ -1130,7 +1188,8 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     }
   });
 
-  document.getElementById('rpPrintBtn').addEventListener('click', () => window.print());
+  document.getElementById('rpPrintBtn').addEventListener('click', () => { document.querySelectorAll('.print-date').forEach(el => el.textContent = new Date().toLocaleString('zh-CN')); window.print(); });
+  window.addEventListener('beforeprint', () => { document.querySelectorAll('.print-date').forEach(el => el.textContent = new Date().toLocaleString('zh-CN')); });
   document.getElementById('rpSaveBtn').addEventListener('click', e => {
     try {
       const list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]');
@@ -1365,7 +1424,11 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     };
     saveCfg(cfg);
     subEl.textContent = cfgLabel();
-    document.getElementById('aiCfgStatus').textContent = cfg.apiKey ? '已保存至本机浏览器！下次提问将自动结合站内数据调用大模型。' : '已切换为免费模式（本地 128 款引擎 + 实时 PubMed 联网）。';
+    const okMsg = cfg.apiKey ? '✓ 设置已保存至本机浏览器，现在可以直接开始对话。' : '✓ 已切换为默认免费联网模式，现在可以直接开始对话。';
+    document.getElementById('aiCfgStatus').textContent = okMsg;
+    cfgBox.classList.remove('is-open');
+    addMsg(okMsg, 'bot');
+    setTimeout(() => { try { input.focus(); } catch(e){} }, 60);
   });
   document.getElementById('aiCfgClear').addEventListener('click', () => {
     saveCfg({});
