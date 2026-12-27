@@ -2199,5 +2199,603 @@
         "is_estimate": true
       }
     ]
+  },
+  "larocheposay": {
+    "brand": "理肤泉 La Roche-Posay",
+    "origin": "法国 · 皮肤学专研",
+    "brandFile": "brand_larocheposay.html",
+    "skuCount": 5,
+    "tier": "extended",
+    "series": [
+      "B5 修护线",
+      "淡斑亮肤线",
+      "特安敏肌线"
+    ],
+    "products": [
+      {
+        "id": "ext_1",
+        "name": "Hyalu B5 纯玻尿酸修护精华",
+        "slot": "both",
+        "actives": "4 重玻尿酸 + 维生素 B5 + 积雪草苷",
+        "retail": "$53.99 / 50ml（官方）",
+        "unit": "¥72/10ml",
+        "monthly_cost": 165,
+        "score": null
+      },
+      {
+        "id": "ext_2",
+        "name": "Cicaplast B5+ 多效修护霜",
+        "slot": "pm",
+        "actives": "5% 泛醇 B5 + 积雪草苷 + 益生元复合体",
+        "retail": "$32.99（官方）",
+        "unit": "待核验容量单价",
+        "monthly_cost": 89,
+        "score": null
+      },
+      {
+        "id": "ext_3",
+        "name": "Mela B3 淡斑精华",
+        "slot": "am",
+        "actives": "Melasyl™ + 10% 烟酰胺",
+        "retail": "$60.99（官方）",
+        "unit": "待核验容量单价",
+        "monthly_cost": 205,
+        "score": null
+      },
+      {
+        "id": "ext_4",
+        "name": "Toleriane 双重修护保湿霜",
+        "slot": "both",
+        "actives": "神经酰胺-3 + 烟酰胺 + 温泉水",
+        "retail": "$24.99（官方）",
+        "unit": "待核验容量单价",
+        "monthly_cost": 67,
+        "score": null
+      },
+      {
+        "id": "ext_5",
+        "name": "Toleriane 温和保湿洁面乳",
+        "slot": "both",
+        "actives": "无香精氨基酸表活 + 神经酰胺 + 烟酰胺",
+        "retail": "$19.99（官方）",
+        "unit": "待核验容量单价",
+        "monthly_cost": 38,
+        "score": null
+      }
+    ]
+  },
+  "clarins": {
+    "brand": "娇韵诗 Clarins",
+    "origin": "法国 · 植萃奢护",
+    "brandFile": "brand_clarins.html",
+    "skuCount": 4,
+    "tier": "extended",
+    "series": [
+      "双萃经典线",
+      "弹簧紧致线",
+      "花样年华线"
+    ],
+    "products": [
+      {
+        "id": "ext_6",
+        "name": "Double Serum 双萃焕活修护精华（第 9 代）",
+        "slot": "both",
+        "actives": "水油双相植萃体系 + 姜黄酮等复合活性",
+        "retail": "$142 / 50ml（官方）",
+        "unit": "¥191/10ml",
+        "monthly_cost": 381,
+        "score": null
+      },
+      {
+        "id": "ext_7",
+        "name": "Double Serum Eye 双萃眼部精华",
+        "slot": "both",
+        "actives": "植萃复合肽 + 姜黄酮 + 植物咖啡因",
+        "retail": "$86 / 20ml（官方）",
+        "unit": "¥289/10ml",
+        "monthly_cost": 192,
+        "score": null
+      },
+      {
+        "id": "ext_8",
+        "name": "Extra-Firming 弹簧紧致日霜（SPF 15）",
+        "slot": "am",
+        "actives": "胶原多肽 + 烟酰胺 + 袋鼠花提取",
+        "retail": "$105 / 50ml（官方）",
+        "unit": "¥141/10ml",
+        "monthly_cost": 282,
+        "score": null
+      },
+      {
+        "id": "ext_9",
+        "name": "Super Restorative 熟龄焕采日霜（SPF 15）",
+        "slot": "am",
+        "actives": "哈伦加纳植萃 + 胶原支撑体系",
+        "retail": "$140 / 50ml（官方）",
+        "unit": "¥188/10ml",
+        "monthly_cost": 376,
+        "score": null
+      }
+    ]
+  },
+  "shiseido": {
+    "brand": "资生堂 Shiseido",
+    "origin": "日本 · 综合护肤",
+    "brandFile": "brand_shiseido.html",
+    "skuCount": 1,
+    "tier": "extended",
+    "series": [
+      "红腰子修护线"
+    ],
+    "products": [
+      {
+        "id": "ext_10",
+        "name": "Ultimune 新红腰子精华",
+        "slot": "both",
+        "actives": "红山茶发酵精萃 + 益生元修护体系",
+        "retail": "$165（官方参考）",
+        "unit": "待核验容量单价",
+        "monthly_cost": 443,
+        "score": null
+      }
+    ]
+  },
+  "loreal": {
+    "brand": "欧莱雅 L'Oréal Paris",
+    "origin": "法国 · 大众功效",
+    "brandFile": "brand_loreal.html",
+    "skuCount": 3,
+    "tier": "extended",
+    "series": [
+      "20 霜 / 玻色因线",
+      "复颜玻尿酸线",
+      "紫熨斗眼霜线"
+    ],
+    "products": [
+      {
+        "id": "ext_11",
+        "name": "Revitalift 1.5% 玻尿酸丰盈精华",
+        "slot": "both",
+        "actives": "大/小分子透明质酸 1.5% 复配",
+        "retail": "¥259 / 30ml（参考）",
+        "unit": "¥86/10ml",
+        "monthly_cost": 118,
+        "score": null
+      },
+      {
+        "id": "ext_12",
+        "name": "复颜玻尿酸全脸淡纹眼霜（紫熨斗）",
+        "slot": "both",
+        "actives": "玻色因 PRO + 三重玻尿酸 + 咖啡因",
+        "retail": "¥299 / 30ml（参考）",
+        "unit": "¥100/10ml",
+        "monthly_cost": 100,
+        "score": null
+      },
+      {
+        "id": "ext_13",
+        "name": "复颜专研玻色因 20% 紧致面霜",
+        "slot": "pm",
+        "actives": "高浓度玻色因 PRO + 复合舒缓脂质",
+        "retail": "¥339 / 50g（参考）",
+        "unit": "¥68/10g",
+        "monthly_cost": 113,
+        "score": null
+      }
+    ]
+  },
+  "armani": {
+    "brand": "阿玛尼 Armani",
+    "origin": "意大利 · 奢护抗老",
+    "brandFile": "brand_armani.html",
+    "skuCount": 4,
+    "tier": "extended",
+    "series": [
+      "黑钥匙 Crema Nera"
+    ],
+    "products": [
+      {
+        "id": "arm_1",
+        "name": "黑钥匙至臻奂颜面霜（滋润版）",
+        "slot": "pm",
+        "actives": "南非凤凰草精萃 + 火山矿物质 + 脂质修护",
+        "retail": "$440 / 50ml（官方）",
+        "unit": "¥590/10ml",
+        "monthly_cost": 984,
+        "score": null
+      },
+      {
+        "id": "arm_2",
+        "name": "黑钥匙至臻奂颜面霜（轻盈版）",
+        "slot": "both",
+        "actives": "南非凤凰草精萃 + 火山矿物质（乳酪丝缎质地）",
+        "retail": "$440 / 50ml（官方）",
+        "unit": "¥590/10ml",
+        "monthly_cost": 984,
+        "score": null
+      },
+      {
+        "id": "arm_3",
+        "name": "黑钥匙紧致充盈精华",
+        "slot": "both",
+        "actives": "凤凰草复合精萃 + 胜肽与多糖保湿",
+        "retail": "$350 / 30ml（参考）",
+        "unit": "¥783/10ml",
+        "monthly_cost": 939,
+        "score": null
+      },
+      {
+        "id": "arm_4",
+        "name": "黑钥匙至臻奂颜眼霜",
+        "slot": "both",
+        "actives": "凤凰草精萃 + 咖啡因 + 舒缓脂质",
+        "retail": "$245 / 15g（参考）",
+        "unit": "¥1096/10g",
+        "monthly_cost": 548,
+        "score": null
+      }
+    ]
+  },
+  "sisley": {
+    "brand": "希思黎 Sisley",
+    "origin": "法国 · 植萃顶奢",
+    "brandFile": "brand_sisley.html",
+    "skuCount": 4,
+    "tier": "extended",
+    "series": [
+      "Sisleÿa 御致抗老",
+      "全能修护经典",
+      "黑玫瑰系列"
+    ],
+    "products": [
+      {
+        "id": "sis_1",
+        "name": "Sisleÿa 抗皱修活御致臻颜霜",
+        "slot": "both",
+        "actives": "复合植物抗老精萃 + 肽类/植萃抗氧化",
+        "retail": "$700 / 50ml（官方）",
+        "unit": "¥939/10ml",
+        "monthly_cost": 1566,
+        "score": null
+      },
+      {
+        "id": "sis_2",
+        "name": "Ecological Compound 全能乳液（升级版）",
+        "slot": "both",
+        "actives": "7 重植物精萃（积雪草/人参/牛蒡/绣线菊等）",
+        "retail": "$330 / 125ml（官方）",
+        "unit": "¥177/10ml",
+        "monthly_cost": 554,
+        "score": null
+      },
+      {
+        "id": "sis_3",
+        "name": "Sisleÿa 抗皱修活御致眼唇霜",
+        "slot": "both",
+        "actives": "植物抗老复合体系 + 咖啡因 + 舒缓精萃",
+        "retail": "$255 / 15ml（参考）",
+        "unit": "¥1141/10ml",
+        "monthly_cost": 570,
+        "score": null
+      },
+      {
+        "id": "sis_4",
+        "name": "黑玫瑰焕采紧致面膜",
+        "slot": "pm",
+        "actives": "黑玫瑰精萃 + 锦灯笼提取 + 植物角鲨烷",
+        "retail": "$210 / 60ml（参考）",
+        "unit": "¥235/10ml",
+        "monthly_cost": 403,
+        "score": null
+      }
+    ]
+  },
+  "lancome": {
+    "brand": "兰蔻 Lancôme",
+    "origin": "法国 · 集团旗舰",
+    "brandFile": "brand_lancome.html",
+    "skuCount": 3,
+    "tier": "extended",
+    "series": [
+      "塑颜三管",
+      "小黑瓶 Génifique",
+      "菁纯 Absolue"
+    ],
+    "products": [
+      {
+        "id": "lan_1",
+        "name": "菁纯臻颜精萃乳霜（轻盈/滋润）",
+        "slot": "pm",
+        "actives": "永盛玫瑰凝萃 + 玻色因",
+        "retail": "¥2,800 / 60ml（参考）",
+        "unit": "¥467/10ml",
+        "monthly_cost": 875,
+        "score": null
+      },
+      {
+        "id": "lan_2",
+        "name": "全新小黑瓶精华肌底液",
+        "slot": "both",
+        "actives": "β-葡聚糖 + 益生元复合物",
+        "retail": "¥1,150 / 50ml（参考）",
+        "unit": "¥230/10ml",
+        "monthly_cost": 460,
+        "score": null
+      },
+      {
+        "id": "lan_3",
+        "name": "塑颜三重臻效精华（三管精华）",
+        "slot": "am",
+        "actives": "阿魏酸 + 烟酰胺 + 透明质酸",
+        "retail": "¥1,280 / 50ml（参考）",
+        "unit": "¥256/10ml",
+        "monthly_cost": 512,
+        "score": null
+      }
+    ]
+  },
+  "guerlain": {
+    "brand": "娇兰 Guerlain",
+    "origin": "法国 · 顶奢护肤",
+    "brandFile": "brand_guerlain.html",
+    "skuCount": 2,
+    "tier": "extended",
+    "series": [
+      "帝皇蜂姿 Abeille Royale",
+      "御廷兰花 Orchidée"
+    ],
+    "products": [
+      {
+        "id": "gue_1",
+        "name": "御廷兰花卓能焕活面霜",
+        "slot": "pm",
+        "actives": "兰花分子精萃 + 脂质修护体系",
+        "retail": "¥4,150 / 50ml（参考）",
+        "unit": "¥830/10ml",
+        "monthly_cost": 1383,
+        "score": null
+      },
+      {
+        "id": "gue_2",
+        "name": "帝皇蜂姿复原蜜精华油",
+        "slot": "both",
+        "actives": "黑蜂蜂蜜精萃 + 蜂王浆",
+        "retail": "¥1,160 / 50ml（参考）",
+        "unit": "¥232/10ml",
+        "monthly_cost": 387,
+        "score": null
+      }
+    ]
+  },
+  "skii": {
+    "brand": "SK-II",
+    "origin": "日本 · 酵母科技",
+    "brandFile": "brand_skii.html",
+    "skuCount": 3,
+    "tier": "extended",
+    "series": [
+      "大红瓶赋能线",
+      "小灯泡亮肤线",
+      "神仙水经典线"
+    ],
+    "products": [
+      {
+        "id": "sk2_1",
+        "name": "护肤精华露（神仙水）",
+        "slot": "both",
+        "actives": "PITERA™ 半乳糖酵母样菌发酵产物",
+        "retail": "JPY 29,150 / 230ml（参考）",
+        "unit": "¥53/10ml",
+        "monthly_cost": 346,
+        "score": null
+      },
+      {
+        "id": "sk2_2",
+        "name": "SKINPOWER 赋能焕采精华霜",
+        "slot": "both",
+        "actives": "PITERA™ + 复合植萃",
+        "retail": "JPY 24,200 / 80g（参考）",
+        "unit": "¥126/10g",
+        "monthly_cost": 314,
+        "score": null
+      },
+      {
+        "id": "sk2_3",
+        "name": "光蕴臻采焕亮精华露（小灯泡）",
+        "slot": "am",
+        "actives": "PITERA™ + 烟酰胺 + SDL",
+        "retail": "JPY 31,350 / 50ml（参考）",
+        "unit": "¥260/10ml",
+        "monthly_cost": 520,
+        "score": null
+      }
+    ]
+  },
+  "decorte": {
+    "brand": "黛珂 Decorté",
+    "origin": "日本 · 日系奢护",
+    "brandFile": "brand_decorte.html",
+    "skuCount": 2,
+    "tier": "extended",
+    "series": [
+      "AQ 珍萃精颜",
+      "紫苏/牛油果"
+    ],
+    "products": [
+      {
+        "id": "dec_1",
+        "name": "Liposome 小紫瓶修护肌底精华",
+        "slot": "both",
+        "actives": "多层微囊脂质体 + 植物保湿",
+        "retail": "JPY 16,500 / 75ml（参考）",
+        "unit": "¥91/10ml",
+        "monthly_cost": 228,
+        "score": null
+      },
+      {
+        "id": "dec_2",
+        "name": "AQ 舒活凝萃面霜",
+        "slot": "pm",
+        "actives": "白桦水 + 复合植物修护精萃",
+        "retail": "JPY 22,000 / 45g（参考）",
+        "unit": "¥203/10g",
+        "monthly_cost": 304,
+        "score": null
+      }
+    ]
+  },
+  "cerave": {
+    "brand": "CeraVe 适乐肤",
+    "origin": "美国 · 药妆屏障",
+    "brandFile": "brand_cerave.html",
+    "skuCount": 2,
+    "tier": "extended",
+    "series": [
+      "神经酰胺基础线",
+      "维 A 平滑线"
+    ],
+    "products": [
+      {
+        "id": "cer_1",
+        "name": "C 乳 · 保湿润肤乳（修护屏障）",
+        "slot": "both",
+        "actives": "三重神经酰胺 + 透明质酸",
+        "retail": "$16 / 236ml（参考）",
+        "unit": "¥5/10ml",
+        "monthly_cost": 24,
+        "score": null
+      },
+      {
+        "id": "cer_2",
+        "name": "修护净颜视黄醇精华",
+        "slot": "pm",
+        "actives": "包裹视黄醇 + 烟酰胺 + 神经酰胺",
+        "retail": "$22 / 30ml（参考）",
+        "unit": "¥49/10ml",
+        "monthly_cost": 59,
+        "score": null
+      }
+    ]
+  },
+  "paulaschoice": {
+    "brand": "宝拉珍选 Paula's Choice",
+    "origin": "美国 · 成分功效",
+    "brandFile": "brand_paulaschoice.html",
+    "skuCount": 3,
+    "tier": "extended",
+    "series": [
+      "水杨酸经典线",
+      "维 A 抗老线",
+      "维 C 提亮线"
+    ],
+    "products": [
+      {
+        "id": "pc_1",
+        "name": "2% 水杨酸焕采精华液",
+        "slot": "pm",
+        "actives": "2% 水杨酸（BHA）+ 绿茶提取",
+        "retail": "$35 / 118ml（参考）",
+        "unit": "¥20/10ml",
+        "monthly_cost": 59,
+        "score": null
+      },
+      {
+        "id": "pc_2",
+        "name": "1% 临床视黄醇精华",
+        "slot": "pm",
+        "actives": "1% 视黄醇 + 多肽 + 甘草提取",
+        "retail": "$65 / 30ml（参考）",
+        "unit": "¥145/10ml",
+        "monthly_cost": 174,
+        "score": null
+      },
+      {
+        "id": "pc_3",
+        "name": "C15 超级维 C 精华",
+        "slot": "am",
+        "actives": "15% 左旋 C + VE + 阿魏酸",
+        "retail": "$55 / 20ml（参考）",
+        "unit": "¥184/10ml",
+        "monthly_cost": 184,
+        "score": null
+      }
+    ]
+  },
+  "theordinary": {
+    "brand": "The Ordinary",
+    "origin": "加拿大 · 极简原料",
+    "brandFile": "brand_theordinary.html",
+    "skuCount": 3,
+    "tier": "extended",
+    "series": [
+      "烟酰胺控油线",
+      "维 A 进阶线",
+      "胜肽入门线"
+    ],
+    "products": [
+      {
+        "id": "to_1",
+        "name": "多重胜肽 + 透明质酸精华（Buffet）",
+        "slot": "both",
+        "actives": "Matrixyl 3000 + 六胜肽 + 透明质酸",
+        "retail": "$19.9 / 30ml（参考）",
+        "unit": "¥45/10ml",
+        "monthly_cost": 61,
+        "score": null
+      },
+      {
+        "id": "to_2",
+        "name": "10% 烟酰胺 + 1% 锌精华",
+        "slot": "am",
+        "actives": "10% 烟酰胺 + 1% PCA 锌",
+        "retail": "$6 / 30ml（参考）",
+        "unit": "¥13/10ml",
+        "monthly_cost": 18,
+        "score": null
+      },
+      {
+        "id": "to_3",
+        "name": "视黄醇 0.5% 角鲨烷精华",
+        "slot": "pm",
+        "actives": "0.5% 视黄醇 + 植物角鲨烷",
+        "retail": "$9.1 / 30ml（参考）",
+        "unit": "¥20/10ml",
+        "monthly_cost": 24,
+        "score": null
+      }
+    ]
+  },
+  "winona": {
+    "brand": "薇诺娜 Winona",
+    "origin": "中国 · 敏肌专研",
+    "brandFile": "brand_winona.html",
+    "skuCount": 2,
+    "tier": "extended",
+    "series": [
+      "修白防晒线",
+      "舒敏保湿线"
+    ],
+    "products": [
+      {
+        "id": "win_1",
+        "name": "舒敏保湿特护霜",
+        "slot": "both",
+        "actives": "青刺果油 + 马齿苋提取",
+        "retail": "¥268 / 50g（参考）",
+        "unit": "¥54/10g",
+        "monthly_cost": 89,
+        "score": null
+      },
+      {
+        "id": "win_2",
+        "name": "清透防晒乳（SPF48 PA+++）",
+        "slot": "am",
+        "actives": "温和防晒剂 + 马齿苋舒缓体系",
+        "retail": "¥188 / 50g（参考）",
+        "unit": "¥38/10g",
+        "monthly_cost": 94,
+        "score": null
+      }
+    ]
   }
 }

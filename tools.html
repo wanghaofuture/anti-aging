@@ -914,6 +914,160 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 <div class="print-only container print-doc-foot"><span>早 C 晚 A 严格分时段；白天足量广谱防晒是所有抗老方案的前提。本单仅供消费决策与日常打卡参考，不构成医疗诊断。</span><span>wanghaofuture.github.io/anti-aging</span></div>
 </main>
+
+<section class="band band-alt" id="dePkStudio" style="padding:32px 0;border-top:1px solid #D6D6D6;">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <div>
+        <h2 style="margin:0;font-size:20px;color:#141414;">双品 PK 雷达图 & 一键生成分享长图</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:#6D6D6D;">任选两款站内单品横向对比（纯本地生成高清 PNG，发微信/收藏对比一眼看懂）。</p>
+      </div>
+      <button type="button" id="dePkExportBtn" style="padding:9px 16px;background:#57068C;color:#FFFFFF;border:none;font-size:13px;font-weight:700;cursor:pointer;">下载高清对比海报 (PNG)</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px;">
+      <select id="dePkSelA" aria-label="选择单品 A" style="padding:9px 12px;border:1px solid #B8B8B8;background:#FFFFFF;font-size:13px;color:#141414;"></select>
+      <select id="dePkSelB" aria-label="选择单品 B" style="padding:9px 12px;border:1px solid #B8B8B8;background:#FFFFFF;font-size:13px;color:#141414;"></select>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:center;background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #57068C;padding:18px;">
+      <div id="dePkSvgWrap" style="display:flex;justify-content:center;"></div>
+      <div id="dePkSummary" style="font-size:13.5px;color:#333333;line-height:1.65;"></div>
+    </div>
+  </div>
+</section>
+<script id="de-pk-studio-js">
+(function(){
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function metricsOf(p){
+    var sc = Number(p.score) || 75;
+    var mc = Number(p.monthly_cost) || 350;
+    var value = Math.max(25, Math.min(98, Math.round(112 - mc / 12)));
+    var actLen = String(p.actives || '').length;
+    var conc = Math.max(40, Math.min(95, 58 + Math.min(35, actLen)));
+    var gentle = /retinal|retinol|果酸|水杨酸|原.*维\s*c/i.test(String(p.actives||'')) ? 58 : (/修护|神经酰胺|积雪草|b5|玻色因/i.test(String(p.actives||'')) ? 90 : 72);
+    var ev = Math.max(45, Math.min(96, sc));
+    var budget = Math.max(20, Math.min(98, Math.round(100 - Math.min(80, mc / 15))));
+    return [value, ev, gentle, conc, budget];
+  }
+  var AXES = ['性价比','循证评分','温和度','活性密度','月费友好'];
+
+  function render(){
+    var cat = window.FULL_CATALOG || [];
+    var sa = document.getElementById('dePkSelA');
+    var sb = document.getElementById('dePkSelB');
+    var sw = document.getElementById('dePkSvgWrap');
+    var sm = document.getElementById('dePkSummary');
+    if (!sa || !sb || !sw || !sm || !cat.length) return;
+    var a = cat[Number(sa.value) || 0] || cat[0];
+    var b = cat[Number(sb.value) || 1] || cat[1] || cat[0];
+    var ma = metricsOf(a), mb = metricsOf(b);
+
+    var cx = 130, cy = 125, R = 86;
+    function pt(idx, val){
+      var ang = -Math.PI/2 + idx * (2*Math.PI/5);
+      var r = R * (val / 100);
+      return [cx + r*Math.cos(ang), cy + r*Math.sin(ang)];
+    }
+    function poly(vals){ return vals.map(function(v,i){ var p=pt(i,v); return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' '); }
+    var grids = [0.33, 0.66, 1].map(function(f){
+      return '<polygon points="' + AXES.map(function(_,i){ var p=pt(i,f*100); return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="#EEE6F3" stroke-width="1"/>';
+    }).join('');
+    var labels = AXES.map(function(lbl,i){
+      var p = pt(i, 120);
+      return '<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="#404040">'+lbl+'</text>';
+    }).join('');
+    sw.innerHTML = '<svg viewBox="0 0 260 250" width="260" height="250" xmlns="http://www.w3.org/2000/svg">'
+      + grids
+      + '<polygon points="'+poly(ma)+'" fill="rgba(87,6,140,0.22)" stroke="#57068C" stroke-width="2"/>'
+      + '<polygon points="'+poly(mb)+'" fill="rgba(171,130,197,0.24)" stroke="#7B5AA6" stroke-width="2" stroke-dasharray="4 3"/>'
+      + labels + '</svg>';
+
+    var ca = Number(a.monthly_cost)||0, cb = Number(b.monthly_cost)||0;
+    var diffYear = Math.round(Math.abs(ca - cb) * 12);
+    var cheaper = ca <= cb ? a : b;
+    sm.innerHTML =
+      '<div style="display:flex;gap:12px;margin-bottom:8px;font-size:12px;">'
+        + '<span style="color:#57068C;font-weight:700;">■ '+esc(a.brand)+' '+esc(a.name)+'</span>'
+        + '<span style="color:#7B5AA6;font-weight:700;">┄ '+esc(b.brand)+' '+esc(b.name)+'</span>'
+      + '</div>'
+      + '<p style="margin:0 0 6px;"><strong>单价对比：</strong>'+esc(a.unit||'-')+'（约 ¥'+Math.round(ca)+'/月） vs '+esc(b.unit||'-')+'（约 ¥'+Math.round(cb)+'/月）</p>'
+      + '<p style="margin:0 0 6px;"><strong>循证评分：</strong>'+(a.score||'-')+' 分 vs '+(b.score||'-')+' 分</p>'
+      + '<p style="margin:0 0 10px;"><strong>一年总账差：</strong>选 <strong>'+esc(cheaper.brand+' '+cheaper.name)+'</strong> 每年可少花约 <strong>¥'+diffYear.toLocaleString()+'</strong>。</p>'
+      + '<p style="margin:0;font-size:12px;color:#6D6D6D;">提示：雷达图为基于站内价格、评分与成分标签的估算视图，非仪器实测。</p>';
+  }
+
+  function exportPng(){
+    var cat = window.FULL_CATALOG || [];
+    var sa = document.getElementById('dePkSelA'), sb = document.getElementById('dePkSelB');
+    if (!sa || !sb || !cat.length) return;
+    var a = cat[Number(sa.value)||0] || cat[0];
+    var b = cat[Number(sb.value)||1] || cat[1] || cat[0];
+    var ca = Number(a.monthly_cost)||0, cb = Number(b.monthly_cost)||0;
+    var diff = Math.round(Math.abs(ca - cb) * 12);
+    var cheaper = ca <= cb ? a : b;
+
+    var cv = document.createElement('canvas');
+    cv.width = 1080; cv.height = 1350;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0,0,1080,1350);
+    ctx.fillStyle = '#111114'; ctx.fillRect(0,0,1080,220);
+    ctx.fillStyle = '#57068C'; ctx.fillRect(0,0,1080,14);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 46px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('循证肌研所 · 双品 PK 对比卡', 72, 118);
+    ctx.fillStyle = '#AB82C5'; ctx.font = '24px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('DERMA EVIDENCE LAB · 真实单价与一年总账', 72, 170);
+
+    function drawCard(x, p, color, tag){
+      ctx.fillStyle = '#F7F5FA'; ctx.fillRect(x, 280, 444, 520);
+      ctx.fillStyle = color; ctx.fillRect(x, 280, 444, 10);
+      ctx.fillStyle = color; ctx.font = 'bold 22px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(tag, x+32, 336);
+      ctx.fillStyle = '#141414'; ctx.font = 'bold 30px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(String(p.brand||'').slice(0,14), x+32, 392);
+      ctx.font = 'bold 26px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(String(p.name||'').slice(0,15), x+32, 438);
+      ctx.fillStyle = '#404040'; ctx.font = '24px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText('单价：' + (p.unit||'-'), x+32, 510);
+      ctx.fillText('月均：¥' + Math.round(Number(p.monthly_cost)||0) + ' / 月', x+32, 560);
+      ctx.fillText('评分：' + (p.score||'-') + ' 分', x+32, 610);
+      ctx.fillStyle = '#6D6D6D'; ctx.font = '20px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText('核心：' + String(p.actives||'').slice(0,17), x+32, 680);
+    }
+    drawCard(72, a, '#57068C', '单品 A');
+    drawCard(564, b, '#7B5AA6', '单品 B');
+
+    ctx.fillStyle = '#57068C'; ctx.fillRect(72, 860, 936, 170);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 32px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('一年净省结论：选 ' + cheaper.brand + ' ' + String(cheaper.name||'').slice(0,12), 112, 932);
+    ctx.font = 'bold 46px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('每年可少花约 ¥' + diff.toLocaleString(), 112, 994);
+
+    ctx.fillStyle = '#6D6D6D'; ctx.font = '22px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('说明：价格与评分基于站内公开资料折算，仅供参考，不构成医疗诊断。', 72, 1260);
+    ctx.fillText('https://wanghaofuture.github.io/anti-aging/', 72, 1298);
+
+    var link = document.createElement('a');
+    link.download = 'derma-evidence-pk.png';
+    link.href = cv.toDataURL('image/png');
+    link.click();
+  }
+
+  function init(){
+    var cat = window.FULL_CATALOG || [];
+    var sa = document.getElementById('dePkSelA'), sb = document.getElementById('dePkSelB');
+    if (!sa || !sb || !cat.length) return;
+    var opts = cat.map(function(p, i){ return '<option value="'+i+'">'+esc(p.brand)+' · '+esc(p.name)+'（¥'+Math.round(Number(p.monthly_cost)||0)+'/月）</option>'; }).join('');
+    sa.innerHTML = opts; sb.innerHTML = opts;
+    if (cat.length > 1) sb.value = '1';
+    sa.onchange = render; sb.onchange = render;
+    var btn = document.getElementById('dePkExportBtn');
+    if (btn) btn.onclick = exportPng;
+    render();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 <footer class="site-footer de-footer-v12">
   <div class="container">
     <div class="de-ft-grid">
@@ -2410,7 +2564,39 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       }).then(function(r){ return r.json(); }).then(function(d){
         clearTimeout(tmr);
         if (d && d.reply) {
-          wb.innerHTML = '<span class="ai-net-badge">GEMINI VISION</span><div style="margin-top:4px;white-space:pre-wrap;">' + esc(d.reply.trim()) + '</div>';
+          wb.innerHTML = '<span class="ai-net-badge">GEMINI VISION</span><div style="margin-top:4px;white-space:pre-wrap;">' + esc(d.reply.trim()) + '</div><div class="de-mm-savebar"><button type="button" class="de-mm-savebtn">+ 记入我的护肤柜（自定义）</button></div>';
+          var _sb = wb.querySelector('.de-mm-savebtn');
+          if (_sb) {
+            _sb.onclick = function(){
+              var bar = wb.querySelector('.de-mm-savebar');
+              if (!bar || bar.querySelector('form')) return;
+              var guessName = (q && q.length <= 24 && !q.includes('帮我扒')) ? q : '识图自定义产品';
+              bar.innerHTML = '<form style="display:grid;gap:5px;margin-top:4px;">'
+                + '<input class="mm-n" type="text" placeholder="产品名称" value="' + esc(guessName) + '" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;">'
+                + '<input class="mm-a" type="text" placeholder="核心成分（如 视黄醇 / 维C / B5）" value="" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;">'
+                + '<select class="mm-s" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;"><option value="修护保湿">修护保湿</option><option value="维A抗老">维A抗老</option><option value="抗氧维C">抗氧维C</option><option value="酸类角质">酸类角质</option><option value="防晒防护">防晒防护</option></select>'
+                + '<button type="submit" class="de-mm-savebtn">确认加入在用护肤柜</button></form>';
+              bar.querySelector('form').onsubmit = function(ev){
+                ev.preventDefault();
+                try {
+                  var arr = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]');
+                  arr.push({
+                    id: 'custom_' + Date.now(),
+                    brand: '自定义',
+                    name: bar.querySelector('.mm-n').value.trim() || '识图产品',
+                    actives: bar.querySelector('.mm-a').value.trim(),
+                    slot: bar.querySelector('.mm-s').value,
+                    monthly_cost: 0,
+                    status: 'active',
+                    custom: true,
+                    added_at: new Date().toISOString().slice(0, 10)
+                  });
+                  localStorage.setItem('de_my_shelf_v1', JSON.stringify(arr));
+                  bar.innerHTML = '<span style="font-size:11.5px;color:#57068C;font-weight:700;">✓ 已加入护肤柜并纳入冲突与排班检测</span>';
+                } catch(err){}
+              };
+            };
+          }
           try {
             var hist = JSON.parse(sessionStorage.getItem('de_ai_hist_v1') || '[]');
             hist.push({ role: 'user', text: '[上传成分表/产品图] ' + q.slice(0, 80) });
@@ -2433,6 +2619,129 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else setTimeout(mount, 120);
+})();
+</script>
+<style id="de-v21-global-style">
+.de-cmdk-mask{position:fixed;inset:0;background:rgba(17,17,20,.62);z-index:10050;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;}
+.de-cmdk-mask.is-open{display:flex;}
+.de-cmdk-box{width:min(580px,100%);background:#FFFFFF;border-top:4px solid #57068C;box-shadow:0 20px 52px rgba(0,0,0,.3);overflow:hidden;font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;}
+.de-cmdk-in{width:100%;box-sizing:border-box;border:none;border-bottom:1px solid #EEE6F3;padding:14px 16px;font-size:15px;outline:none;color:#141414;}
+.de-cmdk-list{max-height:360px;overflow:auto;padding:6px;}
+.de-cmdk-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;text-decoration:none;color:#141414;font-size:13px;border-left:3px solid transparent;cursor:pointer;}
+.de-cmdk-item:hover{background:#F7F5FA;border-left-color:#57068C;}
+.de-cmdk-tag{font-size:10.5px;color:#57068C;font-weight:700;padding:2px 6px;background:#EEE6F3;}
+.de-mm-savebar{margin-top:8px;padding-top:8px;border-top:1px dashed #D6D6D6;}
+.de-mm-savebtn{padding:4px 10px;font-size:11.5px;font-weight:700;border:1px solid #57068C;background:#F7F5FA;color:#330662;cursor:pointer;}
+.de-mm-savebtn:hover{background:#57068C;color:#FFFFFF;}
+</style>
+<script id="de-cmdk-palette">
+(function(){
+  if (window._deCmdkInit) return;
+  window._deCmdkInit = true;
+  var PAGES = [
+    { t:'首页 · 智能决策台', u:'index.html', tag:'页面' },
+    { t:'AI 五区光学测肤（七维分析）', u:'skin_ai.html', tag:'工具' },
+    { t:'我的护肤柜 & 早晚排班打卡', u:'shelf.html', tag:'工具' },
+    { t:'决策工具 & 双品 PK 海报', u:'tools.html', tag:'工具' },
+    { t:'省钱平替排行榜', u:'dupes.html', tag:'工具' },
+    { t:'品牌图鉴（23 大品牌）', u:'brands.html', tag:'品牌' },
+    { t:'配方百科 & 成分冲突', u:'ingredients.html', tag:'百科' },
+    { t:'循证文献库（实时 PubMed）', u:'evidence.html', tag:'文献' }
+  ];
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function ensure(){
+    if (document.getElementById('deCmdkMask')) return;
+    var m = document.createElement('div');
+    m.id = 'deCmdkMask'; m.className = 'de-cmdk-mask';
+    m.innerHTML = '<div class="de-cmdk-box"><input id="deCmdkIn" class="de-cmdk-in" type="text" placeholder="搜索品牌、单品、成分或页面（Esc 关闭）…"><div id="deCmdkList" class="de-cmdk-list"></div></div>';
+    document.body.appendChild(m);
+    m.onclick = function(e){ if (e.target === m) m.classList.remove('is-open'); };
+    var inp = document.getElementById('deCmdkIn');
+    var list = document.getElementById('deCmdkList');
+    function draw(q){
+      q = String(q||'').trim().toLowerCase();
+      var out = [];
+      PAGES.forEach(function(p){ if (!q || p.t.toLowerCase().includes(q)) out.push(p); });
+      var cat = window.FULL_CATALOG || [];
+      if (q) {
+        cat.forEach(function(x){
+          var hay = ((x.brand||'')+' '+(x.name||'')+' '+(x.actives||'')).toLowerCase();
+          if (hay.includes(q)) out.push({ t: (x.brand||'')+' · '+(x.name||''), u: (x.brandFile||'brands.html'), tag: '¥'+Math.round(Number(x.monthly_cost)||0)+'/月' });
+        });
+      } else {
+        out.push({ t:'导出一键全站本地备份 (JSON)', act:'export', tag:'备份' });
+      }
+      list.innerHTML = out.slice(0, 12).map(function(it){
+        if (it.act === 'export') return '<div class="de-cmdk-item" data-act="export"><span>'+esc(it.t)+'</span><span class="de-cmdk-tag">'+esc(it.tag)+'</span></div>';
+        return '<a class="de-cmdk-item" href="./'+esc(it.u)+'"><span>'+esc(it.t)+'</span><span class="de-cmdk-tag">'+esc(it.tag)+'</span></a>';
+      }).join('') || '<div style="padding:14px;font-size:13px;color:#6D6D6D;">没搜到匹配项，试试搜「视黄醇 / 珀莱雅 / 测肤」。</div>';
+      list.querySelectorAll('[data-act="export"]').forEach(function(el){
+        el.onclick = function(){ m.classList.remove('is-open'); if (window.deExportAllBackup) window.deExportAllBackup(); };
+      });
+    }
+    inp.oninput = function(){ draw(inp.value); };
+    draw('');
+  }
+  window.deOpenCmdk = function(){
+    ensure();
+    var m = document.getElementById('deCmdkMask');
+    m.classList.add('is-open');
+    setTimeout(function(){ var i=document.getElementById('deCmdkIn'); if(i){ i.value=''; i.dispatchEvent(new Event('input')); i.focus(); } }, 20);
+  };
+  document.addEventListener('keydown', function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); window.deOpenCmdk(); }
+    if (e.key === 'Escape'){ var m = document.getElementById('deCmdkMask'); if (m) m.classList.remove('is-open'); }
+  });
+})();
+</script>
+<script id="de-global-backup">
+(function(){
+  if (window._deBackupInit) return;
+  window._deBackupInit = true;
+  var KEYS = ['de_my_shelf_v1','de_user_profile_v1','de_skin_history_v1','de_cycle_log_v1'];
+  window.deExportAllBackup = function(){
+    var data = { exported_at: new Date().toISOString(), app: 'derma-evidence-lab' };
+    KEYS.forEach(function(k){ try { var v = localStorage.getItem(k); if (v) data[k] = JSON.parse(v); } catch(e){} });
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'derma-evidence-backup-' + new Date().toISOString().slice(0,10) + '.json';
+    a.click();
+  };
+  window.deImportAllBackup = function(file){
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      try {
+        var obj = JSON.parse(fr.result);
+        KEYS.forEach(function(k){ if (obj[k] !== undefined) localStorage.setItem(k, JSON.stringify(obj[k])); });
+        if (window.deShelfToast) window.deShelfToast('✓ 全站数据已恢复，刷新页面生效');
+        else location.reload();
+      } catch(e){
+        if (window.deShelfToast) window.deShelfToast('备份文件格式有误，未导入');
+      }
+    };
+    fr.readAsText(file);
+  };
+  function mountBar(){
+    var ft = document.querySelector('footer.site-footer');
+    if (!ft || document.getElementById('deGlobalBackupBar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'deGlobalBackupBar';
+    bar.style.cssText = 'max-width:1280px;margin:14px auto 0;padding:12px 24px 0;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:#B8B8B8;';
+    bar.innerHTML = '<span>本地数据工具：</span>'
+      + '<button type="button" id="deGbExport" style="padding:4px 10px;border:1px solid #AB82C5;background:transparent;color:#FFFFFF;font-size:11.5px;cursor:pointer;">一键导出全站备份</button>'
+      + '<button type="button" id="deGbImportBtn" style="padding:4px 10px;border:1px solid #6D6D6D;background:transparent;color:#FFFFFF;font-size:11.5px;cursor:pointer;">导入恢复</button>'
+      + '<button type="button" id="deGbCmdk" style="padding:4px 10px;border:1px solid #6D6D6D;background:transparent;color:#AB82C5;font-size:11.5px;cursor:pointer;">⌘K / Ctrl+K 全局搜索</button>'
+      + '<input type="file" id="deGbFile" accept="application/json" style="display:none;">';
+    ft.appendChild(bar);
+    document.getElementById('deGbExport').onclick = window.deExportAllBackup;
+    document.getElementById('deGbImportBtn').onclick = function(){ document.getElementById('deGbFile').click(); };
+    document.getElementById('deGbFile').onchange = function(e){ window.deImportAllBackup(e.target.files[0]); e.target.value=''; };
+    document.getElementById('deGbCmdk').onclick = function(){ if (window.deOpenCmdk) window.deOpenCmdk(); };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountBar);
+  else mountBar();
 })();
 </script>
 </body>

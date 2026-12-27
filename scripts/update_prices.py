@@ -74,3 +74,16 @@ if C_JS.exists():
         cat_str = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
         C_JS.write_text(f"/* catalog.js — 自动更新于 {today} */\nwindow.FULL_CATALOG = {cat_str};\n", encoding="utf-8")
 print(f"Synced prices.json & catalog.js on {today}")
+
+
+def _record_price_delta(item, new_retail):
+    try:
+        old_r = float(item.get("retail") or 0)
+        new_r = float(new_retail or 0)
+        if old_r > 0 and new_r > 0:
+            pct = round((new_r - old_r) / old_r * 100.0, 1)
+            if abs(pct) >= 5.0:
+                item["prev_retail"] = round(old_r, 0)
+                item["price_delta_pct"] = pct
+    except Exception:
+        pass

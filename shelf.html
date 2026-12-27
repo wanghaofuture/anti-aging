@@ -807,6 +807,197 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 </section>
 
 </main>
+
+<section class="band" id="deShelfAnalytics" style="padding:28px 0;border-top:1px solid #D6D6D6;">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+      <div>
+        <h2 style="margin:0;font-size:20px;color:#141414;">早晚护肤排班打卡表 & 维 A 耐受日历</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:#6D6D6D;">自动读取你的「在用中」护肤柜生成 7 天皮肤周期表，点勾打卡记录连续天数与耐受反馈。</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <select id="deCycleMode" aria-label="选择耐受节奏" style="padding:6px 10px;border:1px solid #B8B8B8;background:#FFFFFF;font-size:12.5px;color:#141414;">
+          <option value="beginner">新手保守（每周 2 晚维 A）</option>
+          <option value="balanced" selected>均衡进阶（刷酸 + 维 A + 修护循环）</option>
+          <option value="advanced">耐受进阶（隔晚维 A）</option>
+        </select>
+        <span id="deStreakBadge" style="padding:5px 11px;background:#57068C;color:#FFFFFF;font-size:12px;font-weight:700;">已连续打卡 0 天</span>
+      </div>
+    </div>
+    <div id="deCycleGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;"></div>
+    <div style="margin-top:28px;padding-top:22px;border-top:1px solid #EEE6F3;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:20px;color:#141414;">护肤月账单与成本复盘</h2>
+        <span id="deBillTotal" style="font-size:13px;color:#57068C;font-weight:700;"></span>
+      </div>
+      <div id="deBillBars" style="display:grid;gap:10px;"></div>
+      <div id="deBillInsights" style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;"></div>
+    </div>
+  </div>
+</section>
+<script id="de-shelf-v21-js">
+(function(){
+  var SHELF_KEY = 'de_my_shelf_v1';
+  var LOG_KEY = 'de_cycle_log_v1';
+  var DAYS = ['周一','周二','周三','周四','周五','周六','周日'];
+
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function getActive(){
+    try { return JSON.parse(localStorage.getItem(SHELF_KEY)||'[]').filter(function(x){ return x.status === 'active'; }); }
+    catch(e){ return []; }
+  }
+  function getLog(){
+    try { return JSON.parse(localStorage.getItem(LOG_KEY)||'{}') || {}; }
+    catch(e){ return {}; }
+  }
+  function saveLog(o){ try { localStorage.setItem(LOG_KEY, JSON.stringify(o)); } catch(e){} }
+
+  function catOf(x){
+    var h = ((x.slot||'') + ' ' + (x.name||'') + ' ' + (x.actives||'')).toLowerCase();
+    if (/spf|防晒|sun/.test(h)) return '防晒防护';
+    if (/retinol|retinal|维\s*a|a醇|a醛|补骨脂/.test(h)) return '维A抗老';
+    if (/ascorbic|维\s*c|抗氧|麦角硫因|阿魏|早c/.test(h)) return '抗氧维C';
+    if (/果酸|水杨酸|aha|bha|乙醇酸|杏仁酸/.test(h)) return '酸类角质';
+    if (/修护|屏障|积雪草|神经酰胺|b5|泛红|玻色因|保湿|面霜/.test(h)) return '修护保湿';
+    return '其他';
+  }
+  function costOf(x){
+    if (x.monthly_cost && x.monthly_cost > 0) return Number(x.monthly_cost);
+    var cat = window.FULL_CATALOG || [];
+    for (var i=0;i<cat.length;i++) if (cat[i].id === x.id && cat[i].monthly_cost) return Number(cat[i].monthly_cost);
+    return 0;
+  }
+
+  function renderCycle(){
+    var grid = document.getElementById('deCycleGrid');
+    var badge = document.getElementById('deStreakBadge');
+    var modeEl = document.getElementById('deCycleMode');
+    if (!grid || !modeEl) return;
+    var mode = modeEl.value || 'balanced';
+    var active = getActive();
+    var byCat = { '防晒防护':[], '抗氧维C':[], '维A抗老':[], '酸类角质':[], '修护保湿':[], '其他':[] };
+    active.forEach(function(x){ byCat[catOf(x)].push(x.name || x.brand || '单品'); });
+
+    var plan = mode === 'beginner'
+      ? ['修护夜','维A夜','修护夜','修护夜','维A夜','修护夜','修护夜']
+      : (mode === 'advanced'
+        ? ['维A夜','修护夜','维A夜','修护夜','维A夜','酸类/维A','修护夜']
+        : ['刷酸夜','维A夜','修护夜','修护夜','维A夜','修护夜','修护夜']);
+
+    var amLine = (byCat['抗氧维C'][0] ? byCat['抗氧维C'][0] + ' → ' : '温和洁面 → ') + (byCat['防晒防护'][0] || '足量防晒 SPF30+');
+    var log = getLog();
+    var todayIdx = (new Date().getDay() + 6) % 7;
+
+    var streak = 0;
+    Object.keys(log).forEach(function(k){ if (log[k] && log[k].done) streak++; });
+    if (badge) badge.textContent = '本周已打卡 ' + streak + ' / 7 天';
+
+    grid.innerHTML = DAYS.map(function(day, i){
+      var night = plan[i];
+      var rec = log[day] || {};
+      var isToday = i === todayIdx;
+      var pmProd = night.indexOf('维A') >= 0 ? (byCat['维A抗老'][0] || '维A精华（低频）')
+        : (night.indexOf('刷酸') >= 0 ? (byCat['酸类角质'][0] || '温和酸类 / 跳过改为修护') : (byCat['修护保湿'][0] || '屏障修护面霜'));
+      var bg = rec.done ? '#F7F5FA' : '#FFFFFF';
+      var bd = isToday ? '#57068C' : (rec.done ? '#AB82C5' : '#D6D6D6');
+      var fb = rec.fb || '稳妥';
+      return '<div style="background:'+bg+';border:1px solid '+bd+';border-top:3px solid '+(night==='修护夜'?'#7B5AA6':'#57068C')+';padding:11px;display:flex;flex-direction:column;gap:6px;font-size:12px;">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#141414;">'+day+(isToday?' · 今天':'')+'</strong><span style="font-size:10.5px;color:#57068C;font-weight:700;">'+night+'</span></div>'
+        + '<div style="color:#6D6D6D;line-height:1.4;">☀ '+esc(amLine.slice(0,22))+'</div>'
+        + '<div style="color:#333333;line-height:1.4;">🌙 '+esc(pmProd.slice(0,22))+'</div>'
+        + '<div style="margin-top:auto;display:flex;gap:4px;align-items:center;">'
+          + '<button type="button" data-day="'+day+'" class="de-cyc-chk" style="flex:1;padding:4px 6px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #57068C;background:'+(rec.done?'#57068C':'#FFFFFF')+';color:'+(rec.done?'#FFFFFF':'#330662')+';">'+(rec.done?'✓ 已打卡':'打卡')+'</button>'
+          + '<select data-day="'+day+'" class="de-cyc-fb" aria-label="耐受反馈" style="padding:3px 2px;font-size:10.5px;border:1px solid #D6D6D6;background:#FFFFFF;color:#333333;">'
+            + '<option'+(fb==='稳妥'?' selected':'')+'>稳妥</option>'
+            + '<option'+(fb==='微刺痛'?' selected':'')+'>微刺痛</option>'
+            + '<option'+(fb==='泛红脱皮'?' selected':'')+'>泛红脱皮</option>'
+          + '</select>'
+        + '</div></div>';
+    }).join('');
+
+    grid.querySelectorAll('.de-cyc-chk').forEach(function(btn){
+      btn.onclick = function(){
+        var d = btn.getAttribute('data-day');
+        var l = getLog();
+        l[d] = l[d] || { fb: '稳妥' };
+        l[d].done = !l[d].done;
+        saveLog(l);
+        renderCycle();
+      };
+    });
+    grid.querySelectorAll('.de-cyc-fb').forEach(function(sel){
+      sel.onchange = function(){
+        var d = sel.getAttribute('data-day');
+        var l = getLog();
+        l[d] = l[d] || { done: false };
+        l[d].fb = sel.value;
+        saveLog(l);
+      };
+    });
+  }
+
+  function renderBill(){
+    var bars = document.getElementById('deBillBars');
+    var totEl = document.getElementById('deBillTotal');
+    var ins = document.getElementById('deBillInsights');
+    if (!bars || !totEl || !ins) return;
+    var active = getActive();
+    if (!active.length){
+      totEl.textContent = '暂无在用产品';
+      bars.innerHTML = '<div style="padding:14px;background:#F7F5FA;border:1px solid #EEE6F3;font-size:13px;color:#6D6D6D;">先去品牌页或 AI 抽屉把在用产品加入护肤柜，这里会自动算出月度/年度投入分布与重复功能提醒。</div>';
+      ins.innerHTML = '';
+      return;
+    }
+    var groups = {};
+    var counts = {};
+    var total = 0;
+    var bestVal = null;
+    active.forEach(function(x){
+      var c = catOf(x);
+      var m = costOf(x);
+      groups[c] = (groups[c] || 0) + m;
+      counts[c] = (counts[c] || 0) + 1;
+      total += m;
+      if (m > 0 && (!bestVal || m < bestVal.cost)) bestVal = { name: x.name || x.brand, cost: m, cat: c };
+    });
+    totEl.textContent = '月均约 ¥' + Math.round(total).toLocaleString() + ' · 折合年账约 ¥' + Math.round(total * 12).toLocaleString();
+    var keys = Object.keys(groups).sort(function(a,b){ return groups[b] - groups[a]; });
+    var shades = ['#57068C','#702B9D','#7B5AA6','#8900E1','#AB82C5','#6D6D6D'];
+    bars.innerHTML = keys.map(function(k, idx){
+      var val = Math.round(groups[k]);
+      var pct = total > 0 ? Math.round(groups[k] / total * 100) : 0;
+      return '<div style="display:grid;grid-template-columns:86px 1fr 110px;align-items:center;gap:10px;font-size:12.5px;">'
+        + '<strong style="color:#141414;">'+k+' ('+counts[k]+')</strong>'
+        + '<div style="height:12px;background:#EEE6F3;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:'+shades[idx % shades.length]+';"></div></div>'
+        + '<span style="text-align:right;color:#333333;font-variant-numeric:tabular-nums;">¥'+val+'/月 · '+pct+'%</span>'
+      + '</div>';
+    }).join('');
+
+    var cards = [];
+    if (bestVal) {
+      cards.push('<div style="padding:12px 14px;background:#F7F5FA;border:1px solid #EEE6F3;border-left:3px solid #57068C;font-size:12.5px;line-height:1.55;"><strong>省钱担当 · </strong>'+esc(bestVal.name)+'（'+bestVal.cat+'）月均仅 <strong>¥'+Math.round(bestVal.cost)+'</strong>，是当前在用里最扛打的性价比单品。</div>');
+    }
+    var dupCats = Object.keys(counts).filter(function(k){ return k !== '其他' && k !== '修护保湿' && counts[k] >= 2; });
+    if (dupCats.length) {
+      cards.push('<div style="padding:12px 14px;background:#FAF8FC;border:1px solid #D6D6D6;border-left:3px solid #8900E1;font-size:12.5px;line-height:1.55;"><strong>重复功能提醒 · </strong>你在用的 <strong>'+dupCats.join('、')+'</strong> 都有 2 件及以上！可以错开早晚或空瓶后再补，能省下一笔冤枉钱。</div>');
+    } else {
+      cards.push('<div style="padding:12px 14px;background:#FFFFFF;border:1px solid #D6D6D6;font-size:12.5px;line-height:1.55;color:#404040;"><strong>结构评价 · </strong>当前在用功效分布很精简，没有明显同功能堆砌，继续保持。</div>');
+    }
+    ins.innerHTML = cards.join('');
+  }
+
+  function init(){
+    var m = document.getElementById('deCycleMode');
+    if (m) m.onchange = renderCycle;
+    renderCycle();
+    renderBill();
+    window.addEventListener('storage', function(){ renderCycle(); renderBill(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 <footer class="site-footer de-footer-v12">
   <div class="container">
     <div class="de-ft-grid">
@@ -2291,7 +2482,39 @@ window.deShelfConfirmDialog = function(msg, onOk){
       }).then(function(r){ return r.json(); }).then(function(d){
         clearTimeout(tmr);
         if (d && d.reply) {
-          wb.innerHTML = '<span class="ai-net-badge">GEMINI VISION</span><div style="margin-top:4px;white-space:pre-wrap;">' + esc(d.reply.trim()) + '</div>';
+          wb.innerHTML = '<span class="ai-net-badge">GEMINI VISION</span><div style="margin-top:4px;white-space:pre-wrap;">' + esc(d.reply.trim()) + '</div><div class="de-mm-savebar"><button type="button" class="de-mm-savebtn">+ 记入我的护肤柜（自定义）</button></div>';
+          var _sb = wb.querySelector('.de-mm-savebtn');
+          if (_sb) {
+            _sb.onclick = function(){
+              var bar = wb.querySelector('.de-mm-savebar');
+              if (!bar || bar.querySelector('form')) return;
+              var guessName = (q && q.length <= 24 && !q.includes('帮我扒')) ? q : '识图自定义产品';
+              bar.innerHTML = '<form style="display:grid;gap:5px;margin-top:4px;">'
+                + '<input class="mm-n" type="text" placeholder="产品名称" value="' + esc(guessName) + '" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;">'
+                + '<input class="mm-a" type="text" placeholder="核心成分（如 视黄醇 / 维C / B5）" value="" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;">'
+                + '<select class="mm-s" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;"><option value="修护保湿">修护保湿</option><option value="维A抗老">维A抗老</option><option value="抗氧维C">抗氧维C</option><option value="酸类角质">酸类角质</option><option value="防晒防护">防晒防护</option></select>'
+                + '<button type="submit" class="de-mm-savebtn">确认加入在用护肤柜</button></form>';
+              bar.querySelector('form').onsubmit = function(ev){
+                ev.preventDefault();
+                try {
+                  var arr = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]');
+                  arr.push({
+                    id: 'custom_' + Date.now(),
+                    brand: '自定义',
+                    name: bar.querySelector('.mm-n').value.trim() || '识图产品',
+                    actives: bar.querySelector('.mm-a').value.trim(),
+                    slot: bar.querySelector('.mm-s').value,
+                    monthly_cost: 0,
+                    status: 'active',
+                    custom: true,
+                    added_at: new Date().toISOString().slice(0, 10)
+                  });
+                  localStorage.setItem('de_my_shelf_v1', JSON.stringify(arr));
+                  bar.innerHTML = '<span style="font-size:11.5px;color:#57068C;font-weight:700;">✓ 已加入护肤柜并纳入冲突与排班检测</span>';
+                } catch(err){}
+              };
+            };
+          }
           try {
             var hist = JSON.parse(sessionStorage.getItem('de_ai_hist_v1') || '[]');
             hist.push({ role: 'user', text: '[上传成分表/产品图] ' + q.slice(0, 80) });
@@ -2314,6 +2537,129 @@ window.deShelfConfirmDialog = function(msg, onOk){
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else setTimeout(mount, 120);
+})();
+</script>
+<style id="de-v21-global-style">
+.de-cmdk-mask{position:fixed;inset:0;background:rgba(17,17,20,.62);z-index:10050;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;}
+.de-cmdk-mask.is-open{display:flex;}
+.de-cmdk-box{width:min(580px,100%);background:#FFFFFF;border-top:4px solid #57068C;box-shadow:0 20px 52px rgba(0,0,0,.3);overflow:hidden;font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;}
+.de-cmdk-in{width:100%;box-sizing:border-box;border:none;border-bottom:1px solid #EEE6F3;padding:14px 16px;font-size:15px;outline:none;color:#141414;}
+.de-cmdk-list{max-height:360px;overflow:auto;padding:6px;}
+.de-cmdk-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;text-decoration:none;color:#141414;font-size:13px;border-left:3px solid transparent;cursor:pointer;}
+.de-cmdk-item:hover{background:#F7F5FA;border-left-color:#57068C;}
+.de-cmdk-tag{font-size:10.5px;color:#57068C;font-weight:700;padding:2px 6px;background:#EEE6F3;}
+.de-mm-savebar{margin-top:8px;padding-top:8px;border-top:1px dashed #D6D6D6;}
+.de-mm-savebtn{padding:4px 10px;font-size:11.5px;font-weight:700;border:1px solid #57068C;background:#F7F5FA;color:#330662;cursor:pointer;}
+.de-mm-savebtn:hover{background:#57068C;color:#FFFFFF;}
+</style>
+<script id="de-cmdk-palette">
+(function(){
+  if (window._deCmdkInit) return;
+  window._deCmdkInit = true;
+  var PAGES = [
+    { t:'首页 · 智能决策台', u:'index.html', tag:'页面' },
+    { t:'AI 五区光学测肤（七维分析）', u:'skin_ai.html', tag:'工具' },
+    { t:'我的护肤柜 & 早晚排班打卡', u:'shelf.html', tag:'工具' },
+    { t:'决策工具 & 双品 PK 海报', u:'tools.html', tag:'工具' },
+    { t:'省钱平替排行榜', u:'dupes.html', tag:'工具' },
+    { t:'品牌图鉴（23 大品牌）', u:'brands.html', tag:'品牌' },
+    { t:'配方百科 & 成分冲突', u:'ingredients.html', tag:'百科' },
+    { t:'循证文献库（实时 PubMed）', u:'evidence.html', tag:'文献' }
+  ];
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function ensure(){
+    if (document.getElementById('deCmdkMask')) return;
+    var m = document.createElement('div');
+    m.id = 'deCmdkMask'; m.className = 'de-cmdk-mask';
+    m.innerHTML = '<div class="de-cmdk-box"><input id="deCmdkIn" class="de-cmdk-in" type="text" placeholder="搜索品牌、单品、成分或页面（Esc 关闭）…"><div id="deCmdkList" class="de-cmdk-list"></div></div>';
+    document.body.appendChild(m);
+    m.onclick = function(e){ if (e.target === m) m.classList.remove('is-open'); };
+    var inp = document.getElementById('deCmdkIn');
+    var list = document.getElementById('deCmdkList');
+    function draw(q){
+      q = String(q||'').trim().toLowerCase();
+      var out = [];
+      PAGES.forEach(function(p){ if (!q || p.t.toLowerCase().includes(q)) out.push(p); });
+      var cat = window.FULL_CATALOG || [];
+      if (q) {
+        cat.forEach(function(x){
+          var hay = ((x.brand||'')+' '+(x.name||'')+' '+(x.actives||'')).toLowerCase();
+          if (hay.includes(q)) out.push({ t: (x.brand||'')+' · '+(x.name||''), u: (x.brandFile||'brands.html'), tag: '¥'+Math.round(Number(x.monthly_cost)||0)+'/月' });
+        });
+      } else {
+        out.push({ t:'导出一键全站本地备份 (JSON)', act:'export', tag:'备份' });
+      }
+      list.innerHTML = out.slice(0, 12).map(function(it){
+        if (it.act === 'export') return '<div class="de-cmdk-item" data-act="export"><span>'+esc(it.t)+'</span><span class="de-cmdk-tag">'+esc(it.tag)+'</span></div>';
+        return '<a class="de-cmdk-item" href="./'+esc(it.u)+'"><span>'+esc(it.t)+'</span><span class="de-cmdk-tag">'+esc(it.tag)+'</span></a>';
+      }).join('') || '<div style="padding:14px;font-size:13px;color:#6D6D6D;">没搜到匹配项，试试搜「视黄醇 / 珀莱雅 / 测肤」。</div>';
+      list.querySelectorAll('[data-act="export"]').forEach(function(el){
+        el.onclick = function(){ m.classList.remove('is-open'); if (window.deExportAllBackup) window.deExportAllBackup(); };
+      });
+    }
+    inp.oninput = function(){ draw(inp.value); };
+    draw('');
+  }
+  window.deOpenCmdk = function(){
+    ensure();
+    var m = document.getElementById('deCmdkMask');
+    m.classList.add('is-open');
+    setTimeout(function(){ var i=document.getElementById('deCmdkIn'); if(i){ i.value=''; i.dispatchEvent(new Event('input')); i.focus(); } }, 20);
+  };
+  document.addEventListener('keydown', function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); window.deOpenCmdk(); }
+    if (e.key === 'Escape'){ var m = document.getElementById('deCmdkMask'); if (m) m.classList.remove('is-open'); }
+  });
+})();
+</script>
+<script id="de-global-backup">
+(function(){
+  if (window._deBackupInit) return;
+  window._deBackupInit = true;
+  var KEYS = ['de_my_shelf_v1','de_user_profile_v1','de_skin_history_v1','de_cycle_log_v1'];
+  window.deExportAllBackup = function(){
+    var data = { exported_at: new Date().toISOString(), app: 'derma-evidence-lab' };
+    KEYS.forEach(function(k){ try { var v = localStorage.getItem(k); if (v) data[k] = JSON.parse(v); } catch(e){} });
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'derma-evidence-backup-' + new Date().toISOString().slice(0,10) + '.json';
+    a.click();
+  };
+  window.deImportAllBackup = function(file){
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      try {
+        var obj = JSON.parse(fr.result);
+        KEYS.forEach(function(k){ if (obj[k] !== undefined) localStorage.setItem(k, JSON.stringify(obj[k])); });
+        if (window.deShelfToast) window.deShelfToast('✓ 全站数据已恢复，刷新页面生效');
+        else location.reload();
+      } catch(e){
+        if (window.deShelfToast) window.deShelfToast('备份文件格式有误，未导入');
+      }
+    };
+    fr.readAsText(file);
+  };
+  function mountBar(){
+    var ft = document.querySelector('footer.site-footer');
+    if (!ft || document.getElementById('deGlobalBackupBar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'deGlobalBackupBar';
+    bar.style.cssText = 'max-width:1280px;margin:14px auto 0;padding:12px 24px 0;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:#B8B8B8;';
+    bar.innerHTML = '<span>本地数据工具：</span>'
+      + '<button type="button" id="deGbExport" style="padding:4px 10px;border:1px solid #AB82C5;background:transparent;color:#FFFFFF;font-size:11.5px;cursor:pointer;">一键导出全站备份</button>'
+      + '<button type="button" id="deGbImportBtn" style="padding:4px 10px;border:1px solid #6D6D6D;background:transparent;color:#FFFFFF;font-size:11.5px;cursor:pointer;">导入恢复</button>'
+      + '<button type="button" id="deGbCmdk" style="padding:4px 10px;border:1px solid #6D6D6D;background:transparent;color:#AB82C5;font-size:11.5px;cursor:pointer;">⌘K / Ctrl+K 全局搜索</button>'
+      + '<input type="file" id="deGbFile" accept="application/json" style="display:none;">';
+    ft.appendChild(bar);
+    document.getElementById('deGbExport').onclick = window.deExportAllBackup;
+    document.getElementById('deGbImportBtn').onclick = function(){ document.getElementById('deGbFile').click(); };
+    document.getElementById('deGbFile').onchange = function(e){ window.deImportAllBackup(e.target.files[0]); e.target.value=''; };
+    document.getElementById('deGbCmdk').onclick = function(){ if (window.deOpenCmdk) window.deOpenCmdk(); };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountBar);
+  else mountBar();
 })();
 </script>
 </body>
