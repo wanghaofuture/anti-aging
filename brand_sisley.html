@@ -772,6 +772,12 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
 .site-footer.de-footer-v12 .de-ft-bottom{margin-top:18px;padding-top:0;border-top:0;}
 @media print{.de-ft-clocks{display:none!important;}}
 </style>
+<style id="de-agent-style">
+.de-act-btn{display:inline-flex;align-items:center;padding:4px 9px;font-size:11.5px;font-weight:700;border:1px solid #57068C;background:#F7F5FA;color:#330662;text-decoration:none;cursor:pointer;line-height:1.3;transition:background .15s,color .15s;}
+.de-act-btn:hover{background:#57068C;color:#FFFFFF;}
+.de-act-btn:disabled{opacity:.85;cursor:default;}
+.de-proactive-nudge{margin:6px 0 8px;padding:8px 11px;background:#F7F5FA;border-left:3px solid #8900E1;font-size:12px;color:#330662;line-height:1.5;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -1287,8 +1293,24 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
   }
   var PERSONA_V15 = "【对话人设与语气】你是「循证肌研所」的护肤搭子 AI，说话像懂成分又会接梗的朋友。请务必结合下方【最近对话记录】里的上下文自然续聊，别每次都像第一次见面；少用死板的教科书腔，多用大白话和当下自然不尬的流行网络口语（如“省流”“避雷”“真香”“别交智商税”“先码住”“稳得一批”），让回答好读又有意思。但涉及成分事实、价格、孕哺/敏红/处方药安全红线时必须严谨老实，绝不瞎编、不做医疗诊断。";
   async function callLLM(userText, cfg){
-    const sample = CAT.slice(0, 20).map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
-    const sys = `${PERSONA_V15}\n\n${formatHist()}可参考以下站内部分真实数据：\n${sample}`;
+    const _ql = String(userText || '').toLowerCase();
+    const _terms = [...new Set(_ql.split(/[\s,，。？?！!、/]+/).filter(w => w.length >= 2))];
+    const _rag = CAT.map(p => {
+      const h = `${p.brand||''} ${p.name||''} ${p.actives||''} ${p.slot||''}`.toLowerCase();
+      let sc = 0; _terms.forEach(w => { if (h.includes(w)) sc += 2; });
+      return { p, sc };
+    }).sort((a,b) => (b.sc - a.sc) || ((b.p.score||0) - (a.p.score||0))).slice(0, 8).map(x => x.p);
+    let _sctx = '';
+    try {
+      const sh = JSON.parse(localStorage.getItem('de_skin_history_v1') || '[]');
+      if (Array.isArray(sh) && sh.length && sh[0]) {
+        const l = sh[0];
+        _sctx = `【最近一次光学测肤（${l.dt || '近期'}）】红度 ${l.red ?? l.redScore ?? '-'}/100，暗沉 ${l.dull ?? l.dullScore ?? '-'}/100，油光 ${l.oil ?? l.oilScore ?? '-'}/100，纹理 ${l.tex ?? l.texScore ?? '-'}/100。\n\n`;
+      }
+    } catch(e) {}
+    const _pctx = (window.DEProfile && DEProfile.contextText()) ? ('【用户肤况与在用档案】\n' + DEProfile.contextText() + '\n\n') : '';
+    const sample = _rag.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
+    const sys = `${PERSONA_V15}\n\n${formatHist()}${_pctx}${_sctx}可参考以下站内高相关真实数据：\n${sample}`;
     if (cfg.provider === 'gemini') {
       const model = cfg.model || 'gemini-3.8-flash';
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
@@ -1467,18 +1489,86 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
     // 2.5 Default zero-config server-side Gemini proxy (API key safely hidden on Cloudflare)
     const PROXY_ENDPOINT = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
     if (PROXY_ENDPOINT) {
-      const waitEl = addMsg('Gemini AI 正在结合站内 128 款真实单品与文献为你分析…', 'bot');
+      const waitEl = addMsg('护肤搭子正在检索站内单品、文献和你的肤况档案…', 'bot');
       const ctrl = new AbortController();
-      const tmr = setTimeout(() => ctrl.abort(), 14000);
+      const tmr = setTimeout(() => ctrl.abort(), 18000);
       try {
-        const ctxItems = CAT.filter(p => {
-          const s = `${p.brand} ${p.name} ${p.actives}`.toLowerCase();
-          return t.toLowerCase().split(/\s+/).some(w => w.length >= 2 && s.includes(w));
-        }).slice(0, 12);
-        const pool = ctxItems.length ? ctxItems : CAT.slice(0, 14);
+        // 1) 轻量本地 RAG：从 128 款真实单品库里按关键词 + 中文二字词打分检索 Top 8
+        const ql = t.toLowerCase();
+        const terms = [];
+        ql.split(/[\s,，。？?！!、/]+/).forEach(w => { if (w.length >= 2) terms.push(w); });
+        const zh = ql.replace(/[^\u4e00-\u9fa5]/g, '');
+        for (let i = 0; i < zh.length - 1; i++) terms.push(zh.slice(i, i + 2));
+        const uniqTerms = [...new Set(terms)].slice(0, 24);
+        const scoredCat = CAT.map(p => {
+          const hay = `${p.brand||''} ${p.name||''} ${p.series||''} ${p.actives||''} ${p.slot||''} ${(p.tags||[]).join(' ')}`.toLowerCase();
+          let s = 0;
+          uniqTerms.forEach(w => { if (hay.includes(w)) s += (w.length >= 3 ? 3 : 2); });
+          if (ql.includes('维a') || ql.includes('a醇') || ql.includes('a醛')) { if (/retinol|retinal|维\s*a|a醇|a醛|补骨脂/.test(hay)) s += 4; }
+          if (ql.includes('维c') || ql.includes('早c') || ql.includes('抗氧')) { if (/ascorbic|维\s*c|抗氧|麦角硫因|阿魏/.test(hay)) s += 4; }
+          if (ql.includes('防晒')) { if (/spf|防晒|sun/.test(hay)) s += 5; }
+          if (ql.includes('修护') || ql.includes('敏') || ql.includes('泛红')) { if (/修护|屏障|积雪草|神经酰胺|b5|泛红|玻色因/.test(hay)) s += 4; }
+          if (ql.includes('胜肽') || ql.includes('蓝铜') || ql.includes('抗老')) { if (/肽|peptide|玻色因/.test(hay)) s += 3; }
+          if (ql.includes('平替') || ql.includes('省钱') || ql.includes('性价比')) { if ((p.monthly_cost||999) <= 220) s += 3; }
+          return { p, s };
+        }).sort((a, b) => (b.s - a.s) || ((b.p.score||0) - (a.p.score||0)));
+        const topRag = scoredCat.slice(0, 8).map(x => x.p);
+
+        // 2) 轻量文献 RAG（按会话缓存 data/refs.json）
+        let refCtx = '';
+        try {
+          let refs = null;
+          const cached = sessionStorage.getItem('de_refs_cache_v1');
+          if (cached) { refs = JSON.parse(cached); }
+          else {
+            const rr = await fetch('./data/refs.json?d=' + new Date().toISOString().slice(0, 10)).catch(() => null);
+            if (rr && rr.ok) {
+              const rj = await rr.json();
+              refs = Array.isArray(rj) ? rj : (rj.refs || rj.items || []);
+              sessionStorage.setItem('de_refs_cache_v1', JSON.stringify(refs.slice(0, 80)));
+            }
+          }
+          if (Array.isArray(refs) && refs.length) {
+            const matchedRefs = refs.map(r => {
+              const rh = `${r.title||''} ${r.pathway||''} ${r.grade||''} ${r.takeaway||r.summary||''}`.toLowerCase();
+              let rs = 0;
+              uniqTerms.forEach(w => { if (rh.includes(w)) rs += 2; });
+              return { r, rs };
+            }).filter(x => x.rs > 0).sort((a, b) => b.rs - a.rs).slice(0, 3);
+            if (matchedRefs.length) {
+              refCtx = '【匹配站内文献】\n' + matchedRefs.map(x => `- ${x.r.title || x.r.id}（${x.r.grade || '文献'}）`).join('\n') + '\n\n';
+            }
+          }
+        } catch(e) {}
+
+        // 3) 读取最近一次 AI 五区光学测肤历史趋势（仅数值，无照片）
+        let skinCtx = '';
+        try {
+          const sh = JSON.parse(localStorage.getItem('de_skin_history_v1') || '[]');
+          if (Array.isArray(sh) && sh.length) {
+            const lat = sh[0];
+            const prev = sh.length > 1 ? sh[1] : null;
+            const gv = (o, k1, k2) => (o && typeof o[k1] === 'number') ? o[k1] : ((o && typeof o[k2] === 'number') ? o[k2] : null);
+            const dlt = (k1, k2) => {
+              const a = gv(lat, k1, k2), b = gv(prev, k1, k2);
+              if (a === null || b === null) return '';
+              const d = Math.round(a - b);
+              return d === 0 ? '(持平)' : (d > 0 ? `(较上次+${d})` : `(较上次${d})`);
+            };
+            const lv = (k1, k2) => { const v = gv(lat, k1, k2); return v === null ? '-' : v; };
+            skinCtx = `【用户最近一次本地光学测肤数值（${lat.dt || lat.date || '近期'}）】\n`
+              + `红度趋势：${lv('red','redScore')}/100${dlt('red','redScore')}；暗沉指数：${lv('dull','dullScore')}/100${dlt('dull','dullScore')}；油光反射：${lv('oil','oilScore')}/100${dlt('oil','oilScore')}；纹理梯度：${lv('tex','texScore')}/100${dlt('tex','texScore')}；对称度：${lv('sym','symScore')}/100\n\n`;
+          }
+        } catch(e) {}
+
         const profCtx = (window.DEProfile && DEProfile.contextText()) ? ('【用户肤况与在用档案】\n' + DEProfile.contextText() + '\n\n') : '';
         const histCtx = (typeof formatHist === 'function') ? formatHist() : '';
-        const ctxStr = (typeof PERSONA_V15 !== 'undefined' ? PERSONA_V15 + '\n\n' : '') + histCtx + profCtx + pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
+        const ragText = topRag.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
+        const ctxStr = (typeof PERSONA_V15 !== 'undefined' ? PERSONA_V15 + '\n\n' : '')
+          + '【引用约束】只优先推荐下方检索到的站内单品和真实价格，不要编造价格或文献标题。\n\n'
+          + histCtx + profCtx + skinCtx + refCtx
+          + '【站内高相关单品检索结果】\n' + ragText;
+
         const pr = await fetch(PROXY_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -1488,7 +1578,66 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
         clearTimeout(tmr);
         const pj = await pr.json();
         if (pj && pj.reply) {
-          waitEl.innerHTML = `<span class="ai-net-badge">GEMINI LIVE</span><div style="margin-top:4px;white-space:pre-wrap;">${esc(pj.reply)}</div>`;
+          const replyText = pj.reply.trim();
+          // 4) 生成站内可执行动作卡片（Agent Action Cards）
+          const mentioned = topRag.filter(p => {
+            const nm = String(p.name || '').toLowerCase();
+            return replyText.toLowerCase().includes(nm.slice(0, Math.min(6, nm.length))) || replyText.includes(p.brand);
+          }).slice(0, 3);
+          const actionPool = mentioned.length ? mentioned : (/(推荐|买|选|哪款|搭配|平替|值不值)/.test(t) ? topRag.slice(0, 2) : []);
+          let actionsHtml = '';
+          if (actionPool.length || /(对比|比较|文献|研究|证据|防晒|早c|晚a|护肤柜)/.test(t + replyText)) {
+            const btns = [];
+            actionPool.forEach(p => {
+              const sid = esc(p.id || (p.brand + '_' + p.name));
+              const sbrand = esc(p.brand || '');
+              const sname = esc(p.name || '');
+              const sshort = sname.length > 10 ? sname.slice(0, 10) + '…' : sname;
+              const sfile = esc(p.brandFile || 'brands.html');
+              btns.push(`<button type="button" class="de-act-btn de-act-add" data-id="${sid}" data-brand="${sbrand}" data-name="${sname}" data-slot="${esc(p.slot||'')}" data-actives="${esc(p.actives||'')}" data-monthly="${esc(String(p.monthly_cost||0))}">+ 入柜：${sshort}</button>`);
+              if (p.brandFile) btns.push(`<a class="de-act-btn" href="./${sfile}">${sbrand} →</a>`);
+            });
+            if (/(对比|比较|平替|预算|方案|挑)/.test(t + replyText)) {
+              btns.push(`<a class="de-act-btn" href="./tools.html">去决策工具对比 →</a>`);
+            }
+            if (/(文献|研究|临床|pubmed|证据|meta|rct)/i.test(t + replyText)) {
+              btns.push(`<a class="de-act-btn" href="./evidence.html">查循证文献库 →</a>`);
+            }
+            if (btns.length) {
+              actionsHtml = `<div class="de-ai-actions" style="margin-top:8px;padding-top:8px;border-top:1px dashed #D6D6D6;display:flex;flex-wrap:wrap;gap:6px;">${btns.slice(0, 6).join('')}</div>`;
+            }
+          }
+          waitEl.innerHTML = `<span class="ai-net-badge">GEMINI LIVE</span><div style="margin-top:4px;white-space:pre-wrap;">${esc(replyText)}</div>${actionsHtml}`;
+          // Bind +入柜 buttons directly to de_my_shelf_v1
+          waitEl.querySelectorAll('.de-act-add').forEach(btn => {
+            btn.addEventListener('click', function(){
+              try {
+                const key = 'de_my_shelf_v1';
+                const arr = JSON.parse(localStorage.getItem(key) || '[]');
+                const id = btn.getAttribute('data-id');
+                if (arr.some(x => x.id === id)) {
+                  btn.textContent = '✓ 已在护肤柜';
+                  btn.disabled = true;
+                  return;
+                }
+                arr.push({
+                  id,
+                  brand: btn.getAttribute('data-brand'),
+                  name: btn.getAttribute('data-name'),
+                  slot: btn.getAttribute('data-slot'),
+                  actives: btn.getAttribute('data-actives'),
+                  monthly_cost: Number(btn.getAttribute('data-monthly')) || 0,
+                  status: 'active',
+                  addedAt: new Date().toISOString().slice(0, 10)
+                });
+                localStorage.setItem(key, JSON.stringify(arr));
+                btn.textContent = '✓ 已加入护肤柜';
+                btn.disabled = true;
+                btn.style.background = '#57068C';
+                btn.style.color = '#FFFFFF';
+              } catch(e) { btn.textContent = '保存失败'; }
+            });
+          });
           msgs.scrollTop = msgs.scrollHeight;
           return;
         }
@@ -2026,5 +2175,50 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
 })();
 </script>
 
+
+<script id="de-agent-proactive">
+(function(){
+  if (window._deProactiveInit) return;
+  window._deProactiveInit = true;
+  document.addEventListener('click', function(e){
+    var fab = e.target && e.target.closest ? e.target.closest('#de-ai-fab') : null;
+    if (!fab) return;
+    setTimeout(function(){
+      var msgs = document.getElementById('deAiMsgs');
+      if (!msgs || msgs.querySelector('.de-proactive-nudge')) return;
+      var tips = [];
+      try {
+        var shelf = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]').filter(function(x){ return x.status === 'active'; });
+        if (shelf.length) {
+          var hay = shelf.map(function(x){ return (x.slot||'') + ' ' + (x.name||'') + ' ' + (x.actives||''); }).join(' ').toLowerCase();
+          var hasSpf = /spf|防晒|sun/.test(hay);
+          var hasRet = /retinol|retinal|a醇|a醛|维\s*a/.test(hay);
+          var hasAcid = /果酸|水杨酸|aha|bha|乙醇酸|杏仁酸/.test(hay);
+          if (hasRet && hasAcid) tips.push('我刚顺手扫了一眼你的护肤柜，维 A 和酸类都在用哦——记得错开晚上涂，别同一晚叠猛药！');
+          else if (!hasSpf && shelf.length >= 2) tips.push('你的护肤柜里好像还没看到防晒？白天不涂够防晒，晚上抗老精华容易白忙活～');
+        }
+      } catch(err){}
+      try {
+        var sh = JSON.parse(localStorage.getItem('de_skin_history_v1') || '[]');
+        if (sh.length >= 2) {
+          var lat = sh[0], prev = sh[1];
+          var lRed = (typeof lat.red === 'number') ? lat.red : lat.redScore;
+          var pRed = (typeof prev.red === 'number') ? prev.red : prev.redScore;
+          if (typeof lRed === 'number' && typeof pRed === 'number' && lRed - pRed >= 6) {
+            tips.push('顺便提一句：你最近一次测肤红度比上次涨了 ' + Math.round(lRed - pRed) + ' 分，这几天可以先停猛药稳一下屏障。');
+          }
+        }
+      } catch(err){}
+      if (tips.length) {
+        var d = document.createElement('div');
+        d.className = 'de-proactive-nudge';
+        d.innerHTML = '<strong>主动提醒 · </strong>' + tips[0];
+        msgs.appendChild(d);
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+    }, 180);
+  });
+})();
+</script>
 </body>
 </html>
