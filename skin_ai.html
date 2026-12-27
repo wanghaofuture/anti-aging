@@ -1145,9 +1145,9 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
 站内初筛匹配单品：${prodCtx}`;
       const ctrl = new AbortController();
       const tmr = setTimeout(() => ctrl.abort(), 25000);
-      fetch('https://anti-aging-proxy.netlify.app', {
+      fetch('https://anti-aging-proxy.netlify.app/.netlify/functions/gemini', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: JSON.stringify({ prompt: aiPrompt, context: prodCtx }),
         signal: ctrl.signal
       }).then(r => r.json()).then(data => {
@@ -1674,7 +1674,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
     }
 
     // 2.5 Default zero-config server-side Gemini proxy (API key safely hidden on Cloudflare)
-    const PROXY_ENDPOINT = 'https://anti-aging-proxy.netlify.app';
+    const PROXY_ENDPOINT = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
     if (PROXY_ENDPOINT) {
       const waitEl = addMsg('Gemini AI 正在结合站内 128 款真实单品与文献为你分析…', 'bot');
       const ctrl = new AbortController();
@@ -1688,7 +1688,7 @@ window.FULL_CATALOG = [{"id":"p1","brand":"Medik8","origin":"英国 · 院线医
         const ctxStr = pool.map(p => `${p.brand} ${p.name} | ${p.unit} | ¥${p.monthly_cost}/月 | ${p.score||'-'}分 | ${p.actives}`).join('\n');
         const pr = await fetch(PROXY_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: JSON.stringify({ prompt: t, context: ctxStr }),
           signal: ctrl.signal
         });
