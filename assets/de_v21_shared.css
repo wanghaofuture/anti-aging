@@ -34,3 +34,35 @@
   #deScrollTopBtn { bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
 @media print { #deScrollTopBtn { display:none !important; } }
+
+/* v39: Mobile polish (360–414px phones) — centralized for all 35 pages */
+html, body { overflow-x: clip; }
+@media (max-width: 640px) {
+  /* Smooth horizontal scroll for top nav & utility bar without breaking sticky headers */
+  header nav, .site-nav, .nav, .util-bar, .util-links {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  header nav::-webkit-scrollbar, .site-nav::-webkit-scrollbar, .nav::-webkit-scrollbar, .util-bar::-webkit-scrollbar {
+    display: none;
+  }
+  /* More comfortable thumb tap targets & slightly larger mobile badge legibility */
+  .de-act-btn { padding: 8px 12px; font-size: 12px; min-height: 36px; }
+  .de-mm-btn { width: 40px; height: 40px; flex: 0 0 40px; font-size: 16px; }
+  .de-cmdk-tag { font-size: 11px; }
+  .de-rchip { padding: 8px 12px; font-size: 12.5px; }
+  /* Prevent long English brand/product names from overflowing cards */
+  .ed-card h3, .ed-card p, .sku-card h3, .sku-card p, .dr-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  /* Clean 2-row toolbar on brands.html mobile */
+  #bSearch { min-width: 100% !important; max-width: 100% !important; }
+  #bSort { flex: 1 1 0 !important; min-width: 0 !important; }
+  #bCopyLink { flex: 1 1 0 !important; text-align: center; }
+  /* Comfortable bottom clearance for floating widgets */
+  #de-ai-drawer { width: calc(100vw - 20px) !important; right: 10px !important; max-height: 76vh !important; }
+  #deScrollTopBtn { right: 16px; width: 38px; height: 38px; }
+}
