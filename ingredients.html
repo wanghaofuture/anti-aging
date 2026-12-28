@@ -712,6 +712,283 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .de-ai-live-badge.is-err { border-color: #B8B8B8; background: #F2F2F2; color: #333333; }
 .de-ai-live-badge.is-err .de-dot { animation: none; background: #6D6D6D; }
 </style>
+<style id="v58-ingredients-swiss-css">
+/* v58: Swiss 0px Architectural Redesign for ingredients.html — zero green/teal, zero serif, zero box-shadow */
+body { background: #FFFFFF; color: #141414; }
+.de-ai-live-badge .de-dot, #de-ai-fab .ai-dot { border-radius: 0 !important; }
+.brief-box:hover, .ed-card:hover, #de-ai-fab, #de-ai-drawer, #dePrivacyModal, .de-active-card:hover { box-shadow: none !important; }
+.de-wc-time { font-family: var(--font-sans) !important; font-variant-numeric: tabular-nums; }
+
+/* Calm light hero matching site editorial tone */
+.ing-hero { background: #F7F5FA; border-bottom: 1px solid #D6D6D6; padding: 34px 0 26px; }
+.ing-hero .crumb { font-size: 12px; color: #6D6D6D; margin-bottom: 10px; }
+.ing-hero .crumb a { color: #57068C; text-decoration: none; }
+.ing-hero h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; color: #111114; letter-spacing: -0.02em; margin: 0 0 8px; line-height: 1.2; }
+.ing-hero p { font-size: 15px; color: #404040; margin: 0; max-width: 680px; line-height: 1.6; }
+
+/* Sticky centered sub-nav covering all 5 modules */
+.ing-subnav {
+  position: sticky; top: 64px; z-index: 90;
+  background: #FFFFFF; border-bottom: 1px solid #D6D6D6;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.ing-subnav::-webkit-scrollbar { display: none; }
+.ing-subnav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  display: flex; justify-content: center; align-items: stretch; gap: 0;
+}
+.ing-subnav a {
+  padding: 13px 18px; font-size: 13px; font-weight: 600; color: #404040;
+  text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; flex-shrink: 0;
+  min-height: 44px; display: inline-flex; align-items: center; transition: color .15s, border-color .15s;
+}
+.ing-subnav a:hover, .ing-subnav a.is-active { color: #57068C; border-bottom-color: #57068C; }
+
+/* Section cadence */
+.ing-band { padding: 40px 0; border-bottom: 1px solid #E6E0EC; background: #FFFFFF; }
+.ing-band.is-alt { background: #F7F5FA; }
+.ing-sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #D6D6D6; }
+.ing-sec-head h2 { font-size: 21px; font-weight: 800; color: #111114; margin: 0; letter-spacing: -0.01em; }
+.ing-sec-head .ing-sec-note { font-size: 13px; color: #6D6D6D; }
+
+/* Common Swiss buttons & pills */
+.ing-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 18px; min-height: 40px; font-size: 13px; font-weight: 700;
+  border-radius: 0 !important; border: 1px solid #B8B8B8; background: #FFFFFF; color: #141414;
+  cursor: pointer; text-decoration: none; transition: background .15s, border-color .15s, color .15s;
+  font-family: var(--font-sans); line-height: 1.2;
+}
+.ing-btn:hover { border-color: #57068C; color: #57068C; }
+.ing-btn.is-primary { background: #57068C; border-color: #57068C; color: #FFFFFF; }
+.ing-btn.is-primary:hover { background: #330662; border-color: #330662; color: #FFFFFF; }
+.ing-btn.is-sm { padding: 6px 12px; min-height: 36px; font-size: 12px; font-weight: 600; }
+.ing-btn:disabled { opacity: .55; cursor: not-allowed; }
+.sw-btn-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+/* Search + Filter Toolbar (Module 1) */
+.ing-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.ing-search-wrap { position: relative; flex: 1 1 240px; max-width: 340px; }
+.ing-search-wrap input {
+  width: 100%; padding: 9px 12px; min-height: 40px; font-size: 14px; color: #141414;
+  background: #FFFFFF; border: 1px solid #B8B8B8; border-radius: 0 !important; outline: none;
+  font-family: var(--font-sans);
+}
+.ing-search-wrap input:focus { border-color: #57068C; }
+.ing-filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ing-fpill {
+  padding: 6px 12px; min-height: 36px; font-size: 12px; font-weight: 600; color: #404040;
+  background: #FFFFFF; border: 1px solid #D6D6D6; border-radius: 0 !important; cursor: pointer;
+  font-family: var(--font-sans);
+}
+.ing-fpill:hover { border-color: #57068C; color: #57068C; }
+.ing-fpill.is-active { background: #57068C; border-color: #57068C; color: #FFFFFF; }
+
+/* 12-Card Ingredient Accordion Grid */
+.ing-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ing-card {
+  background: #FFFFFF; border: 1px solid #D6D6D6; padding: 16px 16px 14px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  transition: border-color .15s;
+}
+.ing-card:hover, .ing-card.is-open { border-color: #57068C; }
+.ing-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ing-tier-tag {
+  display: inline-block; padding: 2px 7px; font-size: 11px; font-weight: 700;
+  background: #EEE6F3; color: #330662; border: 1px solid #D6CBE0; letter-spacing: .01em;
+}
+.ing-tier-tag.is-strong { background: #57068C; color: #FFFFFF; border-color: #57068C; }
+.ing-tier-tag.is-caution { background: #FFFFFF; color: #57068C; border-color: #7B5AA6; }
+.ing-slot-tag { font-size: 11px; color: #6D6D6D; font-weight: 600; white-space: nowrap; }
+.ing-card h3 { font-size: 16px; font-weight: 800; color: #111114; margin: 6px 0 4px; line-height: 1.3; }
+.ing-card .ing-alias { font-size: 11px; color: #6D6D6D; margin: 0 0 6px; }
+.ing-card .ing-one { font-size: 13px; color: #333333; line-height: 1.55; margin: 0; }
+.ing-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid #E6E0EC; }
+.ing-card-toggle { background: none; border: none; padding: 0; font-size: 12px; font-weight: 700; color: #57068C; cursor: pointer; font-family: var(--font-sans); min-height: 32px; }
+.ing-card-links { display: flex; gap: 10px; font-size: 12px; }
+.ing-card-links a { color: #6D6D6D; text-decoration: none; border-bottom: 1px solid transparent; }
+.ing-card-links a:hover { color: #57068C; border-bottom-color: #57068C; }
+.ing-card-detail { display: none; padding-top: 10px; border-top: 1px solid #D6D6D6; font-size: 12.5px; line-height: 1.6; }
+.ing-card.is-open .ing-card-detail { display: block; }
+.ing-dl-row { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid #E6E0EC; }
+.ing-dl-row:last-child { border-bottom: 0; }
+.ing-dl-row dt { font-size: 11px; font-weight: 700; color: #57068C; margin: 0; }
+.ing-dl-row dd { margin: 0; color: #333333; }
+
+/* Profile context strip */
+.ing-ctx-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  padding: 10px 14px; background: #FFFFFF; border: 1px solid #D6D6D6; border-left: 3px solid #57068C;
+  font-size: 12.5px; color: #333333; margin-bottom: 18px;
+}
+.ing-ctx-strip strong { color: #111114; }
+.ing-ctx-strip a { color: #57068C; font-weight: 600; text-decoration: none; }
+
+/* Module 2: Pairing checker + 7x7 horizontal hairline matrix */
+.cf-picker { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 14px; }
+.cf-picker select {
+  width: 100%; min-height: 44px; padding: 9px 12px; font-size: 14px; font-weight: 600;
+  color: #141414; background: #FFFFFF; border: 1px solid #B8B8B8; border-radius: 0 !important;
+  font-family: var(--font-sans);
+}
+.cf-picker select:focus { border-color: #57068C; outline: none; }
+.cf-plus { font-size: 18px; font-weight: 700; color: #6D6D6D; padding: 0 4px; text-align: center; }
+.cf-result {
+  background: #FFFFFF; border: 1px solid #D6D6D6; border-left: 4px solid #57068C;
+  padding: 18px 20px; margin-bottom: 22px;
+}
+.cf-result.is-BLOCK { border-left-color: #14101A; background: #F7F5FA; }
+.cf-result.is-RISK_IRRIT { border-left-color: #330662; }
+.cf-result.is-RISK_PH { border-left-color: #7B5AA6; }
+.cf-result.is-SAFE_LOW { border-left-color: #6D6D6D; }
+.cf-result.is-SYNERGY { border-left-color: #57068C; }
+.cf-res-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cf-res-badge { display: inline-block; padding: 3px 9px; font-size: 11px; font-weight: 700; background: #EEE6F3; color: #330662; letter-spacing: .02em; }
+.cf-result.is-BLOCK .cf-res-badge { background: #14101A; color: #FFFFFF; }
+.cf-result.is-RISK_IRRIT .cf-res-badge { background: #330662; color: #FFFFFF; }
+.cf-result.is-RISK_PH .cf-res-badge { background: #FFFFFF; color: #57068C; border: 1px solid #7B5AA6; }
+.cf-result.is-SAFE_LOW .cf-res-badge { background: #F2F2F2; color: #333333; }
+.cf-res-score { font-size: 12px; color: #6D6D6D; font-variant-numeric: tabular-nums; }
+.cf-res-score strong { color: #111114; font-size: 14px; }
+.cf-res-title { font-size: 16px; font-weight: 800; color: #111114; margin: 0 0 6px; }
+.cf-res-body { font-size: 13.5px; color: #333333; line-height: 1.65; margin: 0 0 8px; }
+.cf-res-fix { font-size: 13px; color: #330662; background: #F7F5FA; border-left: 2px solid #8900E1; padding: 8px 12px; line-height: 1.55; margin: 0; }
+.cf-res-notes { margin: 10px 0 0; padding: 0 0 0 16px; font-size: 12px; color: #57068C; line-height: 1.55; }
+
+/* Pure horizontal hairline matrix — zero vertical Excel borders */
+.cf-matrix-wrap { overflow-x: auto; border-top: 2px solid #14101A; border-bottom: 1px solid #D6D6D6; background: #FFFFFF; }
+.cf-matrix { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.cf-matrix th, .cf-matrix td {
+  border-left: 0 !important; border-right: 0 !important; border-top: 0 !important;
+  border-bottom: 1px solid #E6E0EC !important; padding: 10px 8px; text-align: center;
+}
+.cf-matrix thead th { font-weight: 700; color: #111114; background: #F7F5FA; border-bottom: 1px solid #D6D6D6 !important; font-size: 12px; }
+.cf-matrix tbody th { text-align: left; font-weight: 700; color: #111114; padding-left: 12px; white-space: nowrap; background: #FFFFFF; }
+.cf-cell-btn {
+  width: 100%; min-height: 32px; padding: 4px 6px; font-size: 11px; font-weight: 600;
+  border: 1px solid transparent; border-radius: 0 !important; background: transparent; color: #404040;
+  cursor: pointer; font-family: var(--font-sans); transition: border-color .12s, background .12s;
+}
+.cf-cell-btn:hover, .cf-cell-btn.is-selected { border-color: #57068C; background: #EEE6F3; color: #330662; }
+.cf-cell-btn.lvl-RISK_IRRIT { color: #330662; background: #EEE6F3; }
+.cf-cell-btn.lvl-RISK_PH { color: #57068C; }
+.cf-cell-btn.lvl-SYNERGY { color: #57068C; font-weight: 700; }
+.cf-cell-btn.lvl-SELF { color: #B8B8B8; cursor: default; }
+
+/* Module 3: INCI Scanner (Photo + Text + Demo) */
+.inci-tabs { display: flex; justify-content: center; gap: 0; border-bottom: 1px solid #D6D6D6; margin-bottom: 18px; }
+.inci-tab {
+  padding: 10px 22px; min-height: 40px; font-size: 13px; font-weight: 700; color: #6D6D6D;
+  background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; font-family: var(--font-sans);
+}
+.inci-tab.is-active { color: #57068C; border-bottom-color: #57068C; }
+.inci-drop {
+  background: #F7F5FA; border: 1px solid #D6D6D6; padding: 26px 20px; text-align: center;
+}
+.inci-drop.is-drag { border-color: #57068C; background: #EEE6F3; }
+.inci-tips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 12px; color: #6D6D6D; }
+.inci-textarea {
+  width: 100%; min-height: 112px; padding: 12px; font-size: 13.5px; line-height: 1.55;
+  border: 1px solid #B8B8B8; border-radius: 0 !important; background: #FFFFFF; color: #141414;
+  font-family: var(--font-sans); resize: vertical;
+}
+.inci-textarea:focus { border-color: #57068C; outline: none; }
+.inci-demo-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 12px; align-items: center; color: #6D6D6D; }
+.inci-status-bar { display: none; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-size: 12px; font-weight: 600; color: #330662; }
+.inci-status-bar.is-show { display: inline-flex; }
+.inci-sq-dot { width: 6px; height: 6px; background: #8900E1; display: inline-block; }
+.inci-skel { display: none; margin-top: 14px; border: 1px solid #E6E0EC; padding: 14px; background: #FFFFFF; }
+.inci-skel.is-show { display: block; }
+.inci-skel-line { height: 10px; background: #EEE6F3; margin-bottom: 10px; }
+.inci-skel-line:last-child { width: 62%; margin-bottom: 0; }
+.inci-preview-box { margin-top: 14px; text-align: center; }
+.inci-preview-box img { max-width: 100%; max-height: 220px; object-fit: contain; border: 1px solid #D6D6D6; }
+.inci-result { margin-top: 16px; background: #FFFFFF; border: 1px solid #D6D6D6; border-left: 3px solid #57068C; padding: 16px 18px; text-align: left; }
+.inci-risk-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.inci-risk-chip { padding: 2px 8px; font-size: 11px; font-weight: 700; background: #EEE6F3; color: #330662; border: 1px solid #D6CBE0; }
+.inci-risk-chip.is-hi { background: #14101A; color: #FFFFFF; border-color: #14101A; }
+.inci-result-body { font-size: 13.5px; line-height: 1.72; color: #222222; white-space: pre-wrap; }
+.inci-save-form {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid #E6E0EC;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end;
+}
+.inci-save-form label { display: block; font-size: 11px; font-weight: 700; color: #6D6D6D; margin-bottom: 4px; }
+.inci-save-form input, .inci-save-form select {
+  width: 100%; min-height: 36px; padding: 6px 8px; font-size: 12.5px;
+  border: 1px solid #B8B8B8; border-radius: 0 !important; background: #FFFFFF; font-family: var(--font-sans);
+}
+.inci-hist { margin-top: 14px; border-top: 1px solid #E6E0EC; padding-top: 12px; }
+.inci-hist-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+/* Module 4: Unified Shelf Audit & 7-Day Schedule */
+.sched-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid #D6D6D6; background: #FFFFFF; margin-bottom: 16px; }
+.sched-kpi { padding: 14px 16px; border-right: 1px solid #E6E0EC; font-variant-numeric: tabular-nums; }
+.sched-kpi:last-child { border-right: 0; }
+.sched-kpi .k-lbl { font-size: 11px; font-weight: 600; color: #6D6D6D; margin-bottom: 4px; }
+.sched-kpi .k-val { font-size: 20px; font-weight: 800; color: #111114; }
+.sched-kpi .k-val.is-accent { color: #57068C; }
+.ms-check-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+.ms-ck {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  padding: 6px 10px; min-height: 36px; font-size: 12.5px; background: #FFFFFF;
+  border: 1px solid #D6D6D6; cursor: pointer;
+}
+.ms-ck input { margin: 0; accent-color: #57068C; }
+.ms-ck span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sched-week-wrap { overflow-x: auto; border-top: 2px solid #14101A; border-bottom: 1px solid #D6D6D6; background: #FFFFFF; margin-top: 12px; }
+.sched-tbl { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 12.5px; }
+.sched-tbl th, .sched-tbl td {
+  border-left: 0 !important; border-right: 0 !important; border-top: 0 !important;
+  border-bottom: 1px solid #E6E0EC !important; padding: 10px 12px; text-align: left; vertical-align: top;
+}
+.sched-tbl thead th { font-size: 11px; font-weight: 700; color: #6D6D6D; background: #F7F5FA; }
+.sched-mode-tag { display: inline-block; padding: 2px 7px; font-size: 11px; font-weight: 700; background: #EEE6F3; color: #330662; white-space: nowrap; }
+.sched-mode-tag.is-ret { background: #57068C; color: #FFFFFF; }
+.sched-mode-tag.is-acid { background: #330662; color: #FFFFFF; }
+.sched-mode-tag.is-rep { background: #F2F2F2; color: #333333; }
+.sched-empty { background: #FFFFFF; border: 1px solid #D6D6D6; padding: 24px 20px; text-align: center; }
+.sched-empty p { margin: 0 0 12px; font-size: 13.5px; color: #404040; }
+
+/* Module 5: Calm Sunscreen Calculator */
+.sun-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: stretch; }
+.sun-panel { background: #FFFFFF; border: 1px solid #D6D6D6; padding: 20px; }
+.sun-panel label { display: block; font-size: 12px; font-weight: 700; color: #404040; margin-bottom: 6px; }
+.sun-panel select {
+  width: 100%; min-height: 42px; padding: 8px 12px; font-size: 14px; color: #141414;
+  border: 1px solid #B8B8B8; border-radius: 0 !important; background: #FFFFFF; margin-bottom: 14px;
+  font-family: var(--font-sans);
+}
+.sun-out-panel {
+  background: #FFFFFF; border: 1px solid #D6D6D6; border-left: 4px solid #57068C; padding: 20px 22px;
+  display: flex; flex-direction: column; justify-content: center; font-variant-numeric: tabular-nums;
+}
+.sun-big-num { font-size: 34px; font-weight: 800; color: #57068C; line-height: 1.1; margin: 4px 0 6px; }
+.sun-ref-note { font-size: 13px; color: #333333; margin: 0 0 14px; }
+.sun-sub-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 12px; border-top: 1px solid #E6E0EC; }
+.sun-sub-kpis .s-l { font-size: 11px; color: #6D6D6D; }
+.sun-sub-kpis .s-v { font-size: 16px; font-weight: 800; color: #111114; margin-top: 2px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .ing-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inci-save-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sched-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sched-kpi { border-bottom: 1px solid #E6E0EC; }
+}
+@media (max-width: 640px) {
+  .ing-hero { padding: 24px 0 20px; }
+  .ing-subnav-inner { justify-content: flex-start; padding: 0 12px; }
+  .ing-subnav a { padding: 12px 14px; }
+  .ing-card-grid { grid-template-columns: 1fr; }
+  .cf-picker { grid-template-columns: 1fr; }
+  .cf-plus { display: none; }
+  .sun-grid { grid-template-columns: 1fr; }
+  .inci-save-form { grid-template-columns: 1fr; }
+  .ing-search-wrap { max-width: 100%; }
+  .cf-picker select, .sun-panel select, .ing-search-wrap input, .inci-textarea { font-size: 16px !important; }
+  .ing-band { padding: 28px 0; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -737,253 +1014,196 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   </div>
 </header>
 <main id="main">
-
-<section class="page-hero">
-  <div class="container">
-    <div class="crumb"><a href="./index.html">首页</a> / 配方百科</div>
-    <h1>配方百科与冲突检测</h1>
-    <p>把原本分散在 3 个页面的成分常识、搭配避雷与防晒用量工具合而为一，查一次就能用明白。</p>
-  </div>
-</section>
-<section class="band">
-  <div class="container">
-    <div class="pill-row">
-      <a class="pill is-active" href="#actives">① 核心成分速查</a>
-      <a class="pill" href="#conflict">② 这两瓶能叠吗</a>
-      <a class="pill" href="#sun">③ 防晒足量计算</a>
+  <section class="ing-hero">
+    <div class="container">
+      <div class="crumb"><a href="./index.html">首页</a> / 配方百科与冲突检测</div>
+      <h1>配方百科与搭配检测</h1>
+      <p>查清核心成分、一眼判断能不能叠涂、拍成分表或粘贴文字识别风险，也能按你的肤质直接生成 7 天早晚排班。</p>
     </div>
-    <div class="sec-head" id="actives"><h2>核心抗老活性成分速查</h2><span class="sec-sub">悬停 / 点击查看详解</span></div>
-    <div class="grid-3 de-active-grid">
-      <div class="ed-card reveal de-active-card" tabindex="0">
-        <div class="de-ac-front">
-          <span class="eyebrow">A 级证据 · 胶原再生</span>
-          <h3>视黄醇 / 视黄醛（维 A）</h3>
-          <p>促进表皮更新与胶原合成。夜间使用，低频建立耐受；<strong>孕期/备孕期禁用</strong>。</p>
-          <span class="de-ac-hint">悬停或轻点看详解 →</span>
-        </div>
-        <div class="de-ac-detail">
-          <div class="de-ac-dt">维 A 醇 / 维 A 醛详解</div>
-          <ul>
-            <li><strong>作用机制：</strong>转化成维 A 酸结合 RAR 受体，加速更新并促生 I/III 型胶原。</li>
-            <li><strong>起步浓度：</strong>视黄醇 0.1%–0.3% 或视黄醛 0.03%–0.06%，隔晚建立耐受。</li>
-            <li><strong>最佳搭档：</strong>白天配防晒 + 晚间叠 2:4:2 脂质或 B5 修护霜缓冲。</li>
-            <li><strong>避坑红线：</strong>避开同晚高浓度果酸/水杨酸；孕期/备孕严格禁用。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="ed-card reveal de-active-card" tabindex="0">
-        <div class="de-ac-front">
-          <span class="eyebrow">A 级证据 · 光保护</span>
-          <h3>原型左旋 C（L-AA）</h3>
-          <p>日间中和自由基、协助防晒。pH 偏酸易刺激，避光 3–6 个月内用完，深褐氧化即停用。</p>
-          <span class="de-ac-hint">悬停或轻点看详解 →</span>
-        </div>
-        <div class="de-ac-detail">
-          <div class="de-ac-dt">原型左旋 C 详解</div>
-          <ul>
-            <li><strong>作用机制：</strong>直接清除紫外线诱发的自由基，并参与胶原羟化合成。</li>
-            <li><strong>有效窗口：</strong>浓度 10%–20%，pH &lt; 3.5，配 VE + 阿魏酸稳定性显著提升。</li>
-            <li><strong>最佳搭档：</strong>早上洁面后第一层，再叠广谱防晒放大光保护。</li>
-            <li><strong>避坑红线：</strong>发深橙褐色说明已氧化失活；敏感破口期慎用，避开蓝铜胜肽同层。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="ed-card reveal de-active-card" tabindex="0">
-        <div class="de-ac-front">
-          <span class="eyebrow">A 级证据 · 脂质修护</span>
-          <h3>2:4:2 神经酰胺体系</h3>
-          <p>2% 神经酰胺 : 4% 胆固醇 : 2% 脂肪酸，黄金屏障修护比，刷维 A 期与术后必备。</p>
-          <span class="de-ac-hint">悬停或轻点看详解 →</span>
-        </div>
-        <div class="de-ac-detail">
-          <div class="de-ac-dt">生理脂质屏障详解</div>
-          <ul>
-            <li><strong>作用机制：</strong>直接补充角质层细胞间脂质双分子层，降低经表皮失水（TEWL）。</li>
-            <li><strong>关键比例：</strong>胆固醇占比最高（2:4:2）对熟龄/干燥脱皮屏障修护效率更高。</li>
-            <li><strong>最佳搭档：</strong>刷 A 醇/刷酸「三明治」打底或收尾，早晚均可长期维稳。</li>
-            <li><strong>避坑红线：</strong>油痘皮夏天注意薄涂，避免过度封闭致闷痘。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="ed-card reveal de-active-card" tabindex="0">
-        <div class="de-ac-front">
-          <span class="eyebrow">B+ 证据 · 紧实丰盈</span>
-          <h3>玻色因（Pro-Xylane）</h3>
-          <p>温和促糖胺聚糖合成，区分「溶液百分比」（如 30% 溶液）与「纯原料浓度」。</p>
-          <span class="de-ac-hint">悬停或轻点看详解 →</span>
-        </div>
-        <div class="de-ac-detail">
-          <div class="de-ac-dt">玻色因详解</div>
-          <ul>
-            <li><strong>作用机制：</strong>温和刺激 GAGs 与真表皮连接带蛋白合成，改善干瘪与弹性。</li>
-            <li><strong>看懂标称：</strong>商品常标「20%/30% 玻色因溶液」（含水/丙二醇载体），非纯原料占比。</li>
-            <li><strong>最佳搭档：</strong>极低刺激，早晚兼容，适合光电术后、孕期/敏肌温和抗老。</li>
-            <li><strong>避坑红线：</strong>对深层动态纹见效慢于维 A，追求强效淡纹需协同胜肽或维 A。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="ed-card reveal de-active-card" tabindex="0">
-        <div class="de-ac-front">
-          <span class="eyebrow">B+ 证据 · 控油淡印</span>
-          <h3>烟酰胺 / 胜肽</h3>
-          <p>烟酰胺 2%–5% 最稳健；信号肽与神经递质肽温和，适合不耐受维 A 的敏感肌。</p>
-          <span class="de-ac-hint">悬停或轻点看详解 →</span>
-        </div>
-        <div class="de-ac-detail">
-          <div class="de-ac-dt">烟酰胺与胜肽详解</div>
-          <ul>
-            <li><strong>作用机制：</strong>烟酰胺阻断黑素小体转运并控油强韧屏障；胜肽传递胶原/舒缓信号。</li>
-            <li><strong>推荐浓度：</strong>烟酰胺 2%–5% 性价比和耐受度最佳；高浓度 10% 容易泛红刺痛。</li>
-            <li><strong>最佳搭档：</strong>早间控油提亮，晚间可与维 A 叠搭减轻刺激（双 A 温和组合）。</li>
-            <li><strong>避坑红线：</strong>蓝铜胜肽避开强酸/原型左旋 C 同层使用，防络合失活。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="ed-card reveal de-active-card" tabindex="0">
-        <div class="de-ac-front">
-          <span class="eyebrow">地基 · 80% 抗老回报</span>
-          <h3>广谱防晒（UVA + UVB）</h3>
-          <p>防晒不够等于白做抗老。重点看 PA++++ 与长波 UVA 防护力，户外每 2–3 小时补涂。</p>
-          <span class="de-ac-hint">悬停或轻点看详解 →</span>
-        </div>
-        <div class="de-ac-detail">
-          <div class="de-ac-dt">光防护防晒详解</div>
-          <ul>
-            <li><strong>作用机制：</strong>拦截导致光老化、弹性纤维断裂与色沉的 UVA/UVB，是 ROI 最高的一步。</li>
-            <li><strong>足量标准：</strong>全脸约 1 元硬币大小（约 2 mg/cm²），不够量防护力呈指数下降。</li>
-            <li><strong>最佳搭档：</strong>先涂维 C/抗氧精华再涂防晒，户外流汗/暴晒每 2–3 小时补涂。</li>
-            <li><strong>避坑红线：</strong>只看底妆/日霜里的 SPF15 远远不够；通勤选 PA++++ 广谱认证。</li>
-          </ul>
-        </div>
-      </div>
+  </section>
+
+  <nav class="ing-subnav" aria-label="配方百科分区导航">
+    <div class="ing-subnav-inner">
+      <a href="#actives" class="is-active">成分速查</a>
+      <a href="#conflict">搭配冲突</a>
+      <a href="#inciScanSec">成分表识别</a>
+      <a href="#multiSchedSec">护肤柜排班</a>
+      <a href="#sun">防晒计算</a>
     </div>
-  </div>
-</section>
+  </nav>
 
-<section class="band band-alt" id="conflict">
-<div class="container">
-<div id="deIngShelfImport" style="margin:14px 0 18px;padding:14px 16px;background:#F7F5FA;border:1px solid #EEE6F3;border-left:4px solid #57068C;">
-  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-    <span style="font-size:13px;color:#330662;"><strong>多品交叉排查：</strong>直接拉取你「我的护肤柜」里所有在用产品一次体检</span>
-    <button type="button" id="deIngShelfBtn" style="padding:6px 13px;background:#57068C;color:#FFFFFF;border:none;font-size:12.5px;font-weight:700;cursor:pointer;">一键导入我的护肤柜排查</button>
-  </div>
-  <div id="deIngShelfOut" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;color:#141414;"></div>
-</div>
-<script id="de-ing-shelf-js">
-(function(){
-  var btn = document.getElementById('deIngShelfBtn');
-  var out = document.getElementById('deIngShelfOut');
-  if (!btn || !out) return;
-  btn.onclick = function(){
-    var active = [];
-    try { active = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]').filter(function(x){ return x.status === 'active'; }); } catch(e){}
-    out.style.display = 'block';
-    if (!active.length) {
-      out.innerHTML = '你的护肤柜暂时还是空的，先去 <a href="./brands.html" style="color:#57068C;font-weight:700;">品牌图鉴</a> 或用右下角 📷 拍成分表加入产品吧。';
-      return;
-    }
-    var hasRet = [], hasAcid = [], hasVc = [], hasCu = [], hasSpf = [];
-    active.forEach(function(x){
-      var h = ((x.name||'') + ' ' + (x.actives||'') + ' ' + (x.slot||'')).toLowerCase();
-      var nm = x.name || x.brand || '单品';
-      if (/retinol|retinal|a醇|a醛|维\s*a|补骨脂/.test(h)) hasRet.push(nm);
-      if (/果酸|水杨酸|aha|bha|乙醇酸|杏仁酸/.test(h)) hasAcid.push(nm);
-      if (/原型维\s*c|ascorbic|l-aa|左旋维\s*c|早c/.test(h)) hasVc.push(nm);
-      if (/蓝铜|ghk/.test(h)) hasCu.push(nm);
-      if (/spf|防晒|sun/.test(h)) hasSpf.push(nm);
-    });
-    var warns = [];
-    if (hasRet.length && hasAcid.length) warns.push('⚠ <strong>维 A + 酸类重叠</strong>：' + hasRet.join('、') + ' 与 ' + hasAcid.join('、') + ' 建议严格错开晚上使用，避免屏障翻车。');
-    if (hasVc.length && hasCu.length) warns.push('⚠ <strong>原型维 C + 蓝铜胜肽</strong>：' + hasVc.join('、') + ' 与 ' + hasCu.join('、') + ' 避免同层叠涂（低 pH 易让蓝铜失活），建议早 C 晚蓝铜。');
-    if (hasRet.length >= 2) warns.push('⚠ <strong>多瓶维 A 重复</strong>：你同时在用 ' + hasRet.join('、') + '，容易刺激脱皮，建议留一瓶主打。');
-    if (hasAcid.length >= 2) warns.push('⚠ <strong>多瓶酸类叠加</strong>：你同时在用 ' + hasAcid.join('、') + '，注意控制每周总刷酸频率。');
-    if (!hasSpf.length) warns.push('💡 <strong>缺防晒提醒</strong>：在用清单里没看到防晒，白天不涂够防晒（约 1g），晚上抗老精华容易白忙活。');
-    out.innerHTML = '<div style="margin-bottom:6px;color:#6D6D6D;">已扫描 <strong>' + active.length + '</strong> 件在用产品：</div>'
-      + (warns.length ? warns.map(function(w){ return '<div style="margin:4px 0;">' + w + '</div>'; }).join('') : '<div style="color:#57068C;font-weight:700;">✓ 暂未发现明显高危冲突，早晚错开稳步使用即可。</div>');
-  };
-})();
-</script>
-</div>
-
-  <div class="container">
-    <div class="sec-head"><h2>这两瓶能叠吗？（早晚冲突速查）</h2><span class="sec-sub">PAIRING CHECKER</span></div>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;">
-      <select id="cfA" class="sel" aria-label="选择第一种成分">
-        <option value="ret">维 A（视黄醇 / 视黄醛）</option>
-        <option value="vitc">原型左旋 C</option>
-        <option value="acid">果酸 / 水杨酸</option>
-        <option value="nia">高浓度烟酰胺</option>
-        <option value="pep">胜肽 / 玻色因</option>
-        <option value="cer">神经酰胺修护霜</option>
-      </select>
-      <span style="font-weight:800;color:#57068C;">+</span>
-      <select id="cfB" class="sel" aria-label="选择第二种成分">
-        <option value="vitc">原型左旋 C</option>
-        <option value="ret">维 A（视黄醇 / 视黄醛）</option>
-        <option value="acid">果酸 / 水杨酸</option>
-        <option value="nia">高浓度烟酰胺</option>
-        <option value="pep">胜肽 / 玻色因</option>
-        <option value="cer">神经酰胺修护霜</option>
-      </select>
+  <!-- 01 核心成分速查 -->
+  <section class="ing-band" id="actives">
+    <div class="container">
+      <div class="ing-sec-head">
+        <h2>核心成分速查</h2>
+        <span class="ing-sec-note" id="ingCountNote">共 12 类高频抗老与修护成分</span>
+      </div>
+      <div class="ing-toolbar">
+        <div class="ing-search-wrap">
+          <input id="ingSearchIn" type="search" placeholder="搜索成分或别名（如 A醇、VC、蓝铜、377）…" aria-label="搜索成分" />
+        </div>
+        <div class="ing-filter-row" id="ingFilterRow">
+          <button type="button" class="ing-fpill is-active" data-filter="all">全部</button>
+          <button type="button" class="ing-fpill" data-filter="beginner">新手稳妥</button>
+          <button type="button" class="ing-fpill" data-filter="potent">猛药进阶</button>
+          <button type="button" class="ing-fpill" data-filter="sensitive">敏肌友好</button>
+          <button type="button" class="ing-fpill" data-filter="preg_avoid">孕期避雷</button>
+        </div>
+      </div>
+      <div class="ing-card-grid" id="ingCardGrid"></div>
     </div>
-    <div id="cfOut" style="background:#FFFFFF;border:1px solid #D6D6D6;border-left:4px solid #57068C;padding:18px 22px;font-size:14.5px;line-height:1.7;"></div>
-  </div>
-</section>
+  </section>
 
-<section class="band" id="sun">
-  <div class="container">
-    <div class="sec-head"><h2>防晒足量计算器</h2><span class="sec-sub">2MG / CM² STANDARD</span></div>
-    <div class="grid-2">
-      <div class="ed-card">
-        <label style="font-size:13px;font-weight:700;" for="sunFace">脸型与覆盖范围</label>
-        <select id="sunFace" class="sel">
-          <option value="0.9">小脸（仅面部 · 约 0.9g）</option>
-          <option value="1.0" selected>标准脸（仅面部 · 约 1.0g）</option>
-          <option value="1.15">偏大脸（仅面部 · 约 1.15g）</option>
-          <option value="1.6">面部 + 颈部（约 1.6g）</option>
+  <!-- 02 搭配冲突检测 + 7x7 水平细线矩阵 -->
+  <section class="ing-band is-alt" id="conflict">
+    <div class="container">
+      <div class="ing-sec-head">
+        <h2>这两瓶能一起用吗？</h2>
+        <span class="ing-sec-note">已区分蓝铜胜肽与信号肽，支持按肤质与测肤状态加权</span>
+      </div>
+      <div class="ing-ctx-strip" id="ingCtxStrip">
+        <span>当前检测口径：<strong>默认大众肤质</strong>（可在个人档案或 AI 测肤中记录敏感倾向与孕期红线）</span>
+        <span><a href="./skin_ai.html">去 AI 测肤 →</a></span>
+      </div>
+      <div class="cf-picker">
+        <select id="cfA" aria-label="选择成分 A">
+          <option value="RET_STRONG">强效维 A（A 醇 / A 醛）</option>
+          <option value="RET_MILD">温和维 A 衍生物（HPR / 视黄酯）</option>
+          <option value="BAK">补骨脂酚（植物类 A）</option>
+          <option value="VITC_LAA">原型左旋维 C（L-AA）</option>
+          <option value="VITC_DERIV">维 C 衍生物（乙基 / AA2G）</option>
+          <option value="AHA">果酸（乙醇酸 / 乳酸 / 杏仁酸）</option>
+          <option value="BHA">水杨酸（BHA / LHA）</option>
+          <option value="PEP_CU">蓝铜胜肽（GHK-Cu）</option>
+          <option value="PEP_SIG">信号肽 / 玻色因（温和紧致）</option>
+          <option value="NIA">烟酰胺（维生素 B3）</option>
+          <option value="AZELAIC">壬二酸（杜鹃花酸）</option>
+          <option value="BARRIER">神经酰胺 / B5 / 屏障修护</option>
         </select>
-        <label style="font-size:13px;font-weight:700;margin-top:8px;" for="sunReapply">日间补涂次数</label>
-        <select id="sunReapply" class="sel">
-          <option value="1" selected>通勤室内（早涂 1 次）</option>
-          <option value="2">偶有外出（涂 2 次）</option>
-          <option value="3">户外强晒（涂 3 次）</option>
+        <div class="cf-plus">+</div>
+        <select id="cfB" aria-label="选择成分 B">
+          <option value="AHA">果酸（乙醇酸 / 乳酸 / 杏仁酸）</option>
+          <option value="BHA">水杨酸（BHA / LHA）</option>
+          <option value="RET_STRONG">强效维 A（A 醇 / A 醛）</option>
+          <option value="RET_MILD">温和维 A 衍生物（HPR / 视黄酯）</option>
+          <option value="BAK">补骨脂酚（植物类 A）</option>
+          <option value="VITC_LAA">原型左旋维 C（L-AA）</option>
+          <option value="VITC_DERIV">维 C 衍生物（乙基 / AA2G）</option>
+          <option value="PEP_CU">蓝铜胜肽（GHK-Cu）</option>
+          <option value="PEP_SIG">信号肽 / 玻色因（温和紧致）</option>
+          <option value="NIA">烟酰胺（维生素 B3）</option>
+          <option value="AZELAIC">壬二酸（杜鹃花酸）</option>
+          <option value="BARRIER">神经酰胺 / B5 / 屏障修护</option>
         </select>
       </div>
-      <div id="sunOut" style="background:#57068C;color:#FFFFFF;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;"></div>
-    </div>
-  </div>
-</section>
-
-
-<section class="band band-alt" id="multiSchedSec">
-  <div class="container">
-    <div class="sec-head"><h2>多瓶动态排班器（联动你的档案）</h2><span class="sec-sub">AI ROUTINE SCHEDULER</span></div>
-    <p style="margin:0 0 12px;font-size:13.5px;color:#404040;">勾选你手头正在用或打算一起买的多款产品，AI 会结合你的肤况档案给出<strong>早/晚顺序、隔晚交替周历与冲突预警</strong>。</p>
-    <div id="msList" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-      <button type="button" class="btn btn-primary" id="msRunBtn">✦ 生成多瓶早晚排班表</button>
-      <a class="btn btn-outline" href="./tools.html#calendar">前往 7 天维 A 打卡表 →</a>
-    </div>
-    <div id="msOut" style="display:none;margin-top:14px;background:#FFFFFF;border:1px solid #D6D6D6;border-left:4px solid #57068C;padding:16px 18px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#141414;"></div>
-  </div>
-</section>
-<section class="band" id="inciScanSec">
-  <div class="container">
-    <div class="sec-head"><h2>拍瓶身 INCI 成分表 · AI 秒查冲突</h2><span class="sec-sub">MULTIMODAL INCI SCAN</span></div>
-    <div style="border:2px solid #AB82C5;background:#F7F5FA;padding:22px;text-align:center;">
-      <p style="margin:0 0 10px;font-size:14px;color:#330662;font-weight:700;">上传产品背面成分表照片（或拍照），Gemini 识别活性成分、香精酒精并比对你的在用清单</p>
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;">
-        <label class="btn btn-primary" style="cursor:pointer;display:inline-block;">📷 选择 / 拍摄成分表照片<input type="file" id="inciFileIn" accept="image/*" hidden></label>
-        <button type="button" id="inciRetryBtn" class="btn btn-outline" style="display:none;">↻ 重新识别 / 刷新</button>
-        <button type="button" id="inciClearBtn" class="btn btn-outline" style="display:none;">清除照片</button>
+      <div class="cf-result" id="cfOut" aria-live="polite"></div>
+      <div style="font-size:12px;color:#6D6D6D;margin:0 0 8px;">常见成分速查矩阵（点击任意格子直接查看详细改法）：</div>
+      <div class="cf-matrix-wrap">
+        <table class="cf-matrix" id="cfMatrix" aria-label="常见成分搭配矩阵"></table>
       </div>
-      <div style="margin-top:10px;"><span id="inciLiveBadge" class="de-ai-live-badge"><span class="de-dot"></span><span id="inciLiveText">正在实时调用 Gemini AI…</span></span></div>
-      <div id="inciPreview" style="margin-top:12px;display:none;"><img id="inciImg" alt="成分表预览" style="max-width:260px;max-height:220px;border:1px solid #D6D6D6;"></div>
     </div>
-    <div id="inciOut" style="display:none;margin-top:14px;background:#FFFFFF;border:1px solid #D6D6D6;border-left:4px solid #57068C;padding:16px 18px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#141414;"></div>
-  </div>
-</section>
+  </section>
 
+  <!-- 03 拍成分表 / 粘贴文字识别 -->
+  <section class="ing-band" id="inciScanSec">
+    <div class="container">
+      <div class="ing-sec-head">
+        <h2>拍成分表查冲突</h2>
+        <span class="ing-sec-note">支持拍照、粘贴文字或先试示例；识别结果不会虚构浓度</span>
+      </div>
+      <div class="inci-tabs" role="tablist">
+        <button type="button" class="inci-tab is-active" data-tab="photo" role="tab">拍瓶身成分表</button>
+        <button type="button" class="inci-tab" data-tab="text" role="tab">粘贴成分表文字</button>
+      </div>
+
+      <div class="inci-drop" id="inciDropZone">
+        <div id="inciPhotoPane">
+          <div class="sw-btn-row">
+            <label class="ing-btn is-primary" for="inciFileIn" style="cursor:pointer;">选择 / 拍摄成分表</label>
+            <input type="file" id="inciFileIn" accept="image/*" hidden />
+            <button type="button" class="ing-btn" id="inciRetryBtn" style="display:none;">重新识别</button>
+            <button type="button" class="ing-btn" id="inciClearBtn" style="display:none;">清除照片</button>
+          </div>
+          <div class="inci-tips">
+            <span>正面平拍</span>
+            <span>避开反光</span>
+            <span>文字清晰</span>
+          </div>
+          <div class="inci-preview-box" id="inciPrevWrap" style="display:none;">
+            <img id="inciPrevImg" alt="成分表预览" />
+          </div>
+        </div>
+
+        <div id="inciTextPane" style="display:none;max-width:760px;margin:0 auto;text-align:left;">
+          <textarea class="inci-textarea" id="inciTextIn" placeholder="把电商详情页或包装上的成分表粘贴到这里（中文或英文 INCI 都可以）…"></textarea>
+          <div class="sw-btn-row" style="margin-top:12px;">
+            <button type="button" class="ing-btn is-primary" id="inciTextRunBtn">分析这段成分表</button>
+            <button type="button" class="ing-btn" id="inciTextClearBtn">清空</button>
+          </div>
+        </div>
+
+        <div class="inci-demo-row">
+          <span>没有照片？先试示例：</span>
+          <button type="button" class="ing-btn is-sm" data-demo="retinol">A 醇精华</button>
+          <button type="button" class="ing-btn is-sm" data-demo="vitc">早 C 精华</button>
+          <button type="button" class="ing-btn is-sm" data-demo="fragrance">高香精酒精水</button>
+        </div>
+
+        <div class="inci-status-bar" id="inciBadge"><span class="inci-sq-dot"></span><span id="inciBadgeTxt">准备就绪</span></div>
+        <div class="inci-skel" id="inciSkel">
+          <div class="inci-skel-line" style="width:45%;"></div>
+          <div class="inci-skel-line" style="width:92%;"></div>
+          <div class="inci-skel-line" style="width:84%;"></div>
+          <div class="inci-skel-line"></div>
+        </div>
+        <div class="inci-result" id="inciOut" style="display:none;"></div>
+        <div class="inci-hist" id="inciHistWrap" style="display:none;">
+          <div style="font-size:11px;font-weight:700;color:#6D6D6D;text-align:left;">最近识别记录（点击快速回看，本地保存最多 5 条）</div>
+          <div class="inci-hist-list" id="inciHistList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 统一护肤柜体检与 7 天早晚排班 -->
+  <section class="ing-band is-alt" id="multiSchedSec">
+    <div class="container">
+      <div class="ing-sec-head">
+        <h2>护肤柜体检与 7 天早晚排班</h2>
+        <span class="ing-sec-note">本地毫秒级排班，离线也能直接生成</span>
+      </div>
+      <div id="schedRoot"></div>
+    </div>
+  </section>
+
+  <!-- 05 防晒足量计算器 -->
+  <section class="ing-band" id="sun">
+    <div class="container">
+      <div class="ing-sec-head">
+        <h2>防晒足量计算器</h2>
+        <span class="ing-sec-note">按每平方厘米 2mg 测试标准估算</span>
+      </div>
+      <div class="sun-grid">
+        <div class="sun-panel">
+          <label for="sunArea">涂抹范围</label>
+          <select id="sunArea">
+            <option value="0.9">仅面部（约 450 cm²）</option>
+            <option value="1.2" selected>面部 + 颈部（约 600 cm²）</option>
+            <option value="1.6">面部 + 颈部 + 耳后/前胸（约 800 cm²）</option>
+          </select>
+          <label for="sunRe">日间补涂频率</label>
+          <select id="sunRe">
+            <option value="1">通勤室内（不补涂 · 1 次/天）</option>
+            <option value="2" selected>常规外出（午后补 1 次 · 2 次/天）</option>
+            <option value="3">长时间户外（补涂 2 次 · 3 次/天）</option>
+          </select>
+          <div style="font-size:12px;color:#6D6D6D;line-height:1.55;">小提示：涂不够标准用量时，实际防晒指数会明显低于瓶身标注值。</div>
+        </div>
+        <div class="sun-out-panel" id="sunOut"></div>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="site-footer de-footer-v12">
   <div class="container">
@@ -1193,6 +1413,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 })();
 </script>
 <script src="./data/catalog.js"></script>
+<script src="./assets/de_interaction_engine.js"></script>
 <script>
 (function(){
   if (document.getElementById('de-ai-fab')) return;
@@ -1303,7 +1524,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     document.getElementById('aiCfgStatus').textContent = okMsg;
     cfgBox.classList.remove('is-open');
     addMsg(okMsg, 'bot');
-    setTimeout(() => { try { input.focus(); } catch(e){} }, 60);
+    setTimeout(() => { try { inp.focus(); } catch(e){} }, 60);
   });
   document.getElementById('aiCfgClear').addEventListener('click', () => {
     saveCfg({});
@@ -1698,7 +1919,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
               actionsHtml = `<div class="de-ai-actions" style="margin-top:8px;padding-top:8px;border-top:1px solid #D6D6D6;display:flex;flex-wrap:wrap;gap:6px;">${btns.slice(0, 6).join('')}</div>`;
             }
           }
-          waitEl.innerHTML = `<span class="ai-net-badge">GEMINI LIVE</span><div style="margin-top:4px;white-space:pre-wrap;">${esc(replyText)}</div>${actionsHtml}`;
+          waitEl.innerHTML = `<span class="ai-net-badge">AI 实时解读</span><div style="margin-top:4px;white-space:pre-wrap;">${esc(replyText)}</div>${actionsHtml}`;
           // Bind +入柜 buttons directly to de_my_shelf_v1
           waitEl.querySelectorAll('.de-act-add').forEach(btn => {
             btn.addEventListener('click', function(){
@@ -1746,10 +1967,10 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       setTimeout(() => addMsg(localReply, 'bot'), 100);
       return;
     }
-    const waitEl = addMsg('站内 137 款未直接命中，正在自动联网检索 PubMed + 全球成分库 + 百科…', 'bot');
+    const waitEl = addMsg('站内产品库未直接命中，正在自动联网检索 PubMed + 全球成分库 + 百科…', 'bot');
     const ext = await autoExternalSearch(t);
     if (ext.length) {
-      waitEl.innerHTML = `<strong>站外多源自动检索与分析</strong><span class="ai-net-badge">AUTO LIVE</span>` +
+      waitEl.innerHTML = `<strong>站外多源自动检索与分析</strong><span class="ai-net-badge">已联网查证</span>` +
         ext.map(it => `<div class="ai-mini-card"><div style="font-size:11px;font-weight:800;color:#57068C;">${esc(it.src)}</div><strong>${esc(it.title)}</strong><div style="color:#404040;font-size:11.5px;margin:2px 0;">${esc(it.meta)}</div><a href="${it.url}" target="_blank" rel="noopener noreferrer">查看原始来源 →</a></div>`).join('') +
         `<div style="margin-top:6px;font-size:12px;color:#333;"><strong>分析建议：</strong>以上结果实时抓取自公开学术与成分数据库；如需判断刺激风险或平替性价比，建议补充你的「肤质 + 预算」，或对照站内 <a href="./ingredients.html">配方冲突表</a> 与 <a href="./evidence.html">证据库</a> 复核。</div>`;
     } else {
@@ -1772,7 +1993,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       if (el) el.style.opacity = '0.92';
     });
     var sep = document.createElement('div');
-    sep.style.cssText = 'text-align:center;font-size:10.5px;color:#6D6D6D;margin:6px 0;letter-spacing:.04em;';
+    sep.style.cssText = 'text-align:center;font-size:11px;color:#6D6D6D;margin:6px 0;letter-spacing:.04em;';
     sep.textContent = '— 已为你续上上一页的对话 —';
     msgs.appendChild(sep);
     msgs.scrollTop = msgs.scrollHeight;
@@ -1870,164 +2091,6 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   };
 })();
 </script>
-<script>
-(function(){
-  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
-  var msList = document.getElementById('msList');
-  var msOut = document.getElementById('msOut');
-  var items = (window.DEProfile ? DEProfile.shelfItems() : []);
-  if (!items.length) {
-    msList.innerHTML = '<div style="font-size:13px;color:#6D6D6D;">你的「我的档案」里暂时没有产品。可以先去 <a href="./tools.html#catalog" style="color:#57068C;font-weight:700;">137 品库</a> 添加几款，这里会自动同步。</div>';
-  } else {
-    msList.innerHTML = items.map(function(x){
-      var chk = (x.status === 'active' || x.opened) ? ' checked' : '';
-      return '<label style="display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #AB82C5;padding:6px 10px;font-size:12.5px;cursor:pointer;">' +
-        '<input type="checkbox" class="ms-ck" value="'+(x.brand||'')+' '+(x.name||'')+'"'+chk+'> ' + (x.brand||'') + ' · ' + (x.name||'') + '</label>';
-    }).join('');
-  }
-  document.getElementById('msRunBtn').onclick = function(){
-    var picked = Array.from(document.querySelectorAll('.ms-ck:checked')).map(function(el){ return el.value; });
-    msOut.style.display = 'block';
-    if (!picked.length) { msOut.textContent = '请先勾选至少 1 款产品（或先去 137 品库加入我的档案）。'; return; }
-    msOut.textContent = '正在结合你的肤况档案与活性成分冲突规则生成早晚排班表…';
-    var ctx = window.DEProfile ? DEProfile.contextText() : '';
-    var prompt = '请为以下护肤品生成一份实用、可执行的「多瓶早晚动态排班表」（包含：①早间AM顺序 ②夜间PM交替周历/隔晚建议 ③必须错开的冲突成分提醒，280字以内，直给结论）：\n已选产品：' + picked.join('；');
-    fetch(PROXY, {
-      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify({ prompt: prompt, context: ctx })
-    }).then(function(r){ return r.json(); }).then(function(j){
-      msOut.textContent = (j && j.reply) ? j.reply.trim() : ('生成失败：' + (j && j.error || '未知错误'));
-    }).catch(function(err){ msOut.textContent = '网络请求失败：' + (err && err.message || err); });
-  };
-
-  // Mobile tap-to-flip for 6 core active cards
-  document.querySelectorAll('.de-active-card').forEach(function(card){
-    card.addEventListener('click', function(){ card.classList.toggle('is-flipped'); });
-  });
-
-  // INCI photo scanner (v42: live Gemini AI badge + Retry/Refresh + Clear + 25s timeout)
-  var fin = document.getElementById('inciFileIn');
-  var prev = document.getElementById('inciPreview');
-  var imgEl = document.getElementById('inciImg');
-  var inciOut = document.getElementById('inciOut');
-  var retryBtn = document.getElementById('inciRetryBtn');
-  var clearBtn = document.getElementById('inciClearBtn');
-  var liveBadge = document.getElementById('inciLiveBadge');
-  var liveText = document.getElementById('inciLiveText');
-  var lastB64 = '';
-  var inciCtrl = null;
-
-  function setBadge(mode, txt){
-    if (!liveBadge || !liveText) return;
-    liveBadge.className = 'de-ai-live-badge is-show' + (mode === 'done' ? ' is-done' : (mode === 'err' ? ' is-err' : ''));
-    liveText.textContent = txt;
-  }
-
-  function runInciScan(b64){
-    if (!b64) return;
-    if (inciCtrl && typeof inciCtrl.abort === 'function') inciCtrl.abort();
-    inciCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = inciCtrl ? setTimeout(function(){ inciCtrl.abort(); }, 25000) : null;
-    setBadge('loading', '正在实时调用 Gemini AI 解析成分表…');
-    if (retryBtn){ retryBtn.style.display = 'inline-block'; retryBtn.disabled = true; retryBtn.textContent = '识别中…'; }
-    if (clearBtn) clearBtn.style.display = 'inline-block';
-    inciOut.style.display = 'block';
-    inciOut.textContent = '正在实时调用 Gemini 多模态视觉识别成分表并比对你的在用清单…';
-    var ctx = window.DEProfile ? DEProfile.contextText() : '';
-    var prompt = '这是一张护肤品背面成分表（INCI）照片。请务必完整按 4 点简洁输出（每点 1-2 句）：①识别出的核心抗老/功效活性成分 ②香精、酒精、高刺激防腐或致敏提醒 ③与我「当前在用护肤品」是否功能重复或早晚冲突 ④综合建议（推荐/慎选/更适合早间还是夜间）。若图片模糊看不清请如实说明。\n并在回答最末尾另起一行严格附上：<<<JSON:{"brand":"品牌或待确认","name":"产品名或识别单品","slot":"AM/PM/修护","actives":"核心成分简述"}>>>';
-    fetch(PROXY, {
-      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      signal: inciCtrl ? inciCtrl.signal : undefined,
-      body: JSON.stringify({ prompt: prompt, context: ctx, imageBase64: b64, mimeType: 'image/jpeg' })
-    }).then(function(r){ return r.json(); }).then(function(j){
-      if (timer) clearTimeout(timer);
-      if (retryBtn){ retryBtn.disabled = false; retryBtn.textContent = '↻ 重新识别 / 刷新'; }
-      if (j && j.reply){
-        setBadge('done', '✓ Gemini AI 实时解析完成');
-        var rawTxt = j.reply.trim();
-        var jm = rawTxt.match(/<<<JSON:([\s\S]*?)>>>/);
-        var cleanTxt = rawTxt.replace(/<<<JSON:[\s\S]*?>>>/, '').trim();
-        inciOut.textContent = cleanTxt;
-        if (jm && jm[1]){
-          try {
-            var parsed = JSON.parse(jm[1].trim());
-            var actBar = document.createElement('div');
-            actBar.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid #D6D6D6;display:flex;gap:8px;flex-wrap:wrap;align-items:center;';
-            var addBtn = document.createElement('button');
-            addBtn.type = 'button';
-            addBtn.textContent = '+ 一键加入我的护肤柜';
-            addBtn.style.cssText = 'background:#57068C;color:#FFFFFF;border:1px solid #57068C;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;';
-            addBtn.onclick = function(){
-              try {
-                var list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]');
-                list.unshift({
-                  id: 'inci_' + Date.now(),
-                  brand: parsed.brand || 'INCI 扫码',
-                  name: parsed.name || '未命名单品',
-                  slot: parsed.slot || 'PM',
-                  actives: parsed.actives || '',
-                  status: 'wishlist',
-                  note: '拍瓶身 INCI 自动识别导入'
-                });
-                localStorage.setItem('de_my_shelf_v1', JSON.stringify(list));
-                addBtn.textContent = '✓ 已存入我的护肤柜（待购）';
-                addBtn.disabled = true;
-              } catch(e){ addBtn.textContent = '写入失败'; }
-            };
-            actBar.appendChild(addBtn);
-            inciOut.appendChild(actBar);
-          } catch(e){}
-        }
-      } else {
-        setBadge('err', '⚠ 解析未完成，点「↻ 重新识别」重试');
-        inciOut.textContent = '识别未返回完整结果：' + (j && j.error || '未知错误') + '。请点击上方「↻ 重新识别 / 刷新」再试一次。';
-      }
-    }).catch(function(err){
-      if (timer) clearTimeout(timer);
-      if (retryBtn){ retryBtn.disabled = false; retryBtn.textContent = '↻ 重新识别 / 刷新'; }
-      var isAbort = err && err.name === 'AbortError';
-      setBadge('err', isAbort ? '⚠ 请求超时，点「↻ 重新识别」重试' : '⚠ 调用失败，点「↻ 重新识别」重试');
-      inciOut.textContent = isAbort ? 'Gemini AI 实时请求超过 25 秒未响应，请点击「↻ 重新识别 / 刷新」重试。' : ('识别请求失败：' + (err && err.message || err));
-    });
-  }
-
-  if (retryBtn) retryBtn.addEventListener('click', function(){ if (lastB64) runInciScan(lastB64); });
-  if (clearBtn) clearBtn.addEventListener('click', function(){
-    lastB64 = '';
-    if (inciCtrl && typeof inciCtrl.abort === 'function') inciCtrl.abort();
-    if (fin) fin.value = '';
-    if (imgEl) imgEl.src = '';
-    if (prev) prev.style.display = 'none';
-    if (inciOut){ inciOut.style.display = 'none'; inciOut.textContent = ''; }
-    if (retryBtn) retryBtn.style.display = 'none';
-    if (clearBtn) clearBtn.style.display = 'none';
-    if (liveBadge) liveBadge.className = 'de-ai-live-badge';
-  });
-
-  if (fin) fin.onchange = function(e){
-    var f = e.target.files && e.target.files[0];
-    if (!f) return;
-    var rd = new FileReader();
-    rd.onload = function(){
-      var im = new Image();
-      im.onload = function(){
-        var maxW = 1024, scale = Math.min(1, maxW / im.width);
-        var c = document.createElement('canvas');
-        c.width = Math.round(im.width * scale);
-        c.height = Math.round(im.height * scale);
-        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-        var dataUrl = c.toDataURL('image/jpeg', 0.82);
-        lastB64 = dataUrl.split(',')[1];
-        imgEl.src = dataUrl;
-        prev.style.display = 'block';
-        runInciScan(lastB64);
-      };
-      im.src = rd.result;
-    };
-    rd.readAsDataURL(f);
-  };
-})();
-</script>
 
 <script id="v12-privacy-modal-js">
 (function(){
@@ -2099,5 +2162,687 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <script src="./assets/de_v21_shared.js" defer></script>
+<script id="v58-ingredients-app-js">
+(function(){
+  'use strict';
+  var E = window.DEInteraction;
+  if (!E) return;
+  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function $(id){ return document.getElementById(id); }
+
+  /* ── 1. 12 类核心成分百科数据 ── */
+  var ENCYCLOPEDIA = [
+    { id:'RET_STRONG', name:'维 A 醇 / A 醛', alias:'Retinol / Retinal / 视黄醇 / 视黄醛', tier:'证据最强', tierCls:'is-strong', slot:'仅晚间', tags:['potent','preg_avoid'],
+      one:'帮助肌肤加快更新、淡化细纹与粗糙，是目前抗老证据最扎实的成分之一。',
+      pick:'看瓶身是否避光真空包装；新手从低浓度（0.1%–0.3% 或缓释微囊）开始。',
+      avoid:'备孕/孕哺期禁用；急性泛红期暂停；别跟果酸或水杨酸同一晚叠涂。',
+      pair:'晚间搭配神经酰胺/B5 修护缓冲，次日白天足量防晒。', dupeQ:'维 A' },
+    { id:'RET_MILD', name:'温和维 A 衍生物', alias:'HPR / 视黄酰视黄酸酯 / 视黄醇棕榈酸酯', tier:'进阶温和', tierCls:'', slot:'晚间优先', tags:['beginner','sensitive','preg_avoid'],
+      one:'比传统 A 醇更温和、更容易坚持，适合想体验维 A 又怕脱皮泛红的人。',
+      pick:'优先看复配了舒缓脂质或微囊缓释体系的配方，肤感更稳。',
+      avoid:'仍属维 A 家族，备孕/孕哺期建议避开。',
+      pair:'搭配神经酰胺面霜做缓冲，新手从隔晚使用起步。', dupeQ:'HPR' },
+    { id:'BAK', name:'补骨脂酚', alias:'Bakuchiol / 植物类 A', tier:'温和替代', tierCls:'', slot:'早晚皆可', tags:['beginner','sensitive'],
+      one:'植物来源的抗老成分，没有传统 A 醇那么强，但刺激度低很多。',
+      pick:'常作为维 A 不耐受者的日常替代，留意是否和胜肽或角鲨烷复配。',
+      avoid:'孕期数据仍相对有限，保守起见可优先选玻色因或信号肽。',
+      pair:'可与烟酰胺、玻色因、神经酰胺安心叠加。', dupeQ:'补骨脂酚' },
+    { id:'VITC_LAA', name:'原型左旋维 C', alias:'L-Ascorbic Acid / L-AA / 早 C', tier:'证据最强', tierCls:'is-strong', slot:'建议早间', tags:['potent'],
+      one:'抗氧化、提亮肤色并协同防晒抗光老，是“早 C 晚 A”里的日间主力。',
+      pick:'常见起效区间 10%–20%，开封后变深橙色说明已氧化，尽量买避光小瓶。',
+      avoid:'偏酸性，容易刺痛薄皮；避免和蓝铜胜肽、果酸/水杨酸同层叠涂。',
+      pair:'早间搭配广谱防晒是公认的黄金抗光老组合。', dupeQ:'维 C' },
+    { id:'VITC_DERIV', name:'维 C 衍生物', alias:'乙基维 C / AA2G / VC-IP', tier:'稳妥提亮', tierCls:'', slot:'早晚皆可', tags:['beginner','sensitive'],
+      one:'比原型维 C 更稳定、不刺痛，不容易发黄氧化，适合新手和敏肌坚持。',
+      pick:'想白天温和提亮选乙基维 C 或 AA2G；偏干皮可留意油溶 VC-IP。',
+      avoid:'见效速度一般比高浓原型维 C 慢一些，需要持续使用 4–8 周。',
+      pair:'早间配合防晒，晚间可搭配温和维 A 或胜肽。', dupeQ:'乙基' },
+    { id:'AHA', name:'果酸 / 水杨酸', alias:'乙醇酸 / 乳酸 / 杏仁酸 / BHA', tier:'控油焕肤', tierCls:'is-caution', slot:'晚间低频', tags:['potent'],
+      one:'帮老废角质松动脱落，改善暗沉粗糙、黑头闭口和毛孔堵塞。',
+      pick:'干皮偏爱乳酸/杏仁酸，油痘皮闭口优先看水杨酸（BHA）。',
+      avoid:'不要和维 A 同一晚叠涂；高浓度刷酸孕哺期慎用；敏感泛红期绕开。',
+      pair:'刷酸后薄涂神经酰胺/B5 修护乳，次日认真防晒。', dupeQ:'水杨酸' },
+    { id:'NIA', name:'烟酰胺（维生素 B3）', alias:'Niacinamide / 烟酰胺', tier:'全能百搭', tierCls:'', slot:'早晚皆可', tags:['beginner','sensitive'],
+      one:'提亮匀净、辅助控油并帮忙稳住皮肤屏障，性价比很高。',
+      pick:'新手和敏肌优先 2%–5% 温和浓度；油皮耐受好再看 10%。',
+      avoid:'少数人对高浓度烟酰胺会短暂潮红，建议先耳后或局部试涂。',
+      pair:'跟维 A 晚间搭配能缓冲刺激；与原型维 C 敏感者可早晚错开。', dupeQ:'烟酰胺' },
+    { id:'PROX', name:'玻色因', alias:'Pro-Xylane / 羟丙基四氢吡喃三醇', tier:'饱满抗老', tierCls:'', slot:'早晚皆可', tags:['beginner','sensitive'],
+      one:'让皮肤看起来更饱满有弹性，几乎零刺激，不挑肤质和季节。',
+      pick:'看成分表排序，靠前通常代表添加更有诚意；干皮更爱面霜载体。',
+      avoid:'对光敏感度低，几乎没有硬性搭配禁忌。',
+      pair:'与信号肽、屏障修护成分叠加，适合稳态抗老或换季维护。', dupeQ:'玻色因' },
+    { id:'PEP_CU', name:'蓝铜胜肽', alias:'GHK-Cu / 三肽-1 铜', tier:'紧致修护', tierCls:'is-caution', slot:'避开低pH', tags:['sensitive'],
+      one:'淡蓝色液体，兼顾舒缓修护和温和紧致，适合不想用猛药的人。',
+      pick:'避开把硫酸铜等无机盐当成蓝铜胜肽的产品，认准 GHK-Cu / 三肽-1 铜。',
+      avoid:'不要和原型左旋维 C、果酸、水杨酸同层叠涂，低 pH 会影响活性。',
+      pair:'与神经酰胺、B5、角鲨烷等中性保湿产品相容性很好。', dupeQ:'蓝铜' },
+    { id:'PEP_SIG', name:'信号肽 / 神经肽', alias:'Matrixyl / 六胜肽 / 多肽', tier:'温和淡纹', tierCls:'', slot:'早晚皆可', tags:['beginner','sensitive'],
+      one:'通过温和信号帮助改善表情纹与皮肤紧致感，适合日常无负担打底。',
+      pick:'复配多种胜肽通常覆盖面更广，作为长期基础护理很稳妥。',
+      avoid:'即时效果不如猛药明显，需要坚持使用至少 1–2 个月。',
+      pair:'跟玻色因、神经酰胺、维 C 衍生物都能轻松叠涂。', dupeQ:'胜肽' },
+    { id:'AZELAIC', name:'壬二酸 / 传明酸 / 377', alias:'杜鹃花酸 / 氨甲环酸 / 苯乙基间苯二酚', tier:'淡印提亮', tierCls:'', slot:'早晚皆可', tags:['beginner'],
+      one:'针对泛红痘印、肤色不均和色斑沉淀，分工比单一美白更清晰。',
+      pick:'泛红痘印优先看壬二酸；暗沉色斑可看传明酸或 377 复配。',
+      avoid:'壬二酸初用可能微微发痒属常见现象；377 孕期建议保守避开。',
+      pair:'壬二酸 + 烟酰胺是温和匀净搭档；白天务必配合防晒。', dupeQ:'传明酸' },
+    { id:'BARRIER', name:'神经酰胺 / B5 / 积雪草', alias:'Ceramide / 泛醇 / 角鲨烷 / 2:4:2', tier:'修护兜底', tierCls:'', slot:'早晚皆可', tags:['beginner','sensitive'],
+      one:'帮皮肤把水分锁住、安抚干痒泛红，是所有猛药抗老的“安全垫”。',
+      pick:'干敏皮看神经酰胺+胆固醇+脂肪酸；油痘皮选含泛醇 B5/积雪草的清爽乳。',
+      avoid:'特别油的厚重封闭霜在闷热季或易长闭口肌上要薄涂。',
+      pair:'和维 A、酸类搭配能明显降低爆皮和刺痛几率。', dupeQ:'神经酰胺' }
+  ];
+
+  var curFilter = 'all';
+  var curSearch = '';
+
+  function renderCards(){
+    var grid = $('ingCardGrid');
+    if (!grid) return;
+    var q = curSearch.trim().toLowerCase();
+    var filtered = ENCYCLOPEDIA.filter(function(c){
+      if (curFilter !== 'all' && c.tags.indexOf(curFilter) < 0) return false;
+      if (q) {
+        var hay = [c.name, c.alias, c.one, c.pick, c.avoid, c.pair].join(' ').toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    var note = $('ingCountNote');
+    if (note) note.textContent = '当前显示 ' + filtered.length + ' / ' + ENCYCLOPEDIA.length + ' 类核心成分';
+    if (!filtered.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;border:1px solid #D6D6D6;background:#FFFFFF;font-size:13px;color:#6D6D6D;">没有找到匹配的成分，换个关键词（如 A醇、VC、修护）试试。</div>';
+      return;
+    }
+    grid.innerHTML = filtered.map(function(c){
+      return '<article class="ing-card" data-id="' + esc(c.id) + '">' +
+        '<div>' +
+          '<div class="ing-card-top"><span class="ing-tier-tag ' + c.tierCls + '">' + esc(c.tier) + '</span><span class="ing-slot-tag">' + esc(c.slot) + '</span></div>' +
+          '<h3>' + esc(c.name) + '</h3>' +
+          '<p class="ing-alias">' + esc(c.alias) + '</p>' +
+          '<p class="ing-one">' + esc(c.one) + '</p>' +
+        '</div>' +
+        '<dl class="ing-card-detail">' +
+          '<div class="ing-dl-row"><dt>怎么选</dt><dd>' + esc(c.pick) + '</dd></div>' +
+          '<div class="ing-dl-row"><dt>避雷</dt><dd>' + esc(c.avoid) + '</dd></div>' +
+          '<div class="ing-dl-row"><dt>搭配</dt><dd>' + esc(c.pair) + '</dd></div>' +
+        '</dl>' +
+        '<div class="ing-card-foot">' +
+          '<button type="button" class="ing-card-toggle">展开详情</button>' +
+          '<div class="ing-card-links">' +
+            '<a href="./dupes.html?q=' + encodeURIComponent(c.dupeQ) + '">找平替 →</a>' +
+            '<a href="./evidence.html">查文献 →</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    grid.querySelectorAll('.ing-card-toggle').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var card = btn.closest('.ing-card');
+        var open = card.classList.toggle('is-open');
+        btn.textContent = open ? '收起详情' : '展开详情';
+      });
+    });
+  }
+
+  $('ingSearchIn').addEventListener('input', function(e){
+    curSearch = e.target.value || '';
+    renderCards();
+  });
+  $('ingFilterRow').querySelectorAll('.ing-fpill').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      $('ingFilterRow').querySelectorAll('.ing-fpill').forEach(function(b){ b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      curFilter = btn.getAttribute('data-filter') || 'all';
+      renderCards();
+    });
+  });
+
+  /* ── 2. 个人上下文条 + 冲突检测器 + 7x7 矩阵 ── */
+  function renderCtxStrip(){
+    var el = $('ingCtxStrip');
+    if (!el) return;
+    var ctx = E.readUserContext();
+    var p = ctx.profile;
+    var st = ctx.skinTrend;
+    var parts = [];
+    if (p.skinType) {
+      var stMap = { dry:'干性肌', oily:'油性肌', combo:'混合肌', sens:'敏感肌', normal:'中性肌' };
+      parts.push(stMap[p.skinType] || p.skinType);
+    }
+    if (p.hasPreg) parts.push('孕哺/备孕红线');
+    if (p.hasAcute) parts.push('急性泛红期');
+    if (p.hasProc) parts.push('近期光电/刷酸');
+    if (p.hasDrug) parts.push('处方维 A 用药中');
+    if (st.red !== null) parts.push('测肤红度 ' + st.red + (st.deltaRed !== null ? '（Δ' + (st.deltaRed > 0 ? '+' : '') + st.deltaRed + '）' : ''));
+    if (parts.length) {
+      el.innerHTML = '<span>已自动联动你的档案：<strong>' + esc(parts.join(' · ')) + '</strong></span><span><a href="./skin_ai.html">更新测肤状态 →</a></span>';
+    } else {
+      el.innerHTML = '<span>当前检测口径：<strong>通用健康成人肤质</strong>（去 AI 测肤或档案填写敏感/孕期状态后，风险判断会自动加权）</span><span><a href="./skin_ai.html">去 AI 测肤 →</a></span>';
+    }
+  }
+
+  var MATRIX_IDS = ['RET_STRONG', 'VITC_LAA', 'AHA', 'BHA', 'PEP_CU', 'NIA', 'BARRIER'];
+  var MATRIX_SHORT = { RET_STRONG:'强效维A', VITC_LAA:'原型维C', AHA:'果酸', BHA:'水杨酸', PEP_CU:'蓝铜胜肽', NIA:'烟酰胺', BARRIER:'屏障修护' };
+
+  function renderMatrix(){
+    var tbl = $('cfMatrix');
+    if (!tbl) return;
+    var aVal = $('cfA').value, bVal = $('cfB').value;
+    var head = '<thead><tr><th></th>' + MATRIX_IDS.map(function(id){ return '<th>' + MATRIX_SHORT[id] + '</th>'; }).join('') + '</tr></thead>';
+    var body = '<tbody>' + MATRIX_IDS.map(function(rId){
+      return '<tr><th>' + MATRIX_SHORT[rId] + '</th>' + MATRIX_IDS.map(function(cId){
+        if (rId === cId) return '<td><span class="cf-cell-btn lvl-SELF">—</span></td>';
+        var res = E.analyzePair(rId, cId);
+        var txt = { BLOCK:'禁用', RISK_IRRIT:'错晚', RISK_PH:'错层', SAFE_LOW:'可叠', SYNERGY:'协同' }[res.level] || '可叠';
+        var sel = ((aVal === rId && bVal === cId) || (aVal === cId && bVal === rId)) ? ' is-selected' : '';
+        return '<td><button type="button" class="cf-cell-btn lvl-' + res.level + sel + '" data-a="' + rId + '" data-b="' + cId + '">' + txt + '</button></td>';
+      }).join('') + '</tr>';
+    }).join('') + '</tbody>';
+    tbl.innerHTML = head + body;
+    tbl.querySelectorAll('button.cf-cell-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        $('cfA').value = btn.getAttribute('data-a');
+        $('cfB').value = btn.getAttribute('data-b');
+        renderPairResult();
+      });
+    });
+  }
+
+  function renderPairResult(){
+    var a = $('cfA').value, b = $('cfB').value;
+    var res = E.analyzePair(a, b);
+    var out = $('cfOut');
+    if (!out) return;
+    out.className = 'cf-result is-' + res.level;
+    var notesHtml = (res.contextNotes && res.contextNotes.length)
+      ? '<ul class="cf-res-notes">' + res.contextNotes.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>'
+      : '';
+    out.innerHTML =
+      '<div class="cf-res-head">' +
+        '<span class="cf-res-badge">' + esc(res.levelLabel) + '</span>' +
+        '<span class="cf-res-score">刺激/冲突参考分 <strong>' + res.riskScore + '</strong> / 100</span>' +
+      '</div>' +
+      '<h3 class="cf-res-title">' + esc(res.title) + '</h3>' +
+      '<p class="cf-res-body">' + esc(res.reason) + '</p>' +
+      '<p class="cf-res-fix"><strong>怎么用更稳：</strong>' + esc(res.fix) + '</p>' +
+      notesHtml;
+    renderMatrix();
+  }
+  $('cfA').addEventListener('change', renderPairResult);
+  $('cfB').addEventListener('change', renderPairResult);
+
+  /* ── 3. 拍成分表 / 粘贴文字识别 + 示例 + 本地历史 ── */
+  var DEMO_INCI = {
+    retinol: '示例 · 0.3% A 醇夜间修护精华：\n水、甘油、角鲨烷、辛酸/癸酸甘油三酯、烟酰胺、视黄醇 (Retinol)、神经酰胺 NP、泛醇、红没药醇、生育酚、苯氧乙醇',
+    vitc: '示例 · 15% 原型左旋维 C 抗氧精华：\n水、乙氧基二甘醇、抗坏血酸 (Ascorbic Acid 15%)、丙二醇、生育酚、阿魏酸、泛醇、透明质酸钠、苯氧乙醇',
+    fragrance: '示例 · 高香精酒精控油爽肤水：\n水、变性乙醇 (Alcohol Denat.)、丁二醇、甘油、PEG-40 氢化蓖麻油、香精 (Parfum)、芳樟醇、柠檬烯、苯氧乙醇'
+  };
+  var INCI_HIST_KEY = 'de_inci_history_v1';
+  var inciCtrl = null;
+  var inciReqId = 0;
+  var isManualClear = false;
+  var lastImgData = null;
+
+  function setInciBadge(txt, show){
+    var b = $('inciBadge'), t = $('inciBadgeTxt');
+    if (t) t.textContent = txt;
+    if (b) b.classList.toggle('is-show', !!show);
+  }
+  function setInciSkel(show){
+    var s = $('inciSkel');
+    if (s) s.classList.toggle('is-show', !!show);
+  }
+  function getInciHist(){
+    try { return JSON.parse(localStorage.getItem(INCI_HIST_KEY) || '[]') || []; } catch(e){ return []; }
+  }
+  function saveInciHist(entry){
+    try {
+      var list = getInciHist().filter(function(x){ return x.label !== entry.label; });
+      list.unshift(entry);
+      localStorage.setItem(INCI_HIST_KEY, JSON.stringify(list.slice(0, 5)));
+      renderInciHist();
+    } catch(e){}
+  }
+  function renderInciHist(){
+    var wrap = $('inciHistWrap'), box = $('inciHistList');
+    if (!wrap || !box) return;
+    var list = getInciHist();
+    if (!list.length) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
+    box.innerHTML = list.map(function(it, i){
+      return '<button type="button" class="ing-btn is-sm" data-hidx="' + i + '">' + esc(it.label) + '</button>';
+    }).join('');
+    box.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = list[Number(btn.getAttribute('data-hidx'))];
+        if (item) showInciResult(item.cleanText, item.parsed, false);
+      });
+    });
+  }
+
+  function showInciResult(cleanText, parsed, recordHist){
+    var out = $('inciOut');
+    if (!out) return;
+    var risks = (parsed && parsed.risks) ? parsed.risks : [];
+    var riskHtml = risks.length
+      ? '<div class="inci-risk-strip">' + risks.map(function(r){
+          var hi = /酒精|香精|孕期|慎用|刺激|致敏/.test(r) ? ' is-hi' : '';
+          return '<span class="inci-risk-chip' + hi + '">' + esc(r) + '</span>';
+        }).join('') + '</div>'
+      : '';
+    var pName = (parsed && parsed.name) ? parsed.name : '识别单品';
+    var pBrand = (parsed && parsed.brand) ? parsed.brand : '';
+    var pActives = (parsed && parsed.actives) ? parsed.actives : '';
+    var pSlot = E.normalizeSlot(parsed && parsed.slot ? parsed.slot : 'pm');
+    var dupeTarget = pActives ? pActives.split(/[+,，/、]/)[0].trim() : pName;
+
+    out.style.display = 'block';
+    out.innerHTML = riskHtml +
+      '<div class="inci-result-body">' + esc(cleanText) + '</div>' +
+      '<div class="inci-save-form">' +
+        '<div><label>品牌</label><input id="isvBrand" value="' + esc(pBrand) + '" placeholder="选填" /></div>' +
+        '<div><label>产品名称</label><input id="isvName" value="' + esc(pName) + '" placeholder="输入产品名" /></div>' +
+        '<div><label>主要成分</label><input id="isvActives" value="' + esc(pActives) + '" placeholder="如 视黄醇 + 神经酰胺" /></div>' +
+        '<div><label>建议时段</label><select id="isvSlot"><option value="am"' + (pSlot==='am'?' selected':'') + '>早上用 (AM)</option><option value="pm"' + (pSlot==='pm'?' selected':'') + '>晚上用 (PM)</option><option value="both"' + (pSlot==='both'?' selected':'') + '>早晚皆可</option></select></div>' +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;">' +
+        '<button type="button" class="ing-btn is-primary is-sm" id="isvAddBtn">+ 加入我的护肤柜</button>' +
+        '<a class="ing-btn is-sm" href="./shelf.html">去护肤柜查看 →</a>' +
+        '<a class="ing-btn is-sm" href="./dupes.html?q=' + encodeURIComponent(dupeTarget) + '">找平替 →</a>' +
+        '<span id="isvMsg" style="font-size:12px;color:#57068C;font-weight:600;"></span>' +
+      '</div>';
+
+    $('isvAddBtn').addEventListener('click', function(){
+      var b = $('isvBrand').value.trim();
+      var nm = $('isvName').value.trim() || '识别单品';
+      var act = $('isvActives').value.trim();
+      var sl = $('isvSlot').value;
+      try {
+        var shelf = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]') || [];
+        var dup = shelf.some(function(x){ return x && String(x.name || '').trim() === nm && String(x.brand || '').trim() === b; });
+        if (dup) { $('isvMsg').textContent = '护肤柜里已经有这件单品了'; return; }
+        shelf.unshift({
+          id: 'inci_' + Date.now(),
+          brand: b, name: nm, slot: sl, actives: act,
+          status: 'active', monthly_cost: 0, added_at: new Date().toISOString().slice(0,10), custom: true
+        });
+        localStorage.setItem('de_my_shelf_v1', JSON.stringify(shelf));
+        $('isvMsg').textContent = '✓ 已加入并同步到下方排班';
+        renderScheduleSection();
+      } catch(e){ $('isvMsg').textContent = '保存失败，请检查浏览器存储权限'; }
+    });
+
+    if (recordHist) {
+      saveInciHist({ label: (pBrand ? pBrand + ' ' : '') + pName, cleanText: cleanText, parsed: parsed });
+    }
+  }
+
+  function buildInciPrompt(extraText){
+    var ctx = E.readUserContext();
+    var shelfNames = ctx.activeShelf.map(function(x){ return (x.brand ? x.brand + ' ' : '') + (x.name || '') + (x.actives ? '(' + x.actives + ')' : ''); }).slice(0, 12).join('；') || '暂无记录';
+    return '你是一位严谨、温和的护肤配方分析助手。请分析下方护肤品成分表。\n' +
+      '【事实红线】\n1. 严禁虚构具体百分比浓度，若未标注数字，只能用「靠前/靠中后/排在香精防腐后」描述。\n' +
+      '2. 清晰区分主力起效成分与香精、变性酒精、刺激防腐剂或潜在致敏原。\n' +
+      '3. 若文字模糊看不清，请直说无法确认，禁止脑补。\n4. 仅作护肤参考，不构成医疗诊断。\n' +
+      '【我在用的护肤柜】' + shelfNames + '\n' +
+      '【输出格式】用普通人听得懂的话分 4 点简洁回答：\n' +
+      '1. 核心起效成分（标出大概排位，是否存在概念性添加）\n2. 刺激与避雷提醒（香精/酒精/致敏原、敏肌与孕期提示）\n3. 和手头在用产品搭不搭\n4. 一句话怎么选/怎么用\n' +
+      '并在最末尾另起一行严格附上单行 JSON（不要加 markdown 代码块）：\n' +
+      '<<<JSON:{"brand":"品牌或待确认","name":"产品名","slot":"am/pm/both","actives":"核心成分简写","risks":["风险标签"],"conceptOnly":false}>>>' +
+      (extraText ? '\n\n【待分析成分表】\n' + extraText : '');
+  }
+
+  function runLocalInciFallback(text){
+    var ex = E.extractMechanisms({ name: '成分表文本分析', actives: text });
+    var ctx = E.readUserContext();
+    var audit = E.auditRoutine(ctx.activeShelf.concat([ex]), ctx);
+    var risks = [];
+    if (/香精|parfum|fragrance/i.test(text)) risks.push('含香精');
+    if (/变性乙醇|alcohol denat|酒精/i.test(text)) risks.push('含变性酒精');
+    if (/视黄醇|视黄醛|retinol|retinal|hpr/i.test(text)) risks.push('孕期避雷');
+    if (/芳樟醇|柠檬烯|linalool|limonene/i.test(text)) risks.push('含致敏香源');
+    var labels = ex.mechanisms.map(function(id){ return E.MECH_MAP[id] ? E.MECH_MAP[id].label : id; });
+    var lines = [
+      '1. 核心起效成分：' + (labels.length ? labels.join('、') : '未识别到典型高活性抗老成分，偏向基础保湿/清洁配方。'),
+      '2. 刺激与避雷提醒：' + (risks.length ? '检测到 ' + risks.join('、') + '，敏感肌或孕哺期请留意。' : '未检出典型香精、变性酒精或常见致敏香源。'),
+      '3. 和手头产品搭不搭：' + (audit.findings.length ? audit.findings.slice(0,2).map(function(f){ return f.title + '（' + f.fix + '）'; }).join('；') : '与当前记录的护肤柜未发现明显冲突。'),
+      '4. 怎么用更稳：根据主要成分建议放在' + (ex.slotPref === 'am' ? '早上使用并搭配防晒' : (ex.slotPref === 'pm' ? '晚上使用，新手从隔晚起步' : '早晚皆可，先做局部耐受测试')) + '。'
+    ];
+    return {
+      cleanText: lines.join('\n\n') + '\n\n（当前为本地快速解析，如需更细致解读可稍后重试联网分析。）',
+      parsed: {
+        brand: '', name: '成分表分析单品', slot: ex.slotPref,
+        actives: labels.slice(0, 3).map(function(s){ return s.split('（')[0]; }).join(' + '),
+        risks: risks
+      }
+    };
+  }
+
+  function callInciAnalysis(opts){
+    if (inciCtrl) { isManualClear = true; try { inciCtrl.abort(); } catch(e){} }
+    isManualClear = false;
+    var reqId = ++inciReqId;
+    inciCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = inciCtrl ? setTimeout(function(){ try { inciCtrl.abort(); } catch(e){} }, 25000) : null;
+
+    setInciBadge(opts.imageBase64 ? '正在读取成分表照片并对照你的在用清单…' : '正在分析成分表并对照你的在用清单…', true);
+    setInciSkel(true);
+    $('inciOut').style.display = 'none';
+
+    var payload = { prompt: buildInciPrompt(opts.text || '') };
+    if (opts.imageBase64) { payload.imageBase64 = opts.imageBase64; payload.mimeType = opts.mimeType || 'image/jpeg'; }
+
+    fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: inciCtrl ? inciCtrl.signal : undefined
+    }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(data){
+      if (timer) clearTimeout(timer);
+      if (reqId !== inciReqId) return;
+      var raw = (data && (data.text || data.reply || (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text))) || '';
+      if (!raw) throw new Error('Empty reply');
+      var res = E.parseInciReply(raw);
+      setInciSkel(false);
+      setInciBadge('分析完成' + (res.hasJsonTag && !res.parsed ? '（未能自动填表，可在下方手动补录）' : ''), true);
+      showInciResult(res.cleanText, res.parsed, true);
+    }).catch(function(err){
+      if (timer) clearTimeout(timer);
+      if (reqId !== inciReqId || isManualClear) return;
+      setInciSkel(false);
+      if (opts.text) {
+        var local = runLocalInciFallback(opts.text);
+        setInciBadge('网络暂时繁忙，已为你切换本地快速解析', true);
+        showInciResult(local.cleanText, local.parsed, true);
+      } else {
+        var isTimeout = err && err.name === 'AbortError';
+        setInciBadge(isTimeout ? '请求超时，可点「重新识别」或直接粘贴文字' : '暂时无法联网识别，可稍后重试或直接粘贴文字', true);
+      }
+    });
+  }
+
+  // Tabs
+  document.querySelectorAll('.inci-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.inci-tab').forEach(function(t){ t.classList.remove('is-active'); });
+      tab.classList.add('is-active');
+      var isPhoto = tab.getAttribute('data-tab') === 'photo';
+      $('inciPhotoPane').style.display = isPhoto ? 'block' : 'none';
+      $('inciTextPane').style.display = isPhoto ? 'none' : 'block';
+    });
+  });
+
+  // File upload with safe checks + 1400px maxSide + 0.88 jpeg
+  $('inciFileIn').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (f.type && !/^image\//i.test(f.type)) {
+      setInciBadge('请选择图片文件（JPG / PNG / WebP 等）', true);
+      return;
+    }
+    if (f.size > 15 * 1024 * 1024) {
+      setInciBadge('图片超过 15MB，建议裁剪后再上传', true);
+      return;
+    }
+    var rd = new FileReader();
+    rd.onerror = function(){ setInciBadge('图片读取失败，请换一张照片试试', true); };
+    rd.onload = function(){
+      var im = new Image();
+      im.onerror = function(){ setInciBadge('无法解析此图片格式（如部分 HEIC），可截图后再上传', true); };
+      im.onload = function(){
+        var maxSide = 1400;
+        var scale = Math.min(1, maxSide / Math.max(im.width, im.height));
+        var w = Math.max(1, Math.round(im.width * scale));
+        var h = Math.max(1, Math.round(im.height * scale));
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(im, 0, 0, w, h);
+        var url = cv.toDataURL('image/jpeg', 0.88);
+        lastImgData = { imageBase64: url.split(',')[1], mimeType: 'image/jpeg' };
+        $('inciPrevImg').src = url;
+        $('inciPrevWrap').style.display = 'block';
+        $('inciRetryBtn').style.display = 'inline-flex';
+        $('inciClearBtn').style.display = 'inline-flex';
+        callInciAnalysis(lastImgData);
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+
+  $('inciRetryBtn').addEventListener('click', function(){
+    if (lastImgData) callInciAnalysis(lastImgData);
+  });
+  $('inciClearBtn').addEventListener('click', function(){
+    isManualClear = true;
+    inciReqId++;
+    if (inciCtrl) { try { inciCtrl.abort(); } catch(e){} }
+    lastImgData = null;
+    $('inciFileIn').value = '';
+    $('inciPrevWrap').style.display = 'none';
+    $('inciRetryBtn').style.display = 'none';
+    $('inciClearBtn').style.display = 'none';
+    $('inciOut').style.display = 'none';
+    setInciSkel(false);
+    setInciBadge('', false);
+  });
+
+  $('inciTextRunBtn').addEventListener('click', function(){
+    var txt = $('inciTextIn').value.trim();
+    if (!txt) { setInciBadge('请先粘贴成分表文字', true); return; }
+    callInciAnalysis({ text: txt });
+  });
+  $('inciTextClearBtn').addEventListener('click', function(){
+    isManualClear = true;
+    inciReqId++;
+    if (inciCtrl) { try { inciCtrl.abort(); } catch(e){} }
+    $('inciTextIn').value = '';
+    $('inciOut').style.display = 'none';
+    setInciSkel(false);
+    setInciBadge('', false);
+  });
+
+  document.querySelectorAll('[data-demo]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-demo');
+      var txt = DEMO_INCI[key];
+      if (!txt) return;
+      document.querySelector('.inci-tab[data-tab="text"]').click();
+      $('inciTextIn').value = txt;
+      var local = runLocalInciFallback(txt);
+      var titleMap = { retinol:'示例 · 0.3% A 醇夜间修护精华', vitc:'示例 · 15% 原型左旋维 C 精华', fragrance:'示例 · 高香精酒精控油爽肤水' };
+      local.parsed.name = titleMap[key] || local.parsed.name;
+      setInciBadge('已秒出示例解析（离线可用）', true);
+      showInciResult(local.cleanText, local.parsed, false);
+    });
+  });
+
+  /* ── 4. 统一护肤柜体检 + 本地确定性 7 天早晚排班 ── */
+  function renderScheduleSection(){
+    var root = $('schedRoot');
+    if (!root) return;
+    var ctx = E.readUserContext();
+    var shelf = ctx.activeShelf;
+    if (!shelf.length) {
+      root.innerHTML = '<div class="sched-empty">' +
+        '<p>还没有在「我的护肤柜」添加在用产品。<br>添加后这里会立刻自动排查冲突，并生成你的 7 天早晚排班表。</p>' +
+        '<div class="sw-btn-row">' +
+          '<a class="ing-btn is-primary" href="./brands.html">去品牌图鉴挑产品 →</a>' +
+          '<a class="ing-btn" href="#inciScanSec">先拍瓶身成分表</a>' +
+        '</div>' +
+      '</div>';
+      return;
+    }
+
+    var selectedIds = shelf.map(function(x, i){ return String(x.id || ('idx_' + i)); });
+    function buildAndPaint(ids){
+      var picked = shelf.filter(function(x, i){ return ids.indexOf(String(x.id || ('idx_' + i))) >= 0; });
+      var sched = E.buildSchedule(picked, ctx);
+      var au = sched.audit;
+      var tierLabel = { safe:'稳妥', caution:'留意搭配', high:'需错开', block:'命中红线' }[au.riskTier] || '稳妥';
+
+      var findingsHtml = au.findings.length
+        ? au.findings.map(function(f){
+            return '<div style="padding:10px 12px;border-bottom:1px solid #E6E0EC;font-size:13px;line-height:1.55;">' +
+              '<span class="ing-tier-tag ' + (f.level==='RISK_IRRIT'||f.level==='BLOCK'?'is-strong':'') + '" style="margin-right:8px;">' + esc(f.levelLabel) + '</span>' +
+              '<strong>' + esc(f.title) + '</strong> — ' + esc(f.fix) +
+            '</div>';
+          }).join('')
+        : '<div style="padding:12px;font-size:13px;color:#333333;">当前勾选产品之间未见明显冲突，按质地顺序使用即可。</div>';
+
+      var gapsHtml = au.gaps.length
+        ? au.gaps.map(function(g){
+            return '<div style="margin-top:8px;padding:8px 12px;background:#FFFFFF;border-left:3px solid #7B5AA6;font-size:12.5px;color:#330662;">' + esc(g.msg) + '</div>';
+          }).join('')
+        : '';
+
+      var pausedHtml = sched.paused.length
+        ? '<div style="margin-top:10px;padding:10px 12px;background:#F7F5FA;border:1px solid #14101A;font-size:12.5px;"><strong>已自动暂缓：</strong>' +
+          sched.paused.map(function(p){ return esc(p.name) + '（' + esc(p.alt) + '）'; }).join('；') + '</div>'
+        : '';
+
+      var amHtml = sched.amOrder.map(function(s){
+        return '<tr><td>' + s.step + '</td><td><strong>' + esc(s.name) + '</strong></td><td><span class="sched-mode-tag">' + esc(s.mech) + '</span></td><td>' + esc(s.note) + '</td></tr>';
+      }).join('');
+
+      var pmHtml = sched.pmWeek.map(function(d){
+        var cls = d.mode === 'retinoid' ? 'is-ret' : (d.mode === 'acid' ? 'is-acid' : (d.mode === 'repair' ? 'is-rep' : ''));
+        return '<tr><td><strong>' + esc(d.day) + '</strong></td><td><span class="sched-mode-tag ' + cls + '">' + esc(d.modeLabel) + '</span></td><td>' + d.products.map(esc).join(' → ') + '</td><td>' + esc(d.tip) + '</td></tr>';
+      }).join('');
+
+      var ckHtml = shelf.map(function(x, i){
+        var id = String(x.id || ('idx_' + i));
+        var label = (x.brand ? x.brand + ' ' : '') + (x.name || '未命名');
+        var checked = ids.indexOf(id) >= 0 ? ' checked' : '';
+        return '<label class="ms-ck"><input type="checkbox" value="' + esc(id) + '"' + checked + ' /><span>' + esc(label) + '</span></label>';
+      }).join('');
+
+      root.innerHTML =
+        '<div class="sched-kpi-row">' +
+          '<div class="sched-kpi"><div class="k-lbl">在用产品</div><div class="k-val">' + picked.length + ' <span style="font-size:12px;font-weight:500;color:#6D6D6D;">件</span></div></div>' +
+          '<div class="sched-kpi"><div class="k-lbl">组合风险分</div><div class="k-val is-accent">' + au.riskScore + ' <span style="font-size:12px;font-weight:500;color:#6D6D6D;">/100</span></div></div>' +
+          '<div class="sched-kpi"><div class="k-lbl">总体状态</div><div class="k-val">' + esc(tierLabel) + '</div></div>' +
+          '<div class="sched-kpi"><div class="k-lbl">高活性猛药</div><div class="k-val">' + au.potentCount + ' <span style="font-size:12px;font-weight:500;color:#6D6D6D;">款</span></div></div>' +
+        '</div>' +
+        '<div style="font-size:12px;color:#6D6D6D;">勾选参与排班的产品（实时更新）：</div>' +
+        '<div class="ms-check-grid" id="msCheckGrid">' + ckHtml + '</div>' +
+        '<div style="background:#FFFFFF;border:1px solid #D6D6D6;margin-bottom:14px;">' + findingsHtml + '</div>' +
+        gapsHtml + pausedHtml +
+        '<div style="margin:16px 0 6px;font-size:13px;font-weight:700;color:#111114;">早间 AM 涂抹顺序</div>' +
+        '<div class="sched-week-wrap"><table class="sched-tbl"><thead><tr><th style="width:52px;">步骤</th><th>产品</th><th style="width:100px;">角色</th><th>提示</th></tr></thead><tbody>' + amHtml + '</tbody></table></div>' +
+        '<div style="margin:18px 0 6px;font-size:13px;font-weight:700;color:#111114;">晚间 PM 7 天轮换表 <span style="font-weight:400;color:#6D6D6D;font-size:12px;">· ' + esc(sched.summaryText) + '</span></div>' +
+        '<div class="sched-week-wrap"><table class="sched-tbl"><thead><tr><th style="width:64px;">日期</th><th style="width:96px;">当晚主题</th><th>顺序</th><th>执行要点</th></tr></thead><tbody>' + pmHtml + '</tbody></table></div>' +
+        '<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">' +
+          '<a class="ing-btn is-sm" href="./shelf.html">管理我的护肤柜 →</a>' +
+          '<button type="button" class="ing-btn is-sm" id="msAiPolishBtn">补充自然语言解读</button>' +
+          '<span id="msAiState" style="font-size:12px;color:#6D6D6D;"></span>' +
+        '</div>' +
+        '<div id="msAiOut" style="display:none;margin-top:10px;padding:12px 14px;background:#FFFFFF;border-left:3px solid #57068C;font-size:13px;line-height:1.65;white-space:pre-wrap;"></div>';
+
+      root.querySelectorAll('#msCheckGrid input[type="checkbox"]').forEach(function(cb){
+        cb.addEventListener('change', function(){
+          var next = [];
+          root.querySelectorAll('#msCheckGrid input:checked').forEach(function(c){ next.push(c.value); });
+          selectedIds = next;
+          buildAndPaint(selectedIds);
+        });
+      });
+
+      var aiBtn = $('msAiPolishBtn');
+      if (aiBtn) {
+        aiBtn.addEventListener('click', function(){
+          aiBtn.disabled = true;
+          $('msAiState').textContent = '正在生成补充说明…';
+          var names = picked.map(function(x){ return (x.brand ? x.brand + ' ' : '') + x.name; }).join('、');
+          var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          var t = ac ? setTimeout(function(){ try { ac.abort(); } catch(e){} }, 20000) : null;
+          fetch(PROXY, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: '请用简洁温和的中文，基于以下护肤柜排班结果给出 3 条最实用的执行小贴士（不要虚构浓度，不超过 220 字）：\n产品：' + names + '\n风险分：' + au.riskScore + '/100\n模式：' + sched.summaryText }),
+            signal: ac ? ac.signal : undefined
+          }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function(d){
+              if (t) clearTimeout(t);
+              var txt = (d && (d.text || d.reply || (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0].text))) || '';
+              if (!txt) throw new Error('empty');
+              $('msAiOut').style.display = 'block';
+              $('msAiOut').textContent = txt.trim();
+              $('msAiState').textContent = '已生成';
+              aiBtn.disabled = false;
+            }).catch(function(){
+              if (t) clearTimeout(t);
+              $('msAiState').textContent = '当前网络繁忙，上方本地 7 天排班表已可直接使用';
+              aiBtn.disabled = false;
+            });
+        });
+      }
+    }
+    buildAndPaint(selectedIds);
+  }
+
+  /* ── 5. 防晒足量计算器 ── */
+  function calcSun(){
+    var area = parseFloat($('sunArea').value) || 1.2;
+    var re = parseInt($('sunRe').value, 10) || 2;
+    var dayG = area * re;
+    var mon = dayG * 30;
+    var days = Math.round(50 / dayG);
+    var ref = area <= 0.95 ? '约 1 枚一元硬币大小（或两根手指长度）' : (area <= 1.25 ? '约 1 枚一元硬币 + 颈部额外半指量' : '约 1.5–2 枚一元硬币大小');
+    $('sunOut').innerHTML =
+      '<div style="font-size:11px;font-weight:700;color:#6D6D6D;letter-spacing:.03em;">每次建议用量</div>' +
+      '<div class="sun-big-num">' + area.toFixed(1) + ' g</div>' +
+      '<p class="sun-ref-note">直观参照：' + ref + '</p>' +
+      '<div class="sun-sub-kpis">' +
+        '<div><div class="s-l">每日合计</div><div class="s-v">' + dayG.toFixed(1) + ' g</div></div>' +
+        '<div><div class="s-l">30 天消耗</div><div class="s-v">' + Math.round(mon) + ' g</div></div>' +
+        '<div><div class="s-l">50mL 可用</div><div class="s-v">≈ ' + days + ' 天</div></div>' +
+      '</div>';
+  }
+  $('sunArea').addEventListener('change', calcSun);
+  $('sunRe').addEventListener('change', calcSun);
+
+  /* ── 6. 吸顶导航高亮 + URL ?q= 自动预填 ── */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.ing-subnav a'));
+  if ('IntersectionObserver' in window && navLinks.length) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var id = en.target.id;
+          navLinks.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === '#' + id); });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    ['actives','conflict','inciScanSec','multiSchedSec','sun'].forEach(function(id){
+      var el = $(id); if (el) io.observe(el);
+    });
+  }
+
+  try {
+    var sp = new URLSearchParams(window.location.search);
+    var initQ = sp.get('q');
+    if (initQ) {
+      curSearch = initQ;
+      $('ingSearchIn').value = initQ;
+    }
+  } catch(e){}
+
+  /* Init */
+  renderCards();
+  renderCtxStrip();
+  renderPairResult();
+  renderInciHist();
+  renderScheduleSection();
+  calcSun();
+})();
+</script>
 </body>
 </html>
