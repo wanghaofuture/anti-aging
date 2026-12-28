@@ -76,10 +76,10 @@ export default async (req) => {
     const models = [...new Set([defaultModel, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-helium"])];
     const errors = [];
 
-    for (const model of models) {
+    async function tryModel(model, timeoutMs) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 9000);
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
       try {
         const upstream = await fetch(url, {
           method: "POST",
@@ -91,17 +91,43 @@ export default async (req) => {
         const data = await upstream.json().catch(() => ({}));
         if (upstream.ok) {
           const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (reply) return json({ reply, model });
-          errors.push(`${model}: 返回空内容`);
-          break;
+          if (reply) return { ok: true, reply, model };
+          return { ok: false, fatal: true, err: `${model}: 返回空内容` };
         }
         const msg = data?.error?.message || "未知上游错误";
-        errors.push(`HTTP ${upstream.status} (${model}): ${msg}`);
-        if (![400, 403, 404, 429, 503].includes(upstream.status)) break;
+        const retryable = [400, 403, 404, 429, 500, 503, 504].includes(upstream.status);
+        return { ok: false, fatal: !retryable, err: `HTTP ${upstream.status} (${model}): ${msg}` };
       } catch (fe) {
         clearTimeout(timer);
         const isAbort = fe && fe.name === "AbortError";
-        errors.push(`${model}: ${isAbort ? "上游超时(>9s)，自动切换备用模型" : String(fe && fe.message || fe)}`);
+        return { ok: false, fatal: false, err: `${model}: ${isAbort ? `上游超时(>${Math.round(timeoutMs/1000)}s)` : String(fe && fe.message || fe)}` };
+      }
+    }
+
+    // 第 1 步：先只请求主模型（正常情况下仅消耗 1 次配额）
+    const primary = models[0];
+    const pRes = await tryModel(primary, 9000);
+    if (pRes.ok) return json({ reply: pRes.reply, model: pRes.model });
+    errors.push(pRes.err);
+
+    // 第 2 步：若主模型遇到 503 高峰 / 429 / 超时，并发竞速所有备用模型（大幅缩短总等待并提高成功率）
+    if (!pRes.fatal && models.length > 1) {
+      const backups = models.slice(1);
+      try {
+        const winner = await Promise.any(
+          backups.map(async (m) => {
+            const r = await tryModel(m, 14000);
+            if (r.ok) return r;
+            throw new Error(r.err);
+          })
+        );
+        return json({ reply: winner.reply, model: winner.model });
+      } catch (agg) {
+        if (agg && Array.isArray(agg.errors)) {
+          for (const e of agg.errors) errors.push(e && e.message ? e.message : String(e));
+        } else {
+          errors.push(String(agg && agg.message || agg));
+        }
       }
     }
 
