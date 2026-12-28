@@ -934,7 +934,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
             <canvas id="faceCanvas" width="600" height="450"></canvas>
             <div class="canvas-hint">
               <span id="roiStatus">可在画面上拖拽框选面部核心区（默认居中取样）</span>
-              <button type="button" id="resetRoiBtn" class="demo-btn" style="padding:4px 9px;">重置取样框</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" id="resetRoiBtn" class="demo-btn" style="padding:4px 9px;">重置取样框</button><button type="button" id="clearPhotoBtn" class="demo-btn" style="padding:4px 9px;border-color:#57068C;color:#57068C;font-weight:700;">清除照片 / 换一张</button></div>
             </div>
           </div>
           <div class="face-gate-box" id="faceGateBox" role="alert" aria-live="polite"></div>
@@ -1220,9 +1220,10 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     ctx.fillRect(rx, ry, rw, rh);
   }
 
-  // Pure-JS multi-signal Real Human Face & Non-Cartoon Gate (100% local, zero upload)
+  // v43 Dual-Stage Precision Real Human Face & Non-Cartoon Gate (100% local, zero upload)
+  // Balances recall (real selfies in front of plain walls / soft light pass) and precision (anime/cartoon/pets/objects blocked)
   async function detectHumanFaceLocal(img){
-    const maxDim = 240;
+    const maxDim = 256;
     const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
     const aw = Math.max(48, Math.round(img.width * scale));
     const ah = Math.max(48, Math.round(img.height * scale));
@@ -1233,10 +1234,10 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     const idata = octx.getImageData(0, 0, aw, ah).data;
     const total = aw * ah;
 
-    // 1) Cartoon / Illustration / Flat Graphic / Meme detection
-    const colorBins = new Set();
-    let flatPairs = 0, pairCount = 0, inkEdgePixels = 0, lumSum = 0, lumSum2 = 0;
+    // 1) Precompute luminance + global extreme guards (only block pure solid/blank/minimal icon images)
     const lum = new Float32Array(total);
+    const globalBins = new Set();
+    let lumSum = 0, lumSum2 = 0;
     for (let y = 0; y < ah; y++){
       for (let x = 0; x < aw; x++){
         const idx = y * aw + x;
@@ -1245,122 +1246,247 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         const Y = 0.299 * r + 0.587 * g + 0.114 * b;
         lum[idx] = Y;
         lumSum += Y; lumSum2 += Y * Y;
-        // 4-bit quantized RGB bin (4096 max)
-        colorBins.add(((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4));
-        if (x + 1 < aw){
-          const p2 = p + 4;
-          const diff = Math.abs(r - idata[p2]) + Math.abs(g - idata[p2+1]) + Math.abs(b - idata[p2+2]);
-          if (diff <= 4) flatPairs++;
-          pairCount++;
-          if (Y < 45 && diff > 95) inkEdgePixels++;
-        }
-        if (y + 1 < ah){
-          const p3 = p + aw * 4;
-          const diffV = Math.abs(r - idata[p3]) + Math.abs(g - idata[p3+1]) + Math.abs(b - idata[p3+2]);
-          if (diffV <= 4) flatPairs++;
-          pairCount++;
-        }
+        globalBins.add(((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4));
       }
     }
-    const flatRatio = flatPairs / Math.max(1, pairCount);
-    const uniqueBins = colorBins.size;
-    const inkRatio = inkEdgePixels / Math.max(1, total);
-    let meanLum = lumSum / total;
+    const meanLum = lumSum / total;
     const globalStd = Math.sqrt(Math.max(0, lumSum2 / total - meanLum * meanLum));
+    const globalUniqueBins = globalBins.size;
     // Low-light / backlit selfie adaptive gain on analysis copy ONLY (never modifies displayed photo)
-    const lumGain = (meanLum > 20 && meanLum < 96) ? Math.min(1.55, 118 / meanLum) : 1.0;
+    const lumGain = (meanLum > 18 && meanLum < 98) ? Math.min(1.60, 120 / meanLum) : 1.0;
 
-    if (globalStd < 12){
-      return { ok: false, reason: '图像几乎为纯色或对比度过低，未检测到人脸五官层次。', detail: '低对比/纯色图 (std=' + globalStd.toFixed(1) + ')', confidence: 0, method: '本地视觉风控' };
+    if (globalStd < 10){
+      return { ok: false, reason: '图像几乎为纯色或对比度过低，未检测到人脸五官层次。', detail: '纯色/低对比 (std=' + globalStd.toFixed(1) + ')', confidence: 0, method: '本地视觉风控 v43' };
     }
-    if ((flatRatio > 0.64 && uniqueBins < 260) || (inkRatio > 0.04 && flatRatio > 0.44) || uniqueBins < 85){
-      return { ok: false, reason: '检测到高占比纯色块或明显描边特征，疑似卡通动漫、插画、表情包或屏幕截图。', detail: '疑似平面/卡通图 (色数=' + uniqueBins + ', 平坦率=' + Math.round(flatRatio*100) + '%)', confidence: 0, method: '本地非写实拦截' };
-    }
-
-    // 2) Try native browser FaceDetector API when available (Chrome/Edge/Android)
-    let nativeFace = null;
-    let nativeChecked = false;
-    if ('FaceDetector' in window){
-      try {
-        nativeChecked = true;
-        const fd = new FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
-        const faces = await fd.detect(off);
-        if (faces && faces.length > 0){
-          // Pick largest face
-          faces.sort((a, b) => (b.boundingBox.width * b.boundingBox.height) - (a.boundingBox.width * a.boundingBox.height));
-          nativeFace = faces[0];
-        }
-      } catch(e){
-        nativeChecked = false;
-      }
+    if (globalUniqueBins < 85){
+      return { ok: false, reason: '整张图片色彩数量极少，符合简笔画、图标或纯色卡通特征。', detail: '极端少色 (全局色数=' + globalUniqueBins + ')', confidence: 0, method: '本地非写实拦截 v43' };
     }
 
-    // 3) Human skin chrominance mask (YCbCr + HSV warmth across Fitzpatrick I-VI)
+    // 2) Human skin chrominance mask (YCbCr + HSV warmth across Fitzpatrick I-VI)
     const skin = new Uint8Array(total);
     let skinTotal = 0;
     for (let i = 0; i < total; i++){
       const p = i * 4;
       const r = idata[p], g = idata[p+1], b = idata[p+2];
-      const Y = 0.299 * r + 0.587 * g + 0.114 * b;
+      const Y = lum[i];
       const Cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
       const Cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
       const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
       const sat = mx === 0 ? 0 : (mx - mn) / mx;
       const Yg = Y * lumGain;
-      const isSkinYCbCr = (Yg > 36 && Yg < 248 && Cb >= 75 && Cb <= 130 && Cr >= 131 && Cr <= 175);
-      const isWarmNatural = (r >= g - 3 && r > b && (r - b) >= 10 && sat >= 0.09 && sat <= 0.72);
+      const isSkinYCbCr = (Yg > 32 && Yg < 250 && Cb >= 74 && Cb <= 132 && Cr >= 129 && Cr <= 178);
+      const isWarmNatural = (r >= g - 4 && r > b && (r - b) >= 8 && sat >= 0.08 && sat <= 0.72);
       if (isSkinYCbCr && isWarmNatural){
         skin[i] = 1; skinTotal++;
       }
     }
 
-    // Fast path: if native FaceDetector found a face AND photo passed cartoon gate + has natural skin tones inside box
-    if (nativeFace){
-      const bb = nativeFace.boundingBox;
-      const x0 = Math.max(0, Math.floor(bb.x)), y0 = Math.max(0, Math.floor(bb.y));
-      const x1 = Math.min(aw, Math.ceil(bb.x + bb.width)), y1 = Math.min(ah, Math.ceil(bb.y + bb.height));
-      let sIn = 0, tIn = 0;
-      for (let y = y0; y < y1; y++){
-        for (let x = x0; x < x1; x++){
-          tIn++; if (skin[y * aw + x]) sIn++;
+    // Helper: analyze non-real/cartoon metrics INSIDE a specific region (prevents plain bedroom walls from false-blocking real selfies!)
+    function analyzeRegionNonReal(rx0, ry0, rx1, ry1){
+      const x0 = Math.max(0, Math.floor(rx0)), x1 = Math.min(aw - 1, Math.ceil(rx1));
+      const y0 = Math.max(0, Math.floor(ry0)), y1 = Math.min(ah - 1, Math.ceil(ry1));
+      const bins = new Set();
+      let flatPairs = 0, pairCnt = 0, inkPx = 0, highSatPx = 0, skinPx = 0, cnt = 0;
+      let skinDiffSum = 0, skinDiffCnt = 0;
+      for (let y = y0; y <= y1; y++){
+        for (let x = x0; x <= x1; x++){
+          const idx = y * aw + x;
+          const p = idx * 4;
+          const r = idata[p], g = idata[p+1], b = idata[p+2];
+          const Y = lum[idx];
+          bins.add(((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4));
+          const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+          if (mx > 40 && (mx - mn) / mx > 0.56) highSatPx++;
+          if (skin[idx]) skinPx++;
+          if (x + 1 <= x1){
+            const p2 = p + 4;
+            const d = Math.abs(r - idata[p2]) + Math.abs(g - idata[p2+1]) + Math.abs(b - idata[p2+2]);
+            if (d <= 4) flatPairs++;
+            pairCnt++;
+            if (Y < 50 && d > 88) inkPx++;
+            if (skin[idx] && skin[idx+1]){
+              skinDiffSum += Math.abs(Y - lum[idx+1]);
+              skinDiffCnt++;
+            }
+          }
+          if (y + 1 <= y1){
+            const p3 = p + aw * 4;
+            const dv = Math.abs(r - idata[p3]) + Math.abs(g - idata[p3+1]) + Math.abs(b - idata[p3+2]);
+            if (dv <= 4) flatPairs++;
+            pairCnt++;
+            if (skin[idx] && skin[idx+aw]){
+              skinDiffSum += Math.abs(Y - lum[idx+aw]);
+              skinDiffCnt++;
+            }
+          }
+          cnt++;
         }
       }
-      const boxSkinRatio = sIn / Math.max(1, tIn);
-      if (boxSkinRatio >= 0.18){
-        const padX = bb.width * 0.08, padY = bb.height * 0.10;
-        const mapScale = Math.min(canvas.width / img.width, canvas.height / img.height);
-        const dw = img.width * mapScale, dh = img.height * mapScale;
-        const ox = (canvas.width - dw) / 2, oy = (canvas.height - dh) / 2;
-        const nx = (ox + ((bb.x - padX) / aw) * dw) / canvas.width;
-        const ny = (oy + ((bb.y - padY) / ah) * dh) / canvas.height;
-        const nw = (((bb.width + padX * 2) / aw) * dw) / canvas.width;
-        const nh = (((bb.height + padY * 2) / ah) * dh) / canvas.height;
-        return {
-          ok: true,
-          method: '原生 FaceDetector + 非写实校验',
-          confidence: Math.min(98, Math.round(78 + boxSkinRatio * 22)),
-          reason: '',
-          detail: 'boxSkin=' + Math.round(boxSkinRatio * 100) + '%',
-          roi: {
-            x: Math.max(0.03, Math.min(0.85, nx)),
-            y: Math.max(0.03, Math.min(0.85, ny)),
-            w: Math.max(0.16, Math.min(0.92, nw)),
-            h: Math.max(0.18, Math.min(0.92, nh))
-          }
-        };
+      const n = Math.max(1, cnt);
+      return {
+        uniqueBins: bins.size,
+        flatRatio: flatPairs / Math.max(1, pairCnt),
+        inkRatio: inkPx / n,
+        highSatRatio: highSatPx / n,
+        skinRatio: skinPx / n,
+        skinMicroTex: skinDiffCnt > 0 ? (skinDiffSum / skinDiffCnt) : 99,
+        skinDiffCnt
+      };
+    }
+
+    function regionStats(rx0, ry0, rx1, ry1){
+      const x0 = Math.max(0, Math.floor(rx0)), x1 = Math.min(aw - 1, Math.ceil(rx1));
+      const y0 = Math.max(0, Math.floor(ry0)), y1 = Math.min(ah - 1, Math.ceil(ry1));
+      let sL = 0, sL2 = 0, sGrad = 0, sCr = 0, cnt = 0, darkCnt = 0;
+      for (let y = y0; y <= y1; y++){
+        for (let x = x0; x <= x1; x++){
+          const idx = y * aw + x;
+          const p = idx * 4;
+          const L = lum[idx];
+          sL += L; sL2 += L * L;
+          const Cr = 128 + 0.5 * idata[p] - 0.418688 * idata[p+1] - 0.081312 * idata[p+2];
+          sCr += Cr;
+          if (L < 62) darkCnt++;
+          if (x + 1 < aw) sGrad += Math.abs(L - lum[idx + 1]);
+          if (y + 1 < ah) sGrad += Math.abs(L - lum[idx + aw]);
+          cnt++;
+        }
+      }
+      const m = sL / Math.max(1, cnt);
+      return {
+        mean: m,
+        std: Math.sqrt(Math.max(0, sL2 / Math.max(1, cnt) - m * m)),
+        grad: sGrad / Math.max(1, cnt * 2),
+        cr: sCr / Math.max(1, cnt),
+        darkFrac: darkCnt / Math.max(1, cnt)
+      };
+    }
+
+    // Multi-signal cartoon evaluator applied to the FACE BOX ITSELF (catches cel-shaded / anime / 3D render / avatar even on busy backgrounds!)
+    function evaluateCartoonRisk(bx, by, bw, bh){
+      const m = analyzeRegionNonReal(bx, by, bx + bw, by + bh);
+      let risk = 0;
+      const flags = [];
+      // Extreme single-signal rejects
+      if (m.uniqueBins < 68){
+        return { blocked: true, risk: 9, flags: ['极端少色'], metrics: m };
+      }
+      if (m.inkRatio > 0.042){
+        return { blocked: true, risk: 9, flags: ['重描边'], metrics: m };
+      }
+      // Moderate signals — require >= 2 signals together so real beauty-filtered/soft-lit selfies pass!
+      if (m.flatRatio > 0.48){ risk++; flags.push('高平坦'); }
+      if (m.uniqueBins < 185){ risk++; flags.push('色数偏少'); }
+      if (m.inkRatio > 0.020){ risk++; flags.push('疑似描边'); }
+      if (m.highSatRatio > 0.22){ risk++; flags.push('高饱和色'); }
+      if (m.skinDiffCnt > 140 && m.skinMicroTex < 1.85){ risk++; flags.push('肤区无纹理'); }
+      return { blocked: risk >= 2, risk, flags, metrics: m };
+    }
+
+    // Helper: check fur/snout/blank-patch sanity inside a candidate face box
+    function checkFaceSanity(bx, by, bw, bh){
+      const whole = regionStats(bx, by, bx + bw, by + bh);
+      if (whole.std < 12){
+        return { ok: false, reason: '目标区域内部过于平坦均匀，缺乏眼睛/眉骨/唇部等五官明暗层次。', detail: '面部明暗方差过低 (std=' + whole.std.toFixed(1) + ')', method: '本地五官特征校验 v43' };
+      }
+      const eyeL = regionStats(bx + bw * 0.14, by + bh * 0.22, bx + bw * 0.40, by + bh * 0.44);
+      const eyeR = regionStats(bx + bw * 0.60, by + bh * 0.22, bx + bw * 0.86, by + bh * 0.44);
+      const bridge = regionStats(bx + bw * 0.43, by + bh * 0.24, bx + bw * 0.57, by + bh * 0.44);
+      const cheekL = regionStats(bx + bw * 0.14, by + bh * 0.47, bx + bw * 0.36, by + bh * 0.68);
+      const cheekR = regionStats(bx + bw * 0.64, by + bh * 0.47, bx + bw * 0.86, by + bh * 0.68);
+      const noseMid = regionStats(bx + bw * 0.40, by + bh * 0.47, bx + bw * 0.60, by + bh * 0.64);
+      const mouth = regionStats(bx + bw * 0.30, by + bh * 0.70, bx + bw * 0.70, by + bh * 0.89);
+
+      const cheekMean = (cheekL.mean + cheekR.mean) / 2;
+      const cheekGrad = (cheekL.grad + cheekR.grad) / 2;
+      const cheekCr = (cheekL.cr + cheekR.cr) / 2;
+      const eyeDarkDiff = cheekMean - ((eyeL.mean + eyeR.mean) / 2);
+      const eyeSymDiff = Math.abs(eyeL.mean - eyeR.mean);
+      const bridgeContrast = bridge.mean - Math.min(eyeL.mean, eyeR.mean);
+      const mouthPresence = (cheekMean - mouth.mean > 4) || (mouth.cr - cheekCr > 2.0) || (mouth.std > 11);
+
+      if (cheekGrad > 19.5 && noseMid.darkFrac > 0.36){
+        return { ok: false, reason: '检测到高纹理毛发与深色中央鼻吻特征，疑似猫/狗等宠物照片。', detail: '疑似毛发/兽吻特征', method: '本地纹理防误判 v43' };
+      }
+      if (cheekGrad > 25){
+        return { ok: false, reason: '脸颊区域高频杂纹过强，不符合真实人类皮肤纹理特征，疑似毛发、织物或物体。', detail: '高频纹理过高 (grad=' + cheekGrad.toFixed(1) + ')', method: '本地纹理防误判 v43' };
+      }
+      return { ok: true, eyeDarkDiff, eyeSymDiff, bridgeContrast, mouthPresence, cheekGrad };
+    }
+
+    // 3) Try native browser FaceDetector API when available (Chrome/Edge/Android)
+    let nativeFace = null;
+    if ('FaceDetector' in window){
+      try {
+        const fd = new FaceDetector({ fastMode: false, maxDetectedFaces: 3 });
+        const faces = await fd.detect(off);
+        if (faces && faces.length > 0){
+          faces.sort((a, b) => (b.boundingBox.width * b.boundingBox.height) - (a.boundingBox.width * a.boundingBox.height));
+          nativeFace = faces[0];
+        }
+      } catch(e){
+        nativeFace = null;
       }
     }
 
-    // If native FaceDetector exists on this browser and returned 0 faces, be extra strict
-    const overallSkinRatio = skinTotal / total;
-    if (overallSkinRatio < 0.06){
-      return { ok: false, reason: '画面中未检测到足够的人类自然肤色区域，疑似宠物（猫/狗）、植物、食物或静态物品。', detail: '有效肤色占比过低 (' + Math.round(overallSkinRatio*100) + '%)', confidence: 0, method: '本地肤色与形态拦截' };
-    }
-    if (nativeChecked && !nativeFace){
-      return { ok: false, reason: '系统未能在照片中定位到清晰的人类正脸轮廓（常见于宠物、侧背影、玩偶、卡通或物体照片）。', detail: '原生人脸检测未命中', confidence: 0, method: '原生 FaceDetector 校验' };
+    // Fast path when native FaceDetector detects a face — BUT NOW strictly gated by ROI cartoon risk + face sanity!
+    if (nativeFace){
+      const bb = nativeFace.boundingBox;
+      const bx = Math.max(0, bb.x), by = Math.max(0, bb.y);
+      const bw = Math.min(aw - bx, bb.width), bh = Math.min(ah - by, bb.height);
+      const cart = evaluateCartoonRisk(bx, by, bw, bh);
+      if (cart.blocked){
+        const cm = cart.metrics;
+        return {
+          ok: false,
+          reason: '虽检测到类似人脸轮廓，但面部区域存在明显卡通/动漫、3D 渲染或重度绘画特征（' + cart.flags.join(' + ') + '），已拦截非真人图片。',
+          detail: '面部非写实风险 ' + cart.risk + ' (色数=' + cm.uniqueBins + ', 平坦率=' + Math.round(cm.flatRatio*100) + '%, 描边=' + (cm.inkRatio*100).toFixed(1) + '%, 高饱和=' + Math.round(cm.highSatRatio*100) + '%, 肤纹=' + cm.skinMicroTex.toFixed(2) + ')',
+          confidence: 0,
+          method: '原生 FaceDetector + 面部非写实精校 v43'
+        };
+      }
+      if (cart.metrics.skinRatio < 0.22){
+        return {
+          ok: false,
+          reason: '定位区域内缺乏足够的人类自然肤色，疑似黑白插画、塑胶玩偶或雕塑。',
+          detail: '面部自然肤色仅占 ' + Math.round(cart.metrics.skinRatio*100) + '%',
+          confidence: 0,
+          method: '原生 FaceDetector + 肤色精校 v43'
+        };
+      }
+      const san = checkFaceSanity(bx, by, bw, bh);
+      if (!san.ok){
+        return { ok: false, reason: san.reason, detail: san.detail, confidence: 0, method: san.method };
+      }
+      const padX = bw * 0.08, padY = bh * 0.10;
+      const mapScale = Math.min(canvas.width / img.width, canvas.height / img.height);
+      const dw = img.width * mapScale, dh = img.height * mapScale;
+      const ox = (canvas.width - dw) / 2, oy = (canvas.height - dh) / 2;
+      const nx = (ox + ((bx - padX) / aw) * dw) / canvas.width;
+      const ny = (oy + ((by - padY) / ah) * dh) / canvas.height;
+      const nw = (((bw + padX * 2) / aw) * dw) / canvas.width;
+      const nh = (((bh + padY * 2) / ah) * dh) / canvas.height;
+      return {
+        ok: true,
+        method: '原生 FaceDetector + 肤区非写实精校 v43',
+        confidence: Math.min(98, Math.round(80 + cart.metrics.skinRatio * 18)),
+        reason: '',
+        detail: '肤色=' + Math.round(cart.metrics.skinRatio * 100) + '%, 肤纹=' + cart.metrics.skinMicroTex.toFixed(1) + ', 色数=' + cart.metrics.uniqueBins,
+        roi: {
+          x: Math.max(0.03, Math.min(0.85, nx)),
+          y: Math.max(0.03, Math.min(0.85, ny)),
+          w: Math.max(0.16, Math.min(0.92, nw)),
+          h: Math.max(0.18, Math.min(0.92, nh))
+        }
+      };
     }
 
-    // 4) Downsampled connected-component face region finder (for Safari/iPad/browsers without FaceDetector)
+    // 4) Fallback connected-component face finder (Safari / iPhone / iPad or slightly tilted real selfies)
+    const overallSkinRatio = skinTotal / total;
+    if (overallSkinRatio < 0.055){
+      return { ok: false, reason: '画面中未检测到足够的人类自然肤色区域，疑似宠物（猫/狗）、植物、食物或静态物品。', detail: '有效肤色占比过低 (' + Math.round(overallSkinRatio*100) + '%)', confidence: 0, method: '本地肤色与形态拦截 v43' };
+    }
+
     const gw = 60, gh = Math.max(36, Math.round(60 * (ah / aw)));
     const grid = new Uint8Array(gw * gh);
     for (let gy = 0; gy < gh; gy++){
@@ -1373,10 +1499,9 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
             tc++; if (skin[y * aw + x]) sc++;
           }
         }
-        if (sc / Math.max(1, tc) >= 0.42) grid[gy * gw + gx] = 1;
+        if (sc / Math.max(1, tc) >= 0.40) grid[gy * gw + gx] = 1;
       }
     }
-    // Find largest connected skin cluster
     const seen = new Uint8Array(gw * gh);
     let best = { count: 0, minX: 0, maxX: 0, minY: 0, maxY: 0 };
     const stack = [];
@@ -1410,83 +1535,49 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     const aspect = bw / Math.max(1, bh);
     const fillRatio = best.count / Math.max(1, (best.maxX - best.minX + 1) * (best.maxY - best.minY + 1));
 
-    if (compRatio < 0.085){
-      return { ok: false, reason: '未找到足够大且连贯的人类面部皮肤区域，疑似远景、动物毛发或零散物体。', detail: '最大连通肤色区仅占 ' + Math.round(compRatio*100) + '%', confidence: 0, method: '本地面部几何校验' };
+    if (compRatio < 0.08){
+      return { ok: false, reason: '未找到足够大且连贯的人类面部皮肤区域，疑似远景、动物毛发或零散物体。', detail: '最大连通肤色区仅占 ' + Math.round(compRatio*100) + '%', confidence: 0, method: '本地面部几何校验 v43' };
     }
-    if (aspect < 0.48 || aspect > 1.48){
-      return { ok: false, reason: '肤色区域长宽比例不符合常规人类正脸轮廓，疑似手臂、家具或背景色块。', detail: '长宽比异常 (' + aspect.toFixed(2) + ')', confidence: 0, method: '本地面部几何校验' };
+    if (aspect < 0.48 || aspect > 1.52){
+      return { ok: false, reason: '肤色区域长宽比例不符合常规人类正脸轮廓，疑似手臂、家具或背景色块。', detail: '长宽比异常 (' + aspect.toFixed(2) + ')', confidence: 0, method: '本地面部几何校验 v43' };
     }
 
-    // 5) Internal Facial Structure Check (eyes / nose bridge / mouth / cheek texture / fur rejection)
-    function regionStats(rx0, ry0, rx1, ry1){
-      const x0 = Math.max(0, Math.floor(rx0)), x1 = Math.min(aw - 1, Math.ceil(rx1));
-      const y0 = Math.max(0, Math.floor(ry0)), y1 = Math.min(ah - 1, Math.ceil(ry1));
-      let sL = 0, sL2 = 0, sGrad = 0, sCr = 0, cnt = 0, darkCnt = 0;
-      for (let y = y0; y <= y1; y++){
-        for (let x = x0; x <= x1; x++){
-          const idx = y * aw + x;
-          const p = idx * 4;
-          const L = lum[idx];
-          sL += L; sL2 += L * L;
-          const Cr = 128 + 0.5 * idata[p] - 0.418688 * idata[p+1] - 0.081312 * idata[p+2];
-          sCr += Cr;
-          if (L < 62) darkCnt++;
-          if (x + 1 < aw) sGrad += Math.abs(L - lum[idx + 1]);
-          if (y + 1 < ah) sGrad += Math.abs(L - lum[idx + aw]);
-          cnt++;
-        }
-      }
-      const m = sL / Math.max(1, cnt);
+    // Apply ROI-local cartoon risk check on the discovered face cluster (NOT polluted by plain walls!)
+    const cart = evaluateCartoonRisk(bx, by, bw, bh);
+    if (cart.blocked){
+      const cm = cart.metrics;
       return {
-        mean: m,
-        std: Math.sqrt(Math.max(0, sL2 / Math.max(1, cnt) - m * m)),
-        grad: sGrad / Math.max(1, cnt * 2),
-        cr: sCr / Math.max(1, cnt),
-        darkFrac: darkCnt / Math.max(1, cnt)
+        ok: false,
+        reason: '检测到面部皮肤区域存在明显卡通动漫、插画、3D 渲染或重度绘画特征（' + cart.flags.join(' + ') + '），已拦截非真人图片。',
+        detail: '面部非写实风险 ' + cart.risk + ' (色数=' + cm.uniqueBins + ', 平坦率=' + Math.round(cm.flatRatio*100) + '%, 描边=' + (cm.inkRatio*100).toFixed(1) + '%, 高饱和=' + Math.round(cm.highSatRatio*100) + '%, 肤纹=' + cm.skinMicroTex.toFixed(2) + ')',
+        confidence: 0,
+        method: '本地面部非写实精校 v43'
       };
     }
 
-    const whole = regionStats(bx, by, bx + bw, by + bh);
-    if (whole.std < 14){
-      return { ok: false, reason: '目标区域内部过于平坦均匀，缺乏眼睛/眉骨/唇部等五官明暗层次，疑似纯色墙面、织物或皮肤局部。', detail: '面部区域明暗方差不足 (std=' + whole.std.toFixed(1) + ')', confidence: 0, method: '本地五官特征校验' };
+    const san = checkFaceSanity(bx, by, bw, bh);
+    if (!san.ok){
+      return { ok: false, reason: san.reason, detail: san.detail, confidence: 0, method: san.method };
     }
 
-    const eyeL = regionStats(bx + bw * 0.14, by + bh * 0.22, bx + bw * 0.40, by + bh * 0.44);
-    const eyeR = regionStats(bx + bw * 0.60, by + bh * 0.22, bx + bw * 0.86, by + bh * 0.44);
-    const bridge = regionStats(bx + bw * 0.43, by + bh * 0.24, bx + bw * 0.57, by + bh * 0.44);
-    const cheekL = regionStats(bx + bw * 0.14, by + bh * 0.47, bx + bw * 0.36, by + bh * 0.68);
-    const cheekR = regionStats(bx + bw * 0.64, by + bh * 0.47, bx + bw * 0.86, by + bh * 0.68);
-    const noseMid = regionStats(bx + bw * 0.40, by + bh * 0.47, bx + bw * 0.60, by + bh * 0.64);
-    const mouth = regionStats(bx + bw * 0.30, by + bh * 0.70, bx + bw * 0.70, by + bh * 0.89);
-
-    const cheekMean = (cheekL.mean + cheekR.mean) / 2;
-    const cheekGrad = (cheekL.grad + cheekR.grad) / 2;
-    const cheekCr = (cheekL.cr + cheekR.cr) / 2;
-    const eyeDarkDiff = cheekMean - ((eyeL.mean + eyeR.mean) / 2);
-    const eyeSymDiff = Math.abs(eyeL.mean - eyeR.mean);
-    const bridgeContrast = bridge.mean - Math.min(eyeL.mean, eyeR.mean);
-    const mouthPresence = (cheekMean - mouth.mean > 5) || (mouth.cr - cheekCr > 2.2) || (mouth.std > 12);
-
-    // Pet / furry texture / giant black snout check
-    if (cheekGrad > 19.5 && noseMid.darkFrac > 0.36){
-      return { ok: false, reason: '检测到高纹理毛发与深色中央鼻吻特征，疑似猫/狗等宠物照片。', detail: '疑似毛发/兽吻特征', confidence: 0, method: '本地纹理防误判拦截' };
-    }
-    if (cheekGrad > 24){
-      return { ok: false, reason: '脸颊区域高频杂纹过强，不符合真实人类光滑皮肤纹理特征，疑似毛发、织物或物体照片。', detail: '高频纹理过高 (grad=' + cheekGrad.toFixed(1) + ')', confidence: 0, method: '本地纹理防误判拦截' };
-    }
-
-    // Score human face evidence
+    // Score human face evidence (balanced thresholds so soft-lit real selfies pass without letting toys/arms slip through)
     let score = 0;
-    if (fillRatio >= 0.45 && fillRatio <= 0.96) score += 20;
-    if (eyeDarkDiff >= 6) score += 22;
-    if (eyeSymDiff <= 26) score += 16;
-    if (bridgeContrast >= 4) score += 14;
-    if (mouthPresence) score += 14;
-    if (aspect >= 0.58 && aspect <= 1.25) score += 14;
+    if (fillRatio >= 0.44 && fillRatio <= 0.96) score += 20;
+    if (san.eyeDarkDiff >= 5.5) score += 22;
+    if (san.eyeSymDiff <= 28) score += 16;
+    if (san.bridgeContrast >= 3.5) score += 14;
+    if (san.mouthPresence) score += 14;
+    if (aspect >= 0.56 && aspect <= 1.28) score += 14;
 
-    const passThresh = lumGain > 1.08 ? 50 : 58;
+    const passThresh = lumGain > 1.08 ? 48 : 56;
     if (score < passThresh){
-      return { ok: false, reason: '未检测到对称的人类双眼、鼻梁与唇部五官结构，疑似猫狗宠物、玩偶、静态物品或严重遮挡/侧脸。', detail: '五官结构置信分不足 (' + score + '/100)', confidence: score, method: '本地五官结构校验' };
+      return {
+        ok: false,
+        reason: '未检测到对称的人类双眼、鼻梁与唇部五官结构，疑似猫狗宠物、玩偶、静态物品或严重遮挡/侧脸。若是真人自拍，请尝试面向自然光、摘掉眼镜或拉近镜头重拍。',
+        detail: '五官置信分不足 (' + score + '/100, 色数=' + cart.metrics.uniqueBins + ', 肤纹=' + cart.metrics.skinMicroTex.toFixed(1) + ')',
+        confidence: score,
+        method: '本地五官结构校验 v43'
+      };
     }
 
     const mapScale = Math.min(canvas.width / img.width, canvas.height / img.height);
@@ -1498,10 +1589,10 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     const nh = ((bh / ah) * dh) / canvas.height;
     return {
       ok: true,
-      method: '本地肤色 + 五官对称与非写实校验',
+      method: '本地五官对称 + 面部非写实精校 v43',
       confidence: Math.min(95, score),
       reason: '',
-      detail: 'score=' + score,
+      detail: '置信=' + score + ', 肤纹=' + cart.metrics.skinMicroTex.toFixed(1) + ', 色数=' + cart.metrics.uniqueBins,
       roi: {
         x: Math.max(0.04, Math.min(0.84, nx)),
         y: Math.max(0.04, Math.min(0.84, ny)),
@@ -1790,13 +1881,13 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
           gBody.style.whiteSpace = 'pre-wrap'; gBody.textContent = data.reply.trim();
         } else {
           gTag.textContent = 'PROXY ERROR';
-          gBody.textContent = '代理已响应但未能生成内容：' + (data && data.error ? data.error : '未知错误') + '。以上五区光学指标与 128 品库匹配方案均为真实本地计算结果。';
+          gBody.textContent = '代理已响应但未能生成内容：' + (data && data.error ? data.error : '未知错误') + '。以上五区光学指标与 ' + (window.FULL_CATALOG ? window.FULL_CATALOG.length : 137) + ' 品库匹配方案均为真实本地计算结果。';
         }
       }).catch(err => {
         clearTimeout(tmr);
         const isTimeout = err && err.name === 'AbortError';
         gTag.textContent = isTimeout ? 'TIMEOUT' : 'NETWORK ERROR';
-        gBody.textContent = (isTimeout ? '连接 Gemini 代理超时（25 秒）。若你在国内网络环境下访问，代理网络可能临时波动，开启代理网络或稍后重试即可。' : '无法连接到 Gemini 代理（' + (err && err.message ? err.message : '网络或跨域被拦截') + '）。请稍后重试或检查代理服务状态。') + ' 以上五区光学指标与早晚方案均基于真实像素运算与 128 品库生成。';
+        gBody.textContent = (isTimeout ? '连接 Gemini 代理超时（25 秒）。若你在国内网络环境下访问，代理网络可能临时波动，开启代理网络或稍后重试即可。' : '无法连接到 Gemini 代理（' + (err && err.message ? err.message : '网络或跨域被拦截') + '）。请稍后重试或检查代理服务状态。') + ' 以上五区光学指标与早晚方案均基于真实像素运算与 137 品库生成。';
       });
     }
   }
@@ -2289,7 +2380,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     if (!arr.length) return '';
     return '【最近对话记录（请自然衔接上下文）】\n' + arr.map(function(m){ return (m.role === 'user' ? '用户：' : '你：') + m.text; }).join('\n') + '\n\n';
   }
-  var PERSONA_V15 = "【对话人设与语气】你是「循证肌研所」的护肤搭子 AI，说话像懂成分又会接梗的朋友。请务必结合下方【最近对话记录】里的上下文自然续聊，别每次都像第一次见面；少用死板的教科书腔，多用大白话和当下自然不尬的流行网络口语（如“省流”“避雷”“真香”“别交智商税”“先码住”“稳得一批”），让回答好读又有意思。但涉及成分事实、价格、孕哺/敏红/处方药安全红线时必须严谨老实，绝不瞎编、不做医疗诊断。";
+  var PERSONA_V15 = "【对话人设与语气】你是「循证肌研所」的 AI 助手，说话像懂行又随性自然的朋友。请务必结合下方【最近对话记录】里的上下文自然续聊，少用死板教科书腔，多用大白话。【话题跟随铁律】当用户明显在闲聊或聊非护肤话题时，直接顺着用户的话题自然聊天解答，绝对不要强行扯回护肤、成分或产品，除非用户自己主动聊回护肤。仅在真正讨论护肤成分、价格或孕哺/敏红/处方药问题时保持严谨客观，绝不瞎编、不做医疗诊断。";
   async function callLLM(userText, cfg){
     const _ql = String(userText || '').toLowerCase();
     const _terms = [...new Set(_ql.split(/[\s,，。？?！!、/]+/).filter(w => w.length >= 2))];
@@ -3017,5 +3108,32 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <script src="./assets/de_v21_shared.js" defer></script>
+<script id="v42-skin-clear-photo-js">
+(function(){
+  function clearAllPhotoState(){
+    var fi = document.getElementById('fileInput');
+    if (fi) fi.value = '';
+    var cw = document.getElementById('canvasWrap');
+    if (cw) cw.style.display = 'none';
+    var cv = document.getElementById('faceCanvas');
+    if (cv && cv.getContext){
+      cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+    }
+    var fg = document.getElementById('faceGateBox');
+    if (fg){ fg.style.display = 'none'; fg.innerHTML = ''; }
+    var rs = document.getElementById('roiStatus');
+    if (rs) rs.textContent = '可在画面上拖拽框选面部核心区（默认居中取样）';
+    // Reset report/AI boxes if visible so stale metrics don't linger
+    ['deGeminiSkinCard', 'clinicPanel'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+    if (window.scrollTo) window.scrollTo({ top: Math.max(0, (document.getElementById('dropZone') ? document.getElementById('dropZone').getBoundingClientRect().top + window.scrollY - 120 : 0)), behavior: 'smooth' });
+  }
+  var btn = document.getElementById('clearPhotoBtn');
+  if (btn) btn.addEventListener('click', clearAllPhotoState);
+  window.deClearSkinPhoto = clearAllPhotoState;
+})();
+</script>
 </body>
 </html>

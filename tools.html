@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>决策工具 · 早晚方案与年账对比 · 循证肌研所</title>
-<meta name="description" content="30 秒生成早晚护肤方案、128 品库年账对比与 7 天维 A 打卡表。">
+<meta name="description" content="30 秒生成早晚护肤方案、137 品库年账对比与 7 天维 A 打卡表。">
 <meta property="og:title" content="决策工具 · 早晚方案与年账对比 · 循证肌研所">
-<meta property="og:description" content="30 秒生成早晚护肤方案、128 品库年账对比与 7 天维 A 打卡表。">
+<meta property="og:description" content="30 秒生成早晚护肤方案、137 品库年账对比与 7 天维 A 打卡表。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEt0lEQVR4nMWXW4hWVRTHf2vts7/LjDpkqWiljYTzUuAURAlFUjkgFD1o1osvdqEeZfAhq6HCHmKooKKgB5EgksmXQrGLQQRGZCVRdjExL81okzl++s3M+c45e/VwvvlmxvnGC4z1fzpn77X3+q/LXmtvAeihR5/n+fBw65YFUmvZKMgDmaQdgDAzMGfRr4Z9aIXhV96vbj45plPGPtYVX16lwb/jxC/OSAhkM6Q7h+JweDJLjgZNHtseb/qkhx4VgHXF3nu8lT/LFScZoCAzZX0dZkBQvHN4Ehm5d3vcvUfWsmWeFkr7HW5hRhJA3MwqnkIkc3jNyAZCbXS5qi90e4qL/hvlAOIykuApLlJf6FaQtRmJ2Yy7fHoYIhmJgayNEGkPZMjMZfxFIaCBDETatZ4c/xPMIqazXED1vCnL6VoTzqIybRAtNF8DSDQdt5AaI1lt0pgiOBRfihAghPFN49GEjNB0Ly8R3ivNKEwhIAJZFpg1t8zNnYsbVmdpIK4mDJ2o8texMxhGuVQgmBGywI23LmT21aXcQ2PEDBAYOHiaUwNncaqcz2IqARVqccqSm6/h2Y8fmsK4OhRz8Ot++l7Yy497jzK7tcTZuMb63pXcdPf1TT2wdePn7Hh1L3NaWgnpZC9dMAQh5OYP/D7E38crzF/SxsIbr2J5Vzs3rVzMS/fvYP+nh3EoteGEEIy4mvDH/r8ImWEWEFVOHhoiUtc0D6YlMJ6Ews7X9vHB23u5ujyHFWs6ePTN+yjPLvDEW110d26lUhlpyJ8eOMemu7YRk6DkcZ9NiXKxiGWXQ2ACfCmirAWcUz56dx/Lbl/Eqic7WbC0jY4V1/Hl7p9w9RNTai1wx+oO0jhDnGABDu07wci5Gurk4jnQDGZ5OESh7Ar8+lU/XU91YgbzlswhYIjLCcy9dhZP71wzaf2mW7Zx8PsTlCI/JQyXRAABEUFVMTOigo4NjydVfd/RasKhfSdyd0t+IoYrce6hJufwkgiEzEgtY/hMTGqB2x5chgVDVDj+8ykcSqjH93T/OZ67+z1iUhyCAUX1RNHlJiHj1avU4mlra2HRDXNZ9fhyblm9FFHhwBfH+O2bfsoUCMEwM9Qp8xa3kYymSN3q2khKPJogTYrutASk7naAR168kzXP3EFpVqEx/+cvp3hjw66GW51XRIT57W28dmAD1IuXi5Rdr3/L1qf3MKelhexS6oAAaRKoDsWYGc7lsR88UmHwyBl++OwIu9/8jso/I5RbCyRpynCllsuHsRy5tOYq6wq9UwJjQBQppVk+/6+X17SWMXy2Ro2EsisSeW30g1Krx3ltyE9EEmfURtOmlC7ogcrfI5PHVSgUI0rOEzKb1IyGK7XpOh6iMrWzXogA5DkQeUejo9SDbWZk6VRFLhJAJ8jT+Das6REcIzBxxSSMW3TxO0su2kz+gmvtCly/LwciitlhxZkxzW3iCsAgKM5y3Vifw4v8h3dDwczhBaxPQ1LrTYj7HV7BZvY91hT5wyQh7g9JrVf72DyI2HrFi+JdTuJKeMMMLFO8U7wgtr6PzYPaQ49uj7v3JFLtwuyop+yUaMYTU4nEU3aYHU2k2rU97t7TeJz+n8/zfwGPUU0oTCG62AAAAABJRU5ErkJggg==">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -1827,7 +1827,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     if (!arr.length) return '';
     return '【最近对话记录（请自然衔接上下文）】\n' + arr.map(function(m){ return (m.role === 'user' ? '用户：' : '你：') + m.text; }).join('\n') + '\n\n';
   }
-  var PERSONA_V15 = "【对话人设与语气】你是「循证肌研所」的护肤搭子 AI，说话像懂成分又会接梗的朋友。请务必结合下方【最近对话记录】里的上下文自然续聊，别每次都像第一次见面；少用死板的教科书腔，多用大白话和当下自然不尬的流行网络口语（如“省流”“避雷”“真香”“别交智商税”“先码住”“稳得一批”），让回答好读又有意思。但涉及成分事实、价格、孕哺/敏红/处方药安全红线时必须严谨老实，绝不瞎编、不做医疗诊断。";
+  var PERSONA_V15 = "【对话人设与语气】你是「循证肌研所」的 AI 助手，说话像懂行又随性自然的朋友。请务必结合下方【最近对话记录】里的上下文自然续聊，少用死板教科书腔，多用大白话。【话题跟随铁律】当用户明显在闲聊或聊非护肤话题时，直接顺着用户的话题自然聊天解答，绝对不要强行扯回护肤、成分或产品，除非用户自己主动聊回护肤。仅在真正讨论护肤成分、价格或孕哺/敏红/处方药问题时保持严谨客观，绝不瞎编、不做医疗诊断。";
   async function callLLM(userText, cfg){
     const _ql = String(userText || '').toLowerCase();
     const _terms = [...new Set(_ql.split(/[\s,，。？?！!、/]+/).filter(w => w.length >= 2))];

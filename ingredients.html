@@ -682,6 +682,36 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <link rel="stylesheet" href="./assets/de_v21_shared.css">
+<style id="v42-active-cards-css">
+.de-active-card { position: relative; overflow: hidden; cursor: pointer; min-height: 210px; outline: none; transition: border-color .2s, box-shadow .2s; }
+.de-active-card:hover, .de-active-card:focus-within, .de-active-card.is-flipped { border-color: #57068C; box-shadow: 0 10px 26px rgba(87,6,140,.12); }
+.de-ac-front { transition: opacity .22s ease, transform .22s ease; display: flex; flex-direction: column; height: 100%; }
+.de-ac-hint { margin-top: auto; padding-top: 10px; font-size: 11.5px; font-weight: 700; color: #57068C; opacity: .82; }
+.de-ac-detail {
+  position: absolute; inset: 0; background: #141414; color: #FFFFFF;
+  padding: 16px 18px; display: flex; flex-direction: column; justify-content: center;
+  opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity .24s ease, transform .24s ease;
+  border-top: 4px solid #8900E1;
+}
+.de-active-card:hover .de-ac-detail,
+.de-active-card:focus-within .de-ac-detail,
+.de-active-card.is-flipped .de-ac-detail { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.de-active-card:hover .de-ac-front,
+.de-active-card:focus-within .de-ac-front,
+.de-active-card.is-flipped .de-ac-front { opacity: .08; transform: translateY(-4px); }
+.de-ac-dt { font-size: 14px; font-weight: 800; color: #AB82C5; margin-bottom: 8px; }
+.de-ac-detail ul { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.58; color: #F2F2F2; }
+.de-ac-detail li { margin-bottom: 4px; }
+.de-ac-detail strong { color: #FFFFFF; }
+@keyframes dePulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.78); } }
+.de-ai-live-badge { display: none; align-items: center; gap: 7px; padding: 5px 11px; font-size: 12px; font-weight: 700; border: 1px solid #AB82C5; background: #F7F5FA; color: #330662; }
+.de-ai-live-badge.is-show { display: inline-flex; }
+.de-ai-live-badge .de-dot { width: 8px; height: 8px; border-radius: 50%; background: #8900E1; animation: dePulseDot 1.1s ease-in-out infinite; }
+.de-ai-live-badge.is-done .de-dot { animation: none; background: #57068C; }
+.de-ai-live-badge.is-err { border-color: #B8B8B8; background: #F2F2F2; color: #333333; }
+.de-ai-live-badge.is-err .de-dot { animation: none; background: #6D6D6D; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -722,14 +752,110 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       <a class="pill" href="#conflict">② 这两瓶能叠吗</a>
       <a class="pill" href="#sun">③ 防晒足量计算</a>
     </div>
-    <div class="sec-head" id="actives"><h2>核心抗老活性成分速查</h2><span class="sec-sub">ACTIVE ENCYCLOPEDIA</span></div>
-    <div class="grid-3">
-      <div class="ed-card reveal"><span class="eyebrow">A 级证据 · 胶原再生</span><h3>视黄醇 / 视黄醛（维 A）</h3><p>促进表皮更新与胶原合成。夜间使用，低频建立耐受；<strong>孕期/备孕期禁用</strong>。</p></div>
-      <div class="ed-card reveal"><span class="eyebrow">A 级证据 · 光保护</span><h3>原型左旋 C（L-AA）</h3><p>日间中和自由基、协助防晒。pH 偏酸易刺激，避光 3–6 个月内用完，深褐氧化即停用。</p></div>
-      <div class="ed-card reveal"><span class="eyebrow">A 级证据 · 脂质修护</span><h3>2:4:2 神经酰胺体系</h3><p>2% 神经酰胺 : 4% 胆固醇 : 2% 脂肪酸，黄金屏障修护比，刷维 A 期与术后必备。</p></div>
-      <div class="ed-card reveal"><span class="eyebrow">B+ 证据 · 紧实丰盈</span><h3>玻色因（Pro-Xylane）</h3><p>温和促糖胺聚糖合成，区分「溶液百分比」（如 30% 溶液）与「纯原料浓度」。</p></div>
-      <div class="ed-card reveal"><span class="eyebrow">B+ 证据 · 控油淡印</span><h3>烟酰胺 / 胜肽</h3><p>烟酰胺 2%–5% 最稳健；信号肽与神经递质肽温和，适合不耐受维 A 的敏感肌。</p></div>
-      <div class="ed-card reveal"><span class="eyebrow">地基 · 80% 抗老回报</span><h3>广谱防晒（UVA + UVB）</h3><p>防晒不够等于白做抗老。重点看 PA++++ 与长波 UVA 防护力，户外每 2–3 小时补涂。</p></div>
+    <div class="sec-head" id="actives"><h2>核心抗老活性成分速查</h2><span class="sec-sub">悬停 / 点击查看详解</span></div>
+    <div class="grid-3 de-active-grid">
+      <div class="ed-card reveal de-active-card" tabindex="0">
+        <div class="de-ac-front">
+          <span class="eyebrow">A 级证据 · 胶原再生</span>
+          <h3>视黄醇 / 视黄醛（维 A）</h3>
+          <p>促进表皮更新与胶原合成。夜间使用，低频建立耐受；<strong>孕期/备孕期禁用</strong>。</p>
+          <span class="de-ac-hint">悬停或轻点看详解 →</span>
+        </div>
+        <div class="de-ac-detail">
+          <div class="de-ac-dt">维 A 醇 / 维 A 醛详解</div>
+          <ul>
+            <li><strong>作用机制：</strong>转化成维 A 酸结合 RAR 受体，加速更新并促生 I/III 型胶原。</li>
+            <li><strong>起步浓度：</strong>视黄醇 0.1%–0.3% 或视黄醛 0.03%–0.06%，隔晚建立耐受。</li>
+            <li><strong>最佳搭档：</strong>白天配防晒 + 晚间叠 2:4:2 脂质或 B5 修护霜缓冲。</li>
+            <li><strong>避坑红线：</strong>避开同晚高浓度果酸/水杨酸；孕期/备孕严格禁用。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ed-card reveal de-active-card" tabindex="0">
+        <div class="de-ac-front">
+          <span class="eyebrow">A 级证据 · 光保护</span>
+          <h3>原型左旋 C（L-AA）</h3>
+          <p>日间中和自由基、协助防晒。pH 偏酸易刺激，避光 3–6 个月内用完，深褐氧化即停用。</p>
+          <span class="de-ac-hint">悬停或轻点看详解 →</span>
+        </div>
+        <div class="de-ac-detail">
+          <div class="de-ac-dt">原型左旋 C 详解</div>
+          <ul>
+            <li><strong>作用机制：</strong>直接清除紫外线诱发的自由基，并参与胶原羟化合成。</li>
+            <li><strong>有效窗口：</strong>浓度 10%–20%，pH &lt; 3.5，配 VE + 阿魏酸稳定性显著提升。</li>
+            <li><strong>最佳搭档：</strong>早上洁面后第一层，再叠广谱防晒放大光保护。</li>
+            <li><strong>避坑红线：</strong>发深橙褐色说明已氧化失活；敏感破口期慎用，避开蓝铜胜肽同层。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ed-card reveal de-active-card" tabindex="0">
+        <div class="de-ac-front">
+          <span class="eyebrow">A 级证据 · 脂质修护</span>
+          <h3>2:4:2 神经酰胺体系</h3>
+          <p>2% 神经酰胺 : 4% 胆固醇 : 2% 脂肪酸，黄金屏障修护比，刷维 A 期与术后必备。</p>
+          <span class="de-ac-hint">悬停或轻点看详解 →</span>
+        </div>
+        <div class="de-ac-detail">
+          <div class="de-ac-dt">生理脂质屏障详解</div>
+          <ul>
+            <li><strong>作用机制：</strong>直接补充角质层细胞间脂质双分子层，降低经表皮失水（TEWL）。</li>
+            <li><strong>关键比例：</strong>胆固醇占比最高（2:4:2）对熟龄/干燥脱皮屏障修护效率更高。</li>
+            <li><strong>最佳搭档：</strong>刷 A 醇/刷酸「三明治」打底或收尾，早晚均可长期维稳。</li>
+            <li><strong>避坑红线：</strong>油痘皮夏天注意薄涂，避免过度封闭致闷痘。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ed-card reveal de-active-card" tabindex="0">
+        <div class="de-ac-front">
+          <span class="eyebrow">B+ 证据 · 紧实丰盈</span>
+          <h3>玻色因（Pro-Xylane）</h3>
+          <p>温和促糖胺聚糖合成，区分「溶液百分比」（如 30% 溶液）与「纯原料浓度」。</p>
+          <span class="de-ac-hint">悬停或轻点看详解 →</span>
+        </div>
+        <div class="de-ac-detail">
+          <div class="de-ac-dt">玻色因详解</div>
+          <ul>
+            <li><strong>作用机制：</strong>温和刺激 GAGs 与真表皮连接带蛋白合成，改善干瘪与弹性。</li>
+            <li><strong>看懂标称：</strong>商品常标「20%/30% 玻色因溶液」（含水/丙二醇载体），非纯原料占比。</li>
+            <li><strong>最佳搭档：</strong>极低刺激，早晚兼容，适合光电术后、孕期/敏肌温和抗老。</li>
+            <li><strong>避坑红线：</strong>对深层动态纹见效慢于维 A，追求强效淡纹需协同胜肽或维 A。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ed-card reveal de-active-card" tabindex="0">
+        <div class="de-ac-front">
+          <span class="eyebrow">B+ 证据 · 控油淡印</span>
+          <h3>烟酰胺 / 胜肽</h3>
+          <p>烟酰胺 2%–5% 最稳健；信号肽与神经递质肽温和，适合不耐受维 A 的敏感肌。</p>
+          <span class="de-ac-hint">悬停或轻点看详解 →</span>
+        </div>
+        <div class="de-ac-detail">
+          <div class="de-ac-dt">烟酰胺与胜肽详解</div>
+          <ul>
+            <li><strong>作用机制：</strong>烟酰胺阻断黑素小体转运并控油强韧屏障；胜肽传递胶原/舒缓信号。</li>
+            <li><strong>推荐浓度：</strong>烟酰胺 2%–5% 性价比和耐受度最佳；高浓度 10% 容易泛红刺痛。</li>
+            <li><strong>最佳搭档：</strong>早间控油提亮，晚间可与维 A 叠搭减轻刺激（双 A 温和组合）。</li>
+            <li><strong>避坑红线：</strong>蓝铜胜肽避开强酸/原型左旋 C 同层使用，防络合失活。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ed-card reveal de-active-card" tabindex="0">
+        <div class="de-ac-front">
+          <span class="eyebrow">地基 · 80% 抗老回报</span>
+          <h3>广谱防晒（UVA + UVB）</h3>
+          <p>防晒不够等于白做抗老。重点看 PA++++ 与长波 UVA 防护力，户外每 2–3 小时补涂。</p>
+          <span class="de-ac-hint">悬停或轻点看详解 →</span>
+        </div>
+        <div class="de-ac-detail">
+          <div class="de-ac-dt">光防护防晒详解</div>
+          <ul>
+            <li><strong>作用机制：</strong>拦截导致光老化、弹性纤维断裂与色沉的 UVA/UVB，是 ROI 最高的一步。</li>
+            <li><strong>足量标准：</strong>全脸约 1 元硬币大小（约 2 mg/cm²），不够量防护力呈指数下降。</li>
+            <li><strong>最佳搭档：</strong>先涂维 C/抗氧精华再涂防晒，户外流汗/暴晒每 2–3 小时补涂。</li>
+            <li><strong>避坑红线：</strong>只看底妆/日霜里的 SPF15 远远不够；通勤选 PA++++ 广谱认证。</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -846,7 +972,12 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     <div class="sec-head"><h2>拍瓶身 INCI 成分表 · AI 秒查冲突</h2><span class="sec-sub">MULTIMODAL INCI SCAN</span></div>
     <div style="border:2px dashed #AB82C5;background:#FAF8FC;padding:22px;text-align:center;">
       <p style="margin:0 0 10px;font-size:14px;color:#330662;font-weight:700;">上传产品背面成分表照片（或拍照），Gemini 识别活性成分、香精酒精并比对你的在用清单</p>
-      <label class="btn btn-primary" style="cursor:pointer;display:inline-block;">📷 选择 / 拍摄成分表照片<input type="file" id="inciFileIn" accept="image/*" hidden></label>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;">
+        <label class="btn btn-primary" style="cursor:pointer;display:inline-block;">📷 选择 / 拍摄成分表照片<input type="file" id="inciFileIn" accept="image/*" hidden></label>
+        <button type="button" id="inciRetryBtn" class="btn btn-outline" style="display:none;">↻ 重新识别 / 刷新</button>
+        <button type="button" id="inciClearBtn" class="btn btn-outline" style="display:none;">清除照片</button>
+      </div>
+      <div style="margin-top:10px;"><span id="inciLiveBadge" class="de-ai-live-badge"><span class="de-dot"></span><span id="inciLiveText">正在实时调用 Gemini AI…</span></span></div>
       <div id="inciPreview" style="margin-top:12px;display:none;"><img id="inciImg" alt="成分表预览" style="max-width:260px;max-height:220px;border:1px solid #D6D6D6;"></div>
     </div>
     <div id="inciOut" style="display:none;margin-top:14px;background:#FFFFFF;border:1px solid #D8C8E6;border-left:4px solid #57068C;padding:16px 18px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#141414;"></div>
@@ -1250,7 +1381,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     if (!arr.length) return '';
     return '【最近对话记录（请自然衔接上下文）】\n' + arr.map(function(m){ return (m.role === 'user' ? '用户：' : '你：') + m.text; }).join('\n') + '\n\n';
   }
-  var PERSONA_V15 = "【对话人设与语气】你是「循证肌研所」的护肤搭子 AI，说话像懂成分又会接梗的朋友。请务必结合下方【最近对话记录】里的上下文自然续聊，别每次都像第一次见面；少用死板的教科书腔，多用大白话和当下自然不尬的流行网络口语（如“省流”“避雷”“真香”“别交智商税”“先码住”“稳得一批”），让回答好读又有意思。但涉及成分事实、价格、孕哺/敏红/处方药安全红线时必须严谨老实，绝不瞎编、不做医疗诊断。";
+  var PERSONA_V15 = "【对话人设与语气】你是「循证肌研所」的 AI 助手，说话像懂行又随性自然的朋友。请务必结合下方【最近对话记录】里的上下文自然续聊，少用死板教科书腔，多用大白话。【话题跟随铁律】当用户明显在闲聊或聊非护肤话题时，直接顺着用户的话题自然聊天解答，绝对不要强行扯回护肤、成分或产品，除非用户自己主动聊回护肤。仅在真正讨论护肤成分、价格或孕哺/敏红/处方药问题时保持严谨客观，绝不瞎编、不做医疗诊断。";
   async function callLLM(userText, cfg){
     const _ql = String(userText || '').toLowerCase();
     const _terms = [...new Set(_ql.split(/[\s,，。？?！!、/]+/).filter(w => w.length >= 2))];
@@ -1745,7 +1876,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   var msOut = document.getElementById('msOut');
   var items = (window.DEProfile ? DEProfile.shelfItems() : []);
   if (!items.length) {
-    msList.innerHTML = '<div style="font-size:13px;color:#6D6D6D;">你的「我的档案」里暂时没有产品。可以先去 <a href="./tools.html#catalog" style="color:#57068C;font-weight:700;">128 品库</a> 添加几款，这里会自动同步。</div>';
+    msList.innerHTML = '<div style="font-size:13px;color:#6D6D6D;">你的「我的档案」里暂时没有产品。可以先去 <a href="./tools.html#catalog" style="color:#57068C;font-weight:700;">137 品库</a> 添加几款，这里会自动同步。</div>';
   } else {
     msList.innerHTML = items.map(function(x){
       var chk = (x.status === 'active' || x.opened) ? ' checked' : '';
@@ -1756,7 +1887,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   document.getElementById('msRunBtn').onclick = function(){
     var picked = Array.from(document.querySelectorAll('.ms-ck:checked')).map(function(el){ return el.value; });
     msOut.style.display = 'block';
-    if (!picked.length) { msOut.textContent = '请先勾选至少 1 款产品（或先去 128 品库加入我的档案）。'; return; }
+    if (!picked.length) { msOut.textContent = '请先勾选至少 1 款产品（或先去 137 品库加入我的档案）。'; return; }
     msOut.textContent = '正在结合你的肤况档案与活性成分冲突规则生成早晚排班表…';
     var ctx = window.DEProfile ? DEProfile.contextText() : '';
     var prompt = '请为以下护肤品生成一份实用、可执行的「多瓶早晚动态排班表」（包含：①早间AM顺序 ②夜间PM交替周历/隔晚建议 ③必须错开的冲突成分提醒，280字以内，直给结论）：\n已选产品：' + picked.join('；');
@@ -1768,12 +1899,78 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     }).catch(function(err){ msOut.textContent = '网络请求失败：' + (err && err.message || err); });
   };
 
-  // INCI photo scanner (client-side resize to max 1024px JPEG -> Netlify Gemini Vision)
+  // Mobile tap-to-flip for 6 core active cards
+  document.querySelectorAll('.de-active-card').forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('is-flipped'); });
+  });
+
+  // INCI photo scanner (v42: live Gemini AI badge + Retry/Refresh + Clear + 25s timeout)
   var fin = document.getElementById('inciFileIn');
   var prev = document.getElementById('inciPreview');
   var imgEl = document.getElementById('inciImg');
   var inciOut = document.getElementById('inciOut');
-  fin.onchange = function(e){
+  var retryBtn = document.getElementById('inciRetryBtn');
+  var clearBtn = document.getElementById('inciClearBtn');
+  var liveBadge = document.getElementById('inciLiveBadge');
+  var liveText = document.getElementById('inciLiveText');
+  var lastB64 = '';
+  var inciCtrl = null;
+
+  function setBadge(mode, txt){
+    if (!liveBadge || !liveText) return;
+    liveBadge.className = 'de-ai-live-badge is-show' + (mode === 'done' ? ' is-done' : (mode === 'err' ? ' is-err' : ''));
+    liveText.textContent = txt;
+  }
+
+  function runInciScan(b64){
+    if (!b64) return;
+    if (inciCtrl && typeof inciCtrl.abort === 'function') inciCtrl.abort();
+    inciCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = inciCtrl ? setTimeout(function(){ inciCtrl.abort(); }, 25000) : null;
+    setBadge('loading', '正在实时调用 Gemini AI 解析成分表…');
+    if (retryBtn){ retryBtn.style.display = 'inline-block'; retryBtn.disabled = true; retryBtn.textContent = '识别中…'; }
+    if (clearBtn) clearBtn.style.display = 'inline-block';
+    inciOut.style.display = 'block';
+    inciOut.textContent = '正在实时调用 Gemini 多模态视觉识别成分表并比对你的在用清单…';
+    var ctx = window.DEProfile ? DEProfile.contextText() : '';
+    var prompt = '这是一张护肤品背面成分表（INCI）照片。请务必完整按 4 点简洁输出（每点 1-2 句）：①识别出的核心抗老/功效活性成分 ②香精、酒精、高刺激防腐或致敏提醒 ③与我「当前在用护肤品」是否功能重复或早晚冲突 ④综合建议（推荐/慎选/更适合早间还是夜间）。若图片模糊看不清请如实说明。';
+    fetch(PROXY, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      signal: inciCtrl ? inciCtrl.signal : undefined,
+      body: JSON.stringify({ prompt: prompt, context: ctx, imageBase64: b64, mimeType: 'image/jpeg' })
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if (timer) clearTimeout(timer);
+      if (retryBtn){ retryBtn.disabled = false; retryBtn.textContent = '↻ 重新识别 / 刷新'; }
+      if (j && j.reply){
+        setBadge('done', '✓ Gemini AI 实时解析完成');
+        inciOut.textContent = j.reply.trim();
+      } else {
+        setBadge('err', '⚠ 解析未完成，点「↻ 重新识别」重试');
+        inciOut.textContent = '识别未返回完整结果：' + (j && j.error || '未知错误') + '。请点击上方「↻ 重新识别 / 刷新」再试一次。';
+      }
+    }).catch(function(err){
+      if (timer) clearTimeout(timer);
+      if (retryBtn){ retryBtn.disabled = false; retryBtn.textContent = '↻ 重新识别 / 刷新'; }
+      var isAbort = err && err.name === 'AbortError';
+      setBadge('err', isAbort ? '⚠ 请求超时，点「↻ 重新识别」重试' : '⚠ 调用失败，点「↻ 重新识别」重试');
+      inciOut.textContent = isAbort ? 'Gemini AI 实时请求超过 25 秒未响应，请点击「↻ 重新识别 / 刷新」重试。' : ('识别请求失败：' + (err && err.message || err));
+    });
+  }
+
+  if (retryBtn) retryBtn.addEventListener('click', function(){ if (lastB64) runInciScan(lastB64); });
+  if (clearBtn) clearBtn.addEventListener('click', function(){
+    lastB64 = '';
+    if (inciCtrl && typeof inciCtrl.abort === 'function') inciCtrl.abort();
+    if (fin) fin.value = '';
+    if (imgEl) imgEl.src = '';
+    if (prev) prev.style.display = 'none';
+    if (inciOut){ inciOut.style.display = 'none'; inciOut.textContent = ''; }
+    if (retryBtn) retryBtn.style.display = 'none';
+    if (clearBtn) clearBtn.style.display = 'none';
+    if (liveBadge) liveBadge.className = 'de-ai-live-badge';
+  });
+
+  if (fin) fin.onchange = function(e){
     var f = e.target.files && e.target.files[0];
     if (!f) return;
     var rd = new FileReader();
@@ -1786,19 +1983,10 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         c.height = Math.round(im.height * scale);
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
         var dataUrl = c.toDataURL('image/jpeg', 0.82);
-        var b64 = dataUrl.split(',')[1];
+        lastB64 = dataUrl.split(',')[1];
         imgEl.src = dataUrl;
         prev.style.display = 'block';
-        inciOut.style.display = 'block';
-        inciOut.textContent = '正在调用 Gemini 多模态视觉识别成分表并比对你的在用清单…';
-        var ctx = window.DEProfile ? DEProfile.contextText() : '';
-        var prompt = '这是一张护肤品背面成分表（INCI）照片。请按 4 点简洁输出（不超过 260 字）：①识别出的核心抗老/功效活性成分 ②香精、酒精、高刺激防腐或致敏提醒 ③与我「当前在用护肤品」是否功能重复或早晚冲突 ④综合建议（推荐/慎选/更适合早间还是夜间）。若图片模糊看不清请如实说明。';
-        fetch(PROXY, {
-          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-          body: JSON.stringify({ prompt: prompt, context: ctx, imageBase64: b64, mimeType: 'image/jpeg' })
-        }).then(function(r){ return r.json(); }).then(function(j){
-          inciOut.textContent = (j && j.reply) ? j.reply.trim() : ('识别失败：' + (j && j.error || '未知错误'));
-        }).catch(function(err){ inciOut.textContent = '识别请求失败：' + (err && err.message || err); });
+        runInciScan(lastB64);
       };
       im.src = rd.result;
     };
