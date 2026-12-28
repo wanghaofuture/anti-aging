@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-touch updater: syncs live FX into data/prices.json, data/catalog.json and data/catalog.js (128 SKUs),
+"""Zero-touch updater: syncs live FX into data/prices.json, data/catalog.json and data/catalog.js (all SKUs in data/catalog.json),
 recording prev_retail & price_delta_pct whenever FX shifts a product's CNY price by >= 5%."""
 import json, re, urllib.request, datetime, pathlib, sys
 
