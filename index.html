@@ -823,9 +823,12 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 <section class="hero-split">
   <div class="hero-left">
-    <span class="hero-kicker"><span class="de-auto-year">2026</span> 独立抗衰循证决策站</span>
-    <h1>少交智商税，用证据排好你的早晚抗老方案。</h1>
-    <p>汇总 23 大品牌、128 款真实单品与 持续更新的分级临床文献。直接下方选肤况与预算，30 秒生成你的专属方案，不再对着静态总榜发呆。</p>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
+      <span class="hero-kicker" style="margin-bottom:0;"><span class="de-auto-year">2026</span> 独立抗衰循证决策站</span>
+      <button type="button" id="heroAiRefresh" title="让 AI 现写一句" style="border:1px solid rgba(255,255,255,0.42);background:rgba(255,255,255,0.12);color:#FFFFFF;font-size:11px;font-weight:600;padding:2px 9px;cursor:pointer;line-height:1.5;transition:background .15s;">↻ 换一句</button>
+    </div>
+    <h1 id="heroTitle" style="transition:opacity .28s ease;">少交智商税，用证据排好你的早晚抗老方案。</h1>
+    <p id="heroSub" style="transition:opacity .28s ease;">汇总 23 大品牌、128 款真实单品与持续更新的分级临床文献。直接下方选肤况与预算，30 秒生成你的专属方案，不再对着静态总榜发呆。</p>
     <div class="hero-ctas">
       <a class="btn btn-light" href="#smartHub">30 秒生成方案 ↓</a>
       <a class="btn btn-outline-w" href="./skin_ai.html">本地 AI 测肤</a>
@@ -2341,5 +2344,141 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <script src="./assets/de_v21_shared.js" defer></script>
+
+<script id="de-hero-ai-copy">
+(function(){
+  if (window._deHeroAiInit) return;
+  window._deHeroAiInit = true;
+  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+  var POOL_KEY = 'de_hero_ai_pool_v1';
+
+  var LOCAL_POOL = [
+    { h: '少交智商税，用证据排好你的早晚抗老方案。', p: '汇总 23 大品牌、128 款真实单品与持续更新的临床文献。往下滑选肤况和预算，30 秒抄走你的专属作业，不再对着榜单发呆。' },
+    { h: '护肤别当大冤种，先看证据再掏钱包。', p: '把 23 家大牌和国货扒了个底朝天，128 款单品全折算好每 10ml 单价。预算多少、耐受咋样，下面一点就能配齐。' },
+    { h: '贵妇霜还是性价比平替？直接拉出来比。', p: '不吹不黑，不收广子，只认临床文献和真实月均账单。下面选一下你的肤质和痛点，早晚涂啥直接帮你排明白。' },
+    { h: '别再跟风叠猛药了，先看你的脸答不答应。', p: '早 C 晚 A、维 A 醛、胜肽修护一次理清，128 款单品 + 实时更新文献兜底。点开就能测肤、排班、查冲突。' },
+    { h: '把钱花在刀刃上，抗老也能省出好几千。', p: '同功效路径的大牌与平替横向摆好，一年差价清清楚楚。先在下面生成你的 30 秒方案，不买错就是真省钱。' },
+    { h: '护肤搭子已就位，专治各种「买完不会搭」。', p: '23 品牌档案、128 款单品和持续追踪的临床研究都在这儿。选好预算和目标，今天晚上该涂哪瓶直接给你安排。' },
+    { h: '抗老不需要玄学，把成分和文献翻译成人话。', p: '哪些是真稳第一梯队、哪些纯属概念添加，一眼分清。往下走一步，选完肤况直接拿走能落地的早晚公式。' },
+    { h: '拒绝盲买翻车，给你的脸做个清醒账本。', p: '从入门维稳到院线进阶，全部按真实单价与证据等级排好。拍瓶身、查平替、做周期打卡，一站全搞定。' }
+  ];
+
+  function loadPool(){
+    try {
+      var arr = JSON.parse(sessionStorage.getItem(POOL_KEY) || '[]');
+      return Array.isArray(arr) && arr.length ? arr : LOCAL_POOL.slice();
+    } catch(e){ return LOCAL_POOL.slice(); }
+  }
+  function savePool(arr){
+    try { sessionStorage.setItem(POOL_KEY, JSON.stringify(arr.slice(-14))); } catch(e){}
+  }
+
+  var pool = loadPool();
+  var idx = Math.floor(Math.random() * pool.length);
+  var hEl = document.getElementById('heroTitle');
+  var pEl = document.getElementById('heroSub');
+  var btn = document.getElementById('heroAiRefresh');
+  if (!hEl || !pEl) return;
+
+  function applyPair(pair, animate){
+    if (!pair || !pair.h || !pair.p) return;
+    if (!animate) {
+      hEl.textContent = pair.h;
+      pEl.textContent = pair.p;
+      return;
+    }
+    hEl.style.opacity = '0.2';
+    pEl.style.opacity = '0.2';
+    setTimeout(function(){
+      hEl.textContent = pair.h;
+      pEl.textContent = pair.p;
+      hEl.style.opacity = '1';
+      pEl.style.opacity = '1';
+    }, 240);
+  }
+
+  function nextLocal(){
+    if (!pool.length) return;
+    idx = (idx + 1) % pool.length;
+    applyPair(pool[idx], true);
+  }
+
+  function getCounts(){
+    var refs = (document.getElementById('stRefs') || {}).textContent || '持续更新的';
+    var skus = (window.FULL_CATALOG && window.FULL_CATALOG.length) || 128;
+    return { skus: skus, refs: String(refs).trim() };
+  }
+
+  var fetching = false;
+  function fetchAiBatch(showImmediately){
+    if (fetching) return;
+    fetching = true;
+    if (btn && showImmediately) btn.textContent = 'AI 生成中…';
+    var c = getCounts();
+    var prompt = '请为抗衰老护肤循证网站首页生成 3 组不同的主标题和副标题文案。要求：超级亲和、新潮、大白话、接地气，可自然用点顺口网络热词（如"大冤种""省流""抄作业""别交智商税""稳得一批"），不要尬、不要医疗诊断腔、不要提任何大学名。数据可自然带上：23 大品牌、' + c.skus + ' 款真实单品、' + (/\d/.test(c.refs) ? (c.refs + ' 篇') : '持续更新的') + '临床文献。每组主标题 12–20 字，副标题 32–52 字。严格只返回 JSON 数组格式：[{"h":"...","p":"..."}]，不要加任何 markdown 标记或多余解释。';
+    var ctrl = new AbortController();
+    var tmr = setTimeout(function(){ ctrl.abort(); }, 10000);
+    fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({ prompt: prompt, context: '首页动态滚动标语生成，要求简短抓人、接地气、只输出合法 JSON 数组。' }),
+      signal: ctrl.signal
+    }).then(function(r){ return r.json(); }).then(function(d){
+      clearTimeout(tmr);
+      fetching = false;
+      if (btn) btn.textContent = '↻ 换一句';
+      var raw = (d && d.reply) ? String(d.reply).trim() : '';
+      var m = raw.match(/\[[\s\S]*\]/);
+      if (!m) { if (showImmediately) nextLocal(); return; }
+      try {
+        var parsed = JSON.parse(m[0]);
+        var valid = parsed.filter(function(x){ return x && typeof x.h === 'string' && typeof x.p === 'string' && x.h.length >= 6 && x.h.length <= 32 && x.p.length >= 16 && x.p.length <= 90; });
+        if (valid.length) {
+          pool = valid.concat(LOCAL_POOL.slice(0, 4));
+          savePool(pool);
+          idx = 0;
+          if (showImmediately) applyPair(pool[0], true);
+        } else if (showImmediately) {
+          nextLocal();
+        }
+      } catch(e){
+        if (showImmediately) nextLocal();
+      }
+    }).catch(function(){
+      clearTimeout(tmr);
+      fetching = false;
+      if (btn) btn.textContent = '↻ 换一句';
+      if (showImmediately) nextLocal();
+    });
+  }
+
+  // 首屏立刻换上一句鲜活本地池文案，零白屏零等待
+  applyPair(pool[idx], false);
+
+  // 后台静默让 AI 现写一批新句子补进滚动池（若本会话尚未抓过）
+  if (!sessionStorage.getItem(POOL_KEY)) {
+    setTimeout(function(){ fetchAiBatch(false); }, 1200);
+  }
+
+  // 每 9 秒轻柔滚动切换（页面切后台时自动暂停）
+  var timer = setInterval(function(){
+    if (!document.hidden) nextLocal();
+  }, 9000);
+
+  // 点击「换一句」：优先换下一条，轮到末尾自动让 AI 再现写一批
+  if (btn) {
+    btn.addEventListener('click', function(){
+      clearInterval(timer);
+      if (idx >= pool.length - 1 || !sessionStorage.getItem(POOL_KEY)) {
+        fetchAiBatch(true);
+      } else {
+        nextLocal();
+      }
+      timer = setInterval(function(){ if (!document.hidden) nextLocal(); }, 9000);
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
