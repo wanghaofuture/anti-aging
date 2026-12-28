@@ -1,5 +1,5 @@
 /* sw.js — 循证肌研所轻量 PWA 离线缓存 */
-const CACHE_NAME = 'de-lab-v44';
+const CACHE_NAME = 'de-lab-v45';
 const PRECACHE = [
   './',
   './index.html',
@@ -37,8 +37,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // 实时数据（refs.json / live_feed.json / prices.json）优先走网络
-  if (/\/data\/(refs|live_feed|prices)\.json/.test(url.pathname)) {
+  // HTML 页面与实时数据优先走网络（确保发布新版后刷新即可看到最新修复，离线时回退缓存）
+  if (req.mode === 'navigate' || /\.html$/i.test(url.pathname) || url.pathname.endsWith('/') || /\/data\/(refs|live_feed|prices)\.json/.test(url.pathname)) {
     event.respondWith(
       fetch(req).then((res) => {
         const clone = res.clone();
