@@ -1,3 +1,15 @@
+function extractReplyText(data) {
+  const cand = data?.candidates?.[0];
+  const parts = cand?.content?.parts;
+  if (!Array.isArray(parts)) return { reply: "", finishReason: cand?.finishReason || "" };
+  const reply = parts
+    .filter((p) => p && !p.thought && typeof p.text === "string")
+    .map((p) => p.text)
+    .join("")
+    .trim();
+  return { reply, finishReason: cand?.finishReason || "" };
+}
+
 function normalizeOrigin(val) {
   if (!val || val === "*") return "*";
   try { return new URL(val.trim()).origin; }
@@ -92,7 +104,8 @@ export default {
 
       const payload = {
         system_instruction: { parts: [{ text: sysText }] },
-        contents: [{ role: "user", parts }]
+        contents: [{ role: "user", parts }],
+        generationConfig: { maxOutputTokens: 4096, temperature: 0.5 }
       };
 
       const key = env.GEMINI_API_KEY.trim();
@@ -112,9 +125,9 @@ export default {
           });
           const data = await upstream.json().catch(() => ({}));
           if (upstream.ok) {
-            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (reply) return { reply, model };
-            throw new Error(`${model}: 返回空内容`);
+            const { reply, finishReason } = extractReplyText(data);
+            if (reply) return { reply, model, finishReason, truncated: finishReason === "MAX_TOKENS" };
+            throw new Error(`${model}: 返回空内容(${finishReason || "EMPTY"})`);
           }
           const msg = data?.error?.message || "未知上游错误";
           const err = new Error(`HTTP ${upstream.status} (${model}): ${msg}`);
@@ -134,18 +147,18 @@ export default {
 
       // Primary-first (9s), then parallel backup race (14s) on 503/429/timeout
       try {
-        const win = await callModel(models[0], 9000);
+        const win = await callModel(models[0], 7500);
         return json(win);
       } catch (e) {
         errors.push(e.message || String(e));
-        if (e.status === 400 || e.status === 403) {
+        if (e.status === 401) {
           return json({ error: errors.join(" | ") }, 502);
         }
       }
 
       if (models.length > 1) {
         try {
-          const win = await Promise.any(models.slice(1).map(m => callModel(m, 14000)));
+          const win = await Promise.any(models.slice(1).map(m => callModel(m, 13000)));
           return json(win);
         } catch (agg) {
           const inner = (agg && agg.errors) ? agg.errors : [agg];

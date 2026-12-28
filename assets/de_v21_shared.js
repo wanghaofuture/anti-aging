@@ -532,3 +532,59 @@
     else start();
   }
 })();
+
+
+/* v60: Resilient Gemini Proxy Fetcher with automatic retry & exponential backoff */
+(function(){
+  var DEFAULT_PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+  window.deFetchGemini = async function(payload, opts){
+    opts = opts || {};
+    var url = opts.url || DEFAULT_PROXY;
+    var retries = (typeof opts.retries === 'number') ? opts.retries : 2;
+    var timeoutMs = opts.timeoutMs || 24000;
+    var extSignal = opts.signal || null;
+    var onRetry = (typeof opts.onRetry === 'function') ? opts.onRetry : null;
+    var lastErr = null;
+    for (var attempt = 0; attempt <= retries; attempt++){
+      if (extSignal && extSignal.aborted) {
+        var ab = new Error('Aborted'); ab.name = 'AbortError'; throw ab;
+      }
+      var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var tid = ac ? setTimeout(function(){ try { ac.abort(); } catch(e){} }, timeoutMs) : null;
+      var forwardAbort = function(){ if (ac) try { ac.abort(); } catch(e){} };
+      if (extSignal && extSignal.addEventListener) extSignal.addEventListener('abort', forwardAbort, { once: true });
+      try {
+        var resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: ac ? ac.signal : undefined
+        });
+        if (tid) clearTimeout(tid);
+        if (extSignal && extSignal.removeEventListener) extSignal.removeEventListener('abort', forwardAbort);
+        if (resp.ok){
+          var data = await resp.json();
+          if (data && data.reply) return data;
+          lastErr = new Error((data && data.error) || 'Empty reply');
+        } else {
+          var retryable = [429, 500, 502, 503, 504].indexOf(resp.status) >= 0;
+          var errTxt = 'HTTP ' + resp.status;
+          try { var ej = await resp.json(); if (ej && ej.error) errTxt = ej.error; } catch(e){}
+          lastErr = new Error(errTxt);
+          if (!retryable) throw lastErr;
+        }
+      } catch (err) {
+        if (tid) clearTimeout(tid);
+        if (extSignal && extSignal.removeEventListener) extSignal.removeEventListener('abort', forwardAbort);
+        if (extSignal && extSignal.aborted) throw err;
+        lastErr = err;
+      }
+      if (attempt < retries){
+        var waitMs = 600 * Math.pow(2, attempt); // 600ms, 1200ms
+        if (onRetry) try { onRetry(attempt + 1, retries, lastErr); } catch(e){}
+        await new Promise(function(r){ setTimeout(r, waitMs); });
+      }
+    }
+    throw lastErr || new Error('连接失败，请稍后重试');
+  };
+})();

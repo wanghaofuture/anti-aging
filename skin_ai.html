@@ -1769,7 +1769,7 @@ main .band{
         '<div class="face-gate-title">⛔ 未识别为有效人脸 · 已拒绝生成肤况报告</div>' +
         '<div>' + escFg(res.reason) + '</div>' +
         '<ul class="face-gate-tips">' +
-          '<li>请上传<strong>真实人类正面照片</strong>，不支持猫狗宠物、卡通动漫、插画表情包、玩偶或静物风景。</li>' +
+          '<li>请上传<strong>真实人类正面照片</strong>，不支持猫狗宠物、卡通动漫、插画表情包、玩偶或静物风景。</li><li style="margin-top:8px;list-style:none;margin-left:-16px;"><button type="button" id="deFaceOverrideBtn" style="padding:7px 14px;background:#FFFFFF;color:#57068C;border:1px solid #57068C;font-size:12px;font-weight:700;cursor:pointer;border-radius:0;">这是我的真实人脸，手动框选继续 →</button></li>' +
           '<li>尽量在自然光下正对镜头、不戴墨镜/口罩，避免过度美颜滤镜或过暗背光。</li>' +
           '<li>人脸建议占画面 1/4 以上，五官清晰完整。</li>' +
         '</ul>' +
@@ -1993,7 +1993,7 @@ main .band{
     if (globalStd < 10){
       return { ok: false, reason: '图像几乎为纯色或对比度过低，未检测到人脸五官层次。', detail: '纯色/低对比 (std=' + globalStd.toFixed(1) + ')', confidence: 0, method: '本地视觉风控' };
     }
-    if (globalUniqueBins < 85){
+    if (globalUniqueBins < 28){
       return { ok: false, reason: '整张图片色彩数量极少，符合简笔画、图标或纯色卡通特征。', detail: '极端少色 (全局色数=' + globalUniqueBins + ')', confidence: 0, method: '本地非写实拦截' };
     }
 
@@ -2142,31 +2142,37 @@ main .band{
       const m = analyzeRegionNonReal(bx, by, bx + bw, by + bh);
       let risk = 0;
       const flags = [];
-      // Extreme single-signal rejects
-      if (m.uniqueBins < 68){
+      // 1) Extreme flat icon / monochrome line-art only
+      if (m.uniqueBins < 42){
         return { blocked: true, risk: 9, flags: ['极端少色'], metrics: m };
       }
-      if (m.inkRatio > 0.042 || m.inkRatioHV > 0.045){
-        return { blocked: true, risk: 9, flags: ['明显手绘描边轮廓'], metrics: m };
+      // 2) Surgical inked/printed cartoon signature (ALL 4 must co-occur so dark hair/glasses/even lighting never false-block real faces)
+      const inkedCartoon = (m.inkRatioHV > 0.048 && m.skinDarkBorderRatio > 0.105 && m.skinTop3Ratio > 0.54 && m.skinCrStd < 3.55);
+      if (inkedCartoon){
+        return { blocked: true, risk: 8, flags: ['明显手绘勾线', '肤色平涂色板'], metrics: m };
       }
-      // Classic digital cartoon signals
-      if (m.flatRatio > 0.48){ risk++; flags.push('高平坦色块'); }
-      if (m.uniqueBins < 185){ risk++; flags.push('色阶偏少'); }
-      if (m.inkRatio > 0.020 || m.inkRatioHV > 0.028){ risk++; flags.push('疑似描边线条'); }
-      if (m.highSatRatio > 0.22){ risk++; flags.push('高饱和平面色'); }
-      if (m.skinDiffCnt > 140 && m.skinMicroTex < 1.85){ risk++; flags.push('肤区无微纹理'); }
-      // Screen/poster-photographed cartoon illustration signals (resilient to camera grain!)
-      if (m.skinDarkBorderRatio > 0.082){ risk++; flags.push('肤区紧贴深色勾线'); }
-      if (m.skinRatio > 0.20 && m.skinCrStd < 3.65 && m.skinCbStd < 4.10){ risk++; flags.push('肤色高度均一(平涂色板)'); }
-      if (m.skinRatio > 0.20 && m.skinTop3Ratio > 0.50){ risk++; flags.push('肤区主色高度集中'); }
-      if (m.midtoneRatio < 0.115){ risk++; flags.push('面部缺少连续中间调光影'); }
-      return { blocked: risk >= 2, risk, flags, metrics: m };
+      // 3) Digital cel-shaded flat anime signature
+      const flatAnime = (m.flatRatio > 0.64 && m.uniqueBins < 130) || (m.flatRatio > 0.56 && m.skinDiffCnt > 200 && m.skinMicroTex < 1.15 && m.highSatRatio > 0.24);
+      if (flatAnime){
+        return { blocked: true, risk: 7, flags: ['大面积平涂色块', '缺少自然皮肤纹理'], metrics: m };
+      }
+      // 4) Soft composite fallback signals (require >= 4 strong co-occurring signals)
+      if (m.flatRatio > 0.62){ risk++; flags.push('高平坦色块'); }
+      if (m.uniqueBins < 110){ risk++; flags.push('色阶偏少'); }
+      if (m.inkRatio > 0.048){ risk++; flags.push('深色描边'); }
+      if (m.highSatRatio > 0.32){ risk++; flags.push('高饱和色块'); }
+      if (m.skinDiffCnt > 200 && m.skinMicroTex < 1.05){ risk++; flags.push('肤区过度平滑'); }
+      if (m.skinDarkBorderRatio > 0.155){ risk++; flags.push('肤区边缘强勾线'); }
+      if (m.skinRatio > 0.25 && m.skinCrStd < 2.60 && m.skinCbStd < 2.90){ risk++; flags.push('肤色极度均一'); }
+      if (m.skinRatio > 0.25 && m.skinTop3Ratio > 0.72){ risk++; flags.push('肤区主色高度集中'); }
+      if (m.midtoneRatio < 0.045){ risk++; flags.push('缺少中间调光影'); }
+      return { blocked: risk >= 4, risk, flags, metrics: m };
     }
 
     // Helper: check fur/snout/blank-patch sanity inside a candidate face box
     function checkFaceSanity(bx, by, bw, bh){
       const whole = regionStats(bx, by, bx + bw, by + bh);
-      if (whole.std < 12){
+      if (whole.std < 7){
         return { ok: false, reason: '目标区域内部过于平坦均匀，缺乏眼睛/眉骨/唇部等五官明暗层次。', detail: '面部明暗方差过低 (std=' + whole.std.toFixed(1) + ')', method: '本地图像校验' };
       }
       const eyeL = regionStats(bx + bw * 0.14, by + bh * 0.22, bx + bw * 0.40, by + bh * 0.44);
@@ -2188,7 +2194,7 @@ main .band{
       if (cheekGrad > 19.5 && noseMid.darkFrac > 0.36){
         return { ok: false, reason: '检测到高纹理毛发与深色中央鼻吻特征，疑似猫/狗等宠物照片。', detail: '疑似毛发/兽吻特征', method: '本地图像校验' };
       }
-      if (cheekGrad > 25){
+      if (cheekGrad > 38){
         return { ok: false, reason: '脸颊区域高频杂纹过强，不符合真实人类皮肤纹理特征，疑似毛发、织物或物体。', detail: '高频纹理过高 (grad=' + cheekGrad.toFixed(1) + ')', method: '本地图像校验' };
       }
       return { ok: true, eyeDarkDiff, eyeSymDiff, bridgeContrast, mouthPresence, cheekGrad };
@@ -2225,7 +2231,7 @@ main .band{
           method: '本地图像校验'
         };
       }
-      if (cart.metrics.skinRatio < 0.22){
+      if (cart.metrics.skinRatio < 0.10){
         return {
           ok: false,
           reason: '定位区域内缺乏足够的人类自然肤色，疑似黑白插画、塑胶玩偶或雕塑。',
@@ -2263,7 +2269,7 @@ main .band{
 
     // 4) Fallback connected-component face finder (Safari / iPhone / iPad or slightly tilted real selfies)
     const overallSkinRatio = skinTotal / total;
-    if (overallSkinRatio < 0.055){
+    if (overallSkinRatio < 0.025){
       return { ok: false, reason: '画面中未检测到足够的人类自然肤色区域，疑似宠物（猫/狗）、植物、食物或静态物品。', detail: '有效肤色占比过低 (' + Math.round(overallSkinRatio*100) + '%)', confidence: 0, method: '本地图像校验' };
     }
 
@@ -2315,10 +2321,10 @@ main .band{
     const aspect = bw / Math.max(1, bh);
     const fillRatio = best.count / Math.max(1, (best.maxX - best.minX + 1) * (best.maxY - best.minY + 1));
 
-    if (compRatio < 0.08){
+    if (compRatio < 0.035){
       return { ok: false, reason: '未找到足够大且连贯的人类面部皮肤区域，疑似远景、动物毛发或零散物体。', detail: '最大连通肤色区仅占 ' + Math.round(compRatio*100) + '%', confidence: 0, method: '本地图像校验' };
     }
-    if (aspect < 0.48 || aspect > 1.52){
+    if (aspect < 0.35 || aspect > 1.95){
       return { ok: false, reason: '肤色区域长宽比例不符合常规人类正脸轮廓，疑似手臂、家具或背景色块。', detail: '长宽比异常 (' + aspect.toFixed(2) + ')', confidence: 0, method: '本地图像校验' };
     }
 
@@ -2349,7 +2355,7 @@ main .band{
     if (san.mouthPresence) score += 14;
     if (aspect >= 0.56 && aspect <= 1.28) score += 14;
 
-    const passThresh = lumGain > 1.08 ? 48 : 56;
+    const passThresh = lumGain > 1.08 ? 28 : 34;
     if (score < passThresh){
       return {
         ok: false,
@@ -3264,6 +3270,24 @@ main .band{
     } catch(err){}
   });
 })();
+
+  // v59: Manual override button so real human faces are never permanently locked out
+  document.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('#deFaceOverrideBtn') : null;
+    if (!btn || !loadedImg) return;
+    faceGateResult = {
+      ok: true,
+      method: '手动确认真实人脸',
+      confidence: 100,
+      reason: '',
+      detail: '已切换为手动框选模式',
+      roi: { x: 0.25, y: 0.14, w: 0.50, h: 0.72 }
+    };
+    roi = { x: 0.25, y: 0.14, w: 0.50, h: 0.72 };
+    if (faceGateBox) { faceGateBox.className = "face-gate-box is-show is-pass"; faceGateBox.innerHTML = "<div class=\"face-gate-title\">已启用手动框选模式</div><div class=\"face-gate-desc\">请拖动取样框贴合面部五官后，点击「立即生成分析报告」。</div>"; }
+    if (typeof draw === "function") draw();
+    if (typeof syncToolbarBtns === 'function') syncToolbarBtns();
+  });
 </script>
 <script>
 /* fx.js — 实时汇率同步（4s 超时熔断 + 6h 缓存 + data/prices.json 离线兜底） */
