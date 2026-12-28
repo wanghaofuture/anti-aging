@@ -1032,9 +1032,12 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         <div class="rx-grid" id="rxGrid"></div>
         <div class="rx-warn" id="rxWarn"></div>
         <div class="gemini-insight" id="geminiInsightBox" style="display:none;">
-          <div class="gemini-insight-head">
+          <div class="gemini-insight-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:14px;color:#330662;">✦ Gemini AI 实时个性化深度解读</strong>
-            <span class="gemini-badge" id="geminiInsightTag">GEMINI LIVE</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="geminiRetryBtn" class="no-print" style="background:#FFFFFF;border:1px solid #57068C;color:#57068C;font-size:12px;font-weight:700;padding:4px 10px;cursor:pointer;line-height:1.2;" title="重新调用 Gemini AI 实时解读">↻ 刷新重试</button>
+              <span class="gemini-badge" id="geminiInsightTag">GEMINI LIVE</span>
+            </div>
           </div>
           <div class="gemini-insight-body" id="geminiInsightBody"></div>
         </div>
@@ -1167,18 +1170,71 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     }
   }
 
+  let lastGeminiPayload = null;
+  let geminiRetryBusy = false;
+
+  function syncRunBtnState(){
+    if (!runBtn) return;
+    if (loadedImg && faceGateResult && faceGateResult.ok){
+      runBtn.disabled = false;
+      runBtn.classList.remove('is-blocked');
+      runBtn.textContent = '✦ 立即生成 AI 五区光学分析报告';
+    } else if (demoMode){
+      runBtn.disabled = false;
+      runBtn.classList.remove('is-blocked');
+      runBtn.textContent = '✦ 立即生成 AI 五区光学分析报告';
+    } else {
+      runBtn.disabled = true;
+      runBtn.classList.add('is-blocked');
+      runBtn.textContent = loadedImg ? '当前图片未通过人脸校验 · 请更换照片' : '请先上传真人正脸照片或选择演示样本';
+    }
+  }
+
   function clearReport(){
     if (reportWrap){
       reportWrap.classList.remove('is-show');
-      reportWrap.style.display = '';
+      reportWrap.style.display = 'none';
     }
+    const cp = document.getElementById('clinicPanel');
+    if (cp) cp.style.display = 'none';
+    const sp = document.getElementById('scanProgressBox');
+    if (sp) sp.classList.remove('is-active');
     const gBox = document.getElementById('geminiInsightBox');
     const gBody = document.getElementById('geminiInsightBody');
     const gTag = document.getElementById('geminiInsightTag');
     if (gBox) gBox.style.display = 'none';
     if (gBody) gBody.textContent = '';
     if (gTag) gTag.textContent = '';
+    lastGeminiPayload = null;
   }
+
+  function clearAllPhotoState(){
+    loadedImg = null;
+    demoMode = null;
+    faceGateResult = null;
+    roi = { x: 0.25, y: 0.16, w: 0.5, h: 0.64 };
+    if (fileInput) fileInput.value = '';
+    if (canvasWrap) canvasWrap.style.display = 'none';
+    if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (faceGateBox){
+      faceGateBox.className = 'face-gate-box';
+      faceGateBox.style.display = '';
+      faceGateBox.innerHTML = '';
+    }
+    const nw = document.getElementById('noPhotoWarn');
+    if (nw) nw.classList.remove('is-show');
+    if (dropZone) dropZone.classList.remove('is-warn');
+    const rs = document.getElementById('roiStatus');
+    if (rs) rs.textContent = '可在画面上拖拽框选面部核心区（默认居中取样）';
+    clearReport();
+    syncRunBtnState();
+    if (dropZone && dropZone.scrollIntoView){
+      dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  const _clrPhotoBtn = document.getElementById('clearPhotoBtn');
+  if (_clrPhotoBtn) _clrPhotoBtn.addEventListener('click', clearAllPhotoState);
+  window.deClearSkinPhoto = clearAllPhotoState;
 
   function drawScene(){
     if (!loadedImg) return;
@@ -1626,6 +1682,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
           roi = res.roi;
         }
         drawScene();
+        syncRunBtnState();
         showFaceGate(res);
       };
       img.src = ev.target.result;
@@ -1715,6 +1772,8 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     btn.addEventListener('click', () => {
       demoMode = btn.dataset.demo;
       loadedImg = null;
+      faceGateResult = null;
+      syncRunBtnState();
       faceGateResult = null;
       showFaceGate(null);
       canvasWrap.style.display = 'none';
@@ -1867,30 +1926,57 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 用户自选肤质：${sTypeLabel}｜每月预算上限：¥${bud >= 9000 ? '不限' : bud}
 安全红线勾选：${flags.length ? flags.join('、') : '无'}
 站内初筛匹配单品：${prodCtx}`;
-      const ctrl = new AbortController();
-      const tmr = setTimeout(() => ctrl.abort(), 30000);
-      fetch('https://anti-aging-proxy.netlify.app/.netlify/functions/gemini', {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-        body: JSON.stringify({ prompt: aiPrompt, context: prodCtx }),
-        signal: ctrl.signal
-      }).then(r => r.json()).then(data => {
-        clearTimeout(tmr);
-        if (data && data.reply) {
-          gTag.textContent = 'GEMINI LIVE';
-          gBody.style.whiteSpace = 'pre-wrap'; gBody.textContent = data.reply.trim();
-        } else {
-          gTag.textContent = 'PROXY ERROR';
-          gBody.textContent = '代理已响应但未能生成内容：' + (data && data.error ? data.error : '未知错误') + '。以上五区光学指标与 ' + (window.FULL_CATALOG ? window.FULL_CATALOG.length : 137) + ' 品库匹配方案均为真实本地计算结果。';
-        }
-      }).catch(err => {
-        clearTimeout(tmr);
-        const isTimeout = err && err.name === 'AbortError';
-        gTag.textContent = isTimeout ? 'TIMEOUT' : 'NETWORK ERROR';
-        gBody.textContent = (isTimeout ? '连接 Gemini 代理超时（25 秒）。若你在国内网络环境下访问，代理网络可能临时波动，开启代理网络或稍后重试即可。' : '无法连接到 Gemini 代理（' + (err && err.message ? err.message : '网络或跨域被拦截') + '）。请稍后重试或检查代理服务状态。') + ' 以上五区光学指标与早晚方案均基于真实像素运算与 137 品库生成。';
-      });
+      lastGeminiPayload = { prompt: aiPrompt, context: prodCtx };
+      callGeminiSkinInsight(lastGeminiPayload);
     }
   }
+
+  function callGeminiSkinInsight(payload){
+    if (!payload || geminiRetryBusy) return;
+    const gBox = document.getElementById('geminiInsightBox');
+    const gBody = document.getElementById('geminiInsightBody');
+    const gTag = document.getElementById('geminiInsightTag');
+    const gRetry = document.getElementById('geminiRetryBtn');
+    if (!gBox || !gBody || !gTag) return;
+    geminiRetryBusy = true;
+    gBox.style.display = 'block';
+    gTag.textContent = 'GEMINI ANALYZING…';
+    if (gRetry){ gRetry.disabled = true; gRetry.textContent = '调用中…'; }
+    gBody.textContent = '正在结合你的七维光学检测数值、四维分型与安全红线，让护肤搭子 AI 给你掰开揉碎写报告…';
+    const ctrl = new AbortController();
+    const tmr = setTimeout(() => ctrl.abort(), 30000);
+    fetch('https://anti-aging-proxy.netlify.app/.netlify/functions/gemini', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    }).then(r => r.json()).then(data => {
+      clearTimeout(tmr);
+      geminiRetryBusy = false;
+      if (gRetry){ gRetry.disabled = false; gRetry.textContent = '↻ 刷新重试'; }
+      if (data && data.reply) {
+        gTag.textContent = 'GEMINI LIVE';
+        gBody.style.whiteSpace = 'pre-wrap'; gBody.textContent = data.reply.trim();
+      } else {
+        gTag.textContent = 'PROXY ERROR';
+        gBody.textContent = '代理已响应但未能生成内容：' + (data && data.error ? data.error : '未知错误') + '。可点击右上角「↻ 刷新重试」重新调用 AI 解读。以上五区光学指标与 ' + (window.FULL_CATALOG ? window.FULL_CATALOG.length : 137) + ' 品库匹配方案均为真实本地计算结果。';
+      }
+    }).catch(err => {
+      clearTimeout(tmr);
+      geminiRetryBusy = false;
+      if (gRetry){ gRetry.disabled = false; gRetry.textContent = '↻ 刷新重试'; }
+      const isTimeout = err && err.name === 'AbortError';
+      gTag.textContent = isTimeout ? 'TIMEOUT' : 'NETWORK ERROR';
+      gBody.textContent = (isTimeout ? '连接 Gemini 代理超时（30 秒）。上游模型可能临时繁忙，请点击右上角「↻ 刷新重试」再试一次。' : '无法连接到 Gemini 代理（' + (err && err.message ? err.message : '网络或跨域被拦截') + '）。请点击右上角「↻ 刷新重试」或稍后重试。') + ' 以上五区光学指标与早晚方案均基于真实像素运算与 ' + (window.FULL_CATALOG ? window.FULL_CATALOG.length : 137) + ' 品库生成。';
+    });
+  }
+  const _gRetryBtn = document.getElementById('geminiRetryBtn');
+  if (_gRetryBtn){
+    _gRetryBtn.addEventListener('click', () => {
+      if (lastGeminiPayload) callGeminiSkinInsight(lastGeminiPayload);
+    });
+  }
+  syncRunBtnState();
 
   // Clear missing-photo warning when user chooses a real photo
   fileInput.addEventListener('change', () => {
@@ -1972,6 +2058,8 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       dropZone.classList.remove('is-warn');
       runReport(DEMOS[demoMode]);
     } else {
+      clearReport();
+      syncRunBtnState();
       if (nw) {
         nw.textContent = '⚠️ 请先上传一张正脸素颜照，或主动点击上方「一键演示样本」再生成报告。为避免虚假分析，未提供照片时不会自动生成报告。';
         nw.classList.add('is-show');
@@ -3108,32 +3196,5 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <script src="./assets/de_v21_shared.js" defer></script>
-<script id="v42-skin-clear-photo-js">
-(function(){
-  function clearAllPhotoState(){
-    var fi = document.getElementById('fileInput');
-    if (fi) fi.value = '';
-    var cw = document.getElementById('canvasWrap');
-    if (cw) cw.style.display = 'none';
-    var cv = document.getElementById('faceCanvas');
-    if (cv && cv.getContext){
-      cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
-    }
-    var fg = document.getElementById('faceGateBox');
-    if (fg){ fg.style.display = 'none'; fg.innerHTML = ''; }
-    var rs = document.getElementById('roiStatus');
-    if (rs) rs.textContent = '可在画面上拖拽框选面部核心区（默认居中取样）';
-    // Reset report/AI boxes if visible so stale metrics don't linger
-    ['deGeminiSkinCard', 'clinicPanel'].forEach(function(id){
-      var el = document.getElementById(id);
-      if (el) el.style.display = 'none';
-    });
-    if (window.scrollTo) window.scrollTo({ top: Math.max(0, (document.getElementById('dropZone') ? document.getElementById('dropZone').getBoundingClientRect().top + window.scrollY - 120 : 0)), behavior: 'smooth' });
-  }
-  var btn = document.getElementById('clearPhotoBtn');
-  if (btn) btn.addEventListener('click', clearAllPhotoState);
-  window.deClearSkinPhoto = clearAllPhotoState;
-})();
-</script>
 </body>
 </html>
