@@ -736,7 +736,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 <section class="page-hero">
   <div class="container">
     <div class="crumb"><a href="./index.html">首页</a> / 省钱平替</div>
-    <h1>智能省钱平替引擎（基于全站 128 款真实单品实时计算）</h1>
+    <h1>智能省钱平替引擎</h1>
     <p>不再只看 4 张写死的对比卡：选任意一瓶你正在犹豫或准备回购的贵价单品，系统会自动从 <strong>23 大品牌 / 128 款产品</strong>里按「成分路径重合度 + 评分差 + 月均开销」实时算出最划算的平替清单与一年能省多少钱。</p>
   </div>
 </section>
@@ -846,7 +846,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         <h2 style="margin:0;font-size:20px;color:#141414;">双品 PK 雷达图 & 一键生成分享长图</h2>
         <p style="margin:4px 0 0;font-size:13px;color:#6D6D6D;">任选两款站内单品横向对比（纯本地生成高清 PNG，发微信/收藏对比一眼看懂）。</p>
       </div>
-      <button type="button" id="dePkExportBtn" style="padding:9px 16px;background:#57068C;color:#FFFFFF;border:none;font-size:13px;font-weight:700;cursor:pointer;">下载高清对比海报 (PNG)</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" id="dePkAiBtn" style="padding:9px 14px;background:#F7F5FA;color:#330662;border:1px solid #57068C;font-size:13px;font-weight:700;cursor:pointer;">✦ AI 按我肤质判谁更值</button><button type="button" id="dePkExportBtn" style="padding:9px 16px;background:#57068C;color:#FFFFFF;border:none;font-size:13px;font-weight:700;cursor:pointer;">下载高清对比海报 (PNG)</button></div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px;">
       <select id="dePkSelA" aria-label="选择单品 A" style="padding:9px 12px;border:1px solid #B8B8B8;background:#FFFFFF;font-size:13px;color:#141414;"></select>
@@ -854,8 +854,8 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:center;background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #57068C;padding:18px;">
       <div id="dePkSvgWrap" style="display:flex;justify-content:center;"></div>
-      <div id="dePkSummary" style="font-size:13.5px;color:#333333;line-height:1.65;"></div>
-    </div>
+      <div style="display:grid;gap:10px;"><div id="dePkAiOut" style="display:none;padding:11px 13px;background:#F7F5FA;border:1px solid #EEE6F3;border-left:3px solid #8900E1;font-size:13px;line-height:1.6;color:#141414;white-space:pre-wrap;"></div><div id="dePkSummary" style="font-size:13.5px;color:#333333;line-height:1.65;"></div>
+    </div></div>
   </div>
 </section>
 <script id="de-pk-studio-js">
@@ -2185,5 +2185,44 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <script src="./assets/de_v21_shared.js" defer></script>
+
+<script id="de-pk-ai-js">
+(function(){
+  var btn = document.getElementById('dePkAiBtn');
+  var out = document.getElementById('dePkAiOut');
+  if (!btn || !out) return;
+  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+  btn.onclick = function(){
+    var cat = window.FULL_CATALOG || [];
+    var sa = document.getElementById('dePkSelA'), sb = document.getElementById('dePkSelB');
+    if (!sa || !sb || !cat.length) return;
+    var a = cat[Number(sa.value)||0] || cat[0];
+    var b = cat[Number(sb.value)||1] || cat[1] || cat[0];
+    var prof = '';
+    try { if (window.DEProfile && DEProfile.contextText()) prof = DEProfile.contextText(); } catch(e){}
+    out.style.display = 'block';
+    out.textContent = '搭子 AI 正在帮你算性价比和肤质匹配度…';
+    btn.disabled = true;
+    var ctrl = new AbortController();
+    var tmr = setTimeout(function(){ ctrl.abort(); }, 18000);
+    fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({
+        prompt: '请帮我做个接地气的二选一判决（控制在 130 字内，直接说人话、别和稀泥，不构成医疗诊断）：\n单品A：' + a.brand + ' ' + a.name + '｜' + (a.unit||'-') + '｜约¥' + Math.round(Number(a.monthly_cost)||0) + '/月｜评分' + (a.score||'-') + '｜核心：' + (a.actives||'-') + '\n单品B：' + b.brand + ' ' + b.name + '｜' + (b.unit||'-') + '｜约¥' + Math.round(Number(b.monthly_cost)||0) + '/月｜评分' + (b.score||'-') + '｜核心：' + (b.actives||'-') + (prof ? ('\n我的肤况档案：' + prof) : ''),
+        context: '你是循证肌研所的护肤搭子 AI，帮用户省钱避雷，直接给出谁更值、什么情况选另一款。'
+      }),
+      signal: ctrl.signal
+    }).then(function(r){ return r.json(); }).then(function(d){
+      clearTimeout(tmr); btn.disabled = false;
+      out.textContent = (d && d.reply) ? d.reply.trim() : 'AI 暂未返回判决，可以先看下方单价和一年差价。';
+    }).catch(function(){
+      clearTimeout(tmr); btn.disabled = false;
+      out.textContent = '暂时连不上 AI 代理，请稍后再试。';
+    });
+  };
+})();
+</script>
+
 </body>
 </html>

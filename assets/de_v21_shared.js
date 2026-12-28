@@ -135,7 +135,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: JSON.stringify({
-          prompt: q + '\n（请用接地气的大白话分 3 小点回答：1. 核心起效成分 vs 凑数成分；2. 跟我的护肤柜冲不冲突；3. 省流结论：值不值/先码住还是避雷。不构成医疗诊断。）',
+          prompt: q + '\n（请用接地气的大白话分 3 小点回答：1. 核心起效成分 vs 凑数成分；2. 跟我的护肤柜冲不冲突；3. 省流结论：值不值/先码住还是避雷。不构成医疗诊断。并在回复最后一行严格附上结构化提取标签供前端自动填表：<<<JSON:{"name":"产品名","actives":"核心活性成分简写","slot":"修护保湿或维A抗老或抗氧维C或酸类角质或防晒防护"}>>>）',
           context: buildVisionCtx(),
           imageBase64: shot.base64,
           mimeType: shot.mimeType
@@ -144,16 +144,28 @@
       }).then(function(r){ return r.json(); }).then(function(d){
         clearTimeout(tmr);
         if (d && d.reply) {
-          wb.innerHTML = '<span class="ai-net-badge">GEMINI VISION</span><div style="margin-top:4px;white-space:pre-wrap;">' + esc(d.reply.trim()) + '</div><div class="de-mm-savebar"><button type="button" class="de-mm-savebtn">+ 记入我的护肤柜（自定义）</button></div>';
+          var rawRep = String(d.reply).trim();
+          var parsedMeta = null;
+          var jm = rawRep.match(/<<<JSON:(\{[\s\S]*?\})>>>/);
+          if (jm) {
+            try { parsedMeta = JSON.parse(jm[1]); } catch(pe){}
+            rawRep = rawRep.replace(jm[0], '').trim();
+          }
+          wb.innerHTML = '<span class="ai-net-badge">GEMINI VISION</span><div style="margin-top:4px;white-space:pre-wrap;">' + esc(rawRep) + '</div><div class="de-mm-savebar"><button type="button" class="de-mm-savebtn">+ 记入我的护肤柜（已自动识别）</button></div>';
           var _sb = wb.querySelector('.de-mm-savebtn');
           if (_sb) _sb.onclick = function(){
             var sbWrap = wb.querySelector('.de-mm-savebar');
             if (!sbWrap || sbWrap.querySelector('form')) return;
-            var guessName = (q && q.length <= 24 && q.indexOf('帮我扒') === -1) ? q : '识图自定义产品';
+            var guessName = (parsedMeta && parsedMeta.name) ? String(parsedMeta.name) : ((q && q.length <= 24 && q.indexOf('帮我扒') === -1) ? q : '识图自定义产品');
+            var guessAct = (parsedMeta && parsedMeta.actives) ? String(parsedMeta.actives) : '';
+            var guessSlot = (parsedMeta && parsedMeta.slot) ? String(parsedMeta.slot) : '修护保湿';
+            var opts = ['修护保湿','维A抗老','抗氧维C','酸类角质','防晒防护'].map(function(op){
+              return '<option value="'+op+'"'+(guessSlot.indexOf(op)>=0?' selected':'')+'>'+op+'</option>';
+            }).join('');
             sbWrap.innerHTML = '<form style="display:grid;gap:5px;margin-top:4px;">'
               + '<input class="mm-n" type="text" placeholder="产品名称" value="' + esc(guessName) + '" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;">'
-              + '<input class="mm-a" type="text" placeholder="核心成分（如 视黄醇 / 维C / B5）" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;">'
-              + '<select class="mm-s" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;"><option value="修护保湿">修护保湿</option><option value="维A抗老">维A抗老</option><option value="抗氧维C">抗氧维C</option><option value="酸类角质">酸类角质</option><option value="防晒防护">防晒防护</option></select>'
+              + '<input class="mm-a" type="text" placeholder="核心成分（如 视黄醇 / 维C / B5）" value="' + esc(guessAct) + '" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;">'
+              + '<select class="mm-s" style="padding:5px 7px;border:1px solid #B8B8B8;font-size:12px;">' + opts + '</select>'
               + '<button type="submit" class="de-mm-savebtn">确认加入在用护肤柜</button></form>';
             sbWrap.querySelector('form').onsubmit = function(ev){
               ev.preventDefault();

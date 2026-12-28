@@ -733,6 +733,18 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <link rel="stylesheet" href="./assets/de_v21_shared.css">
+<style id="de-shelf-v25-css">
+.de-bill-row{display:grid;grid-template-columns:92px 1fr 118px;align-items:center;gap:10px;font-size:12.5px;}
+.de-bill-track{height:12px;background:#EEE6F3;overflow:hidden;}
+.de-bill-amt{text-align:right;color:#333333;font-variant-numeric:tabular-nums;}
+.de-shelf-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;}
+.de-shelf-nav a{padding:5px 12px;font-size:12px;font-weight:700;color:#330662;background:#F7F5FA;border:1px solid #EEE6F3;text-decoration:none;}
+.de-shelf-nav a:hover{border-color:#57068C;background:#EEE6F3;}
+@media (max-width:600px){
+  .de-bill-row{grid-template-columns:1fr auto;gap:4px 8px;}
+  .de-bill-track{grid-column:1 / -1;order:3;height:10px;}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -763,6 +775,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   <div class="container">
     <div class="crumb"><a href="./index.html">首页</a> / 我的档案</div>
     <h1>个人护肤档案（开封保鲜与月度总开销）</h1>
+<nav class="de-shelf-nav" aria-label="档案页快捷跳转"><a href="#shelfWrap">我的产品</a><a href="#shelfAuditBox">冲突体检</a><a href="#deShelfAnalytics">7天排班打卡</a><a href="#deBillBars">月度账单</a></nav>
     <p>数据仅保存在你本机浏览器中（零上传）。新加入的产品默认为<strong>「待购 / 未开封」</strong>，不会虚构开封日期；等你实际开封后再填入日期即可自动计算保鲜期与在用月账单。</p>
     <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
       <a class="btn btn-primary" href="./tools.html#catalog">去 128 品库添加产品 <span class="arr">→</span></a>
@@ -811,9 +824,11 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
           <option value="balanced" selected>均衡进阶（刷酸 + 维 A + 修护循环）</option>
           <option value="advanced">耐受进阶（隔晚维 A）</option>
         </select>
+        <button type="button" id="deCycleAiBtn" style="padding:5px 11px;border:1px solid #57068C;background:#F7F5FA;color:#330662;font-size:12px;font-weight:700;cursor:pointer;">✦ AI 按我肤况调排班</button>
         <span id="deStreakBadge" style="padding:5px 11px;background:#57068C;color:#FFFFFF;font-size:12px;font-weight:700;">已连续打卡 0 天</span>
       </div>
     </div>
+    <div id="deCycleAiOut" style="display:none;margin-bottom:12px;padding:12px 15px;background:#F7F5FA;border:1px solid #EEE6F3;border-left:4px solid #57068C;font-size:13px;line-height:1.65;color:#141414;white-space:pre-wrap;"></div>
     <div id="deCycleGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;"></div>
     <div style="margin-top:28px;padding-top:22px;border-top:1px solid #EEE6F3;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
@@ -985,10 +1000,10 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     bars.innerHTML = keys.map(function(k, idx){
       var val = Math.round(groups[k]);
       var pct = total > 0 ? Math.round(groups[k] / total * 100) : 0;
-      return '<div style="display:grid;grid-template-columns:86px 1fr 110px;align-items:center;gap:10px;font-size:12.5px;">'
+      return '<div class="de-bill-row">'
         + '<strong style="color:#141414;">'+k+' ('+counts[k]+')</strong>'
-        + '<div style="height:12px;background:#EEE6F3;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:'+shades[idx % shades.length]+';"></div></div>'
-        + '<span style="text-align:right;color:#333333;font-variant-numeric:tabular-nums;">¥'+val+'/月 · '+pct+'%</span>'
+        + '<div class="de-bill-track"><div style="height:100%;width:'+pct+'%;background:'+shades[idx % shades.length]+';"></div></div>'
+        + '<span class="de-bill-amt">¥'+val+'/月 · '+pct+'%</span>'
       + '</div>';
     }).join('');
 
@@ -2321,5 +2336,60 @@ window.deShelfConfirmDialog = function(msg, onOk){
 
 
 <script src="./assets/de_v21_shared.js" defer></script>
+
+<script id="de-cycle-ai-js">
+(function(){
+  var btn = document.getElementById('deCycleAiBtn');
+  var out = document.getElementById('deCycleAiOut');
+  if (!btn || !out) return;
+  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+  btn.onclick = function(){
+    var active = [];
+    try { active = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]').filter(function(x){ return x.status === 'active'; }); } catch(e){}
+    var skin = '暂无测肤记录';
+    try {
+      var sh = JSON.parse(localStorage.getItem('de_skin_history_v1') || '[]');
+      if (sh.length && sh[0]) {
+        var l = sh[0];
+        skin = '红度 ' + (l.red ?? l.redScore ?? '-') + '/100，暗沉 ' + (l.dull ?? l.dullScore ?? '-') + '/100，油光 ' + (l.oil ?? l.oilScore ?? '-') + '/100，纹理 ' + (l.tex ?? l.texScore ?? '-') + '/100';
+      }
+    } catch(e){}
+    var fbs = [];
+    try {
+      var logs = JSON.parse(localStorage.getItem('de_cycle_log_v1') || '{}');
+      Object.keys(logs).forEach(function(wk){
+        if (wk === '_version' || typeof logs[wk] !== 'object') return;
+        Object.keys(logs[wk]).forEach(function(day){
+          var fb = logs[wk][day] && logs[wk][day].fb;
+          if (fb && fb !== '稳妥') fbs.push(day + ':' + fb);
+        });
+      });
+    } catch(e){}
+    var mode = (document.getElementById('deCycleMode') || {}).value || 'balanced';
+    var listTxt = active.length ? active.map(function(x){ return (x.brand||'')+' '+(x.name||'')+'（'+(x.actives||x.slot||'')+'）'; }).join('；') : '尚未添加在用产品';
+    out.style.display = 'block';
+    out.textContent = '搭子 AI 正在结合你的护肤柜、测肤数值和耐受反馈调整本周排班…';
+    btn.disabled = true;
+    var ctrl = new AbortController();
+    var tmr = setTimeout(function(){ ctrl.abort(); }, 20000);
+    fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({
+        prompt: '请根据以下信息，用接地气的大白话给出本周 7 天（周一到周日）的精简早晚排班建议 + 1 句避雷提醒（控制在 220 字内，不构成医疗诊断）：\n当前选定模式：' + mode + '\n在用护肤柜：' + listTxt + '\n最近一次光学测肤：' + skin + '\n近期不耐受反馈：' + (fbs.length ? fbs.slice(-6).join('、') : '无（暂稳妥）'),
+        context: '你是循证肌研所的护肤搭子 AI，说话亲和接地气。如果有微刺痛/泛红脱皮或红度偏高，务必主动给维 A 和酸类降频、多排修护夜。'
+      }),
+      signal: ctrl.signal
+    }).then(function(r){ return r.json(); }).then(function(d){
+      clearTimeout(tmr); btn.disabled = false;
+      out.textContent = (d && d.reply) ? d.reply.trim() : 'AI 暂未返回内容，可以先按当前 7 天排班表稳步打卡。';
+    }).catch(function(){
+      clearTimeout(tmr); btn.disabled = false;
+      out.textContent = '暂时连不上 AI 代理，可以先按上方切换档位（新手保守 / 均衡进阶 / 耐受进阶）使用。';
+    });
+  };
+})();
+</script>
+
 </body>
 </html>

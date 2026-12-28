@@ -819,6 +819,50 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     <nav class="primary-nav" aria-label="主导航"><a href="./index.html" class="is-cur">首页</a><a href="./brands.html">品牌图鉴</a><a href="./ingredients.html">配方百科</a><a href="./tools.html">决策工具</a><a href="./dupes.html">省钱平替</a><a href="./evidence.html">证据库</a></nav>
   </div>
 </header>
+
+<div id="deDailyNudge" style="display:none;background:#F7F5FA;border-bottom:1px solid #EEE6F3;padding:7px 20px;font-size:12.5px;color:#330662;">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <a id="deDailyNudgeLink" href="./shelf.html#deShelfAnalytics" style="color:#330662;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></a>
+    <button type="button" id="deDailyNudgeClose" aria-label="今日不再提示" title="今天不显示" style="border:none;background:transparent;color:#6D6D6D;font-size:15px;line-height:1;cursor:pointer;padding:0 4px;flex:0 0 auto;">×</button>
+  </div>
+</div>
+<script id="de-daily-nudge-js">
+(function(){
+  var todayStr = new Date().toISOString().slice(0,10);
+  try { if (localStorage.getItem('de_daily_nudge_hide_date') === todayStr) return; } catch(e){}
+  var bar = document.getElementById('deDailyNudge');
+  var lnk = document.getElementById('deDailyNudgeLink');
+  var cls = document.getElementById('deDailyNudgeClose');
+  if (!bar || !lnk || !cls) return;
+
+  var activeCount = 0;
+  try {
+    activeCount = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]').filter(function(x){ return x.status === 'active'; }).length;
+  } catch(e){}
+  var redNote = '';
+  try {
+    var sh = JSON.parse(localStorage.getItem('de_skin_history_v1') || '[]');
+    if (sh.length && sh[0]) {
+      var r = typeof sh[0].red === 'number' ? sh[0].red : sh[0].redScore;
+      if (typeof r === 'number' && r >= 55) redNote = ' · 最近测肤红度偏高，今晚建议温和修护';
+    }
+  } catch(e){}
+
+  // 若用户还没建护肤柜且无高红度记录，不主动打扰
+  if (!activeCount && !redNote) return;
+
+  var DAYS = ['周日','周一','周二','周三','周四','周五','周六'];
+  var PLAN = { '周一':'刷酸夜','周二':'维A夜','周三':'修护夜','周四':'修护夜','周五':'维A夜','周六':'修护夜','周日':'修护夜' };
+  var dName = DAYS[new Date().getDay()];
+  lnk.textContent = dName + '轻提示：按均衡排班今晚是「' + PLAN[dName] + '」' + redNote + ' · 去打卡 →';
+  bar.style.display = 'block';
+  cls.onclick = function(){
+    bar.style.display = 'none';
+    try { localStorage.setItem('de_daily_nudge_hide_date', todayStr); } catch(e){}
+  };
+})();
+</script>
+
 <main id="main">
 
 <section class="hero-split">
@@ -827,8 +871,8 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       <span class="hero-kicker" style="margin-bottom:0;"><span class="de-auto-year">2026</span> 独立抗衰循证决策站</span>
       <button type="button" id="heroAiRefresh" title="让 AI 现写一句" style="border:1px solid rgba(255,255,255,0.42);background:rgba(255,255,255,0.12);color:#FFFFFF;font-size:11px;font-weight:600;padding:2px 9px;cursor:pointer;line-height:1.5;transition:background .15s;">↻ 换一句</button>
     </div>
-    <h1 id="heroTitle" style="transition:opacity .28s ease;">少交智商税，用证据排好你的早晚抗老方案。</h1>
-    <p id="heroSub" style="transition:opacity .28s ease;">汇总 23 大品牌、128 款真实单品与持续更新的分级临床文献。直接下方选肤况与预算，30 秒生成你的专属方案，不再对着静态总榜发呆。</p>
+    <h1 id="heroTitle" style="transition:opacity .28s ease;min-height:2.35em;">少交智商税，用证据排好你的早晚抗老方案。</h1>
+    <p id="heroSub" style="transition:opacity .28s ease;min-height:3.1em;">汇总 23 大品牌、128 款真实单品与持续更新的分级临床文献。直接下方选肤况与预算，30 秒生成你的专属方案，不再对着静态总榜发呆。</p>
     <div class="hero-ctas">
       <a class="btn btn-light" href="#smartHub">30 秒生成方案 ↓</a>
       <a class="btn btn-outline-w" href="./skin_ai.html">本地 AI 测肤</a>
