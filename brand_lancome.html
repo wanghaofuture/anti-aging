@@ -1969,6 +1969,24 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
     var dur = p.months ? ('约 ' + p.months + ' 个月') : '—';
     var inShelf = isInShelf(p.id);
     var tags = (p.tags || []).map(function(t){ return '<span class="dp-tag">' + esc(t) + '</span>'; }).join('');
+    
+    var dimsHtml = '';
+    if (p.score_dims){
+      var dArr = [
+        ['临床循证 45%', p.score_dims.ev],
+        ['配方协同 25%', p.score_dims.syn],
+        ['场景依从 15%', p.score_dims.use],
+        ['单位性价比 15%', p.score_dims.val]
+      ];
+      dimsHtml = '<div class="dr-sec"><div class="dr-sec-lbl">四维综合评分拆解（满分 10）</div>' +
+        '<div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">' +
+        dArr.map(function(row){
+          var pct = Math.max(0, Math.min(100, (parseFloat(row[1]) || 0) * 10));
+          return '<div><div style="display:flex;justify-content:space-between;font-size:12px;color:#333333;margin-bottom:3px;"><span>' + row[0] + '</span><strong style="color:#57068C;">' + (row[1] != null ? row[1] : '—') + '</strong></div>' +
+            '<div style="height:6px;background:#EEE6F3;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:#57068C;"></div></div></div>';
+        }).join('') +
+        '</div></div>';
+    }
     var dupeHref = './dupes.html?q=' + encodeURIComponent(p.name);
 
     drawer.innerHTML =
@@ -1983,7 +2001,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
           '<div class="dr-kpi"><span>预估月均投入</span><strong>' + mc + '</strong></div>' +
           '<div class="dr-kpi"><span>单瓶可用周期</span><strong>' + dur + '</strong></div>' +
         '</div>' +
-        '<div class="dr-sec"><div class="dr-sec-lbl">核心活性成分</div><p>' + esc(p.actives || '—') + '</p></div>' +
+        dimsHtml + '<div class="dr-sec"><div class="dr-sec-lbl">核心活性成分</div><p>' + esc(p.actives || '—') + '</p></div>' +
         '<div class="dr-sec"><div class="dr-sec-lbl">适用人群与功效定位</div><p>' + esc(p.use || '—') + '</p></div>' +
         '<div class="dr-sec"><div class="dr-sec-lbl">规格与循证参数</div>' +
           '<div class="dr-kv"><span>整瓶参考价</span><strong>' + esc(p.retail || '—') + '</strong></div>' +
