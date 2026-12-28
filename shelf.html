@@ -745,6 +745,8 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   .de-bill-track{grid-column:1 / -1;order:3;height:10px;}
 }
 </style>
+
+<style id="de-print-clean">@media print{ #deCycleAiBtn,#deCycleMode,.de-cyc-chk,.de-cyc-fb,.de-shelf-nav{display:none!important;} }</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -774,7 +776,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 <section class="page-hero">
   <div class="container">
     <div class="crumb"><a href="./index.html">首页</a> / 我的档案</div>
-    <h1>个人护肤档案（开封保鲜与月度总开销）</h1>
+    <h1>个人护肤档案</h1>
 <nav class="de-shelf-nav" aria-label="档案页快捷跳转"><a href="#shelfWrap">我的产品</a><a href="#shelfAuditBox">冲突体检</a><a href="#deShelfAnalytics">7天排班打卡</a><a href="#deBillBars">月度账单</a></nav>
     <p>数据仅保存在你本机浏览器中（零上传）。新加入的产品默认为<strong>「待购 / 未开封」</strong>，不会虚构开封日期；等你实际开封后再填入日期即可自动计算保鲜期与在用月账单。</p>
     <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
