@@ -4,11 +4,25 @@ function normalizeOrigin(val) {
   catch { return val.trim().replace(/\/+$/, ""); }
 }
 
+function buildModels(env) {
+  const primary = (env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
+  const envFallbacks = (env.GEMINI_FALLBACK_MODELS || "")
+    .split(",")
+    .map(s => s.trim())
+    .filter(Boolean);
+  const defaults = envFallbacks.length
+    ? envFallbacks
+    : ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-helium"];
+  return [...new Set([primary, ...defaults])];
+}
+
 export default {
   async fetch(request, env) {
     const reqOrigin = request.headers.get("Origin") || "";
     const configured = normalizeOrigin(env.ALLOWED_ORIGIN || "*");
-    const allowOrigin = configured === "*" ? "*" : (reqOrigin && normalizeOrigin(reqOrigin) === configured ? reqOrigin : configured);
+    const allowOrigin = configured === "*"
+      ? "*"
+      : (reqOrigin && normalizeOrigin(reqOrigin) === configured ? reqOrigin : configured);
     const cors = {
       "Access-Control-Allow-Origin": allowOrigin,
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -23,12 +37,14 @@ export default {
 
     const reqUrl = new URL(request.url);
     if (request.method === "GET") {
+      const models = buildModels(env);
       const info = {
         ok: true,
         service: "derma-evidence-gemini-proxy",
         hasApiKey: Boolean(env.GEMINI_API_KEY && env.GEMINI_API_KEY.trim()),
         configuredOrigin: configured,
-        defaultModel: env.GEMINI_MODEL || "gemini-3.5-flash-lite"
+        defaultModel: models[0],
+        fallbackModels: models.slice(1)
       };
       if (reqUrl.searchParams.get("models") === "1" && info.hasApiKey) {
         const mr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(env.GEMINI_API_KEY.trim())}`);
@@ -52,37 +68,94 @@ export default {
     }
 
     try {
-      const { prompt, context } = await request.json();
+      const body = await request.json();
+      const { prompt, context, system, imageBase64, mimeType } = body || {};
       if (!prompt || typeof prompt !== "string") return json({ error: "Missing prompt" }, 400);
 
-      const sys = "你是「循证肌研所」的独立抗衰老护肤 AI 顾问。请基于提供的站内单品数据与循证知识简洁回答，不构成医疗诊断。";
-      const fullText = `${sys}\n\n站内参考数据：\n${context || "无"}\n\n用户问题：${prompt}`;
+      const sysText = (typeof system === "string" && system.trim())
+        ? system.trim()
+        : "你是「循证肌研所」的独立抗衰老护肤 AI 顾问。日常闲聊时自然回应用户话题；涉及护肤时基于提供的站内单品数据与循证知识简洁回答，不构成医疗诊断。";
+
+      const userText = (context && String(context).trim())
+        ? `站内参考数据：\n${String(context).trim()}\n\n用户问题：${prompt}`
+        : prompt;
+
+      const parts = [{ text: userText }];
+      if (imageBase64 && typeof imageBase64 === "string") {
+        parts.push({
+          inline_data: {
+            mime_type: (typeof mimeType === "string" && mimeType.trim()) ? mimeType.trim() : "image/jpeg",
+            data: imageBase64
+          }
+        });
+      }
+
+      const payload = {
+        system_instruction: { parts: [{ text: sysText }] },
+        contents: [{ role: "user", parts }]
+      };
+
       const key = env.GEMINI_API_KEY.trim();
-      const models = [...new Set([env.GEMINI_MODEL || "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"])];
+      const models = buildModels(env);
       const errors = [];
 
-      for (const model of models) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
-        const upstream = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: fullText }] }] })
-        });
-        const data = await upstream.json().catch(() => ({}));
-        if (upstream.ok) {
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (reply) return json({ reply, model });
-          errors.push(`${model}: 返回空内容`);
-          break;
+      const callModel = async (model, timeoutMs) => {
+        const ac = new AbortController();
+        const tid = setTimeout(() => ac.abort(), timeoutMs);
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+          const upstream = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: ac.signal
+          });
+          const data = await upstream.json().catch(() => ({}));
+          if (upstream.ok) {
+            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (reply) return { reply, model };
+            throw new Error(`${model}: 返回空内容`);
+          }
+          const msg = data?.error?.message || "未知上游错误";
+          const err = new Error(`HTTP ${upstream.status} (${model}): ${msg}`);
+          err.status = upstream.status;
+          throw err;
+        } catch (e) {
+          if (e?.name === "AbortError") {
+            const te = new Error(`${model}: 上游超时(>${Math.round(timeoutMs / 1000)}s)`);
+            te.status = 504;
+            throw te;
+          }
+          throw e;
+        } finally {
+          clearTimeout(tid);
         }
-        const msg = data?.error?.message || "未知上游错误";
-        errors.push(`HTTP ${upstream.status} (${model}): ${msg}`);
-        if (upstream.status !== 404 && upstream.status !== 400 && upstream.status !== 403) break;
+      };
+
+      // Primary-first (9s), then parallel backup race (14s) on 503/429/timeout
+      try {
+        const win = await callModel(models[0], 9000);
+        return json(win);
+      } catch (e) {
+        errors.push(e.message || String(e));
+        if (e.status === 400 || e.status === 403) {
+          return json({ error: errors.join(" | ") }, 502);
+        }
+      }
+
+      if (models.length > 1) {
+        try {
+          const win = await Promise.any(models.slice(1).map(m => callModel(m, 14000)));
+          return json(win);
+        } catch (agg) {
+          const inner = (agg && agg.errors) ? agg.errors : [agg];
+          for (const e of inner) errors.push(e?.message || String(e));
+        }
       }
 
       return json({ error: errors.join(" | ") }, 502);
-    } catch (err) {
-      return json({ error: String(err && err.message || err) }, 500);
+    } catch (e) {
+      return json({ error: `Worker 异常: ${e?.message || String(e)}` }, 500);
     }
   }
 };

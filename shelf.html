@@ -82,7 +82,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* === 双层机构级页头（Audience Utility Bar + 5-Item Topic Nav） === */
 .util-strip {
   background: var(--ink-dark);
-  color: #E5E5E5;
+  color: #D6D6D6;
   font-size: 12px;
 }
 .util-in {
@@ -548,7 +548,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   flex: 1; overflow-y: auto; padding: 14px; background: #F7F5FA;
   display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.55;
 }
-.ai-msg { padding: 10px 12px; max-width: 92%; border: 1px solid #E2D9EB; }
+.ai-msg { padding: 10px 12px; max-width: 92%; border: 1px solid #EEE6F3; }
 .ai-msg.bot { background: #FFFFFF; color: #141414; align-self: flex-start; border-left: 3px solid #57068C; }
 .ai-msg.usr { background: #57068C; color: #FFFFFF; align-self: flex-end; border-color: #57068C; }
 .ai-msg a { color: #57068C; font-weight: 700; text-decoration: underline; }
@@ -568,7 +568,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 }
 .ai-form button:hover { background: #330662; }
 .ai-mini-card {
-  margin-top: 6px; padding: 7px 9px; background: #FAF8FC; border: 1px solid #D6D6D6; font-size: 12px;
+  margin-top: 6px; padding: 7px 9px; background: #F7F5FA; border: 1px solid #D6D6D6; font-size: 12px;
 }
 @media print { #de-ai-fab, #de-ai-drawer { display: none !important; } }
 
@@ -581,7 +581,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 }
 .ai-gear:hover { border-color: #AB82C5; color: #FFFFFF; }
 .ai-cfg {
-  display: none; background: #FAF8FC; border-bottom: 1px solid #D6D6D6;
+  display: none; background: #F7F5FA; border-bottom: 1px solid #D6D6D6;
   padding: 12px 14px; font-size: 12px; color: #333;
 }
 .ai-cfg.is-open { display: block; }
@@ -597,7 +597,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .ai-cfg-btn.ghost { background: #FFFFFF; color: #57068C; }
 .ai-status-line { font-size: 11px; color: #6D6D6D; margin-top: 6px; line-height: 1.4; }
 .ai-net-badge {
-  display:inline-block; font-size:10px; font-weight:800; padding:1px 6px;
+  display:inline-block; font-size:11px; font-weight:800; padding:1px 6px;
   background:#EEE6F3; color:#330662; margin-left:4px;
 }
 
@@ -620,17 +620,17 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   }
   .print-doc-brand { font-size: 8.5pt; font-weight: 800; color: #57068C; letter-spacing: 0.08em; }
   .print-doc-title { font-size: 16pt; font-weight: 800; color: #000000; margin: 2pt 0 0; }
-  .print-doc-meta { text-align: right; font-size: 8pt; color: #555555; line-height: 1.5; }
+  .print-doc-meta { text-align: right; font-size: 8pt; color: #404040; line-height: 1.5; }
   .print-doc-foot {
     margin-top: 16pt; padding-top: 6pt; border-top: 0.75pt solid #D6D6D6;
-    font-size: 7.5pt; color: #666666; display: flex !important; justify-content: space-between; gap: 12pt;
+    font-size: 7.5pt; color: #6D6D6D; display: flex !important; justify-content: space-between; gap: 12pt;
   }
   .print-kpi-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin-bottom: 12pt; break-inside: avoid; }
-  .print-kpi { border: 0.75pt solid #D8C8E6; border-top: 2.5pt solid #57068C; background: #F7F5FA; padding: 8pt 10pt; }
-  .print-kpi-lbl { font-size: 7.5pt; color: #555555; font-weight: 700; }
+  .print-kpi { border: 0.75pt solid #D6D6D6; border-top: 2.5pt solid #57068C; background: #F7F5FA; padding: 8pt 10pt; }
+  .print-kpi-lbl { font-size: 7.5pt; color: #404040; font-weight: 700; }
   .print-kpi-val { font-size: 13pt; font-weight: 800; color: #330662; margin-top: 2pt; }
   table.print-tbl { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 6pt; }
-  table.print-tbl th { background: #EEE6F3; color: #330662; font-weight: 800; text-align: left; padding: 6pt 7pt; border: 0.75pt solid #CBB6DB; }
+  table.print-tbl th { background: #EEE6F3; color: #330662; font-weight: 800; text-align: left; padding: 6pt 7pt; border: 0.75pt solid #AB82C5; }
   table.print-tbl td { padding: 6pt 7pt; border: 0.75pt solid #D6D6D6; vertical-align: top; color: #141414; }
   table.print-tbl tr { break-inside: avoid; }
   h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
@@ -638,7 +638,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 @media print {
   #shelfSummary, #shelfTabs, #shelfList, #shelfAiOut { display: none !important; }
-  .print-shelf-ai { border: 0.75pt solid #CBB6DB; border-left: 3pt solid #57068C; background: #F7F5FA; padding: 9pt 11pt; margin-top: 12pt; font-size: 8.5pt; line-height: 1.6; white-space: pre-wrap; break-inside: avoid; }
+  .print-shelf-ai { border: 0.75pt solid #AB82C5; border-left: 3pt solid #57068C; background: #F7F5FA; padding: 9pt 11pt; margin-top: 12pt; font-size: 8.5pt; line-height: 1.6; white-space: pre-wrap; break-inside: avoid; }
 }
 
 </style>
@@ -650,14 +650,14 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 <style id="v12-footer-css">
 /* Architectural dark footer — balanced 4-col grid, safe clearance for floating AI button */
-.site-footer.de-footer-v12{background:#111114;color:#EAEAEA;border-top:3px solid #57068C;padding:48px 0 26px;margin-top:52px;font-family:"PingFang SC","Inter","Microsoft YaHei",system-ui,sans-serif;}
+.site-footer.de-footer-v12{background:#111114;color:#F2F2F2;border-top:3px solid #57068C;padding:48px 0 26px;margin-top:52px;font-family:"PingFang SC","Inter","Microsoft YaHei",system-ui,sans-serif;}
 .de-ft-grid{display:grid;grid-template-columns:1.45fr 0.9fr 0.9fr 1.25fr;gap:34px;align-items:start;}
 @media (max-width:1024px){.de-ft-grid{grid-template-columns:1fr 1fr;gap:28px;}}
 @media (max-width:600px){.de-ft-grid{grid-template-columns:1fr;gap:24px;}}
 .de-ft-brand-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
 .de-ft-logo{width:38px;height:38px;background:#57068C;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;letter-spacing:.04em;flex-shrink:0;}
 .de-ft-brand-name{font-size:15.5px;font-weight:800;color:#FFFFFF;letter-spacing:.02em;line-height:1.25;}
-.de-ft-brand-sub{font-size:10.5px;color:#AB82C5;letter-spacing:.12em;text-transform:uppercase;margin-top:2px;font-weight:700;}
+.de-ft-brand-sub{font-size:11px;color:#AB82C5;letter-spacing:.12em;text-transform:uppercase;margin-top:2px;font-weight:700;}
 .de-ft-desc{font-size:12.5px;line-height:1.75;color:#B8B8B8;margin:0 0 14px 0;max-width:340px;}
 .de-ft-pills{display:flex;flex-wrap:wrap;gap:6px;}
 .de-ft-pill{font-size:11px;font-weight:600;color:#EEE6F3;background:rgba(123,90,166,.22);border:1px solid rgba(171,130,197,.35);padding:3px 9px;}
@@ -666,14 +666,14 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .de-ft-list a,.de-ft-linkbtn{appearance:none;background:none;border:0;padding:0;font:inherit;color:#D6D6D6;text-decoration:none;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .15s ease,transform .15s ease;}
 .de-ft-list a:hover,.de-ft-linkbtn:hover{color:#FFFFFF;transform:translateX(2px);}
 .de-ft-privacy-card{background:#191920;border:1px solid rgba(255,255,255,.10);border-left:3px solid #7B5AA6;padding:14px 16px;}
-.de-ft-privacy-card ul{margin:0 0 11px 0;padding-left:15px;font-size:12px;line-height:1.68;color:#CFCFCF;}
+.de-ft-privacy-card ul{margin:0 0 11px 0;padding-left:15px;font-size:12px;line-height:1.68;color:#D6D6D6;}
 .de-ft-privacy-card li{margin-bottom:3px;}
 .de-ft-privacy-card strong{color:#FFFFFF;font-weight:700;}
 .de-ft-privacy-btn{appearance:none;border:1px solid #AB82C5;background:transparent;color:#EEE6F3;font:inherit;font-size:11.5px;font-weight:700;padding:6px 11px;cursor:pointer;letter-spacing:.02em;transition:all .15s ease;}
 .de-ft-privacy-btn:hover{background:#57068C;border-color:#57068C;color:#FFFFFF;}
-.de-ft-bottom{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#9A9A9A;padding-right:165px;}
+.de-ft-bottom{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#6D6D6D;padding-right:165px;}
 .de-ft-bottom-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-.de-ft-bottom-links button,.de-ft-bottom-links a{appearance:none;background:none;border:0;padding:0;font:inherit;font-size:12px;color:#C4C4C4;text-decoration:none;cursor:pointer;transition:color .15s ease;}
+.de-ft-bottom-links button,.de-ft-bottom-links a{appearance:none;background:none;border:0;padding:0;font:inherit;font-size:12px;color:#B8B8B8;text-decoration:none;cursor:pointer;transition:color .15s ease;}
 .de-ft-bottom-links button:hover,.de-ft-bottom-links a:hover{color:#FFFFFF;}
 @media (max-width:768px){.de-ft-bottom{padding-right:0;padding-bottom:64px;}}
 
@@ -700,11 +700,11 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .de-ft-clocks{margin-top:30px;padding:16px 0;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;}
 .de-wc-item{padding:4px 16px;border-left:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;gap:3px;}
 .de-wc-item:first-child{padding-left:0;border-left:0;}
-.de-wc-city{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#AB82C5;}
+.de-wc-city{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#AB82C5;}
 .de-wc-dot{width:5px;height:5px;background:#8900E1;display:inline-block;flex-shrink:0;animation:deWcPulse 2.4s ease-in-out infinite;}
 @keyframes deWcPulse{0%,100%{opacity:1;}50%{opacity:.35;}}
 .de-wc-time{font-family:"SFMono-Regular","Consolas","Menlo","Inter",monospace;font-size:18px;font-weight:700;color:#FFFFFF;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.2;}
-.de-wc-meta{font-size:11px;color:#8E8E98;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+.de-wc-meta{font-size:11px;color:#6D6D6D;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
 @media (max-width:1024px){
   .de-ft-clocks{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 0;}
   .de-wc-item:nth-child(4){padding-left:0;border-left:0;}
@@ -793,7 +793,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   <div class="container">
     <div id="shelfSummary" style="background:#57068C;color:#FFFFFF;padding:22px 26px;margin-bottom:16px;font-size:14.5px;line-height:1.7;"></div>
     <div id="shelfAuditBox" style="display:none;"></div>
-    <div id="shelfAiOut" style="display:none;background:#F7F5FA;border:1px solid #D8C8E6;border-left:4px solid #57068C;padding:16px 20px;margin-bottom:16px;">
+    <div id="shelfAiOut" style="display:none;background:#F7F5FA;border:1px solid #D6D6D6;border-left:4px solid #57068C;padding:16px 20px;margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
         <strong style="color:#330662;font-size:14px;">✦ Gemini AI 护肤柜诊断</strong>
         <span id="shelfAiTag" style="background:#57068C;color:#FFFFFF;font-size:11px;font-weight:800;padding:2px 8px;">GEMINI LIVE</span>
@@ -924,9 +924,25 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     var log = getLog();
     var todayIdx = (new Date().getDay() + 6) % 7;
 
+    // v50: Closed-loop adaptive downgrade from real tolerance feedback (微刺痛 / 泛红脱皮)
+    var adaptedNote = [];
+    for (var di = 0; di < DAYS.length; di++){
+      var fbDay = (log[DAYS[di]] && log[DAYS[di]].fb) || '';
+      if (fbDay === '微刺痛' || fbDay === '泛红脱皮'){
+        for (var k = 1; k <= (fbDay === '泛红脱皮' ? 2 : 1); k++){
+          if (di + k < DAYS.length && plan[di + k] !== '修护夜'){
+            plan[di + k] = '修护缓冲夜';
+            adaptedNote.push(DAYS[di] + fbDay + '→' + DAYS[di+k] + '降频');
+          }
+        }
+      }
+    }
+
     var streak = 0;
     Object.keys(log).forEach(function(k){ if (log[k] && log[k].done) streak++; });
-    if (badge) badge.textContent = isoWeekKey() + ' · 本周已打卡 ' + streak + ' / 7 天';
+    if (badge){
+      badge.textContent = isoWeekKey() + ' · 本周已打卡 ' + streak + ' / 7 天' + (adaptedNote.length ? ' · 已自动降频: ' + adaptedNote.join(' / ') : '');
+    }
 
     grid.innerHTML = DAYS.map(function(day, i){
       var night = plan[i];
@@ -938,12 +954,12 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       var bd = isToday ? '#57068C' : (rec.done ? '#AB82C5' : '#D6D6D6');
       var fb = rec.fb || '稳妥';
       return '<div style="background:'+bg+';border:1px solid '+bd+';border-top:3px solid '+(night==='修护夜'?'#7B5AA6':'#57068C')+';padding:11px;display:flex;flex-direction:column;gap:6px;font-size:12px;">'
-        + '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#141414;">'+day+(isToday?' · 今天':'')+'</strong><span style="font-size:10.5px;color:#57068C;font-weight:700;">'+night+'</span></div>'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#141414;">'+day+(isToday?' · 今天':'')+'</strong><span style="font-size:11px;color:#57068C;font-weight:700;">'+night+'</span></div>'
         + '<div style="color:#6D6D6D;line-height:1.4;">☀ '+esc(amLine.slice(0,22))+'</div>'
         + '<div style="color:#333333;line-height:1.4;">🌙 '+esc(pmProd.slice(0,22))+'</div>'
         + '<div style="margin-top:auto;display:flex;gap:4px;align-items:center;">'
           + '<button type="button" data-day="'+day+'" class="de-cyc-chk" style="flex:1;padding:4px 6px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #57068C;background:'+(rec.done?'#57068C':'#FFFFFF')+';color:'+(rec.done?'#FFFFFF':'#330662')+';">'+(rec.done?'✓ 已打卡':'打卡')+'</button>'
-          + '<select data-day="'+day+'" class="de-cyc-fb" aria-label="耐受反馈" style="padding:3px 2px;font-size:10.5px;border:1px solid #D6D6D6;background:#FFFFFF;color:#333333;">'
+          + '<select data-day="'+day+'" class="de-cyc-fb" aria-label="耐受反馈" style="padding:3px 2px;font-size:11px;border:1px solid #D6D6D6;background:#FFFFFF;color:#333333;">'
             + '<option'+(fb==='稳妥'?' selected':'')+'>稳妥</option>'
             + '<option'+(fb==='微刺痛'?' selected':'')+'>微刺痛</option>'
             + '<option'+(fb==='泛红脱皮'?' selected':'')+'>泛红脱皮</option>'
@@ -1015,7 +1031,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     }
     var dupCats = Object.keys(counts).filter(function(k){ return k !== '其他' && k !== '修护保湿' && counts[k] >= 2; });
     if (dupCats.length) {
-      cards.push('<div style="padding:12px 14px;background:#FAF8FC;border:1px solid #D6D6D6;border-left:3px solid #8900E1;font-size:12.5px;line-height:1.55;"><strong>重复功能提醒 · </strong>你在用的 <strong>'+dupCats.join('、')+'</strong> 都有 2 件及以上！可以错开早晚或空瓶后再补，能省下一笔冤枉钱。</div>');
+      cards.push('<div style="padding:12px 14px;background:#F7F5FA;border:1px solid #D6D6D6;border-left:3px solid #8900E1;font-size:12.5px;line-height:1.55;"><strong>重复功能提醒 · </strong>你在用的 <strong>'+dupCats.join('、')+'</strong> 都有 2 件及以上！可以错开早晚或空瓶后再补，能省下一笔冤枉钱。</div>');
     } else {
       cards.push('<div style="padding:12px 14px;background:#FFFFFF;border:1px solid #D6D6D6;font-size:12.5px;line-height:1.55;color:#404040;"><strong>结构评价 · </strong>当前在用功效分布很精简，没有明显同功能堆砌，继续保持。</div>');
     }
@@ -1335,7 +1351,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       var freshHtml = '';
       if (x.status === 'active') {
         freshHtml =
-          '<div style="background:#F7F5FA;border:1px solid #D8C8E6;padding:10px 12px;margin:8px 0;font-size:12.5px;">' +
+          '<div style="background:#F7F5FA;border:1px solid #D6D6D6;padding:10px 12px;margin:8px 0;font-size:12.5px;">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<label style="font-weight:700;color:#330662;">实际开封日</label>' +
               '<div style="display:flex;gap:6px;">' +
@@ -1435,7 +1451,11 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     var tmr = setTimeout(function(){ ctrl.abort(); }, 25000);
     fetch('https://anti-aging-proxy.netlify.app/.netlify/functions/gemini', {
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify({ prompt: prompt, context: '' }), signal: ctrl.signal
+      body: JSON.stringify({
+        prompt: prompt,
+        context: (window.DEProfile && DEProfile.contextText ? DEProfile.contextText() : '')
+          + '\n【最近测肤】' + (function(){ try { var sh = JSON.parse(localStorage.getItem('de_skin_history_v1')||'[]'); return sh[0] ? ('红度'+sh[0].red+'/暗沉'+sh[0].dull+'/油光'+sh[0].oil+'/纹理'+sh[0].tex+' ('+sh[0].dt+')') : '暂无记录'; } catch(e){ return '暂无'; } })()
+      }), signal: ctrl.signal
     }).then(function(r){ return r.json(); }).then(function(j){
       clearTimeout(tmr);
       if (j && j.reply) { tag.textContent = 'GEMINI LIVE'; body.textContent = j.reply.trim(); }
@@ -1968,6 +1988,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         const pj = await pr.json();
         if (pj && pj.reply) {
           const replyText = pj.reply.trim();
+          if (typeof pushHist === 'function') pushHist('assistant', replyText);
           // 4) 生成站内可执行动作卡片（Agent Action Cards）
           const mentioned = topRag.filter(p => {
             const nm = String(p.name || '').toLowerCase();
@@ -1993,7 +2014,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
               btns.push(`<a class="de-act-btn" href="./evidence.html">查循证文献库 →</a>`);
             }
             if (btns.length) {
-              actionsHtml = `<div class="de-ai-actions" style="margin-top:8px;padding-top:8px;border-top:1px dashed #D6D6D6;display:flex;flex-wrap:wrap;gap:6px;">${btns.slice(0, 6).join('')}</div>`;
+              actionsHtml = `<div class="de-ai-actions" style="margin-top:8px;padding-top:8px;border-top:1px solid #D6D6D6;display:flex;flex-wrap:wrap;gap:6px;">${btns.slice(0, 6).join('')}</div>`;
             }
           }
           waitEl.innerHTML = `<span class="ai-net-badge">GEMINI LIVE</span><div style="margin-top:4px;white-space:pre-wrap;">${esc(replyText)}</div>${actionsHtml}`;
@@ -2048,7 +2069,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     const ext = await autoExternalSearch(t);
     if (ext.length) {
       waitEl.innerHTML = `<strong>站外多源自动检索与分析</strong><span class="ai-net-badge">AUTO LIVE</span>` +
-        ext.map(it => `<div class="ai-mini-card"><div style="font-size:10.5px;font-weight:800;color:#57068C;">${esc(it.src)}</div><strong>${esc(it.title)}</strong><div style="color:#404040;font-size:11.5px;margin:2px 0;">${esc(it.meta)}</div><a href="${it.url}" target="_blank" rel="noopener noreferrer">查看原始来源 →</a></div>`).join('') +
+        ext.map(it => `<div class="ai-mini-card"><div style="font-size:11px;font-weight:800;color:#57068C;">${esc(it.src)}</div><strong>${esc(it.title)}</strong><div style="color:#404040;font-size:11.5px;margin:2px 0;">${esc(it.meta)}</div><a href="${it.url}" target="_blank" rel="noopener noreferrer">查看原始来源 →</a></div>`).join('') +
         `<div style="margin-top:6px;font-size:12px;color:#333;"><strong>分析建议：</strong>以上结果实时抓取自公开学术与成分数据库；如需判断刺激风险或平替性价比，建议补充你的「肤质 + 预算」，或对照站内 <a href="./ingredients.html">配方冲突表</a> 与 <a href="./evidence.html">证据库</a> 复核。</div>`;
     } else {
       waitEl.innerHTML = '站内与公开外部接口均未返回有效匹配（可能是当前网络受限或关键词过冷门）。建议换个成分英文名或试试：<br>·「视黄醛」·「蓝铜胜肽」·「黑绷带平替」·「敏感肌预算400」';
@@ -2070,7 +2091,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       if (el) el.style.opacity = '0.92';
     });
     var sep = document.createElement('div');
-    sep.style.cssText = 'text-align:center;font-size:10.5px;color:#8E8E98;margin:6px 0;letter-spacing:.04em;';
+    sep.style.cssText = 'text-align:center;font-size:10.5px;color:#6D6D6D;margin:6px 0;letter-spacing:.04em;';
     sep.textContent = '— 已为你续上上一页的对话 —';
     msgs.appendChild(sep);
     msgs.scrollTop = msgs.scrollHeight;

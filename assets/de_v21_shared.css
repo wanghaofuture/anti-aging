@@ -10,13 +10,13 @@
 .de-mm-bar button{margin-left:auto;border:1px solid #D6D6D6;background:#FFFFFF;color:#333333;font-size:11px;padding:2px 7px;cursor:pointer;}
 .de-cmdk-mask{position:fixed;inset:0;background:rgba(17,17,20,.62);z-index:10050;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;}
 .de-cmdk-mask.is-open{display:flex;}
-.de-cmdk-box{width:min(580px,100%);background:#FFFFFF;border-top:4px solid #57068C;box-shadow:0 20px 52px rgba(0,0,0,.3);overflow:hidden;font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;}
+.de-cmdk-box{width:min(580px,100%);background:#FFFFFF;border-top:4px solid #57068C;border:1px solid #57068C;box-shadow:none;overflow:hidden;font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;}
 .de-cmdk-in{width:100%;box-sizing:border-box;border:none;border-bottom:1px solid #EEE6F3;padding:14px 16px;font-size:15px;outline:none;color:#141414;}
 .de-cmdk-list{max-height:360px;overflow:auto;padding:6px;}
 .de-cmdk-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;text-decoration:none;color:#141414;font-size:13px;border-left:3px solid transparent;cursor:pointer;}
 .de-cmdk-item:hover{background:#F7F5FA;border-left-color:#57068C;}
-.de-cmdk-tag{font-size:10.5px;color:#57068C;font-weight:700;padding:2px 6px;background:#EEE6F3;white-space:nowrap;}
-.de-mm-savebar{margin-top:8px;padding-top:8px;border-top:1px dashed #D6D6D6;}
+.de-cmdk-tag{font-size:11px;color:#57068C;font-weight:700;padding:2px 6px;background:#EEE6F3;white-space:nowrap;}
+.de-mm-savebar{margin-top:8px;padding-top:8px;border-top:1px solid #D6D6D6;}
 .de-mm-savebtn{padding:4px 10px;font-size:11.5px;font-weight:700;border:1px solid #57068C;background:#F7F5FA;color:#330662;cursor:pointer;}
 .de-mm-savebtn:hover{background:#57068C;color:#FFFFFF;}
 
@@ -27,7 +27,7 @@
   footer.site-footer { padding-bottom: calc(26px + env(safe-area-inset-bottom)) !important; }
 }
 /* 轻量返回顶部按钮（滚动超过一屏才悄悄出现） */
-#deScrollTopBtn{position:fixed;right:24px;bottom:82px;width:36px;height:36px;border:1px solid #D6D6D6;background:rgba(255,255,255,0.92);color:#57068C;font-size:16px;font-weight:700;cursor:pointer;z-index:9980;opacity:0;pointer-events:none;transition:opacity .2s,border-color .15s;box-shadow:0 4px 12px rgba(20,20,20,0.08);}
+#deScrollTopBtn{position:fixed;right:24px;bottom:82px;width:36px;height:36px;border:1px solid #D6D6D6;background:rgba(255,255,255,0.92);color:#57068C;font-size:16px;font-weight:700;cursor:pointer;z-index:9980;opacity:0;pointer-events:none;transition:opacity .2s,border-color .15s;box-shadow:none;}
 #deScrollTopBtn.is-show{opacity:1;pointer-events:auto;}
 #deScrollTopBtn:hover{border-color:#57068C;background:#F7F5FA;}
 @supports (bottom: env(safe-area-inset-bottom)) {
@@ -95,7 +95,7 @@ html, body { overflow-x: clip; }
   }
   #de-ai-drawer .ai-hd > div:first-child { min-width: 0 !important; flex: 1 1 auto !important; }
   #de-ai-drawer .ai-hd strong { font-size: 13px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-  #de-ai-drawer .ai-hd span { font-size: 10.5px !important; display: block !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  #de-ai-drawer .ai-hd span { font-size:11px !important; display: block !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
   #de-ai-drawer .ai-hd-actions { display: flex !important; align-items: center !important; gap: 4px !important; flex: 0 0 auto !important; white-space: nowrap !important; }
   #de-ai-drawer .ai-gear { padding: 4px 7px !important; font-size: 11px !important; white-space: nowrap !important; }
   #de-ai-drawer .ai-close { padding: 2px 6px !important; font-size: 22px !important; line-height: 1 !important; min-width: 28px !important; flex: 0 0 auto !important; }
@@ -149,8 +149,6 @@ html, body { overflow-x: clip; }
 
 /* v42: iPad portrait (768–834px) & landscape (1024px) polish */
 @media (max-width: 1024px) and (min-width: 641px) {
-  .de-ft-clocks { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 10px 6px !important; }
-  .de-ft-clocks .clk-time { font-size: 14px !important; }
 }
 @media (max-width: 860px) {
   #de-ai-drawer { max-height: min(560px, calc(100dvh - 110px)) !important; }
@@ -184,7 +182,7 @@ html, body { overflow-x: clip; }
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #E8E4ED;
+  color: #EEE6F3;
   font-family: "PingFang SC", "Inter", "Microsoft YaHei", system-ui, sans-serif;
   font-size: 11.5px;
   font-weight: 500;
@@ -224,37 +222,159 @@ html, body { overflow-x: clip; }
   .de-swiss-ctrl-btn { flex: 1 1 50%; justify-content: center; padding: 8px 10px; font-size: 12px; }
 }
 
-/* v49: Refined Swiss Architectural Landmark Icons — LEFT of text inside Footer World Clocks */
-.de-ft-clocks .de-wc-item {
-  position: relative;
-  padding-left: 52px !important;
-  padding-right: 12px !important;
-  min-height: 58px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* v50: Unified Swiss 3-Tier Breakpoint Contract & Grid World Clocks (fixes iPad portrait cramping) */
+.de-ft-clocks {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 0 !important;
 }
-.de-wc-landmark {
-  position: absolute;
-  left: 8px;
-  top: 50%;
-  transform: translateY(-50%);
+.de-ft-clocks .de-wc-item {
+  display: grid !important;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  min-height: 58px;
+  padding: 6px 12px !important;
+  position: relative;
+}
+.de-ft-clocks .de-wc-item .de-wc-landmark {
+  position: static !important;
+  transform: none !important;
+  grid-row: 1 / span 3;
+  grid-column: 1;
   width: 36px;
   height: 48px;
   color: rgba(238, 230, 243, 0.72);
   pointer-events: none;
-  transition: color 0.22s ease, transform 0.22s ease, filter 0.22s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.de-ft-clocks .de-wc-item > :not(.de-wc-landmark) {
+  grid-column: 2;
+  min-width: 0;
 }
 .de-ft-clocks .de-wc-item:hover .de-wc-landmark {
   color: #FFFFFF;
-  transform: translateY(-50%) scale(1.06);
-  filter: drop-shadow(0 0 6px rgba(171, 130, 197, 0.45));
+  transform: scale(1.05) !important;
+  filter: none !important;
 }
 @media (max-width: 1024px) and (min-width: 641px) {
-  .de-ft-clocks .de-wc-item { padding-left: 40px !important; padding-right: 6px !important; }
-  .de-wc-landmark { left: 4px; width: 30px; height: 40px; }
+  .de-ft-clocks { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px 8px !important; }
+  .de-ft-clocks .de-wc-item { border-left: none !important; padding: 6px 8px !important; }
 }
 @media (max-width: 640px) {
-  .de-ft-clocks .de-wc-item { padding-left: 44px !important; padding-right: 8px !important; }
-  .de-wc-landmark { left: 4px; width: 32px; height: 42px; }
+  .de-ft-clocks { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px 6px !important; }
+  .de-ft-clocks .de-wc-item { border-left: none !important; padding: 4px 6px !important; grid-template-columns: 30px minmax(0, 1fr); column-gap: 8px; }
+  .de-ft-clocks .de-wc-item .de-wc-landmark { width: 30px; height: 40px; }
+}
+
+/* v50: Floating Layer Anti-Overlap (hide #deScrollTopBtn whenever AI drawer is open) */
+body.de-drawer-open #deScrollTopBtn {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+@media (max-width: 640px) {
+  #deScrollTopBtn {
+    right: 12px !important;
+    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+  #de-ai-drawer {
+    bottom: calc(70px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* v50: Pure Swiss Flat Geometry (remove soft drop shadows, unify 6x6px sharp status squares, solid hairlines) */
+.brief-box:hover,
+.agent-tile:hover,
+.cat-card:hover,
+.dupe-match:hover,
+.ev-card:hover,
+.de-active-card:hover {
+  box-shadow: inset 0 0 0 1px #57068C !important;
+  transform: none !important;
+  border-color: #57068C !important;
+}
+.ha-pulse,
+#de-ai-fab .ai-dot,
+.de-ai-live-badge .de-dot {
+  border-radius: 0 !important;
+  width: 6px !important;
+  height: 6px !important;
+  box-shadow: none !important;
+}
+.scan-beam { box-shadow: none !important; }
+.de-cmdk-row,
+table.ed-tbl td { border-style: solid !important; }
+
+/* v50: Typography Floor (>=11px) & Tabular Numerals (remove jarring monospace fallback) */
+.de-wc-time,
+.scan-pct,
+.cl-val {
+  font-family: "PingFang SC", "Inter", "Microsoft YaHei", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+}
+.ai-net-badge,
+.de-ft-brand-sub,
+.de-wc-city,
+.dp-cell span,
+.dp-eyebrow,
+.dp-tag,
+.dr-kicker,
+.dr-kpi span,
+.dr-sec-lbl,
+.cat-card-specs div span,
+.cat-badge-ev,
+.cat-badge-est,
+.ha-pick .hl,
+.ag-idx,
+.de-cmdk-tag {
+  font-size: max(11px, 0.92em) !important;
+}
+
+/* v50: Mobile Touch Targets (>=36-40px) & Prevent iOS Safari Auto-Zoom */
+@media (max-width: 640px) {
+  .ai-chip,
+  .ha-refresh-btn,
+  .cat-view-btn,
+  .btn-save-sm,
+  #deGlobalBackupBar button {
+    min-height: 36px !important;
+    padding: 7px 12px !important;
+    font-size: 12.5px !important;
+  }
+  .ai-close,
+  #de-ai-drawer .de-mm-btn {
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+  .de-cyc-fb {
+    font-size: 16px !important;
+    min-height: 36px !important;
+  }
+}
+
+/* v50: Swiss Styling for Footer Global Backup Bar (replaces inline cssText) */
+#deGlobalBackupBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+#deGlobalBackupBar button {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: transparent !important;
+  color: #EEE6F3 !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+#deGlobalBackupBar button:hover {
+  border-color: #FFFFFF !important;
+  background: rgba(87, 6, 140, 0.55) !important;
+  color: #FFFFFF !important;
 }

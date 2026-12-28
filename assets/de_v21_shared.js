@@ -513,3 +513,22 @@
   else mountLandmarks();
 })();
 
+/* v50: Sync body.de-drawer-open with #de-ai-drawer visibility so #deScrollTopBtn hides cleanly */
+(function(){
+  function syncDrawerFlag(){
+    var d = document.getElementById('de-ai-drawer');
+    if (!d) return;
+    var open = d.classList.contains('is-open') || d.classList.contains('open') || (getComputedStyle(d).display !== 'none' && getComputedStyle(d).visibility !== 'hidden' && d.offsetHeight > 40);
+    document.body.classList.toggle('de-drawer-open', !!open);
+  }
+  if (typeof MutationObserver !== 'undefined'){
+    var obs = new MutationObserver(syncDrawerFlag);
+    var start = function(){
+      var d = document.getElementById('de-ai-drawer');
+      if (d) obs.observe(d, { attributes: true, attributeFilter: ['class', 'style'] });
+      syncDrawerFlag();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  }
+})();

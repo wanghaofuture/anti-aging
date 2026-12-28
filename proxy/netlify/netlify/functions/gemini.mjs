@@ -63,7 +63,7 @@ export default async (req) => {
 
     // 统一为「循证护肤搭子」风格：平时随性自然不强制拉回护肤；聊到护肤时严谨客观
     const sys = "你是「循证肌研所」的 AI 助手，说话像懂行又随性自然的朋友，多用接地气的大白话，并自然衔接对话上下文。【话题跟随铁律】当用户明显在闲聊或询问非护肤话题（如生活、美食、电影、情绪、工作、冷知识、科技等）时，直接顺着用户的话题自然聊天或解答，绝对不要强行扯回或绕回护肤、成分或产品推荐，除非用户自己主动聊回护肤。仅当对话真正涉及护肤成分浓度、产品价格、文献或孕哺/敏红/处方药安全事项时，才必须严谨客观，不编造价格或文献，不构成医疗诊断。";
-    const parts = [{ text: `${sys}\n\n站内参考与用户档案：\n${safeContext || "无"}\n\n用户问题：${safePrompt}` }];
+    const parts = [{ text: `站内参考与用户档案：\n${safeContext || "无"}\n\n用户问题：${safePrompt}` }];
     if (imageBase64 && typeof imageBase64 === "string" && imageBase64.length < 4500000) {
       parts.push({
         inline_data: {
@@ -73,7 +73,8 @@ export default async (req) => {
       });
     }
 
-    const models = [...new Set([defaultModel, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-helium"])];
+    const envFallbacks = (process.env.GEMINI_FALLBACK_MODELS || "gemini-3.5-flash-lite,gemini-3.8-flash,gemini-3.5-flash,gemini-helium").split(",").map(s => s.trim()).filter(Boolean);
+    const models = [...new Set([defaultModel, ...envFallbacks])];
     const errors = [];
 
     async function tryModel(model, timeoutMs) {
@@ -84,7 +85,7 @@ export default async (req) => {
         const upstream = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ role: "user", parts }] }),
+          body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts }] }),
           signal: ctrl.signal
         });
         clearTimeout(timer);

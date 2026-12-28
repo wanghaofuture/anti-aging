@@ -80,7 +80,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* === 双层机构级页头（Audience Utility Bar + 5-Item Topic Nav） === */
 .util-strip {
   background: var(--ink-dark);
-  color: #E5E5E5;
+  color: #D6D6D6;
   font-size: 12px;
 }
 .util-in {
@@ -517,16 +517,16 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .lab-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
 .lab-head h2 { margin: 0; font-size: 18px; color: #000000; }
 .lab-step { font-size: 11px; font-weight: 800; color: #57068C; background: #EEE6F3; padding: 3px 9px; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0; }
-.drop-zone.is-warn { border-color: #8900E1 !important; background: #F7F0FC !important; box-shadow: 0 0 0 3px rgba(137,0,225,0.2); }
-.no-photo-warn { display:none; margin-top:10px; padding:10px 12px; background:#F7F0FC; border-left:3px solid #8900E1; color:#330662; font-size:12.5px; font-weight:700; line-height:1.5; }
+.drop-zone.is-warn { border-color: #8900E1 !important; background: #F7F5FA !important; box-shadow: 0 0 0 3px rgba(137,0,225,0.2); }
+.no-photo-warn { display:none; margin-top:10px; padding:10px 12px; background:#F7F5FA; border-left:3px solid #8900E1; color:#330662; font-size:12.5px; font-weight:700; line-height:1.5; }
 .no-photo-warn.is-show { display:block; }
-.gemini-insight { margin-top:16px; padding:16px 18px; background:#F7F5FA; border:1px solid #D8C8E6; border-left:4px solid #57068C; }
+.gemini-insight { margin-top:16px; padding:16px 18px; background:#F7F5FA; border:1px solid #D6D6D6; border-left:4px solid #57068C; }
 .gemini-insight-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
 .gemini-badge { display:inline-block; background:#57068C; color:#FFFFFF; font-size:11px; font-weight:800; padding:2px 8px; letter-spacing:0.04em; white-space:nowrap; }
 .gemini-insight-body { font-size:13.5px; line-height:1.7; color:#141414; white-space:pre-wrap; }
 @media (max-width: 600px) { .lab-head { flex-wrap: wrap; align-items: flex-start; } }
 .drop-zone {
-  border: 2px dashed #AB82C5; background: #FAF8FC; padding: 30px 18px; text-align: center;
+  border: 2px solid #AB82C5; background: #F7F5FA; padding: 30px 18px; text-align: center;
   cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease;
 }
 .drop-zone:hover, .drop-zone.is-over { border-color: #57068C; background: #EEE6F3; }
@@ -554,7 +554,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .safe-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .safe-item {
   display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #333333;
-  border: 1px solid #D6D6D6; padding: 8px 10px; background: #FAF8FC; cursor: pointer;
+  border: 1px solid #D6D6D6; padding: 8px 10px; background: #F7F5FA; cursor: pointer;
 }
 .safe-item input { accent-color: #57068C; }
 .run-btn {
@@ -563,7 +563,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   transition: background-color 150ms ease;
 }
 .run-btn:hover { background: #330662; }
-.report-wrap { margin-top: 28px; background: #FFFFFF; border: 1px solid #CFC3DC; border-top: 4px solid #57068C; padding: 26px; display: none; }
+.report-wrap { margin-top: 28px; background: #FFFFFF; border: 1px solid #D6D6D6; border-top: 4px solid #57068C; padding: 26px; display: none; }
 .report-wrap.is-show { display: block; }
 .rp-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #D6D6D6; margin-bottom: 20px; }
 .rp-top h2 { margin: 0; font-size: 22px; color: #000000; }
@@ -575,7 +575,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .m-card { border: 1px solid #D6D6D6; background: #F7F5FA; padding: 14px; }
 .m-card .mk { font-size: 11.5px; color: #6D6D6D; font-weight: 700; }
 .m-card .mv { font-size: 24px; font-weight: 800; color: #57068C; margin: 4px 0 6px; }
-.m-bar { height: 6px; background: #E2D9EB; width: 100%; overflow: hidden; }
+.m-bar { height: 6px; background: #EEE6F3; width: 100%; overflow: hidden; }
 .m-bar i { display: block; height: 100%; background: #57068C; }
 .m-card .md { font-size: 11.5px; color: #404040; margin-top: 6px; line-height: 1.4; }
 .rx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
@@ -609,7 +609,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 #de-ai-fab .ai-dot { width: 8px; height: 8px; border-radius: 50%; background: #AB82C5; }
 #de-ai-drawer {
   position: fixed; right: 22px; bottom: 78px; z-index: 9991;
-  width: min(400px, calc(100vw - 28px)); height: min(560px, calc(100vh - 110px));
+  width: min(400px, calc(100vw - 28px)); height: min(560px, calc(100vh - 110px)); height: min(560px, calc(100dvh - 110px));
   background: #FFFFFF; border: 1px solid #B8B8B8; border-top: 4px solid #57068C;
   box-shadow: 0 18px 46px rgba(20,20,20,0.24);
   display: none; flex-direction: column; overflow: hidden;
@@ -631,7 +631,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   flex: 1; overflow-y: auto; padding: 14px; background: #F7F5FA;
   display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.55;
 }
-.ai-msg { padding: 10px 12px; max-width: 92%; border: 1px solid #E2D9EB; }
+.ai-msg { padding: 10px 12px; max-width: 92%; border: 1px solid #EEE6F3; }
 .ai-msg.bot { background: #FFFFFF; color: #141414; align-self: flex-start; border-left: 3px solid #57068C; }
 .ai-msg.usr { background: #57068C; color: #FFFFFF; align-self: flex-end; border-color: #57068C; }
 .ai-msg a { color: #57068C; font-weight: 700; text-decoration: underline; }
@@ -651,7 +651,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 }
 .ai-form button:hover { background: #330662; }
 .ai-mini-card {
-  margin-top: 6px; padding: 7px 9px; background: #FAF8FC; border: 1px solid #D6D6D6; font-size: 12px;
+  margin-top: 6px; padding: 7px 9px; background: #F7F5FA; border: 1px solid #D6D6D6; font-size: 12px;
 }
 @media print { #de-ai-fab, #de-ai-drawer { display: none !important; } }
 
@@ -665,7 +665,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 }
 .ai-gear:hover { border-color: #AB82C5; color: #FFFFFF; }
 .ai-cfg {
-  display: none; background: #FAF8FC; border-bottom: 1px solid #D6D6D6;
+  display: none; background: #F7F5FA; border-bottom: 1px solid #D6D6D6;
   padding: 12px 14px; font-size: 12px; color: #333;
 }
 .ai-cfg.is-open { display: block; }
@@ -681,7 +681,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .ai-cfg-btn.ghost { background: #FFFFFF; color: #57068C; }
 .ai-status-line { font-size: 11px; color: #6D6D6D; margin-top: 6px; line-height: 1.4; }
 .ai-net-badge {
-  display:inline-block; font-size:10px; font-weight:800; padding:1px 6px;
+  display:inline-block; font-size:11px; font-weight:800; padding:1px 6px;
   background:#EEE6F3; color:#330662; margin-left:4px;
 }
 
@@ -704,17 +704,17 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   }
   .print-doc-brand { font-size: 8.5pt; font-weight: 800; color: #57068C; letter-spacing: 0.08em; }
   .print-doc-title { font-size: 16pt; font-weight: 800; color: #000000; margin: 2pt 0 0; }
-  .print-doc-meta { text-align: right; font-size: 8pt; color: #555555; line-height: 1.5; }
+  .print-doc-meta { text-align: right; font-size: 8pt; color: #404040; line-height: 1.5; }
   .print-doc-foot {
     margin-top: 16pt; padding-top: 6pt; border-top: 0.75pt solid #D6D6D6;
-    font-size: 7.5pt; color: #666666; display: flex !important; justify-content: space-between; gap: 12pt;
+    font-size: 7.5pt; color: #6D6D6D; display: flex !important; justify-content: space-between; gap: 12pt;
   }
   .print-kpi-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin-bottom: 12pt; break-inside: avoid; }
-  .print-kpi { border: 0.75pt solid #D8C8E6; border-top: 2.5pt solid #57068C; background: #F7F5FA; padding: 8pt 10pt; }
-  .print-kpi-lbl { font-size: 7.5pt; color: #555555; font-weight: 700; }
+  .print-kpi { border: 0.75pt solid #D6D6D6; border-top: 2.5pt solid #57068C; background: #F7F5FA; padding: 8pt 10pt; }
+  .print-kpi-lbl { font-size: 7.5pt; color: #404040; font-weight: 700; }
   .print-kpi-val { font-size: 13pt; font-weight: 800; color: #330662; margin-top: 2pt; }
   table.print-tbl { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 6pt; }
-  table.print-tbl th { background: #EEE6F3; color: #330662; font-weight: 800; text-align: left; padding: 6pt 7pt; border: 0.75pt solid #CBB6DB; }
+  table.print-tbl th { background: #EEE6F3; color: #330662; font-weight: 800; text-align: left; padding: 6pt 7pt; border: 0.75pt solid #AB82C5; }
   table.print-tbl td { padding: 6pt 7pt; border: 0.75pt solid #D6D6D6; vertical-align: top; color: #141414; }
   table.print-tbl tr { break-inside: avoid; }
   h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
@@ -726,17 +726,17 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   .rp-top { border-bottom: 1pt solid #D6D6D6; padding-bottom: 8pt; margin-bottom: 10pt; }
   .rp-top h2 { font-size: 14pt !important; margin: 2pt 0 0 !important; }
   .metric-grid { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 6pt !important; margin-bottom: 12pt !important; break-inside: avoid; }
-  .m-card { border: 0.75pt solid #D8C8E6 !important; padding: 7pt 8pt !important; background: #FFFFFF !important; break-inside: avoid; }
-  .m-card .mk { font-size: 7pt !important; color: #555555 !important; }
+  .m-card { border: 0.75pt solid #D6D6D6 !important; padding: 7pt 8pt !important; background: #FFFFFF !important; break-inside: avoid; }
+  .m-card .mk { font-size: 7pt !important; color: #404040 !important; }
   .m-card .mv { font-size: 12.5pt !important; color: #330662 !important; margin: 2pt 0 !important; }
   .m-card .m-bar { height: 4pt !important; background: #EEE6F3 !important; }
   .m-card .m-bar i { background: #57068C !important; }
   .m-card .md { font-size: 7pt !important; line-height: 1.35 !important; }
   .rx-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8pt !important; margin: 8pt 0 10pt !important; break-inside: avoid; }
-  .rx-card { border: 0.75pt solid #CBB6DB !important; border-top: 2.5pt solid #57068C !important; padding: 9pt 10pt !important; background: #FFFFFF !important; break-inside: avoid; }
+  .rx-card { border: 0.75pt solid #AB82C5 !important; border-top: 2.5pt solid #57068C !important; padding: 9pt 10pt !important; background: #FFFFFF !important; break-inside: avoid; }
   .rx-card a { display: none !important; }
   .rx-warn { background: #F7F5FA !important; border-left: 3pt solid #57068C !important; padding: 8pt 10pt !important; font-size: 8.5pt !important; break-inside: avoid; }
-  .gemini-insight { background: #FFFFFF !important; border: 0.75pt solid #CBB6DB !important; border-left: 3pt solid #57068C !important; padding: 9pt 11pt !important; margin-top: 10pt !important; break-inside: avoid; }
+  .gemini-insight { background: #FFFFFF !important; border: 0.75pt solid #AB82C5 !important; border-left: 3pt solid #57068C !important; padding: 9pt 11pt !important; margin-top: 10pt !important; break-inside: avoid; }
   .gemini-insight-body { font-size: 9pt !important; line-height: 1.6 !important; }
 }
 
@@ -760,14 +760,14 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 <style id="v12-footer-css">
 /* Architectural dark footer — balanced 4-col grid, safe clearance for floating AI button */
-.site-footer.de-footer-v12{background:#111114;color:#EAEAEA;border-top:3px solid #57068C;padding:48px 0 26px;margin-top:52px;font-family:"PingFang SC","Inter","Microsoft YaHei",system-ui,sans-serif;}
+.site-footer.de-footer-v12{background:#111114;color:#F2F2F2;border-top:3px solid #57068C;padding:48px 0 26px;margin-top:52px;font-family:"PingFang SC","Inter","Microsoft YaHei",system-ui,sans-serif;}
 .de-ft-grid{display:grid;grid-template-columns:1.45fr 0.9fr 0.9fr 1.25fr;gap:34px;align-items:start;}
 @media (max-width:1024px){.de-ft-grid{grid-template-columns:1fr 1fr;gap:28px;}}
 @media (max-width:600px){.de-ft-grid{grid-template-columns:1fr;gap:24px;}}
 .de-ft-brand-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
 .de-ft-logo{width:38px;height:38px;background:#57068C;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;letter-spacing:.04em;flex-shrink:0;}
 .de-ft-brand-name{font-size:15.5px;font-weight:800;color:#FFFFFF;letter-spacing:.02em;line-height:1.25;}
-.de-ft-brand-sub{font-size:10.5px;color:#AB82C5;letter-spacing:.12em;text-transform:uppercase;margin-top:2px;font-weight:700;}
+.de-ft-brand-sub{font-size:11px;color:#AB82C5;letter-spacing:.12em;text-transform:uppercase;margin-top:2px;font-weight:700;}
 .de-ft-desc{font-size:12.5px;line-height:1.75;color:#B8B8B8;margin:0 0 14px 0;max-width:340px;}
 .de-ft-pills{display:flex;flex-wrap:wrap;gap:6px;}
 .de-ft-pill{font-size:11px;font-weight:600;color:#EEE6F3;background:rgba(123,90,166,.22);border:1px solid rgba(171,130,197,.35);padding:3px 9px;}
@@ -776,14 +776,14 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .de-ft-list a,.de-ft-linkbtn{appearance:none;background:none;border:0;padding:0;font:inherit;color:#D6D6D6;text-decoration:none;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .15s ease,transform .15s ease;}
 .de-ft-list a:hover,.de-ft-linkbtn:hover{color:#FFFFFF;transform:translateX(2px);}
 .de-ft-privacy-card{background:#191920;border:1px solid rgba(255,255,255,.10);border-left:3px solid #7B5AA6;padding:14px 16px;}
-.de-ft-privacy-card ul{margin:0 0 11px 0;padding-left:15px;font-size:12px;line-height:1.68;color:#CFCFCF;}
+.de-ft-privacy-card ul{margin:0 0 11px 0;padding-left:15px;font-size:12px;line-height:1.68;color:#D6D6D6;}
 .de-ft-privacy-card li{margin-bottom:3px;}
 .de-ft-privacy-card strong{color:#FFFFFF;font-weight:700;}
 .de-ft-privacy-btn{appearance:none;border:1px solid #AB82C5;background:transparent;color:#EEE6F3;font:inherit;font-size:11.5px;font-weight:700;padding:6px 11px;cursor:pointer;letter-spacing:.02em;transition:all .15s ease;}
 .de-ft-privacy-btn:hover{background:#57068C;border-color:#57068C;color:#FFFFFF;}
-.de-ft-bottom{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#9A9A9A;padding-right:165px;}
+.de-ft-bottom{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#6D6D6D;padding-right:165px;}
 .de-ft-bottom-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-.de-ft-bottom-links button,.de-ft-bottom-links a{appearance:none;background:none;border:0;padding:0;font:inherit;font-size:12px;color:#C4C4C4;text-decoration:none;cursor:pointer;transition:color .15s ease;}
+.de-ft-bottom-links button,.de-ft-bottom-links a{appearance:none;background:none;border:0;padding:0;font:inherit;font-size:12px;color:#B8B8B8;text-decoration:none;cursor:pointer;transition:color .15s ease;}
 .de-ft-bottom-links button:hover,.de-ft-bottom-links a:hover{color:#FFFFFF;}
 @media (max-width:768px){.de-ft-bottom{padding-right:0;padding-bottom:64px;}}
 
@@ -810,11 +810,11 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .de-ft-clocks{margin-top:30px;padding:16px 0;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;}
 .de-wc-item{padding:4px 16px;border-left:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;gap:3px;}
 .de-wc-item:first-child{padding-left:0;border-left:0;}
-.de-wc-city{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#AB82C5;}
+.de-wc-city{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#AB82C5;}
 .de-wc-dot{width:5px;height:5px;background:#8900E1;display:inline-block;flex-shrink:0;animation:deWcPulse 2.4s ease-in-out infinite;}
 @keyframes deWcPulse{0%,100%{opacity:1;}50%{opacity:.35;}}
 .de-wc-time{font-family:"SFMono-Regular","Consolas","Menlo","Inter",monospace;font-size:18px;font-weight:700;color:#FFFFFF;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.2;}
-.de-wc-meta{font-size:11px;color:#8E8E98;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+.de-wc-meta{font-size:11px;color:#6D6D6D;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
 @media (max-width:1024px){
   .de-ft-clocks{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 0;}
   .de-wc-item:nth-child(4){padding-left:0;border-left:0;}
@@ -837,7 +837,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .scan-beam{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#8900E1,#AB82C5,#8900E1,transparent);box-shadow:0 0 12px #8900E1;animation:deScanMove 1.4s ease-in-out infinite;}
 @keyframes deScanMove{0%{top:0;}50%{top:calc(100% - 2px);}100%{top:0;}}
 .scan-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;letter-spacing:.04em;color:#EEE6F3;margin-bottom:10px;}
-.scan-pct{font-family:monospace;color:#AB82C5;font-size:14px;}
+.scan-pct{font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#AB82C5;font-size:14px;}
 .scan-bar{height:5px;background:rgba(255,255,255,.14);width:100%;margin-bottom:10px;overflow:hidden;}
 .scan-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#57068C,#8900E1,#AB82C5);transition:width .35s ease;}
 .scan-step-txt{font-size:12.5px;color:#D6D6D6;display:flex;align-items:center;gap:8px;}
@@ -855,8 +855,8 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .cl-axis-hd{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:end;margin-bottom:8px;}
 .cl-zones{display:grid;grid-template-columns:30fr 25fr 45fr;gap:4px;font-size:11.5px;font-weight:700;text-align:center;}
 .cl-zones span{padding:6px 4px;display:block;line-height:1.3;}
-.cl-z1{background:#F2ECF7;color:#404040;}
-.cl-z2{background:#DFCEF0;color:#330662;}
+.cl-z1{background:#EEE6F3;color:#404040;}
+.cl-z2{background:#EEE6F3;color:#330662;}
 .cl-z3{background:#57068C;color:#FFFFFF;}
 .cl-row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid #F2F2F2;}
 .cl-row:last-child{border-bottom:0;}
@@ -865,7 +865,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .cl-track-wrap{display:flex;align-items:center;gap:10px;}
 .cl-track{position:relative;flex:1;height:18px;background:#F2F2F2;overflow:hidden;}
 .cl-fill{height:100%;width:0%;background:linear-gradient(90deg,#AB82C5,#57068C);transition:width .7s cubic-bezier(.22,.61,.36,1);}
-.cl-val{font-family:monospace;font-size:13px;font-weight:800;color:#330662;min-width:28px;text-align:right;font-variant-numeric:tabular-nums;}
+.cl-val{font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:13px;font-weight:800;color:#330662;min-width:28px;text-align:right;font-variant-numeric:tabular-nums;}
 .cl-note{margin-top:12px;font-size:11.5px;color:#6D6D6D;line-height:1.6;}
 @media (max-width:600px){
   .cl-axis-hd,.cl-row{grid-template-columns:1fr;gap:6px;}
@@ -1041,7 +1041,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
           </div>
           <div class="gemini-insight-body" id="geminiInsightBody"></div>
         </div>
-        <div id="skinHistBox" class="no-print" style="display:none;margin-top:16px;padding:16px 18px;background:#FAF8FC;border:1px solid #D8C8E6;border-left:4px solid #330662;">
+        <div id="skinHistBox" class="no-print" style="display:none;margin-top:16px;padding:16px 18px;background:#F7F5FA;border:1px solid #D6D6D6;border-left:4px solid #330662;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <strong style="font-size:14px;color:#330662;">历次肤况趋势对比（仅存 5 项数值，零存照片）</strong>
             <button type="button" id="clrHistBtn" style="background:#FFFFFF;border:1px solid #B8B8B8;color:#6D6D6D;font-size:11.5px;padding:3px 9px;cursor:pointer;">清空历史</button>
@@ -1726,40 +1726,87 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   });
 
   // RGB -> simple L* and a* approximation
+  // v50: True CIE L*a*b* + mild Gray-World WB + YCbCr Skin-Mask Sampling (zero CDN dependency, 100% local)
+  function srgbToLab(r8, g8, b8){
+    function lin(c){ c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    const r = lin(r8), g = lin(g8), b = lin(b8);
+    // D65 sRGB -> XYZ
+    const X = (r * 0.4124564 + g * 0.3575761 + b * 0.1804375) / 0.95047;
+    const Y = (r * 0.2126729 + g * 0.7151522 + b * 0.0721750) / 1.00000;
+    const Z = (r * 0.0193339 + g * 0.1191920 + b * 0.9503041) / 1.08883;
+    function f(t){ return t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116); }
+    const fx = f(X), fy = f(Y), fz = f(Z);
+    return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
+  }
   function sampleImageMetrics(){
     const cw = canvas.width, ch = canvas.height;
     const rx = Math.floor(roi.x * cw), ry = Math.floor(roi.y * ch);
     const rw = Math.max(16, Math.floor(roi.w * cw)), rh = Math.max(16, Math.floor(roi.h * ch));
     const data = ctx.getImageData(rx, ry, rw, rh).data;
-    let sumL = 0, sumA = 0, sumL2 = 0, n = 0;
-    let lSide = 0, lN = 0, rSide = 0, rN = 0;
-    let brightCount = 0, gradSum = 0;
-    for (let y = 0; y < rh; y += 2) {
-      for (let x = 0; x < rw; x += 2) {
+    // Pass 1: mild Gray-World white-balance gain from full ROI (clamped to avoid over-correction)
+    let gr = 0, gg = 0, gb = 0, gCnt = 0;
+    for (let y = 0; y < rh; y += 4){
+      for (let x = 0; x < rw; x += 4){
         const i = (y * rw + x) * 4;
-        const r = data[i], g = data[i+1], b = data[i+2];
-        const L = 0.299 * r + 0.587 * g + 0.114 * b;
-        const a = (r - g) * 0.55 + (r - b) * 0.18;
-        sumL += L; sumL2 += L * L; sumA += a; n++;
-        if (L > 215) brightCount++;
-        if (x < rw / 2) { lSide += L; lN++; } else { rSide += L; rN++; }
+        gr += data[i]; gg += data[i+1]; gb += data[i+2]; gCnt++;
+      }
+    }
+    const avgAll = Math.max(1, (gr + gg + gb) / (3 * Math.max(1, gCnt)));
+    const clampG = v => Math.max(0.86, Math.min(1.16, v));
+    const kr = clampG(avgAll / Math.max(1, gr / Math.max(1, gCnt)));
+    const kg = clampG(avgAll / Math.max(1, gg / Math.max(1, gCnt)));
+    const kb = clampG(avgAll / Math.max(1, gb / Math.max(1, gCnt)));
+
+    // Pass 2: YCbCr skin-mask filtering (excludes hair/brows/eyes/lips/background from Lab metrics)
+    let sumL = 0, sumA = 0, sumB = 0, sumL2 = 0, n = 0;
+    let lSide = 0, lN = 0, rSide = 0, rN = 0;
+    let brightCount = 0, gradSum = 0, skinUsed = 0;
+    for (let y = 0; y < rh; y += 2){
+      for (let x = 0; x < rw; x += 2){
+        const i = (y * rw + x) * 4;
+        const rRaw = data[i], gRaw = data[i+1], bRaw = data[i+2];
+        const r = Math.min(255, rRaw * kr), g = Math.min(255, gRaw * kg), b = Math.min(255, bRaw * kb);
+        const Yy = 0.299 * r + 0.587 * g + 0.114 * b;
+        const Cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const Cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        const isSkin = (Yy > 38 && Yy < 248 && Cb >= 74 && Cb <= 132 && Cr >= 129 && Cr <= 178 && r >= g - 4 && r > b);
+        if (!isSkin) continue;
+        skinUsed++;
+        const lab = srgbToLab(r, g, b);
+        sumL += lab.L; sumL2 += lab.L * lab.L; sumA += lab.a; sumB += lab.b; n++;
+        if (lab.L > 86) brightCount++;
+        if (x < rw / 2) { lSide += lab.L; lN++; } else { rSide += lab.L; rN++; }
         if (x + 2 < rw) {
           const i2 = (y * rw + x + 2) * 4;
-          const L2 = 0.299 * data[i2] + 0.587 * data[i2+1] + 0.114 * data[i2+2];
-          gradSum += Math.abs(L - L2);
+          const L2 = 0.299 * data[i2] * kr + 0.587 * data[i2+1] * kg + 0.114 * data[i2+2] * kb;
+          gradSum += Math.abs(Yy - L2);
         }
       }
     }
-    const meanL = sumL / n;
-    const stdL = Math.sqrt(Math.max(0, sumL2 / n - meanL * meanL));
-    const meanA = sumA / n;
+    // Fallback if skin mask was too sparse (extreme lighting)
+    if (n < 30){
+      for (let y = 0; y < rh; y += 3){
+        for (let x = 0; x < rw; x += 3){
+          const i = (y * rw + x) * 4;
+          const r = Math.min(255, data[i] * kr), g = Math.min(255, data[i+1] * kg), b = Math.min(255, data[i+2] * kb);
+          const lab = srgbToLab(r, g, b);
+          sumL += lab.L; sumL2 += lab.L * lab.L; sumA += lab.a; sumB += lab.b; n++;
+          if (x < rw / 2) { lSide += lab.L; lN++; } else { rSide += lab.L; rN++; }
+        }
+      }
+    }
+    const meanL = sumL / Math.max(1, n);
+    const stdL = Math.sqrt(Math.max(0, sumL2 / Math.max(1, n) - meanL * meanL));
+    const meanA = sumA / Math.max(1, n);
+    const meanB = sumB / Math.max(1, n);
     const symDiff = Math.abs((lSide / Math.max(1, lN)) - (rSide / Math.max(1, rN)));
-    const redScore = Math.max(12, Math.min(96, Math.round(meanA * 2.1 + 18)));
-    const dullScore = Math.max(15, Math.min(95, Math.round(100 - meanL * 0.36 + stdL * 0.32)));
-    const oilScore = Math.max(14, Math.min(94, Math.round((brightCount / n) * 420 + 22)));
-    const texScore = Math.max(16, Math.min(95, Math.round((gradSum / n) * 6.8 + 14)));
-    const symScore = Math.max(40, Math.min(99, Math.round(100 - symDiff * 1.4)));
-    return { redScore, dullScore, oilScore, texScore, symScore, source: '本地像素实测（已通过人脸校验）' };
+    const redScore = Math.max(12, Math.min(96, Math.round((meanA - 5) * 3.1 + 26)));
+    const dullScore = Math.max(15, Math.min(95, Math.round((78 - meanL) * 1.15 + stdL * 0.75 + Math.max(0, meanB - 14) * 1.2 + 24)));
+    const oilScore = Math.max(14, Math.min(94, Math.round((brightCount / Math.max(1, n)) * 380 + 22)));
+    const texScore = Math.max(16, Math.min(95, Math.round((gradSum / Math.max(1, n)) * 6.4 + 14)));
+    const symScore = Math.max(40, Math.min(99, Math.round(100 - symDiff * 3.2)));
+    const maskPct = Math.round((skinUsed / Math.max(1, (rw / 2) * (rh / 2))) * 100);
+    return { redScore, dullScore, oilScore, texScore, symScore, source: '本地 CIE L*a*b* 肤区掩码实测（有效肤区 ' + Math.min(100, maskPct) + '%）' };
   }
 
   const DEMOS = {
@@ -1872,6 +1919,11 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     else warn += '建议遵循「早间抗氧化 + 足量广谱防晒，夜间维 A 低频建立耐受（每周 2 晚起步）」，切勿与高浓度果酸/水杨酸同晚叠加。';
     document.getElementById('rxWarn').innerHTML = warn;
 
+    // v50: Persist REAL pixel measurements into local trend history (never saves demo samples or photos)
+    if (metrics && metrics.source && metrics.source.indexOf('实测') >= 0 && typeof saveAndRenderHistory === 'function'){
+      saveAndRenderHistory(metrics);
+      if (typeof window.deDrawSkinTrend === 'function') window.deDrawSkinTrend();
+    }
     reportWrap.style.display = '';
     reportWrap.classList.add('is-show');
     reportWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1996,39 +2048,26 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     if (!box || !bar || !pct || !txt){ doneCb(); return; }
     scanBusy = true;
     runBtn.disabled = true;
-    runBtn.textContent = '正在执行五区光学扫描…';
+    runBtn.textContent = '正在实时采样计算…';
     if (reportWrap) reportWrap.classList.remove('is-show');
     box.classList.add('is-active');
-    var steps = [
-      { p: 22, t: '01/04 校准自然光白平衡与面部五区坐标…' },
-      { p: 48, t: '02/04 测算红斑 (a*)、暗黄 (b*) 与色沉明暗差…' },
-      { p: 76, t: '03/04 提取额头纹路、眼周纹理与颊部毛孔梯度…' },
-      { p: 96, t: '04/04 匹配肤质四维分型与站内循证单品方案…' }
-    ];
-    var idx = 0;
-    function nextStep(){
-      if (idx < steps.length){
-        bar.style.width = steps[idx].p + '%';
-        pct.textContent = steps[idx].p + '%';
-        txt.textContent = steps[idx].t;
-        if (titleEl) titleEl.textContent = idx < 2 ? '✦ 正在扫描面部光学特征…' : '✦ 正在生成专业分析报告…';
-        idx++;
-        setTimeout(nextStep, 520);
-      } else {
-        bar.style.width = '100%';
-        pct.textContent = '100%';
-        txt.textContent = '分析完成，正在展开专属报告…';
-        setTimeout(function(){
-          box.classList.remove('is-active');
-          bar.style.width = '0%';
-          runBtn.disabled = false;
-          runBtn.textContent = '✦ 立即生成 AI 五区光学分析报告';
-          scanBusy = false;
-          doneCb();
-        }, 280);
-      }
-    }
-    nextStep();
+    if (titleEl) titleEl.textContent = '正在执行本地 CIE L*a*b* 肤区掩码采样';
+    bar.style.width = '25%'; pct.textContent = '25%'; txt.textContent = '灰度世界白平衡校正 + 肤色掩码剔除非皮肤区域…';
+    requestAnimationFrame(function(){
+      setTimeout(function(){
+        bar.style.width = '70%'; pct.textContent = '70%'; txt.textContent = '完成 CIE L*a*b* 五区指标采样，正在匹配 137 品库…';
+        try { doneCb(); } finally {
+          bar.style.width = '100%'; pct.textContent = '100%'; txt.textContent = '✓ 本地光学测算完成';
+          setTimeout(function(){
+            box.classList.remove('is-active');
+            bar.style.width = '0%';
+            runBtn.disabled = false;
+            runBtn.textContent = '✦ 立即生成 AI 五区光学分析报告';
+            scanBusy = false;
+          }, 180);
+        }
+      }, 40);
+    });
   }
 
   runBtn.addEventListener('click', () => {
@@ -2056,7 +2095,18 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     } else if (demoMode) {
       if (nw) nw.classList.remove('is-show');
       dropZone.classList.remove('is-warn');
-      runReport(DEMOS[demoMode]);
+      var _dm = DEMOS[demoMode];
+      var _dcm = {
+        red: _dm.redScore,
+        pigment: Math.round(_dm.dullScore * 0.85),
+        oxidation: _dm.dullScore,
+        pore: Math.round(_dm.texScore * 0.9),
+        oil: _dm.oilScore,
+        forehead: Math.min(92, Math.round(_dm.texScore * 0.96)),
+        eye: Math.min(92, Math.round(_dm.texScore * 1.04))
+      };
+      if (window.DE_RENDER_CLINIC) window.DE_RENDER_CLINIC(_dcm);
+      runReport(_dm, _dcm);
     } else {
       clearReport();
       syncRunBtnState();
@@ -2140,7 +2190,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     } else {
       compareHtml = '<div style="margin-bottom:8px;color:#6D6D6D;">已记录第 1 次真实像素基线数值；下次同一光线下重拍即可自动对比进步曲线。</div>';
     }
-    body.innerHTML = compareHtml + '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;"><thead><tr style="background:#EEE6F3;color:#330662;"><th style="padding:5px 7px;text-align:left;border:1px solid #D8C8E6;">日期</th><th style="padding:5px 7px;border:1px solid #D8C8E6;">红度</th><th style="padding:5px 7px;border:1px solid #D8C8E6;">暗沉</th><th style="padding:5px 7px;border:1px solid #D8C8E6;">油光</th><th style="padding:5px 7px;border:1px solid #D8C8E6;">纹理</th><th style="padding:5px 7px;border:1px solid #D8C8E6;">对称度</th></tr></thead><tbody>' +
+    body.innerHTML = compareHtml + '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;"><thead><tr style="background:#EEE6F3;color:#330662;"><th style="padding:5px 7px;text-align:left;border:1px solid #D6D6D6;">日期</th><th style="padding:5px 7px;border:1px solid #D6D6D6;">红度</th><th style="padding:5px 7px;border:1px solid #D6D6D6;">暗沉</th><th style="padding:5px 7px;border:1px solid #D6D6D6;">油光</th><th style="padding:5px 7px;border:1px solid #D6D6D6;">纹理</th><th style="padding:5px 7px;border:1px solid #D6D6D6;">对称度</th></tr></thead><tbody>' +
       hist.slice(0,6).map(r => `<tr><td style="padding:5px 7px;border:1px solid #D6D6D6;">${r.dt}</td><td style="padding:5px 7px;border:1px solid #D6D6D6;text-align:center;">${r.red}</td><td style="padding:5px 7px;border:1px solid #D6D6D6;text-align:center;">${r.dull}</td><td style="padding:5px 7px;border:1px solid #D6D6D6;text-align:center;">${r.oil}</td><td style="padding:5px 7px;border:1px solid #D6D6D6;text-align:center;">${r.tex}</td><td style="padding:5px 7px;border:1px solid #D6D6D6;text-align:center;">${r.sym}</td></tr>`).join('') +
       '</tbody></table></div>';
   }
@@ -2756,6 +2806,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         const pj = await pr.json();
         if (pj && pj.reply) {
           const replyText = pj.reply.trim();
+          if (typeof pushHist === 'function') pushHist('assistant', replyText);
           // 4) 生成站内可执行动作卡片（Agent Action Cards）
           const mentioned = topRag.filter(p => {
             const nm = String(p.name || '').toLowerCase();
@@ -2781,7 +2832,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
               btns.push(`<a class="de-act-btn" href="./evidence.html">查循证文献库 →</a>`);
             }
             if (btns.length) {
-              actionsHtml = `<div class="de-ai-actions" style="margin-top:8px;padding-top:8px;border-top:1px dashed #D6D6D6;display:flex;flex-wrap:wrap;gap:6px;">${btns.slice(0, 6).join('')}</div>`;
+              actionsHtml = `<div class="de-ai-actions" style="margin-top:8px;padding-top:8px;border-top:1px solid #D6D6D6;display:flex;flex-wrap:wrap;gap:6px;">${btns.slice(0, 6).join('')}</div>`;
             }
           }
           waitEl.innerHTML = `<span class="ai-net-badge">GEMINI LIVE</span><div style="margin-top:4px;white-space:pre-wrap;">${esc(replyText)}</div>${actionsHtml}`;
@@ -2836,7 +2887,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     const ext = await autoExternalSearch(t);
     if (ext.length) {
       waitEl.innerHTML = `<strong>站外多源自动检索与分析</strong><span class="ai-net-badge">AUTO LIVE</span>` +
-        ext.map(it => `<div class="ai-mini-card"><div style="font-size:10.5px;font-weight:800;color:#57068C;">${esc(it.src)}</div><strong>${esc(it.title)}</strong><div style="color:#404040;font-size:11.5px;margin:2px 0;">${esc(it.meta)}</div><a href="${it.url}" target="_blank" rel="noopener noreferrer">查看原始来源 →</a></div>`).join('') +
+        ext.map(it => `<div class="ai-mini-card"><div style="font-size:11px;font-weight:800;color:#57068C;">${esc(it.src)}</div><strong>${esc(it.title)}</strong><div style="color:#404040;font-size:11.5px;margin:2px 0;">${esc(it.meta)}</div><a href="${it.url}" target="_blank" rel="noopener noreferrer">查看原始来源 →</a></div>`).join('') +
         `<div style="margin-top:6px;font-size:12px;color:#333;"><strong>分析建议：</strong>以上结果实时抓取自公开学术与成分数据库；如需判断刺激风险或平替性价比，建议补充你的「肤质 + 预算」，或对照站内 <a href="./ingredients.html">配方冲突表</a> 与 <a href="./evidence.html">证据库</a> 复核。</div>`;
     } else {
       waitEl.innerHTML = '站内与公开外部接口均未返回有效匹配（可能是当前网络受限或关键词过冷门）。建议换个成分英文名或试试：<br>·「视黄醛」·「蓝铜胜肽」·「黑绷带平替」·「敏感肌预算400」';
@@ -2858,7 +2909,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       if (el) el.style.opacity = '0.92';
     });
     var sep = document.createElement('div');
-    sep.style.cssText = 'text-align:center;font-size:10.5px;color:#8E8E98;margin:6px 0;letter-spacing:.04em;';
+    sep.style.cssText = 'text-align:center;font-size:10.5px;color:#6D6D6D;margin:6px 0;letter-spacing:.04em;';
     sep.textContent = '— 已为你续上上一页的对话 —';
     msgs.appendChild(sep);
     msgs.scrollTop = msgs.scrollHeight;
@@ -3033,7 +3084,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     if (!Array.isArray(hist) || !hist.length){ wrap.style.display = 'none'; return; }
     wrap.style.display = 'block';
     if (hist.length < 2){
-      box.innerHTML = '<div style="padding:18px;text-align:center;color:#6D6D6D;font-size:12.5px;background:#F7F5FA;border:1px dashed #AB82C5;">已记录第 1 次光学数据；再测 1 次后这里会自动绘出你的专属变化曲线！</div>';
+      box.innerHTML = '<div style="padding:18px;text-align:center;color:#6D6D6D;font-size:12.5px;background:#F7F5FA;border:1px solid #AB82C5;">已记录第 1 次光学数据；再测 1 次后这里会自动绘出你的专属变化曲线！</div>';
       if (hint) hint.textContent = '仅保存在本机浏览器（零照片存储）。';
       return;
     }
@@ -3044,7 +3095,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     function yAt(v){ var n = Math.max(0, Math.min(100, Number(v) || 0)); return PT + ph - (n / 100) * ph; }
     var grid = [0, 25, 50, 75, 100].map(function(g){
       var y = yAt(g);
-      return '<line x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'" stroke="#EAEAEA" stroke-width="1"/>' +
+      return '<line x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'" stroke="#F2F2F2" stroke-width="1"/>' +
              '<text x="'+(PL-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#6D6D6D">'+g+'</text>';
     }).join('');
     var xLabels = pts.map(function(p, i){
@@ -3071,6 +3122,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     box.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:'+W+'px;height:auto;display:block;font-family:inherit;">' + grid + xLabels + lines + '</svg>';
     if (hint) hint.textContent = '共记录 ' + hist.length + ' 次光学分数（曲线展示最近 ' + pts.length + ' 次，悬停圆点看具体分值；仅存本机，无原图）。';
   }
+  window.deDrawSkinTrend = drawTrend;
   drawTrend();
   var rb = document.getElementById('runAnalyzeBtn');
   if (rb) rb.addEventListener('click', function(){ setTimeout(drawTrend, 300); });

@@ -1,3 +1,18 @@
+
+def fetch_pubmed_abstract(pmid):
+    """Fetch real AbstractText from PubMed efetch XML (empty string on failure)."""
+    import urllib.request, xml.etree.ElementTree as ET
+    try:
+        url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id={pmid}&retmode=xml"
+        req = urllib.request.Request(url, headers={"User-Agent": "DermaEvidenceBot/1.0"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            xml_bytes = resp.read()
+        root = ET.fromstring(xml_bytes)
+        parts = ["".join(n.itertext()).strip() for n in root.findall(".//AbstractText")]
+        return " ".join(p for p in parts if p)[:900]
+    except Exception:
+        return ""
+
 #!/usr/bin/env python3
 """全自动后台数据更新机器人：每周自动拉取最新汇率与 PubMed 6 大抗衰路径临床新论文，
 按研究类型/标题关键词自动初评循证等级，去重后同步至 data/refs.json 与 data/live_feed.json，
@@ -158,6 +173,9 @@ def main():
                         rid = f"A{auto_seq}"
                     existing_ids.add(rid)
                     auto_seq += 1
+                    abs_txt = fetch_pubmed_abstract(pmid)
+                    if abs_txt:
+                        time.sleep(0.35)
                     new_entries.append({
                         "id": rid,
                         "year": year,
@@ -167,7 +185,8 @@ def main():
                         "journal": f"{source} · {pubdate}",
                         "pmid": pmid,
                         "title": title,
-                        "summary": "已由后台机器人从 PubMed 实时抓取并按研究类型自动初评等级，未人工改写临床结论；可点击「查看原文」或「用大白话讲」阅读摘要要点。",
+                        "abstract": abs_txt,
+                        "summary": (abs_txt[:220] + ("…" if len(abs_txt) > 220 else "")) if abs_txt else "已由后台机器人从 PubMed 实时抓取并按研究类型自动初评等级，未人工改写临床结论；可点击「查看原文」或「用大白话讲」阅读摘要要点。",
                         "limit": "自动初评基于 PubMed 文献类型与标题关键词，不等同于专家全文复核。",
                         "url": url,
                         "added_at": today,
@@ -175,7 +194,22 @@ def main():
         except Exception as e:
             feed.setdefault("pubmed_errors", []).append(f"{pathway}: {e}")
 
-    if new_entries or graded_existing or pruned_noise:
+    # Backfill real PubMed AbstractText for up to 10 existing auto-fetched refs missing abstract
+    backfilled_abs = 0
+    for r in refs:
+        if backfilled_abs >= 10:
+            break
+        if r.get("pmid") and not r.get("abstract") and "自动抓取" in str(r.get("cat", "")):
+            abs_txt = fetch_pubmed_abstract(str(r["pmid"]).strip())
+            if abs_txt:
+                r["abstract"] = abs_txt
+                if str(r.get("summary", "")).startswith("已由后台机器人从 PubMed 实时抓取"):
+                    r["summary"] = abs_txt[:220] + ("…" if len(abs_txt) > 220 else "")
+                backfilled_abs += 1
+            time.sleep(0.35)
+    feed["backfilled_abstracts"] = backfilled_abs
+
+    if new_entries or graded_existing or pruned_noise or backfilled_abs:
         refs = new_entries + refs
         with open(refs_path, "w", encoding="utf-8") as f:
             json.dump(refs, f, ensure_ascii=False, indent=2)
@@ -187,7 +221,7 @@ def main():
         f.write("\n")
     print(
         f"Updated live_feed.json ({today}): {len(feed['fx_cny'])} FX, "
-        f"+{feed['added_to_refs']} new refs, auto-graded {graded_existing} existing pending refs (total={len(refs)})"
+        f"+{feed['added_to_refs']} new refs, auto-graded {graded_existing}, backfilled {backfilled_abs} abstracts (total={len(refs)})"
     )
 
 if __name__ == "__main__":
