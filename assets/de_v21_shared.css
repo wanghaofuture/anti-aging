@@ -304,7 +304,7 @@ body.de-drawer-open #deScrollTopBtn {
 }
 .scan-beam { box-shadow: none !important; }
 .de-cmdk-row,
-table.ed-tbl td { border-style: solid !important; }
+table.ed-tbl td { border-left: 0 !important; border-right: 0 !important; border-top: 0 !important; border-bottom: 1px solid #E6E0EC !important; }
 
 /* v50: Typography Floor (>=11px) & Tabular Numerals (remove jarring monospace fallback) */
 .de-wc-time,

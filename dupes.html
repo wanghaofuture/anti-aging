@@ -709,6 +709,60 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 <link rel="stylesheet" href="./assets/de_v21_shared.css">
 
 <style id="de-print-clean">@media print{ #dePkSelA,#dePkSelB,#dePkExportBtn,#dePkAiBtn{display:none!important;} }</style>
+<style id="v57-dupes-swiss-css">
+.dupe-why{
+  font-size:12px;
+  color:#330662;
+  background:#F7F5FA;
+  border-left:2px solid #8900E1;
+  padding:5px 9px;
+  line-height:1.4;
+}
+.tbl-wrap{
+  border:none !important;
+  border-top:2px solid #111114 !important;
+  border-bottom:1px solid #D6D6D6 !important;
+  background:#FFFFFF !important;
+}
+table.ed-tbl{
+  border-collapse:collapse !important;
+  width:100% !important;
+  background:#FFFFFF !important;
+}
+table.ed-tbl th{
+  background:#F7F5FA !important;
+  color:#404040 !important;
+  font-size:11.5px !important;
+  font-weight:700 !important;
+  letter-spacing:0.04em !important;
+  padding:12px 14px !important;
+  border:none !important;
+  border-bottom:1px solid #57068C !important;
+}
+table.ed-tbl td{
+  padding:15px 14px !important;
+  border:none !important;
+  border-bottom:1px solid #ECE7F1 !important;
+  vertical-align:middle !important;
+  background:transparent !important;
+}
+table.ed-tbl tbody tr:last-child td{
+  border-bottom:none !important;
+}
+table.ed-tbl tbody tr:hover{
+  background:#FAF8FC !important;
+}
+.dm-name{font-size:13.5px;color:#141414;line-height:1.4;}
+.dm-meta{font-size:11.5px;color:#6D6D6D;margin-top:3px;line-height:1.35;font-variant-numeric:tabular-nums;}
+.dm-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;}
+.dm-save{color:#57068C;font-weight:800;font-size:14px;}
+.dm-sim-cell{display:flex;flex-direction:column;gap:5px;min-width:78px;}
+.dm-sim-num{font-size:12px;font-weight:800;color:#330662;font-variant-numeric:tabular-nums;}
+.dm-sim-track{width:100%;height:4px;background:#EEE6F3;overflow:hidden;}
+.dm-sim-track i{display:block;height:100%;background:#57068C;}
+.dupe-match{border:1px solid #E2DCE9 !important;border-top:2px solid #57068C !important;box-shadow:none !important;}
+.dupe-match:hover{border-color:#57068C !important;transform:none !important;box-shadow:inset 0 0 0 1px #57068C !important;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -785,22 +839,24 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     <div class="pill-row" id="mPathTabs">
       <button type="button" class="pill is-active" data-p="all">全部场景</button>
       <button type="button" class="pill" data-p="抗氧化">抗氧化</button>
-      <button type="button" class="pill" data-p="屏障修护">屏障修护</button>
+      <button type="button" class="pill" data-p="玻色因">玻色因</button>
       <button type="button" class="pill" data-p="维 A 衍生物">维 A 衍生物</button>
-      <button type="button" class="pill" data-p="胜肽/信号肽">胜肽/信号肽</button>
-      <button type="button" class="pill" data-p="抗糖/提亮">抗糖/提亮</button>
+      <button type="button" class="pill" data-p="胜肽/紧致">胜肽/紧致</button>
+      <button type="button" class="pill" data-p="抗氧化/维 C">抗氧化/维 C</button>
+      <button type="button" class="pill" data-p="抗糖化/焕亮">抗糖化/焕亮</button>
+      <button type="button" class="pill" data-p="屏障修护">屏障修护</button>
     </div>
     <div class="tbl-wrap" style="overflow-x:auto;">
       <table class="ed-tbl" id="mTable">
         <thead>
           <tr>
             <th>贵价基准单品</th>
-            <th>同路径推荐平替</th>
-            <th>替代等级</th>
-            <th>评分对比</th>
-            <th>月均差价</th>
-            <th>一年预计省下</th>
-            <th>操作</th>
+            <th>真同机制推荐</th>
+            <th>成分相似度</th>
+            <th>定位</th>
+            <th style="text-align:right;">评分</th>
+            <th style="text-align:right;">一年省下</th>
+            <th style="text-align:right;">操作</th>
           </tr>
         </thead>
         <tbody id="mTbody"></tbody>
@@ -1121,20 +1177,75 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     dTarget.appendChild(opt);
   });
 
+  // v57: TRUE Active-Ingredient Mechanism + Product Category Similarity Engine
+  const MECH_DEFS = [
+    { key:'pro_xylane', label:'玻色因', re:/玻色因|pro-?xylane|羟丙基四氢吡喃三醇/i },
+    { key:'retinoid', label:'维 A', re:/视黄醇|视黄醛|维\s*a|a醇|a醛|retinol|retinal|hpr|羟基频哪酮/i },
+    { key:'vitc', label:'维 C', re:/原型\s*vc|抗坏血酸|维\s*c|vitamin\s*c|ce|cef|左旋\s*c/i },
+    { key:'peptide', label:'胜肽', re:/胜肽|蓝铜|铜肽|六肽|五肽|九肽|棕榈酰|matrixyl|argireline|peptid/i },
+    { key:'niacinamide', label:'烟酰胺', re:/烟酰胺|niacinamide|b3/i },
+    { key:'acid', label:'酸类', re:/果酸|水杨酸|杏仁酸|甘醇酸|壬二酸|乳酸|aha|bha|pha/i },
+    { key:'ceramide', label:'修护脂质', re:/神经酰胺|角鲨烷|泛醇|b5|积雪草|胆固醇|修护霜|屏障/i },
+    { key:'bright', label:'提亮抗糖', re:/抗糖|肌肽|传明酸|377|熊果苷|光果甘草|thiamidol|亮白|淡斑/i },
+    { key:'ferment', label:'发酵修护', re:/二裂酵母|酵母|后生元|发酵|pitera/i },
+    { key:'bakuchiol', label:'补骨脂酚', re:/补骨脂酚|bakuchiol/i },
+    { key:'antiox', label:'抗氧化', re:/白藜芦醇|麦角硫因|虾青素|阿魏酸|辅酶|q10|硫辛酸|抗氧化/i },
+    { key:'ha', label:'透明质酸', re:/透明质酸|玻尿酸|hyaluron/i },
+    { key:'uv', label:'广谱防晒', re:/spf|pa\+|麦色滤|防晒|光护|uv/i }
+  ];
+  const CAT_LABELS = { cream:'面霜', serum:'精华', eye:'眼部', spf:'防晒', mask:'面膜', toner:'水露', cleanse:'洁面' };
+  function getCategory(p){
+    const txt = ((p.name || '') + ' ' + (p.series || '')).toLowerCase();
+    if (/防晒|spf|light selector|uv/i.test(txt)) return 'spf';
+    if (/眼霜|眼部|眼精华|eye/i.test(txt)) return 'eye';
+    if (/面膜|mask/i.test(txt)) return 'mask';
+    if (/洁面|洗面|cleans/i.test(txt)) return 'cleanse';
+    if (/晚霜|日霜|面霜|乳霜|凝霜|绷带|cream|balm|lotion/i.test(txt)) return 'cream';
+    if (/精华|安瓶|原液|滴管|serum|essence|drop|retinal|retinol|c e ferulic|b e/i.test(txt)) return 'serum';
+    if (/精粹水|化妆水|爽肤水|喷雾|toner|mist/i.test(txt)) return 'toner';
+    return 'serum';
+  }
+  function getMechanisms(p){
+    const txt = (p.actives || '') + ' ' + (p.name || '') + ' ' + (p.use || '');
+    return MECH_DEFS.filter(m => m.re.test(txt));
+  }
   function overlapTags(a, b){
-    const ta = new Set(a.tags || []);
-    const tb = new Set(b.tags || []);
-    let hits = 0;
-    ta.forEach(x => { if(tb.has(x)) hits++; });
+    const ta = new Set(a.tags || []), tb = new Set(b.tags || []);
+    let hits = 0; ta.forEach(x => { if (tb.has(x)) hits++; });
     return hits;
   }
+  function calcSimilarity(target, cand){
+    const ma = getMechanisms(target), mb = getMechanisms(cand);
+    const setA = new Set(ma.map(x => x.key)), setB = new Set(mb.map(x => x.key));
+    const shared = ma.filter(x => setB.has(x.key)).map(x => x.label);
+    const unionSize = new Set([...setA, ...setB]).size;
+    const mechJaccard = unionSize ? (shared.length / unionSize) : 0;
+    // Bonus if the FIRST core active matches directly (e.g. Pro-Xylane -> Pro-Xylane)
+    const primaryHit = (ma[0] && setB.has(ma[0].key)) ? 1 : 0;
+    const catA = getCategory(target), catB = getCategory(cand);
+    const sameCat = catA === catB;
+    const slotMatch = (target.slot === 'both' || cand.slot === 'both' || target.slot === cand.slot);
+    const tHits = overlapTags(target, cand);
+    const tUnion = new Set([...(target.tags||[]), ...(cand.tags||[])]).size || 1;
+    // Weighted similarity score (0-99)
+    let sim = mechJaccard * 42 + primaryHit * 20 + (sameCat ? 22 : 4) + (slotMatch ? 6 : 0) + (tHits / tUnion) * 10;
+    // Penalize cross-category mismatch severely if core active does NOT match
+    if (!sameCat && shared.length === 0) sim *= 0.25;
+    sim = Math.max(0, Math.min(99, Math.round(sim)));
+    const reasonParts = [];
+    if (shared.length) reasonParts.push('共含 ' + shared.slice(0,2).join(' + '));
+    else if (tHits) reasonParts.push('同属 ' + ((target.tags||[])[0] || '抗老'));
+    reasonParts.push(sameCat ? ('同为' + CAT_LABELS[catB]) : (CAT_LABELS[catB] + '跨剂型替代' + CAT_LABELS[catA]));
+    return { sim, shared, sameCat, catA, catB, primaryHit, reason: reasonParts.join(' · ') };
+  }
 
-  function tierLabel(target, cand){
+  function tierLabel(target, cand, info){
+    const s = info || calcSimilarity(target, cand);
     const ts = num(target.score) || 7.0;
     const cs = num(cand.score);
-    const hits = overlapTags(target, cand);
-    if(cs !== null && cs >= ts - 0.6 && hits >= 1) return { txt:'高度平替', cls:'tier-hi' };
-    if(cs !== null && cs >= ts - 1.3 && hits >= 1) return { txt:'同路径替代', cls:'tier-mid' };
+    if (s.sim >= 64 && s.sameCat && cs !== null && cs >= ts - 0.8) return { txt:'高度平替', cls:'tier-hi' };
+    if (s.sim >= 44 && s.shared.length >= 1 && s.sameCat) return { txt:'同机制平替', cls:'tier-hi' };
+    if (s.sim >= 38 && s.shared.length >= 1 && !s.sameCat) return { txt:'跨剂型替代', cls:'tier-mid' };
     return { txt:'入门省钱', cls:'tier-low' };
   }
 
@@ -1142,18 +1253,22 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     const tCost = num(target.monthly_cost) || 0;
     const tScore = num(target.score) || 7.0;
     let cands = CAT.filter(p => {
-      if(p.id === target.id) return false;
+      if (p.id === target.id) return false;
       const mc = num(p.monthly_cost);
-      if(mc === null || mc >= tCost * 0.88) return false;
-      if(num(p.score) === null && minScore > 0) return false;
-      if(num(p.score) !== null && p.score < minScore) return false;
-      return overlapTags(target, p) >= 1;
-    });
-    if(sortBy === 'save') cands.sort((a,b) => (tCost - b.monthly_cost) - (tCost - a.monthly_cost));
-    else if(sortBy === 'score') cands.sort((a,b) => (num(b.score)||0) - (num(a.score)||0));
-    else if(sortBy === 'gap') cands.sort((a,b) => Math.abs(tScore - (num(a.score)||0)) - Math.abs(tScore - (num(b.score)||0)));
-    else cands.sort((a,b) => a.monthly_cost - b.monthly_cost);
-    return cands.slice(0, 6);
+      if (mc === null || mc >= tCost * 0.88) return false;
+      if (num(p.score) === null && minScore > 0) return false;
+      if (num(p.score) !== null && p.score < minScore) return false;
+      const info = calcSimilarity(target, p);
+      p._simInfo = info;
+      // Require meaningful active or tag+category relevance (kills blind ¥18 niacinamide-for-everything bug!)
+      return info.shared.length >= 1 || (overlapTags(target, p) >= 1 && info.sameCat);
+    }).map(p => ({ p, info: p._simInfo || calcSimilarity(target, p) }));
+
+    if (sortBy === 'save') cands.sort((a,b) => (b.info.sim * 1.1 + ((tCost - b.p.monthly_cost)/Math.max(1,tCost))*35) - (a.info.sim * 1.1 + ((tCost - a.p.monthly_cost)/Math.max(1,tCost))*35));
+    else if (sortBy === 'score') cands.sort((a,b) => (num(b.p.score)||0) - (num(a.p.score)||0) || b.info.sim - a.info.sim);
+    else if (sortBy === 'gap') cands.sort((a,b) => b.info.sim - a.info.sim || Math.abs(tScore - (num(a.p.score)||0)) - Math.abs(tScore - (num(b.p.score)||0)));
+    else cands.sort((a,b) => (b.info.sim * 1.4 + Math.min(25, ((tCost - b.p.monthly_cost)/Math.max(1,tCost))*25)) - (a.info.sim * 1.4 + Math.min(25, ((tCost - a.p.monthly_cost)/Math.max(1,tCost))*25)));
+    return cands.slice(0, 6).map(x => { x.p._simInfo = x.info; return x.p; });
   }
 
   function renderMatcher(){
@@ -1183,21 +1298,26 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     dMatchOut.innerHTML = list.map(c => {
       const mSave = t.monthly_cost - c.monthly_cost;
       const ySave = Math.round(mSave * 12);
-      const tier = tierLabel(t, c);
-      const sGap = num(c.score) !== null ? (c.score - t.score).toFixed(1) : '初评';
-      const gapTxt = sGap === '初评' ? '暂无评分' : (parseFloat(sGap) >= 0 ? '高 +' + sGap : sGap);
+      const simInfo = c._simInfo || calcSimilarity(t, c);
+      const tier = tierLabel(t, c, simInfo);
+      const sGap = num(c.score) !== null ? (c.score - t.score).toFixed(1) : null;
+      const gapTxt = sGap === null ? '暂无评分' : (parseFloat(sGap) >= 0 ? '高 +' + sGap : sGap);
       return `<article class="dupe-match">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span class="tier-pill ${tier.cls}">${tier.txt}</span>
-          <span style="font-size:12px;color:#6D6D6D;">${c.brand} · ${c.is_estimate ? '估算价' : '核验价'}</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="tier-pill ${tier.cls}">${tier.txt}</span>
+            <span style="font-size:12px;font-weight:800;color:#57068C;font-variant-numeric:tabular-nums;">相似 ${simInfo.sim}%</span>
+          </div>
+          <span style="font-size:11.5px;color:#6D6D6D;">${c.brand} · ${c.is_estimate ? '参考估算' : '官价核验'}</span>
         </div>
-        <h3 style="margin:0;font-size:16px;color:#000;">${c.name}</h3>
-        <div style="font-size:13px;color:#404040;">${c.actives}</div>
+        <h3 style="margin:0;font-size:16px;color:#111114;line-height:1.35;">${c.name}</h3>
+        <div style="font-size:12.5px;color:#404040;line-height:1.45;">${c.actives}</div>
+        <div class="dupe-why">${simInfo.reason}</div>
         <div class="save-banner">
           <span>年省约 ¥${ySave.toLocaleString()}</span>
           <span>月省 ¥${mSave}</span>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#333;">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#333;font-variant-numeric:tabular-nums;">
           <span>${c.unit}（¥${c.monthly_cost}/月）</span>
           <span><strong>${num(c.score)!==null ? c.score + ' 分' : '未深评'}</strong>（${gapTxt}）</span>
         </div>
@@ -1232,23 +1352,24 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     topTargets.forEach(t => {
       const tTags = t.tags || [];
       if(curPath !== 'all' && !tTags.some(x => x.includes(curPath))) return;
-      const best = findDupes(t, 7.0, 'save')[0];
+      const best = findDupes(t, 7.0, 'smart')[0];
       if(!best) return;
+      const simInfo = best._simInfo || calcSimilarity(t, best);
       const mSave = t.monthly_cost - best.monthly_cost;
       if(mSave < 80) return;
-      const tier = tierLabel(t, best);
-      rows.push({ t, best, mSave, ySave: mSave * 12, tier });
+      const tier = tierLabel(t, best, simInfo);
+      rows.push({ t, best, simInfo, mSave, ySave: mSave * 12, tier });
     });
-    rows.sort((a,b) => b.ySave - a.ySave);
+    rows.sort((a,b) => (b.simInfo.sim * 100 + b.ySave * 0.08) - (a.simInfo.sim * 100 + a.ySave * 0.08));
     mTbody.innerHTML = rows.map(r => `
       <tr>
-        <td><strong>${r.t.brand}</strong> ${r.t.name}<br><span style="font-size:12px;color:#6D6D6D;">${r.t.unit} · ¥${r.t.monthly_cost}/月</span></td>
-        <td><strong>${r.best.brand}</strong> ${r.best.name}<br><span style="font-size:12px;color:#6D6D6D;">${r.best.unit} · ¥${r.best.monthly_cost}/月</span></td>
+        <td><div class="dm-name"><strong>${r.t.brand}</strong> ${r.t.name}</div><div class="dm-meta">${r.t.unit} · ¥${r.t.monthly_cost}/月</div></td>
+        <td><div class="dm-name"><strong>${r.best.brand}</strong> ${r.best.name}</div><div class="dm-meta">${r.best.unit} · ¥${r.best.monthly_cost}/月 · ${r.simInfo.reason}</div></td>
+        <td><div class="dm-sim-cell"><span class="dm-sim-num">${r.simInfo.sim}%</span><div class="dm-sim-track"><i style="width:${r.simInfo.sim}%;"></i></div></div></td>
         <td><span class="tier-pill ${r.tier.cls}">${r.tier.txt}</span></td>
-        <td>${r.t.score} → <strong>${r.best.score}</strong></td>
-        <td>-¥${r.mSave}/月</td>
-        <td style="color:#57068C;font-weight:800;">¥${r.ySave.toLocaleString()}/年</td>
-        <td><button type="button" class="btn-save-sm" data-pick="${r.t.id}">查看全部平替</button></td>
+        <td class="dm-num">${r.t.score} → <strong>${r.best.score}</strong></td>
+        <td class="dm-num dm-save">¥${r.ySave.toLocaleString()}/年<div class="dm-meta">-¥${r.mSave}/月</div></td>
+        <td style="text-align:right;"><button type="button" class="btn-save-sm" data-pick="${r.t.id}">展开备选</button></td>
       </tr>
     `).join('') || '<tr><td colspan="7" style="text-align:center;color:#6D6D6D;">该分类暂无高差价平替对，可在上方选择器自由匹配。</td></tr>';
     mTbody.querySelectorAll('[data-pick]').forEach(btn => {
