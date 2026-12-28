@@ -1209,6 +1209,262 @@ main .band{
   .sw-btn-primary, .sw-btn-ghost{flex:1 1 auto;text-align:center;}
 }
 </style>
+<style id="v55-report-and-print-css">
+/* === v55 Screen UX & Report Polish === */
+#faceCanvas{touch-action:none !important;user-select:none !important;-webkit-user-select:none !important;cursor:crosshair;}
+.sw-photo-tips{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px 14px;
+  font-size:11.5px;
+  color:#6D6D6D;
+  margin-top:2px;
+}
+.sw-photo-tips span{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.sw-photo-tips span::before{
+  content:"";
+  width:5px;
+  height:5px;
+  background:#AB82C5;
+  display:inline-block;
+}
+.drop-zone.is-compact{padding:12px 14px !important;gap:6px !important;}
+.drop-zone.is-drag{border-color:#57068C !important;background:#EEE6F3 !important;}
+.demo-btn.is-active{border-color:#57068C !important;background:#EEE6F3 !important;color:#330662 !important;}
+.rp-summary-strip{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid #D6D6D6;
+  border-bottom:1px solid #D6D6D6;
+  background:#F7F5FA;
+  margin:0 0 18px;
+}
+.rp-sum-cell{
+  padding:12px 14px;
+  border-right:1px solid #D6D6D6;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.rp-sum-cell:last-child{border-right:none;}
+.rp-sum-k{font-size:11px;color:#6D6D6D;font-weight:600;}
+.rp-sum-v{font-size:16px;color:#330662;font-weight:800;font-variant-numeric:tabular-nums;}
+.rp-disclaimer{
+  margin-top:18px;
+  padding-top:12px;
+  border-top:1px solid #D6D6D6;
+  font-size:11.5px;
+  color:#6D6D6D;
+  line-height:1.6;
+}
+@media (max-width: 640px){
+  .rp-summary-strip{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .rp-sum-cell:nth-child(2){border-right:none;}
+  .rp-sum-cell:nth-child(1), .rp-sum-cell:nth-child(2){border-bottom:1px solid #D6D6D6;}
+  .demo-btn{min-height:40px !important;}
+}
+
+/* === v55 UNIFIED SWISS LAB A4 PRINT STYLESHEET (overrides all screen !important) === */
+@media print{
+  @page{
+    size:A4 portrait;
+    margin:13mm 12mm 14mm 12mm;
+    @top-left{
+      content:"DE 循证肌研所 · 肤况初筛报告单";
+      font:700 7.5pt/1 "Inter","PingFang SC","Microsoft YaHei",sans-serif;
+      color:#6D6D6D;
+    }
+    @top-right{
+      content:"非医疗诊断 · 仅作日常护肤参考";
+      font:600 7pt/1 "Inter","PingFang SC","Microsoft YaHei",sans-serif;
+      color:#6D6D6D;
+    }
+    @bottom-left{
+      content:"wanghaofuture.github.io/anti-aging · 本地运算零传图";
+      font:600 7pt/1 "Inter","PingFang SC","Microsoft YaHei",sans-serif;
+      color:#6D6D6D;
+    }
+    @bottom-right{
+      content:"第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font:700 7pt/1 "Inter","PingFang SC","Microsoft YaHei",sans-serif;
+      color:#330662;
+    }
+  }
+  @page :first{
+    @top-left{content:none;}
+    @top-right{content:none;}
+  }
+
+  *{
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    transition:none !important;
+    animation:none !important;
+  }
+  html, body{
+    background:#FFFFFF !important;
+    color:#141414 !important;
+    font-size:9pt !important;
+    line-height:1.45 !important;
+    margin:0 !important;
+    padding:0 !important;
+  }
+
+  .util-strip, .masthead, .site-footer, .site-footer.de-footer-v12,
+  .de-ft-clocks, #dePrivacyBackdrop, #scrollProgress, .skip-link,
+  main .page-hero, .ai-lab-grid, .rp-actions, .scan-overlay,
+  #de-ai-fab, #de-ai-drawer, #skinHistBox, .no-print,
+  button, #geminiRetryBtn, #clrHistBtn, #deScrollTopBtn, #deGlobalBackupBar{
+    display:none !important;
+  }
+
+  .container{max-width:100% !important;padding:0 !important;margin:0 !important;}
+  main .band, .band, .band-alt{
+    background:#FFFFFF !important;
+    padding:0 !important;
+    margin:0 !important;
+    border:none !important;
+  }
+
+  #reportWrap{display:none !important;}
+  #reportWrap.is-show{
+    display:block !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
+    background:#FFFFFF !important;
+  }
+
+  .print-only{display:block !important;}
+  .print-doc-head{
+    display:flex !important;
+    justify-content:space-between !important;
+    align-items:flex-end !important;
+    border-bottom:2pt solid #57068C !important;
+    padding-bottom:6pt !important;
+    margin-bottom:7pt !important;
+  }
+  .print-doc-brand{font-size:7.5pt;font-weight:800;color:#57068C;letter-spacing:0.06em;}
+  .print-doc-title{font-size:14pt;font-weight:800;color:#000000;margin:2pt 0 0;}
+  .print-doc-meta{text-align:right;font-size:7.5pt;color:#404040;line-height:1.45;font-variant-numeric:tabular-nums;}
+  .print-meta-strip{
+    display:grid !important;
+    grid-template-columns:repeat(4,1fr);
+    gap:6pt;
+    border:0.5pt solid #D6D6D6;
+    border-left:2pt solid #57068C;
+    background:#F7F5FA;
+    padding:4.5pt 7pt;
+    margin-bottom:8pt;
+    font-size:7.2pt;
+    color:#333333;
+  }
+
+  .rp-top{border-bottom:0.75pt solid #D6D6D6 !important;padding:0 0 5pt !important;margin-bottom:6pt !important;}
+  .rp-top h2{font-size:12pt !important;margin:1pt 0 0 !important;color:#000000 !important;}
+  .rp-summary-strip{margin:0 0 8pt !important;border:0.6pt solid #D6D6D6 !important;background:#F7F5FA !important;break-inside:avoid;}
+  .rp-sum-cell{padding:5pt 7pt !important;}
+  .rp-sum-k{font-size:6.5pt !important;}
+  .rp-sum-v{font-size:10.5pt !important;color:#330662 !important;}
+
+  /* Ink-saver safe badges (never white-on-white!) */
+  .cl-badge-tag, .cl-badge-tag.alt, .gemini-badge{
+    background:#FFFFFF !important;
+    color:#330662 !important;
+    border:0.75pt solid #57068C !important;
+    padding:0.5pt 4pt !important;
+    font-size:7pt !important;
+    font-weight:800 !important;
+  }
+  .cl-zones span{border:0.5pt solid #B8B8B8 !important;padding:2pt 3pt !important;font-size:6.8pt !important;}
+  .cl-z1{background:#FFFFFF !important;color:#404040 !important;}
+  .cl-z2{background:#EEE6F3 !important;color:#330662 !important;}
+  .cl-z3{background:#FFFFFF !important;color:#330662 !important;border:1pt solid #330662 !important;}
+
+  #clinicPanel.is-show{
+    display:block !important;
+    margin:0 0 8pt !important;
+    padding:7pt 9pt !important;
+    border:0.6pt solid #D6D6D6 !important;
+    border-top:2pt solid #57068C !important;
+    break-inside:avoid;
+  }
+  .cl-row{padding:2.5pt 0 !important;border-bottom:0.5pt solid #EEEEEE !important;break-inside:avoid;}
+  .cl-track{height:6.5pt !important;background:#FFFFFF !important;border:0.5pt solid #B8B8B8 !important;}
+  .cl-fill{background:#57068C !important;border-right:1.5pt solid #330662 !important;}
+
+  #metricGrid{
+    display:grid !important;
+    grid-template-columns:repeat(5,1fr) !important;
+    gap:5pt !important;
+    margin:0 0 8pt !important;
+    break-inside:avoid;
+  }
+  #metricGrid .m-card{
+    border:0.6pt solid #D6D6D6 !important;
+    border-top:1.5pt solid #57068C !important;
+    padding:5pt 6pt !important;
+    background:#FFFFFF !important;
+    break-inside:avoid;
+  }
+  #metricGrid .mv{font-size:11.5pt !important;font-variant-numeric:tabular-nums !important;}
+  #metricGrid .m-bar{height:3.5pt !important;background:#FFFFFF !important;border:0.5pt solid #B8B8B8 !important;}
+  #metricGrid .m-bar i{background:#57068C !important;}
+
+  #skinTrendWrap{
+    margin:0 0 8pt !important;
+    padding:6pt 8pt !important;
+    border:0.6pt solid #D6D6D6 !important;
+    border-top:1.5pt solid #57068C !important;
+    background:#FFFFFF !important;
+    break-inside:avoid;
+  }
+  #skinTrendSvgBox{overflow:visible !important;}
+  #skinTrendSvgBox svg{max-width:100% !important;max-height:44mm !important;height:auto !important;}
+
+  .rp-rx-section{break-inside:avoid;page-break-inside:avoid;margin-bottom:8pt !important;}
+  .rp-rx-section h3{font-size:10pt !important;margin:0 0 2pt !important;break-after:avoid;}
+  #rxSub{font-size:7.5pt !important;margin:0 0 5pt !important;}
+  #rxGrid{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:6pt !important;margin:4pt 0 6pt !important;break-inside:avoid;}
+  #rxGrid .rx-card{border:0.6pt solid #B8B8B8 !important;border-top:2pt solid #57068C !important;padding:6pt 7pt !important;background:#FFFFFF !important;break-inside:avoid;}
+  #rxGrid .rx-card a{display:none !important;}
+  #rxWarn{background:#FFFFFF !important;border:0.6pt solid #D6D6D6 !important;border-left:2.5pt solid #57068C !important;padding:5pt 8pt !important;font-size:7.5pt !important;break-inside:avoid;}
+
+  #geminiInsightBox[data-state="loading"],
+  #geminiInsightBox[data-state="error"]{display:none !important;}
+  #geminiInsightBox{
+    background:#FFFFFF !important;
+    border:0.6pt solid #B8B8B8 !important;
+    border-left:2.5pt solid #57068C !important;
+    padding:7pt 9pt !important;
+    margin-top:6pt !important;
+    break-inside:auto;
+  }
+  .gemini-insight-head{break-after:avoid;}
+  #geminiInsightBody{font-size:8pt !important;line-height:1.55 !important;color:#141414 !important;}
+
+  .rp-disclaimer{margin-top:8pt !important;padding-top:5pt !important;font-size:6.8pt !important;break-inside:avoid;}
+  .print-sign-row{
+    display:grid !important;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:10pt;
+    margin-top:8pt;
+    padding-top:6pt;
+    border-top:0.75pt solid #141414;
+    font-size:7.2pt;
+    color:#404040;
+    break-inside:avoid;
+  }
+  h2, h3, h4{break-after:avoid;}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -1257,6 +1513,7 @@ main .band{
               <button type="button" class="sw-btn-ghost" id="clearPhotoBtn">清除照片</button>
             </div>
             <span class="sw-drop-hint">支持点击上传或拖拽正脸素颜照，原图仅在本地处理</span>
+            <div class="sw-photo-tips" aria-label="拍摄建议"><span>自然光面向光源</span><span>正脸无遮挡</span><span>关闭美颜与滤镜</span></div>
             <input type="file" id="fileInput" accept="image/*" hidden>
           </div>
           <div class="demo-row">
@@ -1319,7 +1576,8 @@ main .band{
       </div>
 
       <section class="report-wrap" id="reportWrap" aria-live="polite">
-        <div class="print-only print-doc-head"><div><div class="print-doc-brand">DE 循证肌研所 · DERMA EVIDENCE LAB</div><div class="print-doc-title">AI 五区肤况光学初筛与专属抗老报告单</div></div><div class="print-doc-meta">生成时间：<span class="print-date"></span><br>文档类型：个人消费决策参考报告</div></div>
+        <div class="print-only print-doc-head"><div><div class="print-doc-brand">DE 循证肌研所 · DERMA EVIDENCE LAB</div><div class="print-doc-title">肤况初筛与护肤方案报告单</div></div><div class="print-doc-meta">报告编号：<span class="print-doc-id">—</span><br>生成时间：<span class="print-date">—</span></div></div>
+        <div class="print-only print-meta-strip" id="printMetaStrip"></div>
         <div class="rp-top">
           <div>
             <span class="eyebrow" id="rpTag">LOCAL OPTICAL + AI REPORT</span>
@@ -1329,6 +1587,13 @@ main .band{
             <button type="button" class="rp-btn solid" id="rpSaveBtn">一键存入「我的档案」</button>
             <button type="button" class="rp-btn" id="rpPrintBtn">打印 / 导出 PDF</button>
           </div>
+        </div>
+
+        <div class="rp-summary-strip" id="rpSummaryStrip" aria-label="报告核心结论" style="display:none;">
+          <div class="rp-sum-cell"><span class="rp-sum-k">综合分型</span><strong class="rp-sum-v" id="rpSumType">—</strong></div>
+          <div class="rp-sum-cell"><span class="rp-sum-k">优先关注</span><strong class="rp-sum-v" id="rpSumTop">—</strong></div>
+          <div class="rp-sum-cell"><span class="rp-sum-k">估算月耗</span><strong class="rp-sum-v" id="rpSumCost">—</strong></div>
+          <div class="rp-sum-cell"><span class="rp-sum-k">安全状态</span><strong class="rp-sum-v" id="rpSumSafe">—</strong></div>
         </div>
         <div id="clinicPanel" aria-label="专业级七维光学皮肤检测视图">
           <div class="cl-type-card">
@@ -1361,10 +1626,10 @@ main .band{
           <div id="skinTrendSvgBox" style="width:100%;overflow-x:auto;"></div>
           <div id="skinTrendHint" style="font-size:11.5px;color:#6D6D6D;margin-top:6px;"></div>
         </div>
-        <h3 style="margin:0 0 6px;font-size:17px;color:#000;">AI 匹配专属早晚与防晒方案（实时取自 137 款真实单品库）</h3>
+        <div class="rp-section rp-rx-section"><h3 style="margin:0 0 6px;font-size:17px;color:#000;">AI 匹配专属早晚与防晒方案（实时取自 137 款真实单品库）</h3>
         <p style="margin:0;font-size:13px;color:#6D6D6D;" id="rxSub"></p>
         <div class="rx-grid" id="rxGrid"></div>
-        <div class="rx-warn" id="rxWarn"></div>
+        <div class="rx-warn" id="rxWarn"></div></div>
         <div class="gemini-insight" id="geminiInsightBox" style="display:none;">
           <div class="gemini-insight-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:14px;color:#330662;">✦ Gemini AI 实时个性化深度解读</strong>
@@ -1382,7 +1647,16 @@ main .band{
           </div>
           <div id="skinHistBody" style="font-size:13px;color:#141414;"></div>
         </div>
-        <div class="print-only print-doc-foot"><span>本报告基于本地像素运算与公开配方数据生成，不构成医疗诊断。如有持续渗出、剧痛或异常色斑请线下就诊皮肤科。</span><span>wanghaofuture.github.io/anti-aging</span></div>
+  
+        <div class="rp-disclaimer">
+          本报告基于手机可见光本地图像估算与站内成分库匹配，仅供日常护肤参考，不构成医疗诊断。受拍摄光线、白平衡与美颜算法影响，适合同光源纵向对比；如出现持续渗出、剧烈刺痛或严重色素异常，请优先线下就诊皮肤科。
+        </div>
+        <div class="print-only print-sign-row">
+          <div><strong>建议复测周期：</strong>4–6 周（同自然光、无美颜）</div>
+          <div><strong>下次复测记录：</strong>____ 年 __ 月 __ 日</div>
+          <div><strong>个人备注 / 耐受记录：</strong>________________</div>
+        </div>
+      <div class="print-only print-doc-foot"><span>本报告基于本地像素运算与公开配方数据生成，不构成医疗诊断。如有持续渗出、剧痛或异常色斑请线下就诊皮肤科。</span><span>wanghaofuture.github.io/anti-aging</span></div>
       </section>
     </div>
   </section>
@@ -1542,14 +1816,33 @@ main .band{
     lastGeminiPayload = null;
   }
 
+  const DEFAULT_ROI = { x: 0.25, y: 0.14, w: 0.5, h: 0.72 };
+  const cleanCanvas = document.createElement('canvas');
+  cleanCanvas.width = canvas ? canvas.width : 600;
+  cleanCanvas.height = canvas ? canvas.height : 450;
+  const cleanCtx = cleanCanvas.getContext('2d');
+  window.deCleanCanvas = cleanCanvas;
+
+  function syncToolbarBtns(){
+    const rBtn = document.getElementById('resetRoiBtn');
+    const cBtn = document.getElementById('clearPhotoBtn');
+    const hasPhoto = Boolean(loadedImg);
+    const hasDemo = Boolean(demoMode);
+    if (rBtn){ rBtn.disabled = !hasPhoto; rBtn.style.opacity = hasPhoto ? '1' : '0.45'; }
+    if (cBtn){ cBtn.disabled = !(hasPhoto || hasDemo); cBtn.style.opacity = (hasPhoto || hasDemo) ? '1' : '0.45'; }
+    if (dropZone){ dropZone.classList.toggle('is-compact', hasPhoto); }
+  }
+
   function clearAllPhotoState(){
     loadedImg = null;
     demoMode = null;
     faceGateResult = null;
-    roi = { x: 0.25, y: 0.16, w: 0.5, h: 0.64 };
+    roi = Object.assign({}, DEFAULT_ROI);
     if (fileInput) fileInput.value = '';
     if (canvasWrap) canvasWrap.style.display = 'none';
     if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (cleanCtx) cleanCtx.clearRect(0, 0, cleanCanvas.width, cleanCanvas.height);
+    document.querySelectorAll('.demo-btn.is-active').forEach(b => b.classList.remove('is-active'));
     if (faceGateBox){
       faceGateBox.className = 'face-gate-box';
       faceGateBox.style.display = '';
@@ -1559,9 +1852,10 @@ main .band{
     if (nw) nw.classList.remove('is-show');
     if (dropZone) dropZone.classList.remove('is-warn');
     const rs = document.getElementById('roiStatus');
-    if (rs) rs.textContent = '可在画面上拖拽框选面部核心区（默认居中取样）';
+    if (rs) rs.textContent = '可在画面上拖拽调整面部取样范围';
     clearReport();
     syncRunBtnState();
+    syncToolbarBtns();
     if (dropZone && dropZone.scrollIntoView){
       dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -1576,13 +1870,18 @@ main .band{
   function drawScene(){
     if (!loadedImg) return;
     const cw = canvas.width, ch = canvas.height;
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.fillStyle = '#141414';
-    ctx.fillRect(0, 0, cw, ch);
+    if (cleanCanvas.width !== cw || cleanCanvas.height !== ch){
+      cleanCanvas.width = cw; cleanCanvas.height = ch;
+    }
+    cleanCtx.clearRect(0, 0, cw, ch);
+    cleanCtx.fillStyle = '#1A1622';
+    cleanCtx.fillRect(0, 0, cw, ch);
     const scale = Math.min(cw / loadedImg.width, ch / loadedImg.height);
     const dw = loadedImg.width * scale, dh = loadedImg.height * scale;
     const ox = (cw - dw) / 2, oy = (ch - dh) / 2;
-    ctx.drawImage(loadedImg, ox, oy, dw, dh);
+    cleanCtx.drawImage(loadedImg, ox, oy, dw, dh);
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(cleanCanvas, 0, 0);
 
     if (faceGateResult && !faceGateResult.ok){
       // Rejected overlay — clear visual block
@@ -1604,13 +1903,56 @@ main .band{
       return;
     }
 
-    // Valid face ROI overlay
+    // Valid face ROI overlay + live 5-zone translucent hairline guide + crisp Swiss corner L-brackets
     const rx = roi.x * cw, ry = roi.y * ch, rw = roi.w * cw, rh = roi.h * ch;
-    ctx.strokeStyle = '#8900E1';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(rx, ry, rw, rh);
-    ctx.fillStyle = 'rgba(87,6,140,0.10)';
+    ctx.fillStyle = 'rgba(87,6,140,0.06)';
     ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeStyle = '#8900E1';
+    ctx.lineWidth = 2.2;
+    ctx.strokeRect(rx, ry, rw, rh);
+    // Subtle internal 5-zone guide boxes (matches sampling coordinates)
+    const zones = [
+      { x:0.24, y:0.08, w:0.52, h:0.16, t:'额' },
+      { x:0.18, y:0.38, w:0.20, h:0.10, t:'' },
+      { x:0.62, y:0.38, w:0.20, h:0.10, t:'' },
+      { x:0.41, y:0.28, w:0.18, h:0.30, t:'T' },
+      { x:0.13, y:0.48, w:0.24, h:0.22, t:'颊' },
+      { x:0.63, y:0.48, w:0.24, h:0.22, t:'颊' },
+      { x:0.30, y:0.74, w:0.40, h:0.16, t:'颌' }
+    ];
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.48)';
+    ctx.lineWidth = 1;
+    ctx.font = '600 10px "Inter","PingFang SC",sans-serif';
+    ctx.textAlign = 'center';
+    zones.forEach(z => {
+      const zx = rx + z.x * rw, zy = ry + z.y * rh, zw = z.w * rw, zh = z.h * rh;
+      ctx.strokeRect(zx, zy, zw, zh);
+      if (z.t && rw > 120){
+        ctx.fillStyle = 'rgba(17,17,20,0.52)';
+        ctx.fillRect(zx + zw/2 - 9, zy + 2, 18, 13);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(z.t, zx + zw/2, zy + 12);
+      }
+    });
+    // Crisp 0px Swiss L-bracket corner handles
+    const hl = 12;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3;
+    const corners = [
+      [[rx, ry+hl],[rx, ry],[rx+hl, ry]],
+      [[rx+rw-hl, ry],[rx+rw, ry],[rx+rw, ry+hl]],
+      [[rx, ry+rh-hl],[rx, ry+rh],[rx+hl, ry+rh]],
+      [[rx+rw-hl, ry+rh],[rx+rw, ry+rh],[rx+rw, ry+rh-hl]]
+    ];
+    corners.forEach(pts => {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      ctx.lineTo(pts[1][0], pts[1][1]);
+      ctx.lineTo(pts[2][0], pts[2][1]);
+      ctx.stroke();
+    });
+    ctx.restore();
   }
 
   // Dual-Stage Precision Real Human Face & Non-Cartoon Gate (100% local, zero upload)
@@ -2060,6 +2402,7 @@ main .band{
         }
         const res = await detectHumanFaceLocal(img);
         faceGateResult = res;
+      syncToolbarBtns();
         if (res.ok && res.roi){
           roi = res.roi;
         }
@@ -2079,116 +2422,316 @@ main .band{
   dropZone.addEventListener('dragleave', () => { dropZone.style.background = '#F7F5FA'; });
   dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.style.background = '#F7F5FA'; handleFile(e.dataTransfer.files[0]); });
 
-  canvas.addEventListener('mousedown', e => {
-    if (!loadedImg || (faceGateResult && !faceGateResult.ok)) return;
+  let dragMode = 'new', dragOrig = null;
+  function getNormPt(e){
     const r = canvas.getBoundingClientRect();
-    dragging = true;
-    startPt = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
-  });
-  canvas.addEventListener('mousemove', e => {
-    if (!dragging || !loadedImg || (faceGateResult && !faceGateResult.ok)) return;
-    const r = canvas.getBoundingClientRect();
-    const cur = { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) };
-    roi = {
-      x: Math.min(startPt.x, cur.x),
-      y: Math.min(startPt.y, cur.y),
-      w: Math.max(0.08, Math.abs(cur.x - startPt.x)),
-      h: Math.max(0.08, Math.abs(cur.y - startPt.y))
+    return {
+      x: Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))),
+      y: Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)))
     };
-    drawScene();
+  }
+  function hitTestRoi(pt){
+    const tol = 0.055;
+    const l = roi.x, r = roi.x + roi.w, t = roi.y, b = roi.y + roi.h;
+    const nearL = Math.abs(pt.x - l) < tol, nearR = Math.abs(pt.x - r) < tol;
+    const nearT = Math.abs(pt.y - t) < tol, nearB = Math.abs(pt.y - b) < tol;
+    if (nearL && nearT) return 'nw';
+    if (nearR && nearT) return 'ne';
+    if (nearL && nearB) return 'sw';
+    if (nearR && nearB) return 'se';
+    if (pt.x >= l && pt.x <= r && pt.y >= t && pt.y <= b) return 'move';
+    return 'new';
+  }
+  canvas.addEventListener('pointerdown', e => {
+    if (!loadedImg || (faceGateResult && !faceGateResult.ok)) return;
+    if (canvas.setPointerCapture){ try { canvas.setPointerCapture(e.pointerId); } catch(_){} }
+    startPt = getNormPt(e);
+    dragOrig = Object.assign({}, roi);
+    dragMode = hitTestRoi(startPt);
+    dragging = true;
   });
-  window.addEventListener('mouseup', () => { dragging = false; });
-  resetRoiBtn.addEventListener('click', () => {
-    if (faceGateResult && faceGateResult.ok && faceGateResult.roi){
-      roi = Object.assign({}, faceGateResult.roi);
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging || !loadedImg || (faceGateResult && !faceGateResult.ok)) return;
+    const cur = getNormPt(e);
+    const dx = cur.x - startPt.x, dy = cur.y - startPt.y;
+    const minS = 0.14;
+    if (dragMode === 'move'){
+      roi.x = Math.max(0, Math.min(1 - dragOrig.w, dragOrig.x + dx));
+      roi.y = Math.max(0, Math.min(1 - dragOrig.h, dragOrig.y + dy));
+    } else if (dragMode === 'nw'){
+      const nx = Math.max(0, Math.min(dragOrig.x + dragOrig.w - minS, dragOrig.x + dx));
+      const ny = Math.max(0, Math.min(dragOrig.y + dragOrig.h - minS, dragOrig.y + dy));
+      roi = { x: nx, y: ny, w: dragOrig.x + dragOrig.w - nx, h: dragOrig.y + dragOrig.h - ny };
+    } else if (dragMode === 'ne'){
+      const ny = Math.max(0, Math.min(dragOrig.y + dragOrig.h - minS, dragOrig.y + dy));
+      roi = { x: dragOrig.x, y: ny, w: Math.max(minS, Math.min(1 - dragOrig.x, dragOrig.w + dx)), h: dragOrig.y + dragOrig.h - ny };
+    } else if (dragMode === 'sw'){
+      const nx = Math.max(0, Math.min(dragOrig.x + dragOrig.w - minS, dragOrig.x + dx));
+      roi = { x: nx, y: dragOrig.y, w: dragOrig.x + dragOrig.w - nx, h: Math.max(minS, Math.min(1 - dragOrig.y, dragOrig.h + dy)) };
+    } else if (dragMode === 'se'){
+      roi = { x: dragOrig.x, y: dragOrig.y, w: Math.max(minS, Math.min(1 - dragOrig.x, dragOrig.w + dx)), h: Math.max(minS, Math.min(1 - dragOrig.y, dragOrig.h + dy)) };
     } else {
-      roi = { x: 0.25, y: 0.14, w: 0.5, h: 0.72 };
+      roi = {
+        x: Math.min(startPt.x, cur.x),
+        y: Math.min(startPt.y, cur.y),
+        w: Math.max(minS, Math.abs(cur.x - startPt.x)),
+        h: Math.max(minS, Math.abs(cur.y - startPt.y))
+      };
     }
     drawScene();
   });
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false;
+    const rs = document.getElementById('roiStatus');
+    const rw = document.getElementById('reportWrap');
+    if (rs && rw && rw.classList.contains('is-show')){
+      rs.textContent = '取样范围已调整，点击「生成肤况分析报告」更新结果';
+    }
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  resetRoiBtn.addEventListener('click', () => {
+    roi = (faceGateResult && faceGateResult.ok && faceGateResult.roi)
+      ? Object.assign({}, faceGateResult.roi)
+      : Object.assign({}, DEFAULT_ROI);
+    drawScene();
+    const rs = document.getElementById('roiStatus');
+    if (rs) rs.textContent = '已恢复自动取样范围';
+  });
+  syncToolbarBtns();
 
   // RGB -> simple L* and a* approximation
   // v50: True CIE L*a*b* + mild Gray-World WB + YCbCr Skin-Mask Sampling (zero CDN dependency, 100% local)
+  // v56: Exact D65 CIE L*a*b* + 5-Zone Dual-Mask Optical Engine (100% local Canvas, zero CDN)
   function srgbToLab(r8, g8, b8){
     function lin(c){ c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
     const r = lin(r8), g = lin(g8), b = lin(b8);
-    // D65 sRGB -> XYZ
     const X = (r * 0.4124564 + g * 0.3575761 + b * 0.1804375) / 0.95047;
     const Y = (r * 0.2126729 + g * 0.7151522 + b * 0.0721750) / 1.00000;
     const Z = (r * 0.0193339 + g * 0.1191920 + b * 0.9503041) / 1.08883;
-    function f(t){ return t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116); }
+    const EPS = 216 / 24389, KAPPA = 24389 / 27;
+    function f(t){ return t > EPS ? Math.cbrt(t) : ((KAPPA * t + 16) / 116); }
     const fx = f(X), fy = f(Y), fz = f(Z);
     return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
   }
+  function pctOf(sorted, p){
+    if (!sorted.length) return 0;
+    const idx = Math.max(0, Math.min(sorted.length - 1, Math.floor(p * (sorted.length - 1))));
+    return sorted[idx];
+  }
   function sampleImageMetrics(){
     const cw = canvas.width, ch = canvas.height;
-    const rx = Math.floor(roi.x * cw), ry = Math.floor(roi.y * ch);
-    const rw = Math.max(16, Math.floor(roi.w * cw)), rh = Math.max(16, Math.floor(roi.h * ch));
-    const data = ctx.getImageData(rx, ry, rw, rh).data;
-    // Pass 1: mild Gray-World white-balance gain from full ROI (clamped to avoid over-correction)
-    let gr = 0, gg = 0, gb = 0, gCnt = 0;
-    for (let y = 0; y < rh; y += 4){
-      for (let x = 0; x < rw; x += 4){
-        const i = (y * rw + x) * 4;
-        gr += data[i]; gg += data[i+1]; gb += data[i+2]; gCnt++;
-      }
-    }
-    const avgAll = Math.max(1, (gr + gg + gb) / (3 * Math.max(1, gCnt)));
-    const clampG = v => Math.max(0.86, Math.min(1.16, v));
-    const kr = clampG(avgAll / Math.max(1, gr / Math.max(1, gCnt)));
-    const kg = clampG(avgAll / Math.max(1, gg / Math.max(1, gCnt)));
-    const kb = clampG(avgAll / Math.max(1, gb / Math.max(1, gCnt)));
+    const rx = Math.max(0, Math.floor(roi.x * cw)), ry = Math.max(0, Math.floor(roi.y * ch));
+    const rw = Math.max(24, Math.min(cw - rx, Math.floor(roi.w * cw)));
+    const rh = Math.max(24, Math.min(ch - ry, Math.floor(roi.h * ch)));
+    const _sCtx = (cleanCanvas && cleanCanvas.width === cw) ? cleanCtx : ctx;
+    const data = _sCtx.getImageData(rx, ry, rw, rh).data;
 
-    // Pass 2: YCbCr skin-mask filtering (excludes hair/brows/eyes/lips/background from Lab metrics)
-    let sumL = 0, sumA = 0, sumB = 0, sumL2 = 0, n = 0;
-    let lSide = 0, lN = 0, rSide = 0, rN = 0;
-    let brightCount = 0, gradSum = 0, skinUsed = 0;
-    for (let y = 0; y < rh; y += 2){
-      for (let x = 0; x < rw; x += 2){
+    // Pass 1: Neutral-highlight-first + damped Gray-World white balance (protects warm skin tones!)
+    let nr = 0, ng = 0, nb = 0, nCnt = 0;
+    let gr = 0, gg = 0, gb = 0, gCnt = 0;
+    let overExp = 0, underExp = 0;
+    for (let y = 0; y < rh; y += 3){
+      for (let x = 0; x < rw; x += 3){
         const i = (y * rw + x) * 4;
-        const rRaw = data[i], gRaw = data[i+1], bRaw = data[i+2];
-        const r = Math.min(255, rRaw * kr), g = Math.min(255, gRaw * kg), b = Math.min(255, bRaw * kb);
+        const r = data[i], g = data[i+1], b = data[i+2];
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        const sat = mx === 0 ? 0 : (mx - mn) / mx;
         const Yy = 0.299 * r + 0.587 * g + 0.114 * b;
-        const Cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
-        const Cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
-        const isSkin = (Yy > 38 && Yy < 248 && Cb >= 74 && Cb <= 132 && Cr >= 129 && Cr <= 178 && r >= g - 4 && r > b);
-        if (!isSkin) continue;
-        skinUsed++;
-        const lab = srgbToLab(r, g, b);
-        sumL += lab.L; sumL2 += lab.L * lab.L; sumA += lab.a; sumB += lab.b; n++;
-        if (lab.L > 86) brightCount++;
-        if (x < rw / 2) { lSide += lab.L; lN++; } else { rSide += lab.L; rN++; }
-        if (x + 2 < rw) {
-          const i2 = (y * rw + x + 2) * 4;
-          const L2 = 0.299 * data[i2] * kr + 0.587 * data[i2+1] * kg + 0.114 * data[i2+2] * kb;
-          gradSum += Math.abs(Yy - L2);
+        gr += r; gg += g; gb += b; gCnt++;
+        if (mx >= 250 || Yy > 246) overExp++;
+        if (Yy < 28) underExp++;
+        if (sat < 0.16 && Yy >= 175 && Yy <= 242){
+          nr += r; ng += g; nb += b; nCnt++;
         }
       }
     }
-    // Fallback if skin mask was too sparse (extreme lighting)
-    if (n < 30){
-      for (let y = 0; y < rh; y += 3){
-        for (let x = 0; x < rw; x += 3){
-          const i = (y * rw + x) * 4;
+    const gDen = Math.max(1, gCnt);
+    const meanGR = gr / gDen, meanGG = gg / gDen, meanGB = gb / gDen;
+    const avgAll = Math.max(1, (meanGR + meanGG + meanGB) / 3);
+    const clampG = v => Math.max(0.90, Math.min(1.12, v));
+    let kr = 1, kg = 1, kb = 1, wbMode = 'raw';
+    if (nCnt >= 80){
+      const mnr = nr / nCnt, mng = ng / nCnt, mnb = nb / nCnt;
+      const mnAvg = Math.max(1, (mnr + mng + mnb) / 3);
+      kr = clampG(mnAvg / Math.max(1, mnr));
+      kg = clampG(mnAvg / Math.max(1, mng));
+      kb = clampG(mnAvg / Math.max(1, mnb));
+      wbMode = 'neutral';
+    } else {
+      const alpha = 0.35;
+      kr = clampG(1 + alpha * (avgAll / Math.max(1, meanGR) - 1));
+      kg = clampG(1 + alpha * (avgAll / Math.max(1, meanGG) - 1));
+      kb = clampG(1 + alpha * (avgAll / Math.max(1, meanGB) - 1));
+      wbMode = 'damped_gw';
+    }
+    const castRatio = (Math.max(meanGR, meanGG, meanGB) - Math.min(meanGR, meanGG, meanGB)) / avgAll;
+
+    // Precompute WB-corrected YCbCr/Lab lookup helper
+    const totalPx = rw * rh;
+    const lumaBuf = new Float32Array(totalPx);
+    for (let y = 0; y < rh; y++){
+      for (let x = 0; x < rw; x++){
+        const idx = y * rw + x, i = idx * 4;
+        const r = Math.min(255, data[i] * kr), g = Math.min(255, data[i+1] * kg), b = Math.min(255, data[i+2] * kb);
+        lumaBuf[idx] = 0.299 * r + 0.587 * g + 0.114 * b;
+      }
+    }
+
+    // 3x3 Laplacian variance on whole ROI for focus/sharpness PQA
+    let lapSum = 0, lap2Sum = 0, lapN = 0;
+    for (let y = 2; y < rh - 2; y += 3){
+      for (let x = 2; x < rw - 2; x += 3){
+        const idx = y * rw + x;
+        const lap = -4 * lumaBuf[idx] + lumaBuf[idx-1] + lumaBuf[idx+1] + lumaBuf[idx-rw] + lumaBuf[idx+rw];
+        lapSum += lap; lap2Sum += lap * lap; lapN++;
+      }
+    }
+    const lapMean = lapSum / Math.max(1, lapN);
+    const sharpness = Math.max(0, lap2Sum / Math.max(1, lapN) - lapMean * lapMean);
+
+    // Helper: sample a specific normalized zone inside ROI with dual-mask (chromaMask vs glareMask) + 3x3 Sobel
+    function sampleZone(fx, fy, fw, fh){
+      const x0 = Math.max(1, Math.floor(rw * fx)), y0 = Math.max(1, Math.floor(rh * fy));
+      const x1 = Math.min(rw - 2, Math.ceil(rw * (fx + fw))), y1 = Math.min(rh - 2, Math.ceil(rh * (fy + fh)));
+      const Ls = [], As = [], Bs = [], Cs = [];
+      let sobSum = 0, gxSum = 0, gySum = 0, texN = 0, allCnt = 0;
+      for (let y = y0; y <= y1; y += 2){
+        for (let x = x0; x <= x1; x += 2){
+          allCnt++;
+          const idx = y * rw + x, i = idx * 4;
           const r = Math.min(255, data[i] * kr), g = Math.min(255, data[i+1] * kg), b = Math.min(255, data[i+2] * kb);
+          const mx = Math.max(data[i], data[i+1], data[i+2]);
+          const Yy = lumaBuf[idx];
+          const Cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+          const Cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+          const isSkinChroma = (Yy > 36 && Yy < 245 && Cb >= 74 && Cb <= 132 && Cr >= 129 && Cr <= 178 && r >= g - 4 && r > b && mx < 245);
+          if (!isSkinChroma) continue;
           const lab = srgbToLab(r, g, b);
-          sumL += lab.L; sumL2 += lab.L * lab.L; sumA += lab.a; sumB += lab.b; n++;
-          if (x < rw / 2) { lSide += lab.L; lN++; } else { rSide += lab.L; rN++; }
+          if (lab.L >= 25 && lab.L <= 90){
+            Ls.push(lab.L); As.push(lab.a); Bs.push(lab.b);
+            Cs.push(Math.hypot(lab.a, lab.b));
+          }
+          // 3x3 Sobel gradients on luma plane
+          const gx = -lumaBuf[idx-rw-1] + lumaBuf[idx-rw+1] - 2*lumaBuf[idx-1] + 2*lumaBuf[idx+1] - lumaBuf[idx+rw-1] + lumaBuf[idx+rw+1];
+          const gy = -lumaBuf[idx-rw-1] - 2*lumaBuf[idx-rw] - lumaBuf[idx-rw+1] + lumaBuf[idx+rw-1] + 2*lumaBuf[idx+rw] + lumaBuf[idx+rw+1];
+          const gm = Math.hypot(gx, gy) / 4;
+          sobSum += gm; gxSum += Math.abs(gx); gySum += Math.abs(gy); texN++;
         }
       }
+      if (Ls.length < 12){
+        return { valid: false, n: Ls.length, L: 62, medL: 62, a: 10, medA: 10, b: 14, medB: 14, spotContrast: 8, darkSpotPct: 0.05, glarePct: 0.04, sobel: 4.5, dirRatio: 1.0, maskPct: 0 };
+      }
+      const sL = Ls.slice().sort((x, y) => x - y);
+      const sA = As.slice().sort((x, y) => x - y);
+      const sB = Bs.slice().sort((x, y) => x - y);
+      const medL = pctOf(sL, 0.5), medA = pctOf(sA, 0.5), medB = pctOf(sB, 0.5);
+      const meanL = Ls.reduce((s, v) => s + v, 0) / Ls.length;
+      const meanA = As.reduce((s, v) => s + v, 0) / As.length;
+      const meanB = Bs.reduce((s, v) => s + v, 0) / Bs.length;
+      const p10 = pctOf(sL, 0.10), p90 = pctOf(sL, 0.90);
+      const madArr = Ls.map(v => Math.abs(v - medL)).sort((x, y) => x - y);
+      const madL = Math.max(2.0, pctOf(madArr, 0.5));
+      let darkCnt = 0, glareCnt = 0, flushCnt = 0;
+      for (let k = 0; k < Ls.length; k++){
+        if (Ls[k] < medL - Math.max(5, 1.5 * madL)) darkCnt++;
+        if (Ls[k] > medL + 13 && Cs[k] < 16) glareCnt++;
+        if (As[k] > medA + 4.0) flushCnt++;
+      }
+      return {
+        valid: true,
+        n: Ls.length,
+        L: meanL, medL, a: meanA, medA, b: meanB, medB,
+        spotContrast: p90 - p10,
+        darkSpotPct: darkCnt / Ls.length,
+        flushPct: flushCnt / Ls.length,
+        glarePct: glareCnt / Ls.length,
+        sobel: sobSum / Math.max(1, texN),
+        dirRatio: gySum / (gxSum + 1e-3),
+        maskPct: Math.round((Ls.length / Math.max(1, allCnt)) * 100)
+      };
     }
-    const meanL = sumL / Math.max(1, n);
-    const stdL = Math.sqrt(Math.max(0, sumL2 / Math.max(1, n) - meanL * meanL));
-    const meanA = sumA / Math.max(1, n);
-    const meanB = sumB / Math.max(1, n);
-    const symDiff = Math.abs((lSide / Math.max(1, lN)) - (rSide / Math.max(1, rN)));
-    const redScore = Math.max(12, Math.min(96, Math.round((meanA - 5) * 3.1 + 26)));
-    const dullScore = Math.max(15, Math.min(95, Math.round((78 - meanL) * 1.15 + stdL * 0.75 + Math.max(0, meanB - 14) * 1.2 + 24)));
-    const oilScore = Math.max(14, Math.min(94, Math.round((brightCount / Math.max(1, n)) * 380 + 22)));
-    const texScore = Math.max(16, Math.min(95, Math.round((gradSum / Math.max(1, n)) * 6.4 + 14)));
-    const symScore = Math.max(40, Math.min(99, Math.round(100 - symDiff * 3.2)));
-    const maskPct = Math.round((skinUsed / Math.max(1, (rw / 2) * (rh / 2))) * 100);
-    return { redScore, dullScore, oilScore, texScore, symScore, source: '本地 CIE L*a*b* 肤区掩码实测（有效肤区 ' + Math.min(100, maskPct) + '%）' };
+
+    // True 5-zone / 7-subregion sampling
+    const zF = sampleZone(0.24, 0.08, 0.52, 0.16);
+    const zEL = sampleZone(0.18, 0.38, 0.20, 0.10);
+    const zER = sampleZone(0.62, 0.38, 0.20, 0.10);
+    const zT = sampleZone(0.41, 0.28, 0.18, 0.30);
+    const zCL = sampleZone(0.13, 0.48, 0.24, 0.22);
+    const zCR = sampleZone(0.63, 0.48, 0.24, 0.22);
+    const zJ = sampleZone(0.30, 0.74, 0.40, 0.16);
+    const zAll = sampleZone(0.05, 0.05, 0.90, 0.90);
+
+    const avg2 = (u, v, k) => (u.valid && v.valid) ? (u[k] + v[k]) / 2 : (u.valid ? u[k] : (v.valid ? v[k] : zAll[k]));
+    const cheekL_a = avg2(zCL, zCR, 'a');
+    const cheek_b = avg2(zCL, zCR, 'b');
+    const cheek_spot = avg2(zCL, zCR, 'spotContrast');
+    const cheek_dark = avg2(zCL, zCR, 'darkSpotPct');
+    const cheek_sobel = avg2(zCL, zCR, 'sobel');
+    const eye_sobel = avg2(zEL, zER, 'sobel');
+    const eye_dir = avg2(zEL, zER, 'dirRatio');
+    const eye_L = avg2(zEL, zER, 'L');
+
+    // Individual Typology Angle (ITA°) for skin-tone-agnostic baseline!
+    const itaDeg = Math.atan2(zAll.medL - 50, Math.max(1, zAll.medB)) * (180 / Math.PI);
+    const itaGroup = itaDeg > 55 ? '极浅肤色' : (itaDeg > 41 ? '浅肤色' : (itaDeg > 28 ? '中等肤色' : (itaDeg > 10 ? '偏深肤色' : '深肤色')));
+    // Expected healthy baseline b* (avoids penalizing naturally warm/deep skin!)
+    const expectedB = itaDeg > 45 ? 12 : (itaDeg > 25 ? 16 : 20);
+    const bExcess = Math.max(0, cheek_b - expectedB);
+    const redHetero = zF.valid ? Math.max(0, cheekL_a - zF.a) : 0;
+    const illumDiff = (zCL.valid && zCR.valid) ? Math.abs(zCL.L - zCR.L) : 0;
+
+    // PQA (Photo Quality Assessment 0-100)
+    const overRate = overExp / gDen, underRate = underExp / gDen;
+    const pqaWarnings = [];
+    let qScore = 100;
+    if (overRate > 0.08){ qScore -= 18; pqaWarnings.push('局部高光偏强/过曝'); }
+    if (underRate > 0.14){ qScore -= 20; pqaWarnings.push('整体偏暗/欠曝'); }
+    if (castRatio > 0.34){ qScore -= 15; pqaWarnings.push('环境光色偏明显'); }
+    if (illumDiff > 10){ qScore -= 14; pqaWarnings.push('左右光线不均'); }
+    if (sharpness < 14){ qScore -= 18; pqaWarnings.push('画面略模糊/失焦'); }
+    const qualityScore = Math.max(25, Math.min(100, Math.round(qScore)));
+
+    // Calibrated scores (skin-tone-fair residual formulas, NO (78 - meanL) dark-skin bias!)
+    const clampS = v => Math.max(12, Math.min(96, Math.round(v)));
+    const redScore = clampS((cheekL_a - 5.5) * 3.0 + redHetero * 2.4 + zAll.flushPct * 28 + 22);
+    const dullScore = clampS(cheek_spot * 2.1 + bExcess * 2.6 + cheek_dark * 95 + 16);
+    const oilScore = clampS(((zT.valid ? zT.glarePct : zAll.glarePct) * 0.65 + avg2(zCL, zCR, 'glarePct') * 0.35) * 420 + 22);
+    const texScore = clampS(cheek_sobel * 3.4 + (zF.valid ? zF.sobel : cheek_sobel) * 1.4 + 12);
+    const symScore = Math.max(40, Math.min(99, Math.round(100 - illumDiff * 3.0)));
+
+    // Pre-computed real 7-dim clinic metrics from actual CIE L*a*b* zones!
+    const clinicZones = {
+      red: redScore,
+      pigment: clampS(cheek_spot * 2.3 + cheek_dark * 120 + 14),
+      oxidation: clampS(bExcess * 3.4 + Math.max(0, cheek_b - 10) * 1.4 + 18),
+      pore: clampS(cheek_sobel * 3.9 + (zT.valid ? zT.sobel * 1.4 : 0) + 12),
+      oil: oilScore,
+      forehead: clampS((zF.valid ? zF.sobel * 3.6 + Math.max(0, zF.dirRatio - 0.9) * 14 : texScore * 0.9) + 12),
+      eye: clampS(eye_sobel * 3.5 + Math.max(0, eye_dir - 0.9) * 12 + 14)
+    };
+
+    const zones = {
+      itaDeg: Number(itaDeg.toFixed(1)),
+      itaGroup,
+      redHetero: Number(redHetero.toFixed(2)),
+      illumDiff: Number(illumDiff.toFixed(1)),
+      forehead: { L: zF.L, a: zF.a, b: zF.b, sobel: zF.sobel, dirRatio: zF.dirRatio },
+      cheekL: { L: zCL.L, a: zCL.a, b: zCL.b },
+      cheekR: { L: zCR.L, a: zCR.a, b: zCR.b },
+      cheek: { spotContrast: cheek_spot, darkSpotPct: cheek_dark, sobel: cheek_sobel },
+      noseT: { glarePct: zT.glarePct, sobel: zT.sobel },
+      eye: { L: eye_L, sobel: eye_sobel, dirRatio: eye_dir },
+      jaw: { L: zJ.L, a: zJ.a, b: zJ.b }
+    };
+    const pqa = { qualityScore, warnings: pqaWarnings, wbMode, overRate, underRate, castRatio, illumDiff, sharpness };
+    return {
+      isReal: true,
+      redScore, dullScore, oilScore, texScore, symScore,
+      clinicZones, zones, pqa,
+      source: '本地五区实测'
+    };
   }
 
   const DEMOS = {
@@ -2360,48 +2903,82 @@ main .band{
 用户自选肤质：${sTypeLabel}｜每月预算上限：¥${bud >= 9000 ? '不限' : bud}
 安全红线勾选：${flags.length ? flags.join('、') : '无'}
 站内初筛匹配单品：${prodCtx}`;
-      lastGeminiPayload = { prompt: aiPrompt, context: prodCtx };
+      const _pqaCtx = (metrics.pqa && metrics.pqa.warnings && metrics.pqa.warnings.length)
+        ? ('拍摄提示：' + metrics.pqa.warnings.join('、') + '（光线质量 ' + metrics.pqa.qualityScore + '/100，建议自然光重拍复核相关指标）')
+        : (metrics.pqa ? ('拍摄条件良好（光线质量 ' + metrics.pqa.qualityScore + '/100）') : '演示样本');
+      const _zInfo = metrics.zones
+        ? ('ITA°=' + metrics.zones.itaDeg + '°（' + metrics.zones.itaGroup + '）｜额头L*=' + metrics.zones.forehead.L.toFixed(1) + ' Sobel=' + metrics.zones.forehead.sobel.toFixed(1) + '｜双颊暗斑对比=' + metrics.zones.cheek.spotContrast.toFixed(1) + ' 泛红差=' + metrics.zones.redHetero.toFixed(1) + '｜T区高光=' + (metrics.zones.noseT.glarePct*100).toFixed(1) + '%')
+        : '演示模式无五区实测原始值';
+      const _profCtx = (window.DEProfile && DEProfile.contextText) ? DEProfile.contextText() : ('肤质：' + sTypeLabel);
+      let _trendCtx = '首次测肤基线，暂无历史对比';
+      try {
+        const _sh = JSON.parse(localStorage.getItem('de_skin_history_v1') || '[]');
+        if (_sh && _sh.length >= 2){
+          const _c = _sh[0], _p = _sh[1];
+          const _fd = (a, b) => { const d = a - b; return d === 0 ? '持平' : (d > 0 ? ('+' + d) : String(d)); };
+          _trendCtx = '较上次（' + (_p.dt || '近期') + '）：红度' + _fd(_c.red, _p.red) + '、暗沉' + _fd(_c.dull, _p.dull) + '、油光' + _fd(_c.oil, _p.oil) + '、纹理' + _fd(_c.tex, _p.tex);
+        }
+      } catch(_){}
+      const structuredFacts = [
+        '【光线与画质】' + _pqaCtx,
+        '【五区光学摘要】' + _zInfo,
+        '【历史趋势】' + _trendCtx,
+        '【档案与在用】' + _profCtx,
+        '【站内已匹配单品】' + prodCtx
+      ].join('\n');
+      const groundedPrompt = aiPrompt + '\n\n' + structuredFacts + '\n\n【硬性约束】仅引用上述实测数据与已匹配单品，禁止编造未列出的品牌、价格或医学诊断；若光线存在提示项，请在第一段提醒重拍复核。';
+      lastGeminiPayload = { prompt: groundedPrompt, context: structuredFacts };
       callGeminiSkinInsight(lastGeminiPayload);
     }
   }
 
+  let geminiCtrl = null, geminiReqId = 0;
   function callGeminiSkinInsight(payload){
-    if (!payload || geminiRetryBusy) return;
+    if (!payload) return;
     const gBox = document.getElementById('geminiInsightBox');
     const gBody = document.getElementById('geminiInsightBody');
     const gTag = document.getElementById('geminiInsightTag');
     const gRetry = document.getElementById('geminiRetryBtn');
     if (!gBox || !gBody || !gTag) return;
+    if (geminiCtrl){ try { geminiCtrl.abort(); } catch(_){} }
+    const myId = ++geminiReqId;
+    geminiCtrl = new AbortController();
     geminiRetryBusy = true;
     gBox.style.display = 'block';
-    gTag.textContent = 'GEMINI ANALYZING…';
-    if (gRetry){ gRetry.disabled = true; gRetry.textContent = '调用中…'; }
-    gBody.textContent = '正在结合你的七维光学检测数值、四维分型与安全红线，让护肤搭子 AI 给你掰开揉碎写报告…';
-    const ctrl = new AbortController();
-    const tmr = setTimeout(() => ctrl.abort(), 30000);
+    gBox.setAttribute('data-state', 'loading');
+    gTag.textContent = '解读生成中';
+    if (gRetry){ gRetry.disabled = true; gRetry.textContent = '生成中…'; }
+    gBody.textContent = '正在结合你的肤况与已选方案生成个性化解读…';
+    const tmr = setTimeout(() => { if (geminiCtrl) try { geminiCtrl.abort(); } catch(_){} }, 30000);
     fetch('https://anti-aging-proxy.netlify.app/.netlify/functions/gemini', {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
       body: JSON.stringify(payload),
-      signal: ctrl.signal
+      signal: geminiCtrl.signal
     }).then(r => r.json()).then(data => {
+      if (myId !== geminiReqId) return;
       clearTimeout(tmr);
       geminiRetryBusy = false;
       if (gRetry){ gRetry.disabled = false; gRetry.textContent = '↻ 刷新重试'; }
       if (data && data.reply) {
-        gTag.textContent = 'GEMINI LIVE';
-        gBody.style.whiteSpace = 'pre-wrap'; gBody.textContent = data.reply.trim();
+        gBox.setAttribute('data-state', 'live');
+        gTag.textContent = '已生成';
+        gBody.style.whiteSpace = 'pre-wrap';
+        gBody.textContent = data.reply.trim();
       } else {
-        gTag.textContent = 'PROXY ERROR';
-        gBody.textContent = '代理已响应但未能生成内容：' + (data && data.error ? data.error : '未知错误') + '。可点击右上角「↻ 刷新重试」重新调用 AI 解读。以上五区光学指标与 ' + (window.FULL_CATALOG ? window.FULL_CATALOG.length : 137) + ' 品库匹配方案均为真实本地计算结果。';
+        gBox.setAttribute('data-state', 'error');
+        gTag.textContent = '暂时繁忙';
+        gBody.textContent = 'AI 解读暂时未能生成，可点击右上角「↻ 刷新重试」。上方肤况评分与早晚单品方案已就绪，不受影响。';
       }
     }).catch(err => {
+      if (myId !== geminiReqId) return;
       clearTimeout(tmr);
       geminiRetryBusy = false;
       if (gRetry){ gRetry.disabled = false; gRetry.textContent = '↻ 刷新重试'; }
       const isTimeout = err && err.name === 'AbortError';
-      gTag.textContent = isTimeout ? 'TIMEOUT' : 'NETWORK ERROR';
-      gBody.textContent = (isTimeout ? '连接 Gemini 代理超时（30 秒）。上游模型可能临时繁忙，请点击右上角「↻ 刷新重试」再试一次。' : '无法连接到 Gemini 代理（' + (err && err.message ? err.message : '网络或跨域被拦截') + '）。请点击右上角「↻ 刷新重试」或稍后重试。') + ' 以上五区光学指标与早晚方案均基于真实像素运算与 ' + (window.FULL_CATALOG ? window.FULL_CATALOG.length : 137) + ' 品库生成。';
+      gBox.setAttribute('data-state', 'error');
+      gTag.textContent = isTimeout ? '连接超时' : '网络异常';
+      gBody.textContent = (isTimeout ? 'AI 解读响应超时，可点击右上角「↻ 刷新重试」。' : '暂时无法连接 AI 服务，可稍后重试。') + ' 上方肤况评分与早晚单品方案已就绪，不受影响。';
     });
   }
   const _gRetryBtn = document.getElementById('geminiRetryBtn');
@@ -2502,8 +3079,39 @@ main .band{
     }
   });
 
-  document.getElementById('rpPrintBtn').addEventListener('click', () => { document.querySelectorAll('.print-date').forEach(el => el.textContent = new Date().toLocaleString('zh-CN')); window.print(); });
-  window.addEventListener('beforeprint', () => { document.querySelectorAll('.print-date').forEach(el => el.textContent = new Date().toLocaleString('zh-CN')); });
+  function preparePrintReport(){
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const ds = now.getFullYear() + pad(now.getMonth()+1) + pad(now.getDate());
+    const idEl = document.querySelector('.print-doc-id');
+    if (idEl && idEl.textContent === '—'){
+      idEl.textContent = 'DE-' + ds + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    }
+    document.querySelectorAll('.print-date').forEach(el => el.textContent = now.toLocaleString('zh-CN'));
+    const ms = document.getElementById('printMetaStrip');
+    if (ms){
+      const st = document.getElementById('sType');
+      const sb = document.getElementById('sBud');
+      const stTxt = st ? st.options[st.selectedIndex].text.split('（')[0] : '—';
+      const sbTxt = sb ? sb.options[sb.selectedIndex].text : '—';
+      const flags = [];
+      if (document.getElementById('flagPreg')?.checked) flags.push('孕哺期');
+      if (document.getElementById('flagAcute')?.checked) flags.push('敏感急性期');
+      if (document.getElementById('flagProc')?.checked) flags.push('近14天项目');
+      if (document.getElementById('flagDrug')?.checked) flags.push('维A用药');
+      ms.innerHTML = '<span><strong>肤质：</strong>' + stTxt + '</span>' +
+        '<span><strong>预算：</strong>' + sbTxt + '</span>' +
+        '<span><strong>红线：</strong>' + (flags.length ? flags.join(' / ') : '无') + '</span>' +
+        '<span><strong>来源：</strong>' + (demoMode ? '演示样本' : '本地实测') + '</span>';
+    }
+    // Lock final bar widths so print/PDF never freezes at 0% mid-transition
+    document.querySelectorAll('#clinicPanel .cl-fill').forEach(el => {
+      const w = el.getAttribute('data-w');
+      if (w != null) el.style.width = w + '%';
+    });
+  }
+  document.getElementById('rpPrintBtn').addEventListener('click', () => { preparePrintReport(); window.print(); });
+  window.addEventListener('beforeprint', preparePrintReport);
   
   // 统一肤况档案预填与自动同步（DEProfile）
   function loadSkinProfile(){
@@ -2550,7 +3158,7 @@ main .band{
     if (!box || !body) return;
     let hist = [];
     try { hist = JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch(e){}
-    if (metrics && metrics.source && metrics.source.indexOf('本地像素实测') >= 0) {
+    if (metrics && (metrics.isReal || (metrics.source && metrics.source.indexOf('实测') >= 0))) {
       hist.unshift({
         dt: new Date().toLocaleDateString('zh-CN') + ' ' + new Date().toTimeString().slice(0,5),
         red: metrics.redScore, dull: metrics.dullScore, oil: metrics.oilScore, tex: metrics.texScore, sym: metrics.symScore
@@ -2577,10 +3185,72 @@ main .band{
       '</tbody></table></div>';
   }
   const clrHB = document.getElementById('clrHistBtn');
-  if (clrHB) clrHB.addEventListener('click', () => {
-    try { localStorage.removeItem(HKEY); } catch(e){}
-    saveAndRenderHistory(null);
-  });
+  if (clrHB){
+    let clrArm = null;
+    clrHB.addEventListener('click', () => {
+      if (!clrArm){
+        clrHB.textContent = '确认清空？';
+        clrArm = setTimeout(() => { clrArm = null; clrHB.textContent = '清空历史'; }, 3000);
+        return;
+      }
+      clearTimeout(clrArm); clrArm = null; clrHB.textContent = '清空历史';
+      try { localStorage.removeItem(HKEY); } catch(e){}
+      saveAndRenderHistory(null);
+      if (window.deDrawSkinTrend) window.deDrawSkinTrend();
+    try {
+      const sumStrip = document.getElementById('rpSummaryStrip');
+      if (sumStrip){
+        sumStrip.style.display = 'grid';
+        const scores = [
+          ['红敏', metrics.redScore],
+          ['暗沉', metrics.dullScore],
+          ['油光', metrics.oilScore],
+          ['纹理', metrics.texScore]
+        ].sort((a,b) => b[1]-a[1]);
+        const codeEl = document.getElementById('rpSumType');
+        const topEl = document.getElementById('rpSumTop');
+        const costEl = document.getElementById('rpSumCost');
+        const safeEl = document.getElementById('rpSumSafe');
+        if (codeEl){
+          const cO = metrics.oilScore >= 58 ? 'O' : 'D';
+          const cS = metrics.redScore >= 55 ? 'S' : 'R';
+          const cP = metrics.dullScore >= 52 ? 'P' : 'N';
+          const cW = metrics.texScore >= 52 ? 'W' : 'T';
+          codeEl.textContent = cO + ' ' + cS + ' ' + cP + ' ' + cW;
+        }
+        if (topEl) topEl.textContent = scores[0][0] + ' (' + scores[0][1] + ')';
+        if (costEl){
+          const mCost = lastPicked.reduce((s,p) => s + (p.monthly_cost || 0), 0);
+          costEl.textContent = mCost ? ('约 ¥' + mCost + '/月') : '—';
+        }
+        if (safeEl){
+          const anyFlag = ['flagPreg','flagAcute','flagProc','flagDrug'].some(id => document.getElementById(id)?.checked);
+          safeEl.textContent = anyFlag ? '温和修护模式' : '常规耐受模式';
+        }
+      }
+      let pqaNote = document.getElementById('rpPqaNote');
+      if (!pqaNote && sumStrip && sumStrip.parentNode){
+        pqaNote = document.createElement('div');
+        pqaNote.id = 'rpPqaNote';
+        pqaNote.style.cssText = 'font-size:12px;color:#404040;background:#FFFFFF;border:1px solid #D6D6D6;border-left:3px solid #AB82C5;padding:7px 12px;margin:-10px 0 16px;line-height:1.5;';
+        sumStrip.parentNode.insertBefore(pqaNote, sumStrip.nextSibling);
+      }
+      if (pqaNote){
+        if (metrics.pqa && metrics.pqa.warnings && metrics.pqa.warnings.length){
+          pqaNote.style.display = 'block';
+          pqaNote.textContent = '拍摄提醒：' + metrics.pqa.warnings.join('、') + '。受光线影响，部分分数波动可能偏大，建议在自然光下正脸重拍对比。';
+        } else if (metrics.pqa){
+          pqaNote.style.display = 'block';
+          pqaNote.textContent = '光线条件良好（' + (metrics.zones ? metrics.zones.itaGroup : '正常肤色基线') + '）· 以上结果为手机可见光初筛参考，非皮肤镜诊断。';
+        } else {
+          pqaNote.style.display = 'none';
+        }
+      }
+      const saveBtn = document.getElementById('rpSaveBtn');
+      if (saveBtn){ saveBtn.textContent = '一键存入「我的档案」'; saveBtn.disabled = false; }
+    } catch(_){}
+    });
+  }
   saveAndRenderHistory(null);
 
   document.getElementById('rpSaveBtn').addEventListener('click', e => {
@@ -3470,7 +4140,7 @@ main .band{
       if (hint) hint.textContent = '仅保存在本机浏览器（零照片存储）。';
       return;
     }
-    var pts = hist.slice(-10);
+    var pts = hist.slice(0, 10).reverse();
     var W = 680, H = 200, PL = 36, PR = 18, PT = 14, PB = 30;
     var pw = W - PL - PR, ph = H - PT - PB;
     function xAt(i){ return PL + (pts.length === 1 ? pw/2 : (i / (pts.length - 1)) * pw); }
@@ -3481,14 +4151,14 @@ main .band{
              '<text x="'+(PL-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#6D6D6D">'+g+'</text>';
     }).join('');
     var xLabels = pts.map(function(p, i){
-      var lbl = String(p.date || p.ts || ('#'+(i+1))).slice(5, 10);
+      var lbl = String(p.dt || p.date || p.ts || ('#'+(i+1))).slice(5, 10);
       return '<text x="'+xAt(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="10" fill="#6D6D6D">'+lbl+'</text>';
     }).join('');
     var series = [
-      { key:'red', color:'#57068C', name:'红度' },
-      { key:'dull', color:'#8900E1', name:'暗沉' },
-      { key:'oil', color:'#AB82C5', name:'油光' },
-      { key:'tex', color:'#141414', name:'纹理' }
+      { key:'red', color:'#57068C', dash:'', name:'红度' },
+      { key:'dull', color:'#8900E1', dash:'6 3', name:'暗沉' },
+      { key:'oil', color:'#AB82C5', dash:'3 2', name:'油光' },
+      { key:'tex', color:'#141414', dash:'', name:'纹理' }
     ];
     var lines = series.map(function(sr){
       var coords = pts.map(function(p, i){
@@ -3499,7 +4169,7 @@ main .band{
         var v = p[sr.key] != null ? p[sr.key] : (p[sr.key+'Score'] != null ? p[sr.key+'Score'] : 50);
         return '<circle cx="'+xAt(i).toFixed(1)+'" cy="'+yAt(v).toFixed(1)+'" r="3.5" fill="'+sr.color+'"><title>'+sr.name+': '+v+'</title></circle>';
       }).join('');
-      return '<polyline fill="none" stroke="'+sr.color+'" stroke-width="2.2" points="'+coords+'"/>' + dots;
+      return '<polyline fill="none" stroke="'+sr.color+'" stroke-width="2.1" '+(sr.dash?'stroke-dasharray="'+sr.dash+'" ':'')+'points="'+coords+'"/>' + dots;
     }).join('');
     box.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:'+W+'px;height:auto;display:block;font-family:inherit;">' + grid + xLabels + lines + '</svg>';
     if (hint) hint.textContent = '共记录 ' + hist.length + ' 次光学分数（曲线展示最近 ' + pts.length + ' 次，悬停圆点看具体分值；仅存本机，无原图）。';
@@ -3517,8 +4187,10 @@ main .band{
 (function(){
   // Compute extra clinic-style surface metrics (b* yellowness, forehead & periocular gradients, cheek dark-spot variance)
   window.DE_SAMPLE_CLINIC = function(canvas, roi, base){
+    if (base && base.clinicZones){ return Object.assign({}, base.clinicZones); }
     try {
-      var ctx = canvas.getContext('2d');
+      var srcCv = (window.deCleanCanvas && window.deCleanCanvas.width === canvas.width) ? window.deCleanCanvas : canvas;
+      var ctx = srcCv.getContext('2d');
       var cw = canvas.width, ch = canvas.height;
       var rx = Math.floor(roi.x * cw), ry = Math.floor(roi.y * ch);
       var rw = Math.max(24, Math.floor(roi.w * cw)), rh = Math.max(24, Math.floor(roi.h * ch));
