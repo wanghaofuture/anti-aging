@@ -934,7 +934,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
             <canvas id="faceCanvas" width="600" height="450"></canvas>
             <div class="canvas-hint">
               <span id="roiStatus">可在画面上拖拽框选面部核心区（默认居中取样）</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" id="resetRoiBtn" class="demo-btn" style="padding:4px 9px;">重置取样框</button><button type="button" id="clearPhotoBtn" class="demo-btn" style="padding:4px 9px;border-color:#57068C;color:#57068C;font-weight:700;">清除照片 / 换一张</button></div>
+              <div class="de-swiss-ctrl-group"><button type="button" id="resetRoiBtn" class="de-swiss-ctrl-btn"><span class="de-swiss-ic" aria-hidden="true">↺</span>重置取样框</button><button type="button" id="clearPhotoBtn" class="de-swiss-ctrl-btn is-accent"><span class="de-swiss-ic" aria-hidden="true">×</span>清除照片 / 换一张</button></div>
             </div>
           </div>
           <div class="face-gate-box" id="faceGateBox" role="alert" aria-live="polite"></div>

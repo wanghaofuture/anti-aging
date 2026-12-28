@@ -1,5 +1,5 @@
 /* sw.js — 循证肌研所轻量 PWA 离线缓存 */
-const CACHE_NAME = 'de-lab-v47';
+const CACHE_NAME = 'de-lab-v48';
 const PRECACHE = [
   './',
   './index.html',

@@ -358,3 +358,62 @@
   else syncDeStats();
   window.deSyncStats = syncDeStats;
 })();
+
+/* v48: Inject minimal Swiss-style geometric landmark SVGs into footer world clocks */
+(function(){
+  var LANDMARKS = {
+    'Asia/Shanghai': '<svg class="de-wc-landmark" viewBox="0 0 36 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">'
+      + '<line x1="18" y1="2" x2="18" y2="11"/>'
+      + '<circle cx="18" cy="14" r="3"/>'
+      + '<line x1="16" y1="17" x2="16" y2="24"/><line x1="20" y1="17" x2="20" y2="24"/>'
+      + '<circle cx="18" cy="29" r="5"/>'
+      + '<line x1="14" y1="33" x2="8" y2="45"/><line x1="22" y1="33" x2="28" y2="45"/><line x1="18" y1="34" x2="18" y2="45"/>'
+      + '<line x1="5" y1="45" x2="31" y2="45"/>'
+      + '</svg>',
+    'Asia/Tokyo': '<svg class="de-wc-landmark" viewBox="0 0 36 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">'
+      + '<line x1="18" y1="2" x2="18" y2="12"/>'
+      + '<line x1="16" y1="12" x2="14" y2="24"/><line x1="20" y1="12" x2="22" y2="24"/>'
+      + '<rect x="13" y="24" width="10" height="3"/>'
+      + '<line x1="14" y1="27" x2="8" y2="45"/><line x1="22" y1="27" x2="28" y2="45"/>'
+      + '<line x1="12" y1="34" x2="24" y2="34"/>'
+      + '<path d="M13 45 A5 5 0 0 1 23 45"/>'
+      + '<line x1="5" y1="45" x2="31" y2="45"/>'
+      + '</svg>',
+    'Europe/Paris': '<svg class="de-wc-landmark" viewBox="0 0 36 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">'
+      + '<line x1="18" y1="2" x2="18" y2="10"/>'
+      + '<path d="M18 10 Q16 26 7 45"/><path d="M18 10 Q20 26 29 45"/>'
+      + '<line x1="14" y1="21" x2="22" y2="21"/>'
+      + '<line x1="11" y1="32" x2="25" y2="32"/>'
+      + '<path d="M12 45 A6 6 0 0 1 24 45"/>'
+      + '<line x1="4" y1="45" x2="32" y2="45"/>'
+      + '</svg>',
+    'Europe/London': '<svg class="de-wc-landmark" viewBox="0 0 36 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">'
+      + '<line x1="18" y1="2" x2="18" y2="7"/>'
+      + '<polygon points="18,7 12,17 24,17"/>'
+      + '<rect x="11" y="17" width="14" height="12"/>'
+      + '<circle cx="18" cy="23" r="4"/>'
+      + '<line x1="18" y1="23" x2="18" y2="20.5"/><line x1="18" y1="23" x2="20" y2="23"/>'
+      + '<line x1="12" y1="29" x2="12" y2="45"/><line x1="24" y1="29" x2="24" y2="45"/>'
+      + '<line x1="16" y1="33" x2="16" y2="45"/><line x1="20" y1="33" x2="20" y2="45"/>'
+      + '<line x1="6" y1="45" x2="30" y2="45"/>'
+      + '</svg>',
+    'America/New_York': '<svg class="de-wc-landmark" viewBox="0 0 36 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">'
+      + '<line x1="18" y1="2" x2="18" y2="11"/>'
+      + '<rect x="15.5" y="11" width="5" height="6"/>'
+      + '<rect x="13" y="17" width="10" height="8"/>'
+      + '<rect x="10" y="25" width="16" height="20"/>'
+      + '<line x1="14" y1="25" x2="14" y2="45"/><line x1="18" y1="25" x2="18" y2="45"/><line x1="22" y1="25" x2="22" y2="45"/>'
+      + '<line x1="5" y1="45" x2="31" y2="45"/>'
+      + '</svg>'
+  };
+  function mountLandmarks(){
+    document.querySelectorAll('#deWorldClocks .de-wc-item[data-tz]').forEach(function(el){
+      if (el.querySelector('.de-wc-landmark')) return;
+      var tz = el.getAttribute('data-tz');
+      if (LANDMARKS[tz]) el.insertAdjacentHTML('beforeend', LANDMARKS[tz]);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountLandmarks);
+  else mountLandmarks();
+})();
+
