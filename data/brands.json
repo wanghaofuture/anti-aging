@@ -2220,7 +2220,8 @@
         "retail": "$53.99 / 50ml（官方）",
         "unit": "¥72/10ml",
         "monthly_cost": 165,
-        "score": 8.0
+        "score": 8.3,
+        "ev": "B+ (屏障保湿/B3)"
       },
       {
         "id": "ext_2",
@@ -2230,7 +2231,8 @@
         "retail": "$32.99 / 100ml（参考估算）",
         "unit": "¥22/10ml",
         "monthly_cost": 89,
-        "score": 8.0
+        "score": 8.4,
+        "ev": "A- (经典屏障修护)"
       },
       {
         "id": "ext_3",
@@ -2240,7 +2242,8 @@
         "retail": "$60.99 / 30ml（参考估算）",
         "unit": "¥136/10ml",
         "monthly_cost": 205,
-        "score": 7.9
+        "score": 8.1,
+        "ev": "B+ (多通路淡斑)"
       },
       {
         "id": "ext_4",
@@ -2250,7 +2253,8 @@
         "retail": "$24.99 / 75ml（参考估算）",
         "unit": "¥22/10ml",
         "monthly_cost": 67,
-        "score": 8.0
+        "score": 8.4,
+        "ev": "B+ (屏障保湿/B3)"
       },
       {
         "id": "ext_5",
@@ -2260,7 +2264,8 @@
         "retail": "$19.99 / 400ml（参考估算）",
         "unit": "¥3/10ml",
         "monthly_cost": 38,
-        "score": 8.0
+        "score": 8.4,
+        "ev": "B+ (抗氧提亮体系)"
       }
     ]
   },
@@ -2284,7 +2289,8 @@
         "retail": "$142 / 50ml（官方）",
         "unit": "¥191/10ml",
         "monthly_cost": 381,
-        "score": 7.3
+        "score": 7.8,
+        "ev": "B (专研复合体系)"
       },
       {
         "id": "ext_7",
@@ -2294,7 +2300,8 @@
         "retail": "$86 / 20ml（官方）",
         "unit": "¥289/10ml",
         "monthly_cost": 192,
-        "score": 7.6
+        "score": 7.9,
+        "ev": "B (专研复合体系)"
       },
       {
         "id": "ext_8",
@@ -2304,7 +2311,8 @@
         "retail": "$105 / 50ml（官方）",
         "unit": "¥141/10ml",
         "monthly_cost": 282,
-        "score": 8.6
+        "score": 7.9,
+        "ev": "B+ (抗氧提亮体系)"
       },
       {
         "id": "ext_9",
@@ -2314,7 +2322,8 @@
         "retail": "$140 / 50ml（官方）",
         "unit": "¥188/10ml",
         "monthly_cost": 376,
-        "score": 8.6
+        "score": 7.6,
+        "ev": "B (日间滋润防护)"
       }
     ]
   },
@@ -2336,7 +2345,8 @@
         "retail": "$165 / 75ml（参考估算）",
         "unit": "¥148/10ml",
         "monthly_cost": 443,
-        "score": 8.0
+        "score": 7.8,
+        "ev": "B (舒缓/肌底维稳)"
       }
     ]
   },
@@ -2360,7 +2370,8 @@
         "retail": "¥259 / 30ml（参考）",
         "unit": "¥86/10ml",
         "monthly_cost": 118,
-        "score": 7.3
+        "score": 7.9,
+        "ev": "B- (综合日常护理)"
       },
       {
         "id": "ext_12",
@@ -2370,7 +2381,8 @@
         "retail": "¥299 / 30ml（参考）",
         "unit": "¥100/10ml",
         "monthly_cost": 100,
-        "score": 8.0
+        "score": 8.2,
+        "ev": "B+ (玻色因路径)"
       },
       {
         "id": "ext_13",
@@ -2380,7 +2392,8 @@
         "retail": "¥339 / 50g（参考）",
         "unit": "¥68/10g",
         "monthly_cost": 113,
-        "score": 8.0
+        "score": 8.5,
+        "ev": "B+ (高比例玻色因)"
       }
     ]
   },
@@ -2402,7 +2415,8 @@
         "retail": "$440 / 50ml（官方）",
         "unit": "¥590/10ml",
         "monthly_cost": 984,
-        "score": 8.0
+        "score": 7.5,
+        "ev": "B- (奢护体感标杆)"
       },
       {
         "id": "arm_2",
@@ -2412,7 +2426,8 @@
         "retail": "$440 / 50ml（官方）",
         "unit": "¥590/10ml",
         "monthly_cost": 984,
-        "score": 7.6
+        "score": 7.5,
+        "ev": "B- (奢护体感标杆)"
       },
       {
         "id": "arm_3",
@@ -2422,7 +2437,8 @@
         "retail": "$350 / 30ml（参考）",
         "unit": "¥783/10ml",
         "monthly_cost": 939,
-        "score": 7.9
+        "score": 7.4,
+        "ev": "B- (奢护体感标杆)"
       },
       {
         "id": "arm_4",
@@ -2432,7 +2448,8 @@
         "retail": "$245 / 15g（参考）",
         "unit": "¥1096/10g",
         "monthly_cost": 548,
-        "score": 8.0
+        "score": 7.8,
+        "ev": "B- (奢护体感标杆)"
       }
     ]
   },
@@ -2456,7 +2473,8 @@
         "retail": "$700 / 50ml（官方）",
         "unit": "¥939/10ml",
         "monthly_cost": 1566,
-        "score": 8.1
+        "score": 7.3,
+        "ev": "B- (奢护体感标杆)"
       },
       {
         "id": "sis_2",
@@ -2466,7 +2484,8 @@
         "retail": "$330 / 125ml（官方）",
         "unit": "¥177/10ml",
         "monthly_cost": 554,
-        "score": 8.0
+        "score": 7.6,
+        "ev": "B- (基础/辅助护理)"
       },
       {
         "id": "sis_3",
@@ -2476,7 +2495,8 @@
         "retail": "$255 / 15ml（参考）",
         "unit": "¥1141/10ml",
         "monthly_cost": 570,
-        "score": 8.1
+        "score": 7.6,
+        "ev": "B- (奢护体感标杆)"
       },
       {
         "id": "sis_4",
@@ -2486,7 +2506,8 @@
         "retail": "$210 / 60ml（参考）",
         "unit": "¥235/10ml",
         "monthly_cost": 403,
-        "score": 7.3
+        "score": 7.5,
+        "ev": "B- (基础/辅助护理)"
       }
     ]
   },
@@ -2510,7 +2531,8 @@
         "retail": "¥2,800 / 60ml（参考）",
         "unit": "¥467/10ml",
         "monthly_cost": 875,
-        "score": 8.0
+        "score": 7.7,
+        "ev": "B+ (玻色因路径)"
       },
       {
         "id": "lan_2",
@@ -2520,7 +2542,8 @@
         "retail": "¥1,150 / 50ml（参考）",
         "unit": "¥230/10ml",
         "monthly_cost": 460,
-        "score": 8.0
+        "score": 7.8,
+        "ev": "B (舒缓/肌底维稳)"
       },
       {
         "id": "lan_3",
@@ -2530,7 +2553,8 @@
         "retail": "¥1,280 / 50ml（参考）",
         "unit": "¥256/10ml",
         "monthly_cost": 512,
-        "score": 7.9
+        "score": 7.9,
+        "ev": "B+ (抗氧提亮体系)"
       }
     ]
   },
@@ -2553,7 +2577,8 @@
         "retail": "¥4,150 / 50ml（参考）",
         "unit": "¥830/10ml",
         "monthly_cost": 1383,
-        "score": 8.0
+        "score": 7.5,
+        "ev": "B- (奢护体感标杆)"
       },
       {
         "id": "gue_2",
@@ -2563,7 +2588,8 @@
         "retail": "¥1,160 / 50ml（参考）",
         "unit": "¥232/10ml",
         "monthly_cost": 387,
-        "score": 7.6
+        "score": 7.5,
+        "ev": "B- (基础/辅助护理)"
       }
     ]
   },
@@ -2587,7 +2613,8 @@
         "retail": "JPY 29,150 / 230ml（参考）",
         "unit": "¥53/10ml",
         "monthly_cost": 346,
-        "score": 7.3
+        "score": 7.8,
+        "ev": "B (专研复合体系)"
       },
       {
         "id": "sk2_2",
@@ -2597,7 +2624,8 @@
         "retail": "JPY 24,200 / 80g（参考）",
         "unit": "¥126/10g",
         "monthly_cost": 314,
-        "score": 7.6
+        "score": 7.8,
+        "ev": "B (专研复合体系)"
       },
       {
         "id": "sk2_3",
@@ -2607,7 +2635,8 @@
         "retail": "JPY 31,350 / 50ml（参考）",
         "unit": "¥260/10ml",
         "monthly_cost": 520,
-        "score": 7.9
+        "score": 7.7,
+        "ev": "B+ (抗氧提亮体系)"
       }
     ]
   },
@@ -2630,7 +2659,8 @@
         "retail": "JPY 16,500 / 75ml（参考）",
         "unit": "¥91/10ml",
         "monthly_cost": 228,
-        "score": 8.0
+        "score": 8.2,
+        "ev": "B (舒缓/肌底维稳)"
       },
       {
         "id": "dec_2",
@@ -2640,7 +2670,8 @@
         "retail": "JPY 22,000 / 45g（参考）",
         "unit": "¥203/10g",
         "monthly_cost": 304,
-        "score": 7.9
+        "score": 7.6,
+        "ev": "B- (综合日常护理)"
       }
     ]
   },
@@ -2663,7 +2694,8 @@
         "retail": "$16 / 236ml（参考）",
         "unit": "¥5/10ml",
         "monthly_cost": 24,
-        "score": 8.0
+        "score": 8.5,
+        "ev": "B+ (屏障保湿/B3)"
       },
       {
         "id": "cer_2",
@@ -2673,7 +2705,8 @@
         "retail": "$22 / 30ml（参考）",
         "unit": "¥49/10ml",
         "monthly_cost": 59,
-        "score": 8.3
+        "score": 8.6,
+        "ev": "A- (维A醇体系)"
       }
     ]
   },
@@ -2697,7 +2730,8 @@
         "retail": "$35 / 118ml（参考）",
         "unit": "¥20/10ml",
         "monthly_cost": 59,
-        "score": 8.1
+        "score": 8.3,
+        "ev": "A- (临床酸类焕肤)"
       },
       {
         "id": "pc_2",
@@ -2707,7 +2741,8 @@
         "retail": "$65 / 30ml（参考）",
         "unit": "¥145/10ml",
         "monthly_cost": 174,
-        "score": 8.3
+        "score": 8.4,
+        "ev": "A (经典维A醇)"
       },
       {
         "id": "pc_3",
@@ -2717,7 +2752,8 @@
         "retail": "$55 / 20ml（参考）",
         "unit": "¥184/10ml",
         "monthly_cost": 184,
-        "score": 8.4
+        "score": 8.6,
+        "ev": "A (左旋C+阿魏酸)"
       }
     ]
   },
@@ -2741,7 +2777,8 @@
         "retail": "$19.9 / 30ml（参考）",
         "unit": "¥45/10ml",
         "monthly_cost": 61,
-        "score": 7.9
+        "score": 8.3,
+        "ev": "B+ (胜肽协同路径)"
       },
       {
         "id": "to_2",
@@ -2751,7 +2788,8 @@
         "retail": "$6 / 30ml（参考）",
         "unit": "¥13/10ml",
         "monthly_cost": 18,
-        "score": 7.9
+        "score": 8.0,
+        "ev": "B+ (抗氧提亮体系)"
       },
       {
         "id": "to_3",
@@ -2761,7 +2799,8 @@
         "retail": "$9.1 / 30ml（参考）",
         "unit": "¥20/10ml",
         "monthly_cost": 24,
-        "score": 8.3
+        "score": 8.6,
+        "ev": "A- (维A醇体系)"
       }
     ]
   },
@@ -2784,7 +2823,8 @@
         "retail": "¥268 / 50g（参考）",
         "unit": "¥54/10g",
         "monthly_cost": 89,
-        "score": 8.0
+        "score": 8.5,
+        "ev": "A- (经典屏障修护)"
       },
       {
         "id": "win_2",
@@ -2794,7 +2834,8 @@
         "retail": "¥188 / 50g（参考）",
         "unit": "¥38/10g",
         "monthly_cost": 94,
-        "score": 8.6
+        "score": 8.7,
+        "ev": "A (光防护一线)"
       }
     ]
   },
@@ -2817,7 +2858,8 @@
         "retail": "€46 / 40ml",
         "unit": "¥84/10ml",
         "monthly_cost": 113,
-        "score": 8.8
+        "score": 8.8,
+        "ev": "A (温和视黄醛)"
       },
       {
         "id": "p130",
@@ -2827,7 +2869,8 @@
         "retail": "€46 / 30ml",
         "unit": "¥113/10ml",
         "monthly_cost": 135,
-        "score": 8.3
+        "score": 8.3,
+        "ev": "B+ (屏障保湿/B3)"
       },
       {
         "id": "p131",
@@ -2837,7 +2880,8 @@
         "retail": "€16.95 / 100ml",
         "unit": "¥12/10ml",
         "monthly_cost": 31,
-        "score": 8.7
+        "score": 8.7,
+        "ev": "A- (经典屏障修护)"
       }
     ]
   },
@@ -2860,7 +2904,8 @@
         "retail": "¥620 / 30ml（参考估算）",
         "unit": "¥207/10ml",
         "monthly_cost": 207,
-        "score": 8.5
+        "score": 8.2,
+        "ev": "B+ (高比例玻色因)"
       },
       {
         "id": "p133",
@@ -2870,7 +2915,8 @@
         "retail": "¥598 / 50g（参考估算）",
         "unit": "¥120/10g",
         "monthly_cost": 150,
-        "score": 8.4
+        "score": 8.2,
+        "ev": "B+ (高比例玻色因)"
       },
       {
         "id": "p134",
@@ -2880,7 +2926,8 @@
         "retail": "¥290 / 30ml（参考估算）",
         "unit": "¥97/10ml",
         "monthly_cost": 97,
-        "score": 7.9
+        "score": 7.8,
+        "ev": "B- (日常紧致/维稳)"
       }
     ]
   },
@@ -2904,7 +2951,8 @@
         "retail": "JPY 65,000 / 30g",
         "unit": "¥899/10g",
         "monthly_cost": 674,
-        "score": 8.2
+        "score": 7.6,
+        "ev": "B- (奢护体感标杆)"
       },
       {
         "id": "p136",
@@ -2914,7 +2962,8 @@
         "retail": "JPY 35,200 / 40ml",
         "unit": "¥365/10ml",
         "monthly_cost": 487,
-        "score": 7.9
+        "score": 7.5,
+        "ev": "B- (日常紧致/维稳)"
       },
       {
         "id": "p137",
@@ -2924,7 +2973,8 @@
         "retail": "JPY 17,600 / 50g",
         "unit": "¥146/10g",
         "monthly_cost": 182,
-        "score": 8.0
+        "score": 7.8,
+        "ev": "B- (日常紧致/维稳)"
       }
     ]
   }
