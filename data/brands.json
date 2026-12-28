@@ -2797,5 +2797,135 @@
         "score": null
       }
     ]
+  },
+  "avene": {
+    "brand": "雅漾 Avène",
+    "origin": "法国 · 敏感肌药妆",
+    "brandFile": "brand_avene.html",
+    "skuCount": 3,
+    "tier": "extended",
+    "series": [
+      "Cicalfate+",
+      "Hyaluron Activ B3"
+    ],
+    "products": [
+      {
+        "id": "p129",
+        "name": "Hyaluron Activ B3 弹力透亮晚霜",
+        "slot": "pm",
+        "actives": "视黄醛 (Retinal) + 烟酰胺 (B3) + 透明质酸 + 诃子果提取物",
+        "retail": "€46 / 40ml",
+        "unit": "¥84/10ml",
+        "monthly_cost": 113,
+        "score": 8.8
+      },
+      {
+        "id": "p130",
+        "name": "Hyaluron Activ B3 弹力透亮精华",
+        "slot": "both",
+        "actives": "6% 烟酰胺 (B3) + 1.5% 大小分子透明质酸（精简8成分·无香）",
+        "retail": "€46 / 30ml",
+        "unit": "¥113/10ml",
+        "monthly_cost": 135,
+        "score": 8.3
+      },
+      {
+        "id": "p131",
+        "name": "Cicalfate+ 多效修护霜（100ml）",
+        "slot": "both",
+        "actives": "活泉后生元修护因子 + 硫酸铜/硫酸锌",
+        "retail": "€16.95 / 100ml",
+        "unit": "¥12/10ml",
+        "monthly_cost": 31,
+        "score": 8.7
+      }
+    ]
+  },
+  "yuesai": {
+    "brand": "羽西 Yue Sai",
+    "origin": "中国 · 东方植萃科研",
+    "brandFile": "brand_yuesai.html",
+    "skuCount": 3,
+    "tier": "extended",
+    "series": [
+      "灵芝生机",
+      "鎏金系列"
+    ],
+    "products": [
+      {
+        "id": "p132",
+        "name": "第三代鎏金瓶精华液（21% 玻色因）",
+        "slot": "both",
+        "actives": "21% 玻色因溶液 + 虫草/灵芝/人参东方植萃复配",
+        "retail": "¥620 / 30ml（参考估算）",
+        "unit": "¥207/10ml",
+        "monthly_cost": 207,
+        "score": 8.5
+      },
+      {
+        "id": "p133",
+        "name": "鎏金面霜（绷复霜）",
+        "slot": "pm",
+        "actives": "高浓度玻色因溶液 + 丰润修护油脂基底",
+        "retail": "¥598 / 50g（参考估算）",
+        "unit": "¥120/10g",
+        "monthly_cost": 150,
+        "score": 8.4
+      },
+      {
+        "id": "p134",
+        "name": "灵芝生机精华液",
+        "slot": "am",
+        "actives": "灵芝孢子多糖 + 东方抗氧化植萃体系",
+        "retail": "¥290 / 30ml（参考估算）",
+        "unit": "¥97/10ml",
+        "monthly_cost": 97,
+        "score": 7.9
+      }
+    ]
+  },
+  "cpb": {
+    "brand": "CPB 肌肤之钥",
+    "origin": "日本 · 资生堂顶奢",
+    "brandFile": "brand_cpb.html",
+    "skuCount": 3,
+    "tier": "extended",
+    "series": [
+      "光采赋活",
+      "紧致抗老",
+      "顶奢修护"
+    ],
+    "products": [
+      {
+        "id": "p135",
+        "name": "金致乳霜 La Crème（30g）",
+        "slot": "pm",
+        "actives": "亮肌赋活精粹（铂金金蚕丝/日本珍珠/茶氨酸/紫苏/东当归）+ 臻稀酵母精粹 + 白尾鸢尾花精粹",
+        "retail": "JPY 65,000 / 30g",
+        "unit": "¥899/10g",
+        "monthly_cost": 674,
+        "score": 8.2
+      },
+      {
+        "id": "p136",
+        "name": "4D 紧致精华 Sérum Raffermissant",
+        "slot": "both",
+        "actives": "4D 紧致植萃复合物 + 亮肌赋活精粹",
+        "retail": "JPY 35,200 / 40ml",
+        "unit": "¥365/10ml",
+        "monthly_cost": 487,
+        "score": 7.9
+      },
+      {
+        "id": "p137",
+        "name": "夜间修护乳霜 Crème Nuit Intensive",
+        "slot": "pm",
+        "actives": "亮肌赋活精粹 + 夜间滋润修护油脂体系",
+        "retail": "JPY 17,600 / 50g",
+        "unit": "¥146/10g",
+        "monthly_cost": 182,
+        "score": 8.0
+      }
+    ]
   }
 }

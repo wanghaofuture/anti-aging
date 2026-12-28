@@ -1,7 +1,7 @@
 {
   "name": "循证肌研所 · DERMA EVIDENCE",
   "short_name": "循证肌研所",
-  "description": "独立抗衰老护肤循证决策平台 · 实时文献追踪 / 128 品库 / AI 肤况初筛与档案管理",
+  "description": "独立抗衰老护肤循证决策平台 · 实时文献追踪 / 26 品牌实时单品库 / AI 肤况初筛与档案管理",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FFFFFF",
