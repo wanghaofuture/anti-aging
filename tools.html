@@ -1033,7 +1033,20 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       ctx.fillStyle = '#404040'; ctx.font = '24px "PingFang SC","Microsoft YaHei",sans-serif';
       ctx.fillText('单价：' + (p.unit||'-'), x+32, 510);
       ctx.fillText('月均：¥' + Math.round(Number(p.monthly_cost)||0) + ' / 月', x+32, 560);
-      ctx.fillText('评分：' + (p.score||'-') + ' 分', x+32, 610);
+      ctx.fillText('综合：' + (p.score!=null?Number(p.score).toFixed(1):'-') + ' / 10', x+32, 608);
+      if (p.score_dims){
+        var dRows = [['循证 45%', p.score_dims.ev], ['协同 25%', p.score_dims.syn], ['依从 15%', p.score_dims.use], ['性价比 15%', p.score_dims.val]];
+        dRows.forEach(function(dr, idx){
+          var ry = 648 + idx * 36;
+          var val = Number(dr[1]) || 0;
+          ctx.fillStyle = '#404040'; ctx.font = '18px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.fillText(dr[0], x+32, ry);
+          ctx.fillStyle = color; ctx.font = 'bold 18px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.fillText(val.toFixed(1), x+378, ry);
+          ctx.fillStyle = '#E6DCF0'; ctx.fillRect(x+132, ry-12, 232, 10);
+          ctx.fillStyle = color; ctx.fillRect(x+132, ry-12, Math.max(0, Math.min(232, Math.round(232 * val / 10))), 10);
+        });
+      }
       ctx.fillStyle = '#6D6D6D'; ctx.font = '20px "PingFang SC","Microsoft YaHei",sans-serif';
       ctx.fillText('核心：' + String(p.actives||'').slice(0,17), x+32, 680);
     }
