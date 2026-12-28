@@ -322,7 +322,20 @@
     navigator.serviceWorker.register('./sw.js').catch(function(){});
   }
 
-  function init(){ mountMM(); mountBackupBar(); }
+  
+  // 6) 轻量返回顶部按钮（仅在页面滚动超过一屏后出现）
+  function mountScrollTop(){
+    if (document.getElementById('deScrollTopBtn')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'deScrollTopBtn'; b.title = '返回顶部'; b.setAttribute('aria-label', '返回顶部'); b.textContent = '↑';
+    document.body.appendChild(b);
+    b.onclick = function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    window.addEventListener('scroll', function(){
+      if (window.scrollY > 560) b.classList.add('is-show');
+      else b.classList.remove('is-show');
+    }, { passive: true });
+  }
+  function init(){ mountMM(); mountBackupBar(); mountScrollTop(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

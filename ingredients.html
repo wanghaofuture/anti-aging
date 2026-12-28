@@ -711,7 +711,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 <section class="page-hero">
   <div class="container">
     <div class="crumb"><a href="./index.html">首页</a> / 配方百科</div>
-    <h1>配方百科、早晚冲突检测与防晒计算</h1>
+    <h1>配方百科与冲突检测</h1>
     <p>把原本分散在 3 个页面的成分常识、搭配避雷与防晒用量工具合而为一，查一次就能用明白。</p>
   </div>
 </section>
@@ -735,6 +735,50 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 </section>
 
 <section class="band band-alt" id="conflict">
+<div class="container">
+<div id="deIngShelfImport" style="margin:14px 0 18px;padding:14px 16px;background:#F7F5FA;border:1px solid #EEE6F3;border-left:4px solid #57068C;">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <span style="font-size:13px;color:#330662;"><strong>多品交叉排查：</strong>直接拉取你「我的护肤柜」里所有在用产品一次体检</span>
+    <button type="button" id="deIngShelfBtn" style="padding:6px 13px;background:#57068C;color:#FFFFFF;border:none;font-size:12.5px;font-weight:700;cursor:pointer;">一键导入我的护肤柜排查</button>
+  </div>
+  <div id="deIngShelfOut" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;color:#141414;"></div>
+</div>
+<script id="de-ing-shelf-js">
+(function(){
+  var btn = document.getElementById('deIngShelfBtn');
+  var out = document.getElementById('deIngShelfOut');
+  if (!btn || !out) return;
+  btn.onclick = function(){
+    var active = [];
+    try { active = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]').filter(function(x){ return x.status === 'active'; }); } catch(e){}
+    out.style.display = 'block';
+    if (!active.length) {
+      out.innerHTML = '你的护肤柜暂时还是空的，先去 <a href="./brands.html" style="color:#57068C;font-weight:700;">品牌图鉴</a> 或用右下角 📷 拍成分表加入产品吧。';
+      return;
+    }
+    var hasRet = [], hasAcid = [], hasVc = [], hasCu = [], hasSpf = [];
+    active.forEach(function(x){
+      var h = ((x.name||'') + ' ' + (x.actives||'') + ' ' + (x.slot||'')).toLowerCase();
+      var nm = x.name || x.brand || '单品';
+      if (/retinol|retinal|a醇|a醛|维\s*a|补骨脂/.test(h)) hasRet.push(nm);
+      if (/果酸|水杨酸|aha|bha|乙醇酸|杏仁酸/.test(h)) hasAcid.push(nm);
+      if (/原型维\s*c|ascorbic|l-aa|左旋维\s*c|早c/.test(h)) hasVc.push(nm);
+      if (/蓝铜|ghk/.test(h)) hasCu.push(nm);
+      if (/spf|防晒|sun/.test(h)) hasSpf.push(nm);
+    });
+    var warns = [];
+    if (hasRet.length && hasAcid.length) warns.push('⚠ <strong>维 A + 酸类重叠</strong>：' + hasRet.join('、') + ' 与 ' + hasAcid.join('、') + ' 建议严格错开晚上使用，避免屏障翻车。');
+    if (hasVc.length && hasCu.length) warns.push('⚠ <strong>原型维 C + 蓝铜胜肽</strong>：' + hasVc.join('、') + ' 与 ' + hasCu.join('、') + ' 避免同层叠涂（低 pH 易让蓝铜失活），建议早 C 晚蓝铜。');
+    if (hasRet.length >= 2) warns.push('⚠ <strong>多瓶维 A 重复</strong>：你同时在用 ' + hasRet.join('、') + '，容易刺激脱皮，建议留一瓶主打。');
+    if (hasAcid.length >= 2) warns.push('⚠ <strong>多瓶酸类叠加</strong>：你同时在用 ' + hasAcid.join('、') + '，注意控制每周总刷酸频率。');
+    if (!hasSpf.length) warns.push('💡 <strong>缺防晒提醒</strong>：在用清单里没看到防晒，白天不涂够防晒（约 1g），晚上抗老精华容易白忙活。');
+    out.innerHTML = '<div style="margin-bottom:6px;color:#6D6D6D;">已扫描 <strong>' + active.length + '</strong> 件在用产品：</div>'
+      + (warns.length ? warns.map(function(w){ return '<div style="margin:4px 0;">' + w + '</div>'; }).join('') : '<div style="color:#57068C;font-weight:700;">✓ 暂未发现明显高危冲突，早晚错开稳步使用即可。</div>');
+  };
+})();
+</script>
+</div>
+
   <div class="container">
     <div class="sec-head"><h2>这两瓶能叠吗？（早晚冲突速查）</h2><span class="sec-sub">PAIRING CHECKER</span></div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;">

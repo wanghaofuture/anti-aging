@@ -2269,5 +2269,54 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <script src="./assets/de_v21_shared.js" defer></script>
+
+<script id="de-ev-plain-auto">
+(function(){
+  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function attach(){
+    var cards = document.querySelectorAll('.ev-card, .ref-card');
+    cards.forEach(function(card){
+      if (card.querySelector('.ev-plain-btn, .de-ev-auto-btn')) return;
+      var h = card.querySelector('h3, h4, .ev-title, strong');
+      var title = h ? h.textContent.trim() : '';
+      if (!title || title.length < 12) return;
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'de-ev-auto-btn';
+      btn.textContent = '✦ AI 省流翻译';
+      btn.style.cssText = 'margin-top:8px;padding:4px 10px;border:1px solid #57068C;background:#F7F5FA;color:#330662;font-size:11.5px;font-weight:700;cursor:pointer;';
+      var box = document.createElement('div');
+      box.style.cssText = 'display:none;margin-top:8px;padding:10px 12px;background:#F7F5FA;border-left:3px solid #57068C;font-size:12.5px;line-height:1.6;color:#141414;white-space:pre-wrap;';
+      btn.onclick = function(){
+        if (box.dataset.done === '1') { box.style.display = box.style.display === 'none' ? 'block' : 'none'; return; }
+        box.style.display = 'block';
+        box.textContent = '正在用大白话翻译这篇文献核心结论…';
+        btn.disabled = true;
+        fetch(PROXY, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({
+            prompt: '请用接地气的大白话，分 3 短行总结这篇抗衰/护肤文献（总计 110 字内，不编造数据、不做医疗诊断）：\n1. 研究了啥：\n2. 结论靠不靠谱：\n3. 对买护肤品有啥用：\n\n文献标题：' + title,
+            context: '你是循证肌研所的护肤搭子 AI，专把英文论文翻译成人话。'
+          })
+        }).then(function(r){ return r.json(); }).then(function(d){
+          btn.disabled = false;
+          if (d && d.reply) { box.textContent = d.reply.trim(); box.dataset.done = '1'; }
+          else box.textContent = '暂未返回翻译结果，请稍后重试。';
+        }).catch(function(){
+          btn.disabled = false;
+          box.textContent = '暂时连不上 AI 代理，请稍后再试。';
+        });
+      };
+      card.appendChild(btn);
+      card.appendChild(box);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(attach, 350); });
+  else setTimeout(attach, 350);
+  setTimeout(attach, 1500);
+})();
+</script>
+
 </body>
 </html>

@@ -1653,5 +1653,47 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <script src="./assets/de_v21_shared.js" defer></script>
+
+<script id="de-404-smart">
+(function(){
+  var target = (location.pathname.split('/').pop() || '').toLowerCase().replace(/\.html$/, '');
+  if (!target || target === '404') return;
+  var main = document.querySelector('main .container') || document.querySelector('main');
+  if (!main || document.getElementById('de404Suggest')) return;
+  var list = [
+    { k:'index home 首页', t:'首页 · 智能决策台', u:'index.html' },
+    { k:'brands brand 品牌 图鉴', t:'23 大品牌全目录', u:'brands.html' },
+    { k:'ingredients inci 配方 冲突 防晒', t:'配方百科与冲突检测', u:'ingredients.html' },
+    { k:'tools tool 决策 方案 对比', t:'抗老决策工具台', u:'tools.html' },
+    { k:'dupes dupe 平替 省钱', t:'智能省钱平替引擎', u:'dupes.html' },
+    { k:'evidence refs pubmed 文献 证据', t:'循证文献库', u:'evidence.html' },
+    { k:'shelf 护肤柜 档案 打卡 排班', t:'我的护肤柜 & 排班打卡', u:'shelf.html' },
+    { k:'skin_ai skin ai 测肤 光学', t:'AI 五区光学测肤', u:'skin_ai.html' }
+  ];
+  var seen = {};
+  (window.FULL_CATALOG || []).forEach(function(p){
+    if (p.brandFile && !seen[p.brandFile]) {
+      seen[p.brandFile] = true;
+      list.push({ k: (p.brandFile.replace('.html','') + ' ' + (p.brand||'')).toLowerCase(), t: (p.brand||p.brandFile) + ' 品牌档案', u: p.brandFile });
+    }
+  });
+  var tokens = target.split(/[_\-\s]+/).filter(function(w){ return w.length >= 2; });
+  var hits = list.map(function(it){
+    var s = 0;
+    if (it.k.indexOf(target) >= 0 || target.indexOf(it.u.replace('.html','')) >= 0) s += 5;
+    tokens.forEach(function(w){ if (it.k.indexOf(w) >= 0) s += 2; });
+    return { it: it, s: s };
+  }).filter(function(x){ return x.s > 0; }).sort(function(a,b){ return b.s - a.s; }).slice(0, 3);
+  if (!hits.length) return;
+  var box = document.createElement('div');
+  box.id = 'de404Suggest';
+  box.style.cssText = 'margin:20px 0;padding:16px 18px;background:#F7F5FA;border:1px solid #EEE6F3;border-left:4px solid #57068C;';
+  box.innerHTML = '<div style="font-size:13px;color:#330662;font-weight:700;margin-bottom:8px;">你是不是想找这些页面？</div><div style="display:flex;flex-wrap:wrap;gap:8px;">'
+    + hits.map(function(h){ return '<a href="./' + h.it.u + '" style="padding:6px 12px;background:#FFFFFF;border:1px solid #57068C;color:#330662;font-size:13px;font-weight:700;text-decoration:none;">' + h.it.t + ' →</a>'; }).join('')
+    + '</div>';
+  main.insertBefore(box, main.firstChild);
+})();
+</script>
+
 </body>
 </html>
