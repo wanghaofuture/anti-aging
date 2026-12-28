@@ -2257,8 +2257,8 @@
     "tags": [
       "屏障修护"
     ],
-    "retail": "$32.99（官方）（参考估算）",
-    "unit": "待核验容量单价",
+    "retail": "$32.99 / 100ml（参考估算）",
+    "unit": "¥22/10ml",
     "monthly_cost": 89,
     "months": 2.5,
     "id": "ext_2",
@@ -2266,7 +2266,9 @@
     "orig_price": 32.99,
     "is_estimate": true,
     "score": 8.0,
-    "ev": "初评参考 (屏障修护)"
+    "ev": "初评参考 (屏障修护)",
+    "size_val": 100,
+    "size_unit": "ml"
   },
   {
     "brand": "理肤泉 La Roche-Posay",
@@ -2280,8 +2282,8 @@
     "tags": [
       "屏障修护"
     ],
-    "retail": "$60.99（官方）（参考估算）",
-    "unit": "待核验容量单价",
+    "retail": "$60.99 / 30ml（参考估算）",
+    "unit": "¥136/10ml",
     "monthly_cost": 205,
     "months": 2.0,
     "id": "ext_3",
@@ -2289,7 +2291,9 @@
     "orig_price": 60.99,
     "is_estimate": true,
     "score": 7.9,
-    "ev": "初评参考 (提亮匀肤)"
+    "ev": "初评参考 (提亮匀肤)",
+    "size_val": 30,
+    "size_unit": "ml"
   },
   {
     "brand": "理肤泉 La Roche-Posay",
@@ -2303,8 +2307,8 @@
     "tags": [
       "屏障修护"
     ],
-    "retail": "$24.99（官方）（参考估算）",
-    "unit": "待核验容量单价",
+    "retail": "$24.99 / 75ml（参考估算）",
+    "unit": "¥22/10ml",
     "monthly_cost": 67,
     "months": 2.5,
     "id": "ext_4",
@@ -2312,7 +2316,9 @@
     "orig_price": 24.99,
     "is_estimate": true,
     "score": 8.0,
-    "ev": "初评参考 (屏障修护)"
+    "ev": "初评参考 (屏障修护)",
+    "size_val": 75,
+    "size_unit": "ml"
   },
   {
     "brand": "理肤泉 La Roche-Posay",
@@ -2326,8 +2332,8 @@
     "tags": [
       "屏障修护"
     ],
-    "retail": "$19.99（官方）（参考估算）",
-    "unit": "待核验容量单价",
+    "retail": "$19.99 / 400ml（参考估算）",
+    "unit": "¥3/10ml",
     "monthly_cost": 38,
     "months": 3.5,
     "id": "ext_5",
@@ -2335,7 +2341,9 @@
     "orig_price": 19.99,
     "is_estimate": true,
     "score": 8.0,
-    "ev": "初评参考 (屏障修护)"
+    "ev": "初评参考 (屏障修护)",
+    "size_val": 400,
+    "size_unit": "ml"
   },
   {
     "brand": "娇韵诗 Clarins",
@@ -2452,8 +2460,8 @@
     "tags": [
       "屏障修护"
     ],
-    "retail": "$165（官方参考）",
-    "unit": "待核验容量单价",
+    "retail": "$165 / 75ml（参考估算）",
+    "unit": "¥148/10ml",
     "monthly_cost": 443,
     "months": 2.5,
     "id": "ext_10",
@@ -2461,7 +2469,9 @@
     "orig_price": 165.0,
     "is_estimate": true,
     "score": 8.0,
-    "ev": "初评参考 (屏障修护)"
+    "ev": "初评参考 (屏障修护)",
+    "size_val": 75,
+    "size_unit": "ml"
   },
   {
     "brand": "欧莱雅 L'Oréal Paris",

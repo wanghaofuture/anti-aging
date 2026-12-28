@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""一键校验 data/catalog.json 完整性与品牌页对应关系。"""
-import json, os, sys
+"""一键校验 data/catalog.json 完整性、单价格式与品牌页串词/克隆残留。"""
+import json, os, re, sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,8 +26,21 @@ for x in cat:
     bf = x.get("brandFile", "")
     if bf and not os.path.exists(os.path.join(ROOT, bf.lstrip("./"))):
         errors.append(f"{cid} 指向的品牌页不存在: {bf}")
-    if x.get("is_estimate") and "参考" not in str(x.get("retail", "")) and "估" not in str(x.get("retail", "")):
+    retail = str(x.get("retail", ""))
+    if x.get("is_estimate") and "参考" not in retail and "估" not in retail:
         warnings.append(f"{cid} is_estimate=True 但 retail 未标注参考估算")
+    if re.search(r'（[^）]*）（[^）]*参考', retail):
+        warnings.append(f"{cid} retail 存在双括号格式: {retail}")
+    if "待核验" in str(x.get("unit", "")):
+        warnings.append(f"{cid} unit 仍为待核验: {x.get('unit')}")
+
+# Check brand pages for template-clone contamination
+allowed_lrp = {"brand_larocheposay.html"}
+for fn in sorted(os.listdir(ROOT)):
+    if fn.startswith("brand_") and fn.endswith(".html") and fn not in allowed_lrp:
+        txt = open(os.path.join(ROOT, fn), encoding="utf-8").read()
+        if "敏感肌防晒、B5 修护与温和维 A 入门首选" in txt:
+            errors.append(f"{fn} 存在理肤泉模板串词残留！")
 
 brands = Counter(x.get("brand") for x in cat)
 print(f"OK stats: {len(cat)} SKUs, {len(brands)} brands")
@@ -40,4 +53,4 @@ if errors:
     for e in errors[:30]:
         print("  !", e)
     sys.exit(1)
-print("PASS: catalog.json 校验通过！")
+print("PASS: catalog.json 与品牌页串词校验全部通过！")

@@ -31,6 +31,6 @@
 #deScrollTopBtn.is-show{opacity:1;pointer-events:auto;}
 #deScrollTopBtn:hover{border-color:#57068C;background:#F7F5FA;}
 @supports (bottom: env(safe-area-inset-bottom)) {
-  #deScrollTopBtn { bottom: calc(82px + env(safe-area-inset-bottom)); }
+  #deScrollTopBtn { bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
 @media print { #deScrollTopBtn { display:none !important; } }

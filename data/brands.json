@@ -2227,8 +2227,8 @@
         "name": "Cicaplast B5+ 多效修护霜",
         "slot": "pm",
         "actives": "5% 泛醇 B5 + 积雪草苷 + 益生元复合体",
-        "retail": "$32.99（官方）",
-        "unit": "待核验容量单价",
+        "retail": "$32.99 / 100ml（参考估算）",
+        "unit": "¥22/10ml",
         "monthly_cost": 89,
         "score": 8.0
       },
@@ -2237,8 +2237,8 @@
         "name": "Mela B3 淡斑精华",
         "slot": "am",
         "actives": "Melasyl™ + 10% 烟酰胺",
-        "retail": "$60.99（官方）",
-        "unit": "待核验容量单价",
+        "retail": "$60.99 / 30ml（参考估算）",
+        "unit": "¥136/10ml",
         "monthly_cost": 205,
         "score": 7.9
       },
@@ -2247,8 +2247,8 @@
         "name": "Toleriane 双重修护保湿霜",
         "slot": "both",
         "actives": "神经酰胺-3 + 烟酰胺 + 温泉水",
-        "retail": "$24.99（官方）",
-        "unit": "待核验容量单价",
+        "retail": "$24.99 / 75ml（参考估算）",
+        "unit": "¥22/10ml",
         "monthly_cost": 67,
         "score": 8.0
       },
@@ -2257,8 +2257,8 @@
         "name": "Toleriane 温和保湿洁面乳",
         "slot": "both",
         "actives": "无香精氨基酸表活 + 神经酰胺 + 烟酰胺",
-        "retail": "$19.99（官方）",
-        "unit": "待核验容量单价",
+        "retail": "$19.99 / 400ml（参考估算）",
+        "unit": "¥3/10ml",
         "monthly_cost": 38,
         "score": 8.0
       }
@@ -2333,8 +2333,8 @@
         "name": "Ultimune 新红腰子精华",
         "slot": "both",
         "actives": "红山茶发酵精萃 + 益生元修护体系",
-        "retail": "$165（官方参考）",
-        "unit": "待核验容量单价",
+        "retail": "$165 / 75ml（参考估算）",
+        "unit": "¥148/10ml",
         "monthly_cost": 443,
         "score": 8.0
       }
