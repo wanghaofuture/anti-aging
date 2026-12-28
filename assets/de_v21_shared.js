@@ -588,3 +588,279 @@
     throw lastErr || new Error('连接失败，请稍后重试');
   };
 })();
+
+
+/* v61: Zero-Knowledge Cross-Device Encrypted Sync Code (PBKDF2 + AES-256-GCM) & Upgraded Privacy Statement */
+(function(){
+  var SYNC_KEYS = ['de_user_profile_v1','de_my_shelf_v1','de_skin_history_v1','de_inci_history_v1','de_ai_chat_hist_v1'];
+
+  function b64uEnc(bytes){
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function b64uDec(str){
+    str = str.replace(/-/g,'+').replace(/_/g,'/');
+    while (str.length % 4) str += '=';
+    var bin = atob(str);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function collectBundle(){
+    var data = {};
+    SYNC_KEYS.forEach(function(k){
+      try {
+        var v = localStorage.getItem(k);
+        if (v) data[k] = JSON.parse(v);
+      } catch(e){}
+    });
+    return { app: 'derma-evidence', v: 61, ts: new Date().toISOString(), data: data };
+  }
+
+  function mergeArrayByKey(localArr, incArr, keyFn){
+    var map = new Map();
+    (Array.isArray(localArr) ? localArr : []).forEach(function(it){
+      if (it) map.set(keyFn(it), it);
+    });
+    (Array.isArray(incArr) ? incArr : []).forEach(function(it){
+      if (it) map.set(keyFn(it), it);
+    });
+    return Array.from(map.values());
+  }
+
+  function applyBundle(bundle, mode){
+    var d = (bundle && bundle.data) ? bundle.data : {};
+    var isMerge = (mode === 'merge');
+    SYNC_KEYS.forEach(function(k){
+      if (!(k in d)) return;
+      try {
+        if (!isMerge){
+          localStorage.setItem(k, JSON.stringify(d[k]));
+          return;
+        }
+        var curRaw = localStorage.getItem(k);
+        var cur = curRaw ? JSON.parse(curRaw) : null;
+        if (k === 'de_my_shelf_v1'){
+          localStorage.setItem(k, JSON.stringify(mergeArrayByKey(cur, d[k], function(x){ return (x.id || ((x.brand||'') + '|' + (x.name||''))); })));
+        } else if (k === 'de_skin_history_v1'){
+          localStorage.setItem(k, JSON.stringify(mergeArrayByKey(cur, d[k], function(x){ return x.dt || x.date || JSON.stringify(x); }).slice(0, 60)));
+        } else if (k === 'de_inci_history_v1'){
+          localStorage.setItem(k, JSON.stringify(mergeArrayByKey(cur, d[k], function(x){ return x.label || JSON.stringify(x); }).slice(0, 10)));
+        } else if (k === 'de_user_profile_v1' && cur && typeof cur === 'object' && d[k] && typeof d[k] === 'object'){
+          localStorage.setItem(k, JSON.stringify(Object.assign({}, cur, d[k])));
+        } else {
+          localStorage.setItem(k, JSON.stringify(d[k]));
+        }
+      } catch(e){}
+    });
+  }
+
+  async function deriveAesKey(pass, salt){
+    var enc = new TextEncoder();
+    var km = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: salt, iterations: 100000, hash: 'SHA-256' },
+      km,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt']
+    );
+  }
+
+  async function encodeSyncCode(bundle, pass){
+    var jsonBytes = new TextEncoder().encode(JSON.stringify(bundle));
+    if (pass && window.crypto && crypto.subtle){
+      var salt = crypto.getRandomValues(new Uint8Array(16));
+      var iv = crypto.getRandomValues(new Uint8Array(12));
+      var key = await deriveAesKey(pass, salt);
+      var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, jsonBytes));
+      return 'DE-SYNC-E1.' + b64uEnc(salt) + '.' + b64uEnc(iv) + '.' + b64uEnc(ct);
+    }
+    return 'DE-SYNC-P1.' + b64uEnc(jsonBytes);
+  }
+
+  async function decodeSyncCode(code, pass){
+    var s = String(code || '').trim();
+    if (s.indexOf('DE-SYNC-E1.') === 0){
+      if (!pass) throw new Error('该同步码已加密，请先输入生成时设置的口令');
+      var parts = s.split('.');
+      if (parts.length !== 4) throw new Error('加密同步码格式不完整');
+      var salt = b64uDec(parts[1]), iv = b64uDec(parts[2]), ct = b64uDec(parts[3]);
+      var key = await deriveAesKey(pass, salt);
+      var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, ct);
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+    if (s.indexOf('DE-SYNC-P1.') === 0){
+      var bytes = b64uDec(s.slice('DE-SYNC-P1.'.length));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+    // Also support pasting raw JSON backup directly
+    var obj = JSON.parse(s);
+    if (obj && obj.data) return obj;
+    throw new Error('无法识别该同步码或 JSON 格式');
+  }
+
+  function injectSyncStyles(){
+    if (document.getElementById('de-v61-sync-css')) return;
+    var st = document.createElement('style');
+    st.id = 'de-v61-sync-css';
+    st.textContent =
+      '#deSyncBackdrop{position:fixed;inset:0;background:rgba(20,16,26,.62);z-index:99990;display:none;align-items:center;justify-content:center;padding:16px;}' +
+      '#deSyncBackdrop.is-open{display:flex;}' +
+      '#deSyncModal{width:100%;max-width:560px;background:#FFFFFF;border:1px solid #14101A;border-top:4px solid #57068C;font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-height:92vh;overflow-y:auto;}' +
+      '.ds-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #E6E0EC;}' +
+      '.ds-head h3{margin:0;font-size:16px;font-weight:800;color:#111114;}' +
+      '.ds-close{background:none;border:0;font-size:22px;line-height:1;color:#6D6D6D;cursor:pointer;padding:2px 6px;}' +
+      '.ds-body{padding:16px 18px;font-size:13px;color:#333333;line-height:1.6;}' +
+      '.ds-body label{display:block;font-size:11px;font-weight:700;color:#57068C;margin:10px 0 4px;}' +
+      '.ds-body input,.ds-body textarea{width:100%;border:1px solid #B8B8B8;border-radius:0;padding:8px 10px;font-size:13px;font-family:inherit;background:#FFFFFF;color:#141414;box-sizing:border-box;}' +
+      '.ds-body textarea{min-height:84px;resize:vertical;word-break:break-all;}' +
+      '.ds-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}' +
+      '.ds-btn{padding:8px 14px;min-height:38px;border:1px solid #B8B8B8;background:#FFFFFF;color:#141414;font-size:12.5px;font-weight:700;cursor:pointer;border-radius:0;font-family:inherit;}' +
+      '.ds-btn.is-p{background:#57068C;border-color:#57068C;color:#FFFFFF;}' +
+      '.ds-btn:hover{border-color:#57068C;color:#57068C;}' +
+      '.ds-btn.is-p:hover{background:#330662;color:#FFFFFF;}' +
+      '.ds-msg{margin-top:10px;font-size:12.5px;color:#57068C;font-weight:600;}' +
+      '.ds-note{margin-top:12px;padding:8px 12px;background:#F7F5FA;border-left:3px solid #7B5AA6;font-size:12px;color:#404040;}' +
+      '.ds-foot{padding:10px 18px;border-top:1px solid #E6E0EC;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#6D6D6D;}' +
+      '.ds-foot a{color:#57068C;font-weight:600;text-decoration:none;}';
+    document.head.appendChild(st);
+  }
+
+  function ensureSyncModal(){
+    if (document.getElementById('deSyncBackdrop')) return document.getElementById('deSyncBackdrop');
+    injectSyncStyles();
+    var bd = document.createElement('div');
+    bd.id = 'deSyncBackdrop';
+    bd.setAttribute('role', 'dialog');
+    bd.setAttribute('aria-modal', 'true');
+    bd.setAttribute('aria-label', '跨设备加密同步');
+    bd.innerHTML =
+      '<div id="deSyncModal">' +
+        '<div class="ds-head"><h3>跨设备共享护肤档案</h3><button type="button" class="ds-close" id="dsCloseBtn" aria-label="关闭">×</button></div>' +
+        '<div class="ds-body">' +
+          '<p style="margin:0 0 8px;">无需注册账号，数据不经过本站服务器。在设备 A 生成同步口令码，发到设备 B 粘贴即可同步护肤柜、肤质红线与测肤数值趋势。</p>' +
+          '<label for="dsPass">加密口令（推荐填写，纯本地 AES-256-GCM 加密，本站不保存）</label>' +
+          '<input id="dsPass" type="password" placeholder="选填：输入至少 4 位口令以启用端到端加密" autocomplete="new-password" />' +
+          '<div class="ds-row">' +
+            '<button type="button" class="ds-btn is-p" id="dsGenBtn">生成同步码并复制</button>' +
+            '<button type="button" class="ds-btn" id="dsDlBtn">下载 JSON 备份</button>' +
+          '</div>' +
+          '<label for="dsBox">同步码 / 粘贴来自其他设备的同步码</label>' +
+          '<textarea id="dsBox" placeholder="生成的同步码会显示在这里；或在另一台设备把同步码粘贴到这里后点击合并/覆盖"></textarea>' +
+          '<div class="ds-row">' +
+            '<button type="button" class="ds-btn is-p" id="dsMergeBtn">智能合并到本机</button>' +
+            '<button type="button" class="ds-btn" id="dsOverwriteBtn">完全覆盖本机</button>' +
+          '</div>' +
+          '<div class="ds-msg" id="dsMsg"></div>' +
+          '<div class="ds-note">忘记加密口令将无法解密恢复；未填口令时生成的是明文码，请勿发到公开群聊。</div>' +
+        '</div>' +
+        '<div class="ds-foot"><span>零知识本地加解密</span><a href="./privacy.html">查看完整隐私声明 →</a></div>' +
+      '</div>';
+    document.body.appendChild(bd);
+
+    var close = function(){ bd.classList.remove('is-open'); document.body.classList.remove('de-drawer-open'); };
+    bd.addEventListener('click', function(e){ if (e.target === bd) close(); });
+    document.getElementById('dsCloseBtn').addEventListener('click', close);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bd.classList.contains('is-open')) close(); });
+
+    var msg = document.getElementById('dsMsg');
+    document.getElementById('dsGenBtn').addEventListener('click', async function(){
+      try {
+        var pass = document.getElementById('dsPass').value.trim();
+        if (pass && pass.length < 4){ msg.textContent = '加密口令建议至少 4 位字符'; return; }
+        var code = await encodeSyncCode(collectBundle(), pass);
+        document.getElementById('dsBox').value = code;
+        try { await navigator.clipboard.writeText(code); msg.textContent = (pass ? '✓ 已生成加密同步码并复制' : '✓ 已生成明文同步码并复制'); }
+        catch(e){ msg.textContent = '✓ 已生成同步码，请手动全选复制上方内容'; }
+      } catch(err){ msg.textContent = '生成失败：' + (err.message || err); }
+    });
+
+    document.getElementById('dsDlBtn').addEventListener('click', function(){
+      var b = new Blob([JSON.stringify(collectBundle(), null, 2)], { type: 'application/json;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'derma-evidence-backup-' + new Date().toISOString().slice(0,10) + '.json';
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1200);
+      msg.textContent = '✓ 已下载 JSON 备份文件';
+    });
+
+    async function doImport(mode){
+      try {
+        var raw = document.getElementById('dsBox').value.trim();
+        if (!raw){ msg.textContent = '请先粘贴同步码或备份 JSON'; return; }
+        var pass = document.getElementById('dsPass').value.trim();
+        var bundle = await decodeSyncCode(raw, pass);
+        applyBundle(bundle, mode);
+        msg.textContent = (mode === 'merge' ? '✓ 已智能合并！刷新页面后全部生效' : '✓ 已覆盖恢复！刷新页面后全部生效');
+      } catch(err){
+        msg.textContent = '导入失败：' + (err.message && err.message.indexOf('口令') >= 0 ? err.message : '同步码无效或口令不正确');
+      }
+    }
+    document.getElementById('dsMergeBtn').addEventListener('click', function(){ doImport('merge'); });
+    document.getElementById('dsOverwriteBtn').addEventListener('click', function(){ doImport('overwrite'); });
+    return bd;
+  }
+
+  window.deOpenSyncModal = function(){
+    var bd = ensureSyncModal();
+    bd.classList.add('is-open');
+    document.body.classList.add('de-drawer-open');
+  };
+
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-open-sync]') : null;
+    if (t){ e.preventDefault(); window.deOpenSyncModal(); }
+  });
+
+  // Upgrade existing #dePrivacyModal content site-wide to link directly to full privacy.html & sync modal
+  function upgradePrivacyModal(){
+    var m = document.getElementById('dePrivacyModal');
+    if (!m || m.getAttribute('data-v61') === '1') return;
+    m.setAttribute('data-v61', '1');
+    var body = m.querySelector('.pv-body');
+    if (body){
+      body.innerHTML =
+        '<h4>1. 人脸照片本地处理（绝不上传）</h4>' +
+        '<p>「AI 测肤」照片仅在你的浏览器内存中完成五区光学计算，<strong>绝不上传至本站或任何第三方服务器</strong>，关闭或清除即刻释放。</p>' +
+        '<h4>2. 零账户、零数据库与本地存储</h4>' +
+        '<p>肤质档案、护肤柜、测肤纯数值趋势及成分识别历史（最多 5 条）仅存于你当前设备的浏览器 localStorage 中，无广告、无追踪 SDK。</p>' +
+        '<h4>3. 主动联网与 AI 边界</h4>' +
+        '<p>仅当你主动发起问答、深度解读或「拍瓶身成分表」时，必要文本/数值或压缩后的成分表图片才经加密 HTTPS 转发至无状态代理及上游 AI 接口，代理不落盘保存。</p>' +
+        '<h4>4. 跨设备加密同步</h4>' +
+        '<p>支持纯本地 <strong>AES-256-GCM 端到端加密同步口令码</strong> 与 JSON 备份，无需账号、不经服务器，忘记口令无法找回。</p>' +
+        '<h4>5. 非医疗声明</h4>' +
+        '<p>所有评分、冲突提示与排班仅作日常护肤参考，不构成医疗诊断。孕哺期、急性敏红、近期光电刷酸或处方用药请遵医嘱。</p>' +
+        '<p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;">' +
+          '<a href="./privacy.html" style="color:#57068C;font-weight:700;text-decoration:none;border-bottom:1px solid #57068C;">查看完整隐私与数据声明页 →</a>' +
+          '<a href="javascript:void(0)" data-open-sync style="color:#330662;font-weight:700;text-decoration:none;border-bottom:1px solid #330662;">打开跨设备加密同步 →</a>' +
+        '</p>';
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', upgradePrivacyModal);
+  else upgradePrivacyModal();
+  setTimeout(upgradePrivacyModal, 400);
+
+  // Add subtle "跨设备同步" link into footer if footer exists and not already added
+  function addFooterSyncLink(){
+    if (document.querySelector('[data-open-sync]')) return;
+    var foot = document.querySelector('footer, .site-footer');
+    if (!foot) return;
+    var pv = foot.querySelector('[data-open-privacy]');
+    if (pv && pv.parentNode){
+      var sep = document.createTextNode(' · ');
+      var a = document.createElement('a');
+      a.href = '#';
+      a.setAttribute('data-open-sync', '1');
+      a.textContent = '跨设备同步';
+      a.style.cssText = 'color:inherit;text-decoration:underline;cursor:pointer;';
+      pv.parentNode.insertBefore(a, pv.nextSibling);
+      pv.parentNode.insertBefore(sep, a);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addFooterSyncLink);
+  else addFooterSyncLink();
+})();
