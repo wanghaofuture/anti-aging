@@ -721,6 +721,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 <option value="cnt">按收录数降序</option>
 <option value="name">按名称排序</option>
 </select>
+      <button type="button" id="bCopyLink" class="de-rchip" style="white-space:nowrap;">复制筛选链接</button>
 </div>
 <div id="bRegionBar" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
 <button class="de-rchip is-active" data-region="all" type="button">全部 (26)</button>
@@ -1821,13 +1822,27 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 (function(){
   var inp = document.getElementById('bSearch');
   var sortSel = document.getElementById('bSort');
+  var copyBtn = document.getElementById('bCopyLink');
   var grid = document.getElementById('allBrandsGrid');
   var countEl = document.getElementById('bVisCount');
   var emptyEl = document.getElementById('bEmptyState');
   var activeRegion = 'all';
   if (!grid) return;
 
-  function applyFilterAndSort(){
+  function syncUrl(){
+    if (!window.history || !window.history.replaceState) return;
+    var sp = new URLSearchParams();
+    var q = (inp ? inp.value : '').trim();
+    var mode = sortSel ? sortSel.value : 'avg';
+    if (activeRegion && activeRegion !== 'all') sp.set('region', activeRegion);
+    if (mode && mode !== 'avg') sp.set('sort', mode);
+    if (q) sp.set('q', q);
+    var qs = sp.toString();
+    var next = window.location.pathname + (qs ? ('?' + qs) : '') + window.location.hash;
+    window.history.replaceState(null, '', next);
+  }
+
+  function applyFilterAndSort(skipUrl){
     var q = (inp ? inp.value : '').trim().toLowerCase();
     var mode = sortSel ? sortSel.value : 'avg';
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.ed-card'));
@@ -1847,18 +1862,48 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     });
     if (countEl) countEl.textContent = String(vis);
     if (emptyEl) emptyEl.style.display = vis === 0 ? 'block' : 'none';
+    if (!skipUrl) syncUrl();
   }
 
-  if (inp) inp.addEventListener('input', applyFilterAndSort);
-  if (sortSel) sortSel.addEventListener('change', applyFilterAndSort);
+  // Restore real filter state from URL params on load
+  var initParams = new URLSearchParams(window.location.search);
+  var rInit = initParams.get('region');
+  var sInit = initParams.get('sort');
+  var qInit = initParams.get('q');
+  if (rInit) activeRegion = rInit;
+  if (sInit && sortSel) sortSel.value = sInit;
+  if (qInit && inp) inp.value = qInit;
+  document.querySelectorAll('#bRegionBar .de-rchip').forEach(function(b){
+    b.classList.toggle('is-active', (b.getAttribute('data-region') || 'all') === activeRegion);
+  });
+
+  if (inp) inp.addEventListener('input', function(){ applyFilterAndSort(false); });
+  if (sortSel) sortSel.addEventListener('change', function(){ applyFilterAndSort(false); });
   document.querySelectorAll('#bRegionBar .de-rchip').forEach(function(btn){
     btn.addEventListener('click', function(){
       document.querySelectorAll('#bRegionBar .de-rchip').forEach(function(b){ b.classList.remove('is-active'); });
       btn.classList.add('is-active');
       activeRegion = btn.getAttribute('data-region') || 'all';
-      applyFilterAndSort();
+      applyFilterAndSort(false);
     });
   });
+
+  if (copyBtn){
+    copyBtn.addEventListener('click', function(){
+      syncUrl();
+      var url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          copyBtn.textContent = '已复制链接 ✓';
+          setTimeout(function(){ copyBtn.textContent = '复制筛选链接'; }, 1800);
+        });
+      } else {
+        copyBtn.textContent = '请复制地址栏链接'; setTimeout(function(){ copyBtn.textContent = '复制筛选链接'; }, 2200);
+      }
+    });
+  }
+
+  applyFilterAndSort(true);
 })();
 </script>
 </body>
