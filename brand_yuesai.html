@@ -801,7 +801,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
 </header>
 <main id="main">
 
-<section class="page-hero">
+<section class="page-hero"><div class="container" style="padding-bottom:0"><a class="de-back-brands" href="./brands.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#57068C;text-decoration:none;margin-bottom:10px;">← 返回品牌目录（26 大品牌）</a></div>
   <div class="container">
     <div class="crumb"><a href="./index.html">首页</a> / <a href="./brands.html">品牌图鉴</a> / 羽西</div>
     <h1>羽西 Yue Sai</h1>
@@ -1280,7 +1280,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
         const saveMax = dupes[0] ? Math.round((target.monthly_cost - dupes[0].monthly_cost) * 12) : 0;
         return `<strong>目标：</strong>${target.brand} ${target.name}（¥${target.monthly_cost}/月 · ${target.score}分）。<br><strong>同路径平替（最高年省约 ¥${saveMax.toLocaleString()}）：</strong>` + dupes.map(card).join('') + '<br><a href="./dupes.html">打开全库平替引擎 →</a>';
       }
-      return '打开「智能省钱平替引擎」，任选 128 款贵价单品即可算出年省金额：<br><a href="./dupes.html">立即打开 →</a>';
+      return '打开「智能省钱平替引擎」，任选 137 款贵价单品即可算出年省金额：<br><a href="./dupes.html">立即打开 →</a>';
     }
     const bm = ql.match(/(\d{3,4})/);
     const bud = bm ? parseInt(bm[1], 10) : null;
@@ -1305,7 +1305,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
       return '<strong>本地分级库精选：</strong>' + REFS.slice(0,2).map(r => `<div class="ai-mini-card"><strong>[${r.grade}]</strong> ${r.summary}<br><a href="${r.url}" target="_blank" rel="noopener noreferrer">PubMed 原文 →</a></div>`).join('') + '<br><a href="./evidence.html">查看全部 分级文献 →</a>';
     }
     const hits = CAT.filter(p => `${p.brand} ${p.name} ${p.actives} ${p.use}`.toLowerCase().includes(ql)).slice(0, 3);
-    if (hits.length) return `<strong>在 128 款真实单品中找到 ${hits.length} 项：</strong>` + hits.map(card).join('');
+    if (hits.length) return `<strong>在 137 款真实单品中找到 ${hits.length} 项：</strong>` + hits.map(card).join('');
     return '你可以试着问我：<br>·「<strong>联网查视黄醛最新文献</strong>」<br>·「敏感肌预算500方案」<br>·「黑绷带平替」或「早C晚A冲突吗」';
   }
 
@@ -1411,7 +1411,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
       const ctrl = new AbortController();
       const tmr = setTimeout(() => ctrl.abort(), 18000);
       try {
-        // 1) 轻量本地 RAG：从 128 款真实单品库里按关键词 + 中文二字词打分检索 Top 8
+        // 1) 轻量本地 RAG：从 137 款真实单品库里按关键词 + 中文二字词打分检索 Top 8
         const ql = t.toLowerCase();
         const terms = [];
         ql.split(/[\s,，。？?！!、/]+/).forEach(w => { if (w.length >= 2) terms.push(w); });
@@ -1573,7 +1573,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
       setTimeout(() => addMsg(localReply, 'bot'), 100);
       return;
     }
-    const waitEl = addMsg('站内 128 款未直接命中，正在自动联网检索 PubMed + 全球成分库 + 百科…', 'bot');
+    const waitEl = addMsg('站内 137 款未直接命中，正在自动联网检索 PubMed + 全球成分库 + 百科…', 'bot');
     const ext = await autoExternalSearch(t);
     if (ext.length) {
       waitEl.innerHTML = `<strong>站外多源自动检索与分析</strong><span class="ai-net-badge">AUTO LIVE</span>` +
@@ -1798,5 +1798,237 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
 
 
 <script src="./assets/de_v21_shared.js" defer></script>
+<script id="v11-brand-dossier-js">
+(function(){
+  var CAT = window.FULL_CATALOG || [];
+  var pageFile = (location.pathname.split('/').pop() || '').split('?')[0];
+  var cands = CAT.filter(function(p){ return p.brandFile === pageFile; });
+  if (!cands.length) cands = CAT;
+
+  function norm(str){
+    return String(str || '').replace(/&amp;/g,'&').replace(/<[^>]+>/g,'').replace(/[\s\(\)（）/／·・\-–—\+\.,，。&]+/g,'').toLowerCase();
+  }
+  function esc(str){ return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function findProduct(titleText){
+    var nt = norm(titleText);
+    for (var i = 0; i < cands.length; i++){
+      if (norm(cands[i].name) === nt) return cands[i];
+    }
+    for (var j = 0; j < cands.length; j++){
+      var nn = norm(cands[j].name);
+      if (nn && (nn.indexOf(nt) >= 0 || nt.indexOf(nn) >= 0)) return cands[j];
+    }
+    return null;
+  }
+  function slotText(s){ return s === 'am' ? 'AM 日间' : (s === 'pm' ? 'PM 夜间' : 'AM / PM 早晚通用'); }
+
+  // Build floating popover + slide-over drawer DOM once
+  var pop = document.createElement('div');
+  pop.id = 'deProdPopover';
+  pop.setAttribute('role', 'tooltip');
+  document.body.appendChild(pop);
+
+  var backdrop = document.createElement('div');
+  backdrop.id = 'deProdBackdrop';
+  document.body.appendChild(backdrop);
+
+  var drawer = document.createElement('aside');
+  drawer.id = 'deProdDrawer';
+  drawer.setAttribute('role', 'dialog');
+  drawer.setAttribute('aria-modal', 'true');
+  drawer.setAttribute('aria-label', '产品循证详情档案');
+  document.body.appendChild(drawer);
+
+  var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+  var hoverTimer = null;
+  var activeCard = null;
+
+  function positionPopover(targetEl){
+    var r = targetEl.getBoundingClientRect();
+    var pw = 360;
+    pop.style.width = Math.min(pw, window.innerWidth - 24) + 'px';
+    pop.classList.add('is-show');
+    var ph = pop.offsetHeight || 280;
+    var left = r.right + 14;
+    if (left + pop.offsetWidth > window.innerWidth - 12){
+      left = r.left - pop.offsetWidth - 14;
+    }
+    if (left < 12){
+      left = Math.max(12, Math.min(window.innerWidth - pop.offsetWidth - 12, r.left));
+    }
+    var top = r.top;
+    if (top + ph > window.innerHeight - 12){
+      top = Math.max(12, window.innerHeight - ph - 12);
+    }
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+
+  function showPopover(p, targetEl){
+    if (isTouch || window.innerWidth < 760 || !p) return;
+    var sc = p.score ? (p.score + ' / 10 分') : '初评参考';
+    var ver = p.is_estimate ? '参考估算' : '官价核验';
+    var mc = p.monthly_cost ? ('¥' + p.monthly_cost + '/月') : '—';
+    var tags = (p.tags || []).map(function(t){ return '<span class="dp-tag">' + esc(t) + '</span>'; }).join('');
+    pop.innerHTML =
+      '<div class="dp-eyebrow"><span>' + esc(p.series || p.brand) + '</span><span>' + ver + '</span></div>' +
+      '<h4 class="dp-title">' + esc(p.name) + '</h4>' +
+      '<div class="dp-act"><strong>核心活性：</strong>' + esc(p.actives) + '</div>' +
+      '<div class="dp-use"><strong>功效定位：</strong>' + esc(p.use || '抗老护理') + '</div>' +
+      '<div class="dp-grid">' +
+        '<div class="dp-cell"><span>统一单价</span><strong>' + esc(p.unit || '—') + '</strong></div>' +
+        '<div class="dp-cell"><span>循证评分</span><strong style="color:#57068C;">' + sc + '</strong></div>' +
+        '<div class="dp-cell"><span>整瓶规格参考</span><strong>' + esc(p.retail || '—') + '</strong></div>' +
+        '<div class="dp-cell"><span>预估月耗</span><strong>' + mc + '</strong></div>' +
+      '</div>' +
+      (tags ? '<div class="dp-tags">' + tags + '</div>' : '') +
+      '<div class="dp-foot"><span>' + slotText(p.slot) + '</span><span>点击固定档案面板 →</span></div>';
+    positionPopover(targetEl);
+  }
+
+  function hidePopover(){
+    clearTimeout(hoverTimer);
+    pop.classList.remove('is-show');
+  }
+
+  function isInShelf(id){
+    try {
+      var list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]');
+      return list.some(function(x){ return x.id === id; });
+    } catch(e){ return false; }
+  }
+
+  function openDrawer(p, cardEl){
+    if (!p) return;
+    hidePopover();
+    if (activeCard) activeCard.classList.remove('is-inspected');
+    if (cardEl){ activeCard = cardEl; cardEl.classList.add('is-inspected'); }
+
+    var sc = p.score ? (p.score + ' / 10') : '初评参考';
+    var ver = p.is_estimate ? '参考估算（以官方渠道实时标价为准）' : '官价核验（公开零售价折算）';
+    var mc = p.monthly_cost ? ('¥' + p.monthly_cost + ' / 月') : '—';
+    var dur = p.months ? ('约 ' + p.months + ' 个月') : '—';
+    var inShelf = isInShelf(p.id);
+    var tags = (p.tags || []).map(function(t){ return '<span class="dp-tag">' + esc(t) + '</span>'; }).join('');
+    var dupeHref = './dupes.html?q=' + encodeURIComponent(p.name);
+
+    drawer.innerHTML =
+      '<div class="dr-head">' +
+        '<div><div class="dr-kicker">' + esc(p.brand) + (p.series ? ' · ' + esc(p.series) : '') + '</div><h3 class="dr-title">' + esc(p.name) + '</h3></div>' +
+        '<button type="button" class="dr-close" id="drCloseBtn" aria-label="关闭详情">×</button>' +
+      '</div>' +
+      '<div class="dr-body">' +
+        '<div class="dr-kpi-strip">' +
+          '<div class="dr-kpi"><span>统一折算单价</span><strong>' + esc(p.unit || '—') + '</strong></div>' +
+          '<div class="dr-kpi"><span>循证评分</span><strong class="is-violet">' + sc + '</strong></div>' +
+          '<div class="dr-kpi"><span>预估月均投入</span><strong>' + mc + '</strong></div>' +
+          '<div class="dr-kpi"><span>单瓶可用周期</span><strong>' + dur + '</strong></div>' +
+        '</div>' +
+        '<div class="dr-sec"><div class="dr-sec-lbl">核心活性成分</div><p>' + esc(p.actives || '—') + '</p></div>' +
+        '<div class="dr-sec"><div class="dr-sec-lbl">适用人群与功效定位</div><p>' + esc(p.use || '—') + '</p></div>' +
+        '<div class="dr-sec"><div class="dr-sec-lbl">规格与循证参数</div>' +
+          '<div class="dr-kv"><span>整瓶参考价</span><strong>' + esc(p.retail || '—') + '</strong></div>' +
+          '<div class="dr-kv"><span>价格核验状态</span><strong>' + ver + '</strong></div>' +
+          '<div class="dr-kv"><span>推荐使用时段</span><strong>' + slotText(p.slot) + '</strong></div>' +
+          (p.ev ? '<div class="dr-kv"><span>证据等级</span><strong>' + esc(p.ev) + '</strong></div>' : '') +
+          (p.origin ? '<div class="dr-kv"><span>品牌定位</span><strong>' + esc(p.origin) + '</strong></div>' : '') +
+        '</div>' +
+        (tags ? '<div class="dr-sec" style="border-bottom:0;"><div class="dr-sec-lbl">功效标签</div><div class="dp-tags">' + tags + '</div></div>' : '') +
+      '</div>' +
+      '<div class="dr-actions">' +
+        '<button type="button" class="dr-btn primary' + (inShelf ? ' is-done' : '') + '" id="drShelfBtn">' + (inShelf ? '✓ 已在我的护肤柜' : '+ 加入我的护肤柜（待购/未开封）') + '</button>' +
+        '<a class="dr-btn" href="' + dupeHref + '">找同类平替 →</a>' +
+        '<button type="button" class="dr-btn" id="drAiBtn">✦ 问 AI 这款值不值</button>' +
+      '</div>';
+
+    backdrop.classList.add('is-open');
+    drawer.classList.add('is-open');
+    document.body.classList.add('de-drawer-open');
+    document.getElementById('drCloseBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drShelfBtn').addEventListener('click', function(){
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]'); } catch(e){}
+      if (!list.some(function(x){ return x.id === p.id; })){
+        list.push({ id: p.id, name: p.name, brand: p.brand, monthly_cost: p.monthly_cost || 0, status: 'wishlist', opened: '', added_at: new Date().toISOString().slice(0,10) });
+        try { localStorage.setItem('de_my_shelf_v1', JSON.stringify(list)); } catch(e){}
+      }
+      this.textContent = '✓ 已在我的护肤柜';
+      this.classList.add('is-done');
+    });
+    document.getElementById('drAiBtn').addEventListener('click', function(){
+      var prompt = '请结合循证数据与统一单价（' + (p.unit||'') + '），帮我评估 ' + p.brand + ' ' + p.name + '（核心活性：' + p.actives + '）值不值得买、适合什么肤质以及有哪些平替？';
+      closeDrawer();
+      if (window.DEAiOpen){ window.DEAiOpen(prompt); return; }
+      var aiDrawer = document.getElementById('de-ai-drawer');
+      var aiFab = document.getElementById('de-ai-fab');
+      var inp = document.getElementById('deAiInput');
+      var aiForm = document.getElementById('deAiForm');
+      if (aiDrawer && inp){
+        if (!aiDrawer.classList.contains('is-open')){
+          if (aiFab) aiFab.click(); else aiDrawer.classList.add('is-open');
+        }
+        setTimeout(function(){
+          inp.value = prompt;
+          inp.focus();
+          if (aiForm && aiForm.requestSubmit) aiForm.requestSubmit();
+          else if (aiForm) aiForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        }, 120);
+      }
+    });
+  }
+
+  function closeDrawer(){
+    backdrop.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    document.body.classList.remove('de-drawer-open');
+    if (activeCard){ activeCard.classList.remove('is-inspected'); activeCard = null; }
+  }
+  backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDrawer(); });
+  window.addEventListener('scroll', hidePopover, { passive: true });
+
+  // Bind all product cards in #viewCards
+  var cards = document.querySelectorAll('#viewCards .ed-card');
+  cards.forEach(function(card){
+    var h3 = card.querySelector('h3');
+    if (!h3) return;
+    var p = findProduct(h3.textContent);
+    if (!p) return;
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', '查看 ' + p.name + ' 详细档案');
+    if (!card.querySelector('.de-card-hint')){
+      var hint = document.createElement('div');
+      hint.className = 'de-card-hint';
+      hint.innerHTML = '<span>' + slotText(p.slot) + '</span><span>悬停 / 轻触看详情 →</span>';
+      card.appendChild(hint);
+    }
+    card.addEventListener('mouseenter', function(){
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(function(){ showPopover(p, card); }, 110);
+    });
+    card.addEventListener('mouseleave', hidePopover);
+    card.addEventListener('click', function(){ openDrawer(p, card); });
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDrawer(p, card); }
+    });
+  });
+
+  // Bind all table rows in #viewTbl
+  var trs = document.querySelectorAll('#viewTbl tbody tr');
+  trs.forEach(function(tr){
+    var firstTd = tr.querySelector('td');
+    if (!firstTd) return;
+    var p = findProduct(firstTd.textContent);
+    if (!p) return;
+    tr.addEventListener('mouseenter', function(){
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(function(){ showPopover(p, tr); }, 110);
+    });
+    tr.addEventListener('mouseleave', hidePopover);
+    tr.addEventListener('click', function(){ openDrawer(p, null); });
+  });
+})();
+</script>
 </body>
 </html>

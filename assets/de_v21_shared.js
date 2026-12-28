@@ -197,14 +197,14 @@
     if (e.target && e.target.closest && e.target.closest('#de-ai-fab')) setTimeout(mountMM, 60);
   });
 
-  // 3) 全局 Cmd/Ctrl+K 命令面板（支持搜页面 + 品牌 + 128 单品 + PubMed 文献）
+  // 3) 全局 Cmd/Ctrl+K 命令面板（支持搜页面 + 品牌 + 137 单品 + PubMed 文献）
   var PAGES = [
     { t:'首页 · 智能决策台', u:'index.html', tag:'页面' },
     { t:'AI 五区光学测肤（七维分析）', u:'skin_ai.html', tag:'工具' },
     { t:'我的护肤柜 & 早晚排班打卡', u:'shelf.html', tag:'工具' },
     { t:'决策工具 & 双品 PK 海报', u:'tools.html', tag:'工具' },
     { t:'省钱平替排行榜', u:'dupes.html', tag:'工具' },
-    { t:'品牌图鉴（23 大品牌）', u:'brands.html', tag:'品牌' },
+    { t:'品牌图鉴（26 大品牌）', u:'brands.html', tag:'品牌' },
     { t:'配方百科 & 成分冲突', u:'ingredients.html', tag:'百科' },
     { t:'循证文献库（实时 PubMed）', u:'evidence.html', tag:'文献' }
   ];
@@ -338,4 +338,23 @@
   function init(){ mountMM(); mountBackupBar(); mountScrollTop(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+/* v30: Dynamic catalog counter sync ([data-de-stat="brands"|"skus"]) */
+(function(){
+  function syncDeStats(){
+    var cat = window.FULL_CATALOG;
+    if (!Array.isArray(cat) || !cat.length) return;
+    var skus = cat.length;
+    var bSet = {};
+    for (var i = 0; i < cat.length; i++) {
+      if (cat[i] && cat[i].brand) bSet[cat[i].brand] = 1;
+    }
+    var brands = Object.keys(bSet).length;
+    document.querySelectorAll('[data-de-stat="skus"]').forEach(function(el){ el.textContent = String(skus); });
+    document.querySelectorAll('[data-de-stat="brands"]').forEach(function(el){ el.textContent = String(brands); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncDeStats);
+  else syncDeStats();
+  window.deSyncStats = syncDeStats;
 })();

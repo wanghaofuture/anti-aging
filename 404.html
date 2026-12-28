@@ -715,7 +715,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     <p style="margin:0 auto 24px;max-width:520px;color:#404040;">我们已完成全站架构焕新，请从下方入口直达你需要的频道。</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
       <a class="btn btn-primary" href="./index.html">返回全新首页</a>
-      <a class="btn btn-outline" href="./brands.html">23 大品牌图鉴</a>
+      <a class="btn btn-outline" href="./brands.html">26 大品牌图鉴</a>
       <a class="btn btn-outline" href="./tools.html">决策工具与年账</a>
       <a class="btn btn-outline" href="./dupes.html">省钱平替判决器</a>
     </div>
@@ -1165,7 +1165,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         const saveMax = dupes[0] ? Math.round((target.monthly_cost - dupes[0].monthly_cost) * 12) : 0;
         return `<strong>目标：</strong>${target.brand} ${target.name}（¥${target.monthly_cost}/月 · ${target.score}分）。<br><strong>同路径平替（最高年省约 ¥${saveMax.toLocaleString()}）：</strong>` + dupes.map(card).join('') + '<br><a href="./dupes.html">打开全库平替引擎 →</a>';
       }
-      return '打开「智能省钱平替引擎」，任选 128 款贵价单品即可算出年省金额：<br><a href="./dupes.html">立即打开 →</a>';
+      return '打开「智能省钱平替引擎」，任选 137 款贵价单品即可算出年省金额：<br><a href="./dupes.html">立即打开 →</a>';
     }
     const bm = ql.match(/(\d{3,4})/);
     const bud = bm ? parseInt(bm[1], 10) : null;
@@ -1190,7 +1190,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       return '<strong>本地分级库精选：</strong>' + REFS.slice(0,2).map(r => `<div class="ai-mini-card"><strong>[${r.grade}]</strong> ${r.summary}<br><a href="${r.url}" target="_blank" rel="noopener noreferrer">PubMed 原文 →</a></div>`).join('') + '<br><a href="./evidence.html">查看全部 分级文献 →</a>';
     }
     const hits = CAT.filter(p => `${p.brand} ${p.name} ${p.actives} ${p.use}`.toLowerCase().includes(ql)).slice(0, 3);
-    if (hits.length) return `<strong>在 128 款真实单品中找到 ${hits.length} 项：</strong>` + hits.map(card).join('');
+    if (hits.length) return `<strong>在 137 款真实单品中找到 ${hits.length} 项：</strong>` + hits.map(card).join('');
     return '你可以试着问我：<br>·「<strong>联网查视黄醛最新文献</strong>」<br>·「敏感肌预算500方案」<br>·「黑绷带平替」或「早C晚A冲突吗」';
   }
 
@@ -1296,7 +1296,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       const ctrl = new AbortController();
       const tmr = setTimeout(() => ctrl.abort(), 18000);
       try {
-        // 1) 轻量本地 RAG：从 128 款真实单品库里按关键词 + 中文二字词打分检索 Top 8
+        // 1) 轻量本地 RAG：从 137 款真实单品库里按关键词 + 中文二字词打分检索 Top 8
         const ql = t.toLowerCase();
         const terms = [];
         ql.split(/[\s,，。？?！!、/]+/).forEach(w => { if (w.length >= 2) terms.push(w); });
@@ -1458,7 +1458,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       setTimeout(() => addMsg(localReply, 'bot'), 100);
       return;
     }
-    const waitEl = addMsg('站内 128 款未直接命中，正在自动联网检索 PubMed + 全球成分库 + 百科…', 'bot');
+    const waitEl = addMsg('站内 137 款未直接命中，正在自动联网检索 PubMed + 全球成分库 + 百科…', 'bot');
     const ext = await autoExternalSearch(t);
     if (ext.length) {
       waitEl.innerHTML = `<strong>站外多源自动检索与分析</strong><span class="ai-net-badge">AUTO LIVE</span>` +
@@ -1662,7 +1662,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   if (!main || document.getElementById('de404Suggest')) return;
   var list = [
     { k:'index home 首页', t:'首页 · 智能决策台', u:'index.html' },
-    { k:'brands brand 品牌 图鉴', t:'23 大品牌全目录', u:'brands.html' },
+    { k:'brands brand 品牌 图鉴', t:'26 大品牌全目录', u:'brands.html' },
     { k:'ingredients inci 配方 冲突 防晒', t:'配方百科与冲突检测', u:'ingredients.html' },
     { k:'tools tool 决策 方案 对比', t:'抗老决策工具台', u:'tools.html' },
     { k:'dupes dupe 平替 省钱', t:'智能省钱平替引擎', u:'dupes.html' },

@@ -46,7 +46,9 @@
     "orig_price": 59,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.7,
+    "ev": "初评参考 (维A醛/复合A)"
   },
   {
     "id": "p3",
@@ -69,7 +71,9 @@
     "orig_price": 59,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.3,
+    "ev": "初评参考 (维A醇体系)"
   },
   {
     "id": "p4",
@@ -92,7 +96,9 @@
     "orig_price": 59,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.4,
+    "ev": "初评参考 (维C抗氧)"
   },
   {
     "id": "p5",
@@ -116,7 +122,9 @@
     "orig_price": 59,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.4,
+    "ev": "初评参考 (维C抗氧)"
   },
   {
     "id": "p6",
@@ -140,7 +148,9 @@
     "orig_price": 59,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "id": "p7",
@@ -164,7 +174,9 @@
     "orig_price": 55,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.9,
+    "ev": "初评参考 (胜肽路径)"
   },
   {
     "id": "p8",
@@ -189,7 +201,9 @@
     "orig_price": 55,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "p9",
@@ -213,7 +227,9 @@
     "orig_price": 32,
     "size_val": 150,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.1,
+    "ev": "初评参考 (酸类焕肤)"
   },
   {
     "id": "p10",
@@ -236,7 +252,9 @@
     "orig_price": 32,
     "size_val": 150,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.1,
+    "ev": "初评参考 (酸类焕肤)"
   },
   {
     "id": "p11",
@@ -284,7 +302,9 @@
     "orig_price": 148,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.4,
+    "ev": "初评参考 (维C抗氧)"
   },
   {
     "id": "p13",
@@ -308,7 +328,9 @@
     "orig_price": 148,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.4,
+    "ev": "初评参考 (维C抗氧)"
   },
   {
     "id": "p14",
@@ -332,7 +354,9 @@
     "orig_price": 128,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.5,
+    "ev": "初评参考 (日常护理)"
   },
   {
     "id": "p15",
@@ -355,7 +379,9 @@
     "orig_price": 128,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "id": "p16",
@@ -404,7 +430,9 @@
     "orig_price": 148,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.1,
+    "ev": "初评参考 (酸类焕肤)"
   },
   {
     "id": "p18",
@@ -427,7 +455,9 @@
     "orig_price": 148,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "id": "p19",
@@ -451,7 +481,9 @@
     "orig_price": 128,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (玻色因路径)"
   },
   {
     "id": "p20",
@@ -474,7 +506,9 @@
     "orig_price": 92,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "p21",
@@ -497,7 +531,9 @@
     "orig_price": 155,
     "size_val": 48,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.1,
+    "ev": "初评参考 (酸类焕肤)"
   },
   {
     "id": "p22",
@@ -548,7 +584,9 @@
     "orig_price": 80,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "id": "p24",
@@ -572,7 +610,9 @@
     "orig_price": 46,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "id": "p25",
@@ -648,7 +688,9 @@
     "orig_price": 150,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.7,
+    "ev": "初评参考 (维A醛/复合A)"
   },
   {
     "id": "p28",
@@ -696,7 +738,9 @@
     "orig_price": 150,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "p30",
@@ -719,7 +763,9 @@
     "orig_price": 165,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.9,
+    "ev": "初评参考 (胜肽路径)"
   },
   {
     "id": "p31",
@@ -743,7 +789,9 @@
     "orig_price": 150,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p32",
@@ -766,7 +814,9 @@
     "orig_price": 165,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "p33",
@@ -789,7 +839,9 @@
     "orig_price": 150,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "id": "p34",
@@ -812,7 +864,9 @@
     "orig_price": 165,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "p35",
@@ -835,7 +889,9 @@
     "orig_price": 150,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.5,
+    "ev": "初评参考 (日常护理)"
   },
   {
     "id": "p36",
@@ -858,7 +914,9 @@
     "orig_price": 78,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "id": "p37",
@@ -907,7 +965,9 @@
     "orig_price": 500,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 8.3,
+    "ev": "初评参考 (维A醇体系)"
   },
   {
     "id": "p39",
@@ -931,7 +991,9 @@
     "orig_price": 352,
     "size_val": 20,
     "size_unit": "g",
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 8.3,
+    "ev": "初评参考 (维A醇体系)"
   },
   {
     "id": "p40",
@@ -955,7 +1017,9 @@
     "orig_price": 399,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 7.5,
+    "ev": "初评参考 (日常护理)"
   },
   {
     "id": "p41",
@@ -978,7 +1042,9 @@
     "orig_price": 329,
     "size_val": 20,
     "size_unit": "g",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p42",
@@ -1002,7 +1068,9 @@
     "orig_price": 299,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "p43",
@@ -1027,7 +1095,9 @@
     "orig_price": 299,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "p44",
@@ -1050,7 +1120,9 @@
     "orig_price": 459,
     "size_val": 50,
     "size_unit": "g",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p45",
@@ -1075,7 +1147,9 @@
     "orig_price": 189,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "id": "p46",
@@ -1125,7 +1199,9 @@
     "orig_price": 2600,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (玻色因路径)"
   },
   {
     "id": "p48",
@@ -1176,7 +1252,9 @@
     "orig_price": 1680,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (玻色因路径)"
   },
   {
     "id": "p50",
@@ -1199,7 +1277,9 @@
     "orig_price": 1680,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "p51",
@@ -1222,7 +1302,9 @@
     "orig_price": 780,
     "size_val": 200,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "p52",
@@ -1245,7 +1327,9 @@
     "orig_price": 1680,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p53",
@@ -1268,7 +1352,9 @@
     "orig_price": 1680,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.4,
+    "ev": "初评参考 (维C抗氧)"
   },
   {
     "id": "p54",
@@ -1317,7 +1403,9 @@
     "orig_price": 295,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p56",
@@ -1340,7 +1428,9 @@
     "orig_price": 295,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p57",
@@ -1364,7 +1454,9 @@
     "orig_price": 295,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "p58",
@@ -1389,7 +1481,9 @@
     "orig_price": 215,
     "size_val": 15,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.4,
+    "ev": "初评参考 (维C抗氧)"
   },
   {
     "id": "p59",
@@ -1413,7 +1507,9 @@
     "orig_price": 215,
     "size_val": 15,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.4,
+    "ev": "初评参考 (维C抗氧)"
   },
   {
     "id": "p60",
@@ -1436,7 +1532,9 @@
     "orig_price": 215,
     "size_val": 15,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "p61",
@@ -1460,7 +1558,9 @@
     "orig_price": 78,
     "size_val": 100,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "p62",
@@ -1483,7 +1583,9 @@
     "orig_price": 265,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "p63",
@@ -1531,7 +1633,9 @@
     "orig_price": 22000,
     "size_val": 120,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "p65",
@@ -1554,7 +1658,9 @@
     "orig_price": 22000,
     "size_val": 80,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "p66",
@@ -1577,7 +1683,9 @@
     "orig_price": 19800,
     "size_val": 26,
     "size_unit": "g",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p67",
@@ -1601,7 +1709,9 @@
     "orig_price": 12100,
     "size_val": 45,
     "size_unit": "g",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "id": "p68",
@@ -1624,7 +1734,9 @@
     "orig_price": 16500,
     "size_val": 20,
     "size_unit": "g",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.1,
+    "ev": "初评参考 (专研抗皱)"
   },
   {
     "id": "p69",
@@ -1647,7 +1759,9 @@
     "orig_price": 16500,
     "size_val": 20,
     "size_unit": "g",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.1,
+    "ev": "初评参考 (专研抗皱)"
   },
   {
     "id": "p70",
@@ -1670,7 +1784,9 @@
     "orig_price": 16500,
     "size_val": 20,
     "size_unit": "g",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "id": "p71",
@@ -1693,7 +1809,9 @@
     "orig_price": 33000,
     "size_val": 30,
     "size_unit": "g",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p72",
@@ -1741,7 +1859,9 @@
     "orig_price": 78,
     "size_val": 15,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "id": "p74",
@@ -1764,7 +1884,9 @@
     "orig_price": 320,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "id": "p75",
@@ -1788,7 +1910,9 @@
     "orig_price": 125,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.5,
+    "ev": "初评参考 (日常护理)"
   },
   {
     "id": "p76",
@@ -1811,7 +1935,9 @@
     "orig_price": 78,
     "size_val": 15,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p77",
@@ -1834,7 +1960,9 @@
     "orig_price": 135,
     "size_val": 50,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p78",
@@ -1857,7 +1985,9 @@
     "orig_price": 95,
     "size_val": 150,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "id": "p79",
@@ -1882,7 +2012,9 @@
     "orig_price": 95,
     "size_val": 150,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "id": "p80",
@@ -1930,7 +2062,9 @@
     "orig_price": 420,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p82",
@@ -1953,7 +2087,9 @@
     "orig_price": 420,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p83",
@@ -1976,7 +2112,9 @@
     "orig_price": 420,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "p84",
@@ -2000,7 +2138,9 @@
     "orig_price": 195,
     "size_val": 150,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "p85",
@@ -2024,7 +2164,9 @@
     "orig_price": 195,
     "size_val": 150,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "p86",
@@ -2048,7 +2190,9 @@
     "orig_price": 195,
     "size_val": 150,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "p87",
@@ -2072,7 +2216,9 @@
     "orig_price": 275,
     "size_val": 15,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "brand": "理肤泉 La Roche-Posay",
@@ -2095,7 +2241,9 @@
     "orig_price": 53.99,
     "size_val": 50.0,
     "size_unit": "ml",
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "brand": "理肤泉 La Roche-Posay",
@@ -2109,14 +2257,16 @@
     "tags": [
       "屏障修护"
     ],
-    "retail": "$32.99（官方）",
+    "retail": "$32.99（官方）（参考估算）",
     "unit": "待核验容量单价",
     "monthly_cost": 89,
     "months": 2.5,
     "id": "ext_2",
     "orig_currency": "USD",
     "orig_price": 32.99,
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "brand": "理肤泉 La Roche-Posay",
@@ -2130,14 +2280,16 @@
     "tags": [
       "屏障修护"
     ],
-    "retail": "$60.99（官方）",
+    "retail": "$60.99（官方）（参考估算）",
     "unit": "待核验容量单价",
     "monthly_cost": 205,
     "months": 2.0,
     "id": "ext_3",
     "orig_currency": "USD",
     "orig_price": 60.99,
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "brand": "理肤泉 La Roche-Posay",
@@ -2151,14 +2303,16 @@
     "tags": [
       "屏障修护"
     ],
-    "retail": "$24.99（官方）",
+    "retail": "$24.99（官方）（参考估算）",
     "unit": "待核验容量单价",
     "monthly_cost": 67,
     "months": 2.5,
     "id": "ext_4",
     "orig_currency": "USD",
     "orig_price": 24.99,
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "brand": "理肤泉 La Roche-Posay",
@@ -2172,14 +2326,16 @@
     "tags": [
       "屏障修护"
     ],
-    "retail": "$19.99（官方）",
+    "retail": "$19.99（官方）（参考估算）",
     "unit": "待核验容量单价",
     "monthly_cost": 38,
     "months": 3.5,
     "id": "ext_5",
     "orig_currency": "USD",
     "orig_price": 19.99,
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "brand": "娇韵诗 Clarins",
@@ -2203,7 +2359,9 @@
     "orig_price": 142.0,
     "size_val": 50.0,
     "size_unit": "ml",
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "brand": "娇韵诗 Clarins",
@@ -2226,7 +2384,9 @@
     "orig_price": 86.0,
     "size_val": 20.0,
     "size_unit": "ml",
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "brand": "娇韵诗 Clarins",
@@ -2250,7 +2410,9 @@
     "orig_price": 105.0,
     "size_val": 50.0,
     "size_unit": "ml",
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "brand": "娇韵诗 Clarins",
@@ -2274,7 +2436,9 @@
     "orig_price": 140.0,
     "size_val": 50.0,
     "size_unit": "ml",
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "brand": "资生堂 Shiseido",
@@ -2295,7 +2459,9 @@
     "id": "ext_10",
     "orig_currency": "USD",
     "orig_price": 165.0,
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "brand": "欧莱雅 L'Oréal Paris",
@@ -2318,7 +2484,9 @@
     "orig_price": 259,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "brand": "欧莱雅 L'Oréal Paris",
@@ -2341,7 +2509,9 @@
     "orig_price": 299,
     "size_val": 30,
     "size_unit": "ml",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (玻色因路径)"
   },
   {
     "brand": "欧莱雅 L'Oréal Paris",
@@ -2365,7 +2535,9 @@
     "orig_price": 339,
     "size_val": 50,
     "size_unit": "g",
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (玻色因路径)"
   },
   {
     "id": "arm_1",
@@ -2388,7 +2560,9 @@
     "retail": "$440 / 50ml（官方）",
     "unit": "¥590/10ml",
     "monthly_cost": 984,
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "arm_2",
@@ -2411,7 +2585,9 @@
     "retail": "$440 / 50ml（官方）",
     "unit": "¥590/10ml",
     "monthly_cost": 984,
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "arm_3",
@@ -2435,7 +2611,9 @@
     "retail": "$350 / 30ml（参考）",
     "unit": "¥783/10ml",
     "monthly_cost": 939,
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.9,
+    "ev": "初评参考 (胜肽路径)"
   },
   {
     "id": "arm_4",
@@ -2458,7 +2636,9 @@
     "retail": "$245 / 15g（参考）",
     "unit": "¥1096/10g",
     "monthly_cost": 548,
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "sis_1",
@@ -2482,7 +2662,9 @@
     "retail": "$700 / 50ml（官方）",
     "unit": "¥939/10ml",
     "monthly_cost": 1566,
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 8.1,
+    "ev": "初评参考 (专研抗皱)"
   },
   {
     "id": "sis_2",
@@ -2505,7 +2687,9 @@
     "retail": "$330 / 125ml（官方）",
     "unit": "¥177/10ml",
     "monthly_cost": 554,
-    "is_estimate": false
+    "is_estimate": false,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "sis_3",
@@ -2528,7 +2712,9 @@
     "retail": "$255 / 15ml（参考）",
     "unit": "¥1141/10ml",
     "monthly_cost": 570,
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 8.1,
+    "ev": "初评参考 (专研抗皱)"
   },
   {
     "id": "sis_4",
@@ -2551,7 +2737,9 @@
     "retail": "$210 / 60ml（参考）",
     "unit": "¥235/10ml",
     "monthly_cost": 403,
-    "is_estimate": true
+    "is_estimate": true,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "lan_1",
@@ -2575,7 +2763,9 @@
     "retail": "¥2,800 / 60ml（参考）",
     "is_estimate": true,
     "unit": "¥467/10ml",
-    "monthly_cost": 875
+    "monthly_cost": 875,
+    "score": 8.0,
+    "ev": "初评参考 (玻色因路径)"
   },
   {
     "id": "lan_2",
@@ -2598,7 +2788,9 @@
     "retail": "¥1,150 / 50ml（参考）",
     "is_estimate": true,
     "unit": "¥230/10ml",
-    "monthly_cost": 460
+    "monthly_cost": 460,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "lan_3",
@@ -2621,7 +2813,9 @@
     "retail": "¥1,280 / 50ml（参考）",
     "is_estimate": true,
     "unit": "¥256/10ml",
-    "monthly_cost": 512
+    "monthly_cost": 512,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "id": "gue_1",
@@ -2644,7 +2838,9 @@
     "retail": "¥4,150 / 50ml（参考）",
     "is_estimate": true,
     "unit": "¥830/10ml",
-    "monthly_cost": 1383
+    "monthly_cost": 1383,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "gue_2",
@@ -2667,7 +2863,9 @@
     "retail": "¥1,160 / 50ml（参考）",
     "is_estimate": true,
     "unit": "¥232/10ml",
-    "monthly_cost": 387
+    "monthly_cost": 387,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "sk2_1",
@@ -2690,7 +2888,9 @@
     "retail": "JPY 29,150 / 230ml（参考）",
     "is_estimate": true,
     "unit": "¥53/10ml",
-    "monthly_cost": 346
+    "monthly_cost": 346,
+    "score": 7.3,
+    "ev": "初评参考 (辅助/基础)"
   },
   {
     "id": "sk2_2",
@@ -2713,7 +2913,9 @@
     "retail": "JPY 24,200 / 80g（参考）",
     "is_estimate": true,
     "unit": "¥126/10g",
-    "monthly_cost": 314
+    "monthly_cost": 314,
+    "score": 7.6,
+    "ev": "初评参考 (维稳/复合)"
   },
   {
     "id": "sk2_3",
@@ -2736,7 +2938,9 @@
     "retail": "JPY 31,350 / 50ml（参考）",
     "is_estimate": true,
     "unit": "¥260/10ml",
-    "monthly_cost": 520
+    "monthly_cost": 520,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "id": "dec_1",
@@ -2759,7 +2963,9 @@
     "retail": "JPY 16,500 / 75ml（参考）",
     "is_estimate": true,
     "unit": "¥91/10ml",
-    "monthly_cost": 228
+    "monthly_cost": 228,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "dec_2",
@@ -2782,7 +2988,9 @@
     "retail": "JPY 22,000 / 45g（参考）",
     "is_estimate": true,
     "unit": "¥203/10g",
-    "monthly_cost": 304
+    "monthly_cost": 304,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "id": "cer_1",
@@ -2805,7 +3013,9 @@
     "retail": "$16 / 236ml（参考）",
     "is_estimate": true,
     "unit": "¥5/10ml",
-    "monthly_cost": 24
+    "monthly_cost": 24,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "cer_2",
@@ -2829,7 +3039,9 @@
     "retail": "$22 / 30ml（参考）",
     "is_estimate": true,
     "unit": "¥49/10ml",
-    "monthly_cost": 59
+    "monthly_cost": 59,
+    "score": 8.3,
+    "ev": "初评参考 (维A醇体系)"
   },
   {
     "id": "pc_1",
@@ -2852,7 +3064,9 @@
     "retail": "$35 / 118ml（参考）",
     "is_estimate": true,
     "unit": "¥20/10ml",
-    "monthly_cost": 59
+    "monthly_cost": 59,
+    "score": 8.1,
+    "ev": "初评参考 (酸类焕肤)"
   },
   {
     "id": "pc_2",
@@ -2876,7 +3090,9 @@
     "retail": "$65 / 30ml（参考）",
     "is_estimate": true,
     "unit": "¥145/10ml",
-    "monthly_cost": 174
+    "monthly_cost": 174,
+    "score": 8.3,
+    "ev": "初评参考 (维A醇体系)"
   },
   {
     "id": "pc_3",
@@ -2899,7 +3115,9 @@
     "retail": "$55 / 20ml（参考）",
     "is_estimate": true,
     "unit": "¥184/10ml",
-    "monthly_cost": 184
+    "monthly_cost": 184,
+    "score": 8.4,
+    "ev": "初评参考 (维C抗氧)"
   },
   {
     "id": "to_1",
@@ -2922,7 +3140,9 @@
     "retail": "$19.9 / 30ml（参考）",
     "is_estimate": true,
     "unit": "¥45/10ml",
-    "monthly_cost": 61
+    "monthly_cost": 61,
+    "score": 7.9,
+    "ev": "初评参考 (胜肽路径)"
   },
   {
     "id": "to_2",
@@ -2945,7 +3165,9 @@
     "retail": "$6 / 30ml（参考）",
     "is_estimate": true,
     "unit": "¥13/10ml",
-    "monthly_cost": 18
+    "monthly_cost": 18,
+    "score": 7.9,
+    "ev": "初评参考 (提亮匀肤)"
   },
   {
     "id": "to_3",
@@ -2968,7 +3190,9 @@
     "retail": "$9.1 / 30ml（参考）",
     "is_estimate": true,
     "unit": "¥20/10ml",
-    "monthly_cost": 24
+    "monthly_cost": 24,
+    "score": 8.3,
+    "ev": "初评参考 (维A醇体系)"
   },
   {
     "id": "win_1",
@@ -2991,7 +3215,9 @@
     "retail": "¥268 / 50g（参考）",
     "is_estimate": true,
     "unit": "¥54/10g",
-    "monthly_cost": 89
+    "monthly_cost": 89,
+    "score": 8.0,
+    "ev": "初评参考 (屏障修护)"
   },
   {
     "id": "win_2",
@@ -3015,7 +3241,9 @@
     "retail": "¥188 / 50g（参考）",
     "is_estimate": true,
     "unit": "¥38/10g",
-    "monthly_cost": 94
+    "monthly_cost": 94,
+    "score": 8.6,
+    "ev": "初评参考 (光防护主线)"
   },
   {
     "id": "p129",
@@ -3208,7 +3436,7 @@
     "tags": [
       "胜肽与屏障"
     ],
-    "retail": "JPY 35,200 / 40ml",
+    "retail": "JPY 35,200 / 40ml（参考估算）",
     "unit": "¥365/10ml",
     "monthly_cost": 487,
     "months": 3.0,

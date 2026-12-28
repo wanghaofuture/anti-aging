@@ -879,7 +879,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
         <div class="bd-grid" id="bdGrid"></div>
         <div id="bdAiOut" style="display:none;margin-top:12px;padding:12px 14px;background:#FFFFFF;border-left:3px solid #57068C;font-size:13px;line-height:1.65;color:#141414;white-space:pre-wrap;"></div>
         <div style="margin-top:12px;font-size:12px;color:#6D6D6D;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <span>以上基于站内 128 款真实单品自动按「成分路径重合度 + 月耗差」计算。</span>
+          <span>以上基于站内 137 款真实单品自动按「成分路径重合度 + 月耗差」计算。</span>
           <a href="./dupes.html" style="color:#57068C;font-weight:700;">去完整平替引擎自定义预算 →</a>
         </div>
       </div>
@@ -1348,7 +1348,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
         const saveMax = dupes[0] ? Math.round((target.monthly_cost - dupes[0].monthly_cost) * 12) : 0;
         return `<strong>目标：</strong>${target.brand} ${target.name}（¥${target.monthly_cost}/月 · ${target.score}分）。<br><strong>同路径平替（最高年省约 ¥${saveMax.toLocaleString()}）：</strong>` + dupes.map(card).join('') + '<br><a href="./dupes.html">打开全库平替引擎 →</a>';
       }
-      return '打开「智能省钱平替引擎」，任选 128 款贵价单品即可算出年省金额：<br><a href="./dupes.html">立即打开 →</a>';
+      return '打开「智能省钱平替引擎」，任选 137 款贵价单品即可算出年省金额：<br><a href="./dupes.html">立即打开 →</a>';
     }
     const bm = ql.match(/(\d{3,4})/);
     const bud = bm ? parseInt(bm[1], 10) : null;
@@ -1373,7 +1373,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
       return '<strong>本地分级库精选：</strong>' + REFS.slice(0,2).map(r => `<div class="ai-mini-card"><strong>[${r.grade}]</strong> ${r.summary}<br><a href="${r.url}" target="_blank" rel="noopener noreferrer">PubMed 原文 →</a></div>`).join('') + '<br><a href="./evidence.html">查看全部 分级文献 →</a>';
     }
     const hits = CAT.filter(p => `${p.brand} ${p.name} ${p.actives} ${p.use}`.toLowerCase().includes(ql)).slice(0, 3);
-    if (hits.length) return `<strong>在 128 款真实单品中找到 ${hits.length} 项：</strong>` + hits.map(card).join('');
+    if (hits.length) return `<strong>在 137 款真实单品中找到 ${hits.length} 项：</strong>` + hits.map(card).join('');
     return '你可以试着问我：<br>·「<strong>联网查视黄醛最新文献</strong>」<br>·「敏感肌预算500方案」<br>·「黑绷带平替」或「早C晚A冲突吗」';
   }
 
@@ -1479,7 +1479,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
       const ctrl = new AbortController();
       const tmr = setTimeout(() => ctrl.abort(), 18000);
       try {
-        // 1) 轻量本地 RAG：从 128 款真实单品库里按关键词 + 中文二字词打分检索 Top 8
+        // 1) 轻量本地 RAG：从 137 款真实单品库里按关键词 + 中文二字词打分检索 Top 8
         const ql = t.toLowerCase();
         const terms = [];
         ql.split(/[\s,，。？?！!、/]+/).forEach(w => { if (w.length >= 2) terms.push(w); });
@@ -1641,7 +1641,7 @@ body.de-drawer-open #de-ai-fab{opacity:0!important;pointer-events:none!important
       setTimeout(() => addMsg(localReply, 'bot'), 100);
       return;
     }
-    const waitEl = addMsg('站内 128 款未直接命中，正在自动联网检索 PubMed + 全球成分库 + 百科…', 'bot');
+    const waitEl = addMsg('站内 137 款未直接命中，正在自动联网检索 PubMed + 全球成分库 + 百科…', 'bot');
     const ext = await autoExternalSearch(t);
     if (ext.length) {
       waitEl.innerHTML = `<strong>站外多源自动检索与分析</strong><span class="ai-net-badge">AUTO LIVE</span>` +
