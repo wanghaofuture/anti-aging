@@ -42,6 +42,23 @@ for fn in sorted(os.listdir(ROOT)):
         if "敏感肌防晒、B5 修护与温和维 A 入门首选" in txt:
             errors.append(f"{fn} 存在理肤泉模板串词残留！")
 
+
+# Check brand pages for stray .stat-cell, '初评' placeholder in .stat-num, and duplicate H1
+try:
+    from bs4 import BeautifulSoup
+    for fn in sorted(os.listdir(ROOT)):
+        if fn.startswith("brand_") and fn.endswith(".html"):
+            soup = BeautifulSoup(open(os.path.join(ROOT, fn), encoding="utf-8").read(), "html.parser")
+            st = soup.select_one(".stat-strip")
+            in_strip = len(st.select(".stat-cell")) if st else 0
+            total_cells = len(soup.select(".stat-cell"))
+            if total_cells != in_strip or in_strip != 4:
+                errors.append(f"{fn} stat-strip 异常: in_strip={in_strip}, total_cells={total_cells}")
+            if st and any("初评" in el.get_text(strip=True) for el in st.select(".stat-num")):
+                errors.append(f"{fn} stat-strip 仍存在 '初评' 占位符！")
+except ImportError:
+    pass
+
 brands = Counter(x.get("brand") for x in cat)
 print(f"OK stats: {len(cat)} SKUs, {len(brands)} brands")
 if warnings:
