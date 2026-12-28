@@ -879,7 +879,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 <link rel="stylesheet" href="./assets/de_v21_shared.css">
 <style id="v52-swiss-arch-css">
-/* === v52 SWISS ARCHITECTURAL × DEEP VIOLET EDITORIAL REDESIGN === */
+/* === v53 SITE-HARMONIOUS SWISS EDITORIAL REDESIGN FOR skin_ai.html === */
 :root{
   --sw-violet:#57068C;
   --sw-deep:#330662;
@@ -890,257 +890,195 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   --sw-body:#333333;
   --sw-muted:#6D6D6D;
   --sw-line:#D6D6D6;
-  --sw-line-dark:#111114;
   --sw-danger:#7A1238;
   --sw-danger-bg:#F9F0F3;
 }
 
-/* Force strict Swiss sharp geometry across entire page */
 main *, .page-hero *, .report-wrap *, .lab-card *{
   border-radius:0 !important;
   font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif !important;
 }
 
-/* Monumental Swiss Architectural Hero Band */
+/* Harmonized Site-Wide Hero (Light Editorial, Zero Heavy Dark Purple Wall) */
 main .page-hero{
-  position:relative;
-  background:linear-gradient(135deg,#240347 0%,#330662 52%,#57068C 100%) !important;
-  color:#FFFFFF !important;
-  padding:40px 0 0 !important;
-  border-bottom:1px solid #111114 !important;
-  overflow:hidden;
-}
-main .page-hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size:64px 64px;
-  pointer-events:none;
-}
-main .page-hero .container{
-  position:relative;
-  z-index:1;
+  background:var(--sw-tint) !important;
+  color:var(--sw-ink) !important;
+  border-bottom:1px solid var(--sw-line) !important;
+  padding:40px 0 32px !important;
 }
 main .page-hero .crumb{
-  color:rgba(255,255,255,0.72) !important;
-  font-size:11.5px !important;
-  letter-spacing:0.06em !important;
-  text-transform:uppercase;
-  margin-bottom:18px !important;
+  color:var(--sw-muted) !important;
+  font-size:12px !important;
+  margin-bottom:12px !important;
 }
 main .page-hero .crumb a{
-  color:#FFFFFF !important;
-  border-bottom:1px solid rgba(255,255,255,0.35);
-  text-decoration:none;
+  color:var(--sw-violet) !important;
+  text-decoration:none !important;
 }
 main .page-hero h1{
-  color:#FFFFFF !important;
-  font-size:clamp(30px, 4.4vw, 48px) !important;
+  color:var(--sw-ink) !important;
+  font-size:clamp(26px, 3.2vw, 36px) !important;
   font-weight:800 !important;
-  letter-spacing:-0.025em !important;
-  line-height:1.08 !important;
-  margin:0 0 14px !important;
+  letter-spacing:-0.02em !important;
+  margin:0 0 10px !important;
 }
 main .page-hero p{
-  color:rgba(255,255,255,0.86) !important;
+  color:var(--sw-body) !important;
   font-size:14.5px !important;
-  line-height:1.68 !important;
-  max-width:740px !important;
-  margin:0 0 28px !important;
-}
-main .page-hero p strong{
-  color:#FFFFFF !important;
-  font-weight:700 !important;
-  border-bottom:1px solid rgba(171,130,197,0.75);
+  line-height:1.65 !important;
+  max-width:680px !important;
+  margin:0 !important;
 }
 
-/* Architectural Telemetry Spec Strip */
-.sw-hero-strip{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  border-top:1px solid rgba(255,255,255,0.22);
-  margin:0;
-}
-.sw-hero-stat{
-  padding:14px 18px 16px;
-  border-right:1px solid rgba(255,255,255,0.18);
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-.sw-hero-stat:first-child{padding-left:0;}
-.sw-hero-stat:last-child{border-right:none;}
-.sw-hero-stat-k{
-  font-size:11px;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:#D9C6E8;
-  font-weight:700;
-}
-.sw-hero-stat-v{
-  font-size:13.5px;
-  color:#FFFFFF;
-  font-weight:600;
-  font-variant-numeric:tabular-nums;
-}
-
-/* Main Band: Drafting-Table Surface */
+/* Clean White Workspace Band */
 main .band{
-  background:#F7F5FA !important;
-  padding:32px 0 56px !important;
+  background:#FFFFFF !important;
+  padding:28px 0 56px !important;
 }
 
-/* Asymmetric Swiss Architectural Grid */
+/* Balanced Two-Column Swiss Grid */
 .ai-lab-grid{
   display:grid !important;
-  grid-template-columns:minmax(0, 1.16fr) minmax(0, 0.84fr) !important;
-  gap:0 !important;
-  border:1px solid var(--sw-line-dark) !important;
-  background:#FFFFFF !important;
-  box-shadow:none !important;
+  grid-template-columns:minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+  gap:24px !important;
+  border:none !important;
+  background:transparent !important;
 }
 .lab-card{
   background:#FFFFFF !important;
-  border:none !important;
-  border-top:4px solid var(--sw-violet) !important;
-  border-right:1px solid var(--sw-line) !important;
-  padding:26px 28px 28px !important;
+  border:1px solid var(--sw-line) !important;
+  border-top:3px solid var(--sw-violet) !important;
+  padding:22px 24px 24px !important;
   box-shadow:none !important;
   min-width:0;
 }
 .lab-card.alt{
   background:#FCFAFE !important;
-  border-right:none !important;
-  border-top:4px solid var(--sw-deep) !important;
+  border:1px solid var(--sw-line) !important;
+  border-top:3px solid var(--sw-deep) !important;
 }
 
-/* Architectural Step Header with Monumental Tabular Index */
+/* Quiet Clean Card Header */
 .lab-head{
   display:flex !important;
   align-items:baseline !important;
   justify-content:space-between !important;
   gap:12px !important;
-  padding-bottom:14px !important;
-  margin-bottom:18px !important;
-  border-bottom:1px solid var(--sw-line-dark) !important;
+  padding-bottom:12px !important;
+  margin-bottom:16px !important;
+  border-bottom:1px solid var(--sw-line) !important;
 }
 .lab-head h2{
-  font-size:18px !important;
+  font-size:16.5px !important;
   font-weight:800 !important;
   color:var(--sw-ink) !important;
-  letter-spacing:-0.015em !important;
   margin:0 !important;
 }
 .lab-step{
-  font-size:11px !important;
-  font-weight:800 !important;
-  letter-spacing:0.1em !important;
-  color:var(--sw-violet) !important;
-  background:var(--sw-soft) !important;
-  padding:4px 8px !important;
-  border:1px solid #C9B2DC !important;
-  white-space:nowrap !important;
+  font-size:12px !important;
+  font-weight:700 !important;
+  color:var(--sw-muted) !important;
+  background:transparent !important;
+  border:none !important;
+  padding:0 !important;
   font-variant-numeric:tabular-nums !important;
 }
 
-/* Swiss Drafting Drop Zone */
+/* Upload Area + ingredients.html-style Action Button Bar (OUTSIDE the photo!) */
 .drop-zone{
-  position:relative !important;
   background:#F7F5FA !important;
-  border:1px solid var(--sw-violet) !important;
-  padding:28px 22px !important;
-  text-align:left !important;
+  border:1px solid var(--sw-line) !important;
+  padding:20px 18px !important;
+  text-align:center !important;
   cursor:pointer !important;
-  transition:background .15s ease, border-color .15s ease !important;
   display:flex !important;
   flex-direction:column !important;
-  gap:6px !important;
+  align-items:center !important;
+  gap:10px !important;
 }
-.drop-zone::before,
-.drop-zone::after{
-  content:"";
-  position:absolute;
-  width:10px;
-  height:10px;
-  border-color:var(--sw-deep);
-  border-style:solid;
-  pointer-events:none;
-}
-.drop-zone::before{top:-1px;left:-1px;border-width:3px 0 0 3px;}
-.drop-zone::after{bottom:-1px;right:-1px;border-width:0 3px 3px 0;}
 .drop-zone:hover, .drop-zone.is-drag{
+  border-color:var(--sw-violet) !important;
   background:var(--sw-soft) !important;
-  border-color:var(--sw-deep) !important;
 }
-.drop-zone strong{
-  font-size:15.5px !important;
-  color:var(--sw-deep) !important;
-  font-weight:800 !important;
-  letter-spacing:-0.01em !important;
+.sw-btn-row{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
 }
-.drop-zone span{
-  font-size:12.5px !important;
-  color:#4A4453 !important;
-  line-height:1.5 !important;
+.sw-btn-primary{
+  appearance:none;
+  background:var(--sw-violet);
+  color:#FFFFFF;
+  border:1px solid var(--sw-violet);
+  padding:10px 18px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .14s ease;
+}
+.sw-btn-primary:hover{
+  background:var(--sw-deep);
+  border-color:var(--sw-deep);
+}
+.sw-btn-ghost{
+  appearance:none;
+  background:#FFFFFF;
+  color:var(--sw-ink);
+  border:1px solid #B8B8B8;
+  padding:10px 16px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .14s ease;
+}
+.sw-btn-ghost:hover{
+  border-color:var(--sw-violet);
+  color:var(--sw-violet);
+  background:var(--sw-soft);
+}
+.sw-drop-hint{
+  font-size:12px !important;
+  color:var(--sw-muted) !important;
 }
 
-/* Sample Demo Row: Equal Architectural Tiles */
+/* Sample Demo Row */
 .demo-row{
-  display:grid !important;
-  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
   gap:8px !important;
-  margin-top:14px !important;
-  align-items:stretch !important;
+  margin-top:12px !important;
 }
 .demo-lbl{
-  grid-column:1 / -1 !important;
-  font-size:11px !important;
-  letter-spacing:0.06em !important;
-  text-transform:uppercase;
+  font-size:12px !important;
   color:var(--sw-muted) !important;
-  font-weight:700 !important;
-  margin-bottom:2px !important;
+  font-weight:600 !important;
 }
 .demo-btn{
   background:#FFFFFF !important;
   border:1px solid var(--sw-line) !important;
   color:var(--sw-ink) !important;
-  padding:9px 10px !important;
+  padding:6px 12px !important;
   font-size:12px !important;
-  font-weight:700 !important;
-  text-align:center !important;
+  font-weight:600 !important;
   cursor:pointer !important;
-  transition:all .15s ease !important;
 }
 .demo-btn:hover, .demo-btn.is-active{
   border-color:var(--sw-violet) !important;
+  color:var(--sw-violet) !important;
   background:var(--sw-soft) !important;
-  color:var(--sw-deep) !important;
-  box-shadow:inset 0 -2px 0 var(--sw-violet) !important;
 }
 
-/* Canvas Architectural Frame — Fixes Heavy Black Letterbox & Toolbar Wrapping */
+/* Clean Uncluttered Canvas Frame (No Overlay Text, No Buttons Inside!) */
 .canvas-wrap{
-  margin-top:16px !important;
-  border:1px solid var(--sw-line-dark) !important;
-  background:#1A1622 !important;
-  position:relative !important;
+  margin-top:14px !important;
+  border:1px solid var(--sw-line) !important;
+  background:#F2F2F2 !important;
   overflow:hidden !important;
-}
-.canvas-wrap::before{
-  content:"ROI · OPTICAL GRID";
-  position:absolute;
-  top:8px;
-  left:10px;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:0.12em;
-  color:rgba(255,255,255,0.52);
-  pointer-events:none;
-  z-index:2;
 }
 #faceCanvas{
   display:block !important;
@@ -1149,120 +1087,56 @@ main .band{
   background:#1A1622 !important;
 }
 .canvas-hint{
-  background:#111114 !important;
-  border-top:1px solid rgba(255,255,255,0.16) !important;
-  padding:10px 12px !important;
-  display:flex !important;
-  flex-wrap:wrap !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:10px !important;
+  background:#F7F5FA !important;
+  border-top:1px solid var(--sw-line) !important;
+  padding:8px 12px !important;
+  text-align:center !important;
 }
 #roiStatus{
-  font-size:11.5px !important;
-  color:#E5DCEB !important;
-  line-height:1.4 !important;
-  flex:1 1 200px !important;
-}
-.de-swiss-ctrl-group{
-  display:inline-flex !important;
-  flex-wrap:wrap !important;
-  align-items:stretch !important;
-  gap:6px !important;
-  flex-shrink:0 !important;
-}
-.de-swiss-ctrl-btn{
-  appearance:none !important;
-  background:#FFFFFF !important;
-  color:#111114 !important;
-  border:1px solid #FFFFFF !important;
-  padding:7px 12px !important;
   font-size:12px !important;
-  font-weight:700 !important;
-  letter-spacing:0.02em !important;
-  cursor:pointer !important;
-  display:inline-flex !important;
-  align-items:center !important;
-  gap:5px !important;
-  white-space:nowrap !important;
-  transition:all .14s ease !important;
-}
-.de-swiss-ctrl-btn:hover{
-  background:var(--sw-soft) !important;
-  border-color:var(--sw-soft) !important;
-  color:var(--sw-deep) !important;
-}
-.de-swiss-ctrl-btn.is-accent{
-  background:var(--sw-violet) !important;
-  border-color:var(--sw-violet) !important;
-  color:#FFFFFF !important;
-}
-.de-swiss-ctrl-btn.is-accent:hover{
-  background:var(--sw-bright) !important;
-  border-color:var(--sw-bright) !important;
+  color:var(--sw-muted) !important;
 }
 
-/* Face Gate Status Strip (Strict Violet / Deep Plum, Zero Green) */
+/* Clean Face Gate Status */
 .face-gate-box{
-  margin-top:14px !important;
-  padding:14px 16px !important;
+  margin-top:12px !important;
+  padding:12px 14px !important;
   border:1px solid var(--sw-line) !important;
-  border-left:4px solid var(--sw-violet) !important;
+  border-left:3px solid var(--sw-violet) !important;
   background:#F7F5FA !important;
   font-size:12.5px !important;
-  line-height:1.6 !important;
-}
-.face-gate-box.is-pass{
-  border-left:4px solid var(--sw-violet) !important;
-  background:#F7F5FA !important;
-  color:var(--sw-ink) !important;
+  line-height:1.55 !important;
 }
 .face-gate-box.is-reject{
   border-color:#DFC1CC !important;
-  border-left:4px solid var(--sw-danger) !important;
+  border-left:3px solid var(--sw-danger) !important;
   background:var(--sw-danger-bg) !important;
   color:#4A0A22 !important;
 }
 .face-gate-title{
-  font-weight:800 !important;
-  font-size:13.5px !important;
-  margin-bottom:4px !important;
-}
-.face-gate-meta{
-  font-size:11.5px !important;
-  color:var(--sw-muted) !important;
-  margin-top:6px !important;
-  font-variant-numeric:tabular-nums !important;
+  font-weight:700 !important;
+  font-size:13px !important;
+  margin-bottom:2px !important;
 }
 
-/* Right Panel Form Rhythm */
-.lab-card.alt .fld{
-  margin-bottom:18px !important;
-}
+/* Right Panel Form */
+.lab-card.alt .fld{margin-bottom:16px !important;}
 .lab-card.alt .fld > label{
   display:block !important;
-  font-size:11.5px !important;
-  font-weight:800 !important;
-  letter-spacing:0.05em !important;
+  font-size:12px !important;
+  font-weight:700 !important;
   color:var(--sw-ink) !important;
-  margin-bottom:8px !important;
+  margin-bottom:6px !important;
 }
 .lab-card.alt select{
   width:100% !important;
   background:#FFFFFF !important;
-  border:1px solid var(--sw-line-dark) !important;
-  padding:10px 12px !important;
+  border:1px solid #B8B8B8 !important;
+  padding:9px 11px !important;
   font-size:13px !important;
-  font-weight:600 !important;
   color:var(--sw-ink) !important;
-  min-height:42px !important;
+  min-height:40px !important;
 }
-.lab-card.alt select:focus{
-  outline:2px solid var(--sw-violet) !important;
-  outline-offset:-1px !important;
-}
-
-/* Safety Redline Checkboxes */
 .safe-checks{
   display:grid !important;
   grid-template-columns:repeat(2,minmax(0,1fr)) !important;
@@ -1272,105 +1146,49 @@ main .band{
   display:flex !important;
   align-items:center !important;
   gap:8px !important;
-  padding:10px 11px !important;
+  padding:9px 10px !important;
   background:#FFFFFF !important;
   border:1px solid var(--sw-line) !important;
   font-size:12px !important;
   font-weight:600 !important;
   color:var(--sw-ink) !important;
   cursor:pointer !important;
-  transition:all .14s ease !important;
-  line-height:1.35 !important;
-}
-.safe-item:hover{
-  border-color:var(--sw-violet) !important;
-  background:var(--sw-tint) !important;
 }
 .safe-item:has(input:checked){
   border-color:var(--sw-violet) !important;
-  border-left:3px solid var(--sw-violet) !important;
   background:var(--sw-soft) !important;
   color:var(--sw-deep) !important;
 }
 .safe-item input[type="checkbox"]{
   accent-color:var(--sw-violet) !important;
-  width:15px !important;
-  height:15px !important;
-  flex-shrink:0 !important;
 }
-
-/* Monumental Primary Action Button */
 .run-btn{
   width:100% !important;
   background:var(--sw-violet) !important;
   color:#FFFFFF !important;
-  border:1px solid var(--sw-deep) !important;
-  padding:15px 18px !important;
+  border:1px solid var(--sw-violet) !important;
+  padding:13px 16px !important;
   font-size:14px !important;
-  font-weight:800 !important;
-  letter-spacing:0.04em !important;
+  font-weight:700 !important;
   cursor:pointer !important;
-  transition:background .15s ease, transform .1s ease !important;
 }
-.run-btn:hover:not(:disabled){
-  background:var(--sw-deep) !important;
-}
-.run-btn:disabled{
-  background:#D6D6D6 !important;
-  border-color:#B8B8B8 !important;
-  color:#6D6D6D !important;
-  cursor:not-allowed !important;
-}
+.run-btn:hover:not(:disabled){background:var(--sw-deep) !important;border-color:var(--sw-deep) !important;}
+.run-btn:disabled{background:#D6D6D6 !important;border-color:#B8B8B8 !important;color:#6D6D6D !important;cursor:not-allowed !important;}
 
-/* Scan Progress Bar */
-.scan-overlay{
-  margin-top:14px !important;
-  padding:14px 16px !important;
-  background:#111114 !important;
-  color:#FFFFFF !important;
-  border-left:4px solid var(--sw-bright) !important;
-}
-.scan-bar{
-  height:4px !important;
-  background:rgba(255,255,255,0.2) !important;
-  margin:10px 0 8px !important;
-}
-.scan-bar i{
-  background:#AB82C5 !important;
-}
-
-/* Report Datasheet Container */
+/* Report Area */
 .report-wrap{
-  margin-top:28px !important;
-  border:1px solid var(--sw-line-dark) !important;
-  border-top:5px solid var(--sw-violet) !important;
+  margin-top:24px !important;
+  border:1px solid var(--sw-line) !important;
+  border-top:3px solid var(--sw-violet) !important;
   background:#FFFFFF !important;
-  padding:28px 30px !important;
+  padding:24px 26px !important;
   box-shadow:none !important;
 }
-.rp-top{
-  padding-bottom:18px !important;
-  margin-bottom:22px !important;
-  border-bottom:1px solid var(--sw-line-dark) !important;
-}
-.rp-top .eyebrow{
-  font-size:11px !important;
-  letter-spacing:0.12em !important;
-  color:var(--sw-violet) !important;
-  font-weight:800 !important;
-}
-.rp-top h2{
-  font-size:24px !important;
-  font-weight:800 !important;
-  letter-spacing:-0.02em !important;
-  color:var(--sw-ink) !important;
-  margin:6px 0 0 !important;
-}
 .rp-btn{
-  border:1px solid var(--sw-line-dark) !important;
-  padding:9px 14px !important;
-  font-size:12px !important;
-  font-weight:700 !important;
+  border:1px solid #B8B8B8 !important;
+  padding:8px 14px !important;
+  font-size:12.5px !important;
+  font-weight:600 !important;
   background:#FFFFFF !important;
   color:var(--sw-ink) !important;
 }
@@ -1379,46 +1197,16 @@ main .band{
   border-color:var(--sw-violet) !important;
   color:#FFFFFF !important;
 }
-.metric-grid{
-  display:grid !important;
-  gap:0 !important;
-  border-top:1px solid var(--sw-line) !important;
-  border-left:1px solid var(--sw-line) !important;
-}
-.metric-card, .m-card{
-  border:none !important;
-  border-right:1px solid var(--sw-line) !important;
-  border-bottom:1px solid var(--sw-line) !important;
-  background:#FFFFFF !important;
-  padding:16px 18px !important;
-  font-variant-numeric:tabular-nums !important;
-}
-.gemini-insight{
-  border:1px solid var(--sw-violet) !important;
-  border-left:5px solid var(--sw-violet) !important;
-  background:#FCFAFE !important;
-  padding:18px 20px !important;
-  margin-top:20px !important;
-}
 
-/* Responsive Breakpoints (Unified 1024 / 640 Swiss Grid) */
 @media (max-width: 1024px){
   .ai-lab-grid{grid-template-columns:1fr !important;}
-  .lab-card{border-right:none !important;border-bottom:1px solid var(--sw-line) !important;}
-  .lab-card.alt{border-bottom:none !important;}
-  .sw-hero-strip{grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 @media (max-width: 640px){
-  main .page-hero{padding:28px 0 0 !important;}
-  .sw-hero-strip{grid-template-columns:1fr;}
-  .sw-hero-stat{padding:10px 0 !important;border-right:none;border-bottom:1px solid rgba(255,255,255,0.16);}
-  .sw-hero-stat:last-child{border-bottom:none;}
-  .lab-card{padding:20px 16px !important;}
-  .demo-row{grid-template-columns:1fr !important;}
+  main .page-hero{padding:28px 0 24px !important;}
+  .lab-card{padding:18px 16px !important;}
   .safe-checks{grid-template-columns:1fr !important;}
-  .report-wrap{padding:20px 16px !important;}
-  .de-swiss-ctrl-group{width:100% !important;}
-  .de-swiss-ctrl-btn{flex:1 1 auto !important;justify-content:center !important;}
+  .sw-btn-row{width:100%;}
+  .sw-btn-primary, .sw-btn-ghost{flex:1 1 auto;text-align:center;}
 }
 </style>
 </head>
@@ -1449,13 +1237,8 @@ main .band{
   <section class="page-hero">
     <div class="container">
       <div class="crumb"><a href="./index.html">首页</a> / <a href="./tools.html">决策工具</a> / AI 肤况初筛</div>
-      <h1>AI 五区光学测肤</h1>
-      <p>全新重构：与全站视觉与数据体系完全打通。所有照片像素分析均在<strong>你的浏览器本地内存</strong>完成（零服务器上传、隐私优先），实时输出五维光学指标并联动 <strong>137 款真实单品库</strong>生成专属早晚与防晒方案。</p>
-          <div class="sw-hero-strip" aria-label="引擎技术参数">
-        <div class="sw-hero-stat"><span class="sw-hero-stat-k">PRIVACY ARCHITECTURE</span><span class="sw-hero-stat-v">纯本地内存运算 · 原图零上传</span></div>
-        <div class="sw-hero-stat"><span class="sw-hero-stat-k">OPTICAL PIPELINE</span><span class="sw-hero-stat-v">CIE L*a*b* · YCbCr · 非写实拦截 v52</span></div>
-        <div class="sw-hero-stat"><span class="sw-hero-stat-k">CATALOG LINKAGE</span><span class="sw-hero-stat-v">实时联动 26 品牌 / 137 SKU</span></div>
-      </div>
+      <h1>AI 测肤</h1>
+      <p>照片仅在你的浏览器本地分析，不上传原图；根据面部肤况自动匹配适合你的早晚与防晒方案。</p>
     </div>
   </section>
 
@@ -1464,12 +1247,16 @@ main .band{
       <div class="ai-lab-grid">
         <div class="lab-card">
           <div class="lab-head">
-            <h2>上传素颜照（或一键体验演示样本）</h2>
-            <span class="lab-step">STEP 01 · 本地运算</span>
+            <h2>上传素颜照</h2>
+            <span class="lab-step">01</span>
           </div>
           <div class="drop-zone" id="dropZone" role="button" tabindex="0">
-            <strong>点击上传或拖拽正脸素颜照</strong>
-            <span>仅接受真实正脸素颜照（本地自动拦截宠物/卡通/静物，原图永不上传）</span>
+            <div class="sw-btn-row" onclick="event.stopPropagation();">
+              <button type="button" class="sw-btn-primary" id="uploadTriggerBtn">选择 / 拍摄素颜照</button>
+              <button type="button" class="sw-btn-ghost" id="resetRoiBtn">↺ 重置取样框</button>
+              <button type="button" class="sw-btn-ghost" id="clearPhotoBtn">清除照片</button>
+            </div>
+            <span class="sw-drop-hint">支持点击上传或拖拽正脸素颜照，原图仅在本地处理</span>
             <input type="file" id="fileInput" accept="image/*" hidden>
           </div>
           <div class="demo-row">
@@ -1481,8 +1268,7 @@ main .band{
           <div class="canvas-wrap" id="canvasWrap">
             <canvas id="faceCanvas" width="600" height="450"></canvas>
             <div class="canvas-hint">
-              <span id="roiStatus">可在画面上拖拽框选面部核心区（默认居中取样）</span>
-              <div class="de-swiss-ctrl-group"><button type="button" id="resetRoiBtn" class="de-swiss-ctrl-btn"><span class="de-swiss-ic" aria-hidden="true">↺</span>重置取样框</button><button type="button" id="clearPhotoBtn" class="de-swiss-ctrl-btn is-accent"><span class="de-swiss-ic" aria-hidden="true">×</span>清除照片 / 换一张</button></div>
+              <span id="roiStatus">可在画面上拖拽调整面部取样范围</span>
             </div>
           </div>
           <div class="face-gate-box" id="faceGateBox" role="alert" aria-live="polite"></div>
@@ -1490,8 +1276,8 @@ main .band{
 
         <div class="lab-card alt">
           <div class="lab-head">
-            <h2>肤况补充与安全红线校准</h2>
-            <span class="lab-step">STEP 02 · 智能风控</span>
+            <h2>肤况与安全偏好</h2>
+            <span class="lab-step">02</span>
           </div>
           <div class="fld">
             <div id="skinProfileHint" style="font-size:11.5px;color:#57068C;font-weight:700;margin-bottom:6px;display:none;"></div>
@@ -1520,7 +1306,7 @@ main .band{
               <label class="safe-item"><input type="checkbox" id="flagDrug"> 正在使用口服/外用维 A 药</label>
             </div>
           </div>
-          <button type="button" class="run-btn" id="runAnalyzeBtn">✦ 立即生成 AI 五区光学分析报告</button>
+          <button type="button" class="run-btn" id="runAnalyzeBtn">生成肤况分析报告</button>
           <div class="scan-overlay" id="scanProgressBox" aria-live="polite">
             <div class="scan-beam" aria-hidden="true"></div>
             <div class="scan-hd"><span id="scanTitle">✦ 正在启动五区光学扫描引擎…</span><span class="scan-pct" id="scanPct">0%</span></div>
@@ -1528,7 +1314,7 @@ main .band{
             <div class="scan-step-txt" id="scanStepTxt">准备校准自然光白平衡与面部坐标</div>
           </div>
           <div class="no-photo-warn" id="noPhotoWarn" role="alert"></div>
-          <p style="font-size:12px;color:#6D6D6D;margin:10px 0 0;line-height:1.5;">提示：本工具仅作消费决策与肤况参考，不构成医疗诊断。若出现持续渗出、剧烈疼痛或严重色素病变，请优先线下就诊皮肤科。</p>
+          <p style="font-size:12px;color:#6D6D6D;margin:10px 0 0;line-height:1.5;">仅供参考，不构成医疗诊断。如有持续泛红刺痛请咨询皮肤科医生。</p>
         </div>
       </div>
 
@@ -1700,7 +1486,7 @@ main .band{
       faceGateBox.className = 'face-gate-box is-show is-pass';
       faceGateBox.innerHTML =
         '<div class="face-gate-title">✓ 本地人脸校验通过 · 可生成五区光学报告</div>' +
-        '<div>已识别到真实人类面部特征，取样框已自动贴合面部区域。如需微调，可直接在画面上拖拽框选。</div>' +
+        '<div>已识别到人脸，如需微调可直接拖拽框选。</div>' +
         '<div class="face-gate-meta"><span>校验方式：' + escFg(res.method) + '</span><span>置信度：' + res.confidence + '%</span><span>原图仅在浏览器本地运算</span></div>';
       runBtn.classList.remove('is-blocked');
     } else {
@@ -1726,11 +1512,11 @@ main .band{
     if (loadedImg && faceGateResult && faceGateResult.ok){
       runBtn.disabled = false;
       runBtn.classList.remove('is-blocked');
-      runBtn.textContent = '✦ 立即生成 AI 五区光学分析报告';
+      runBtn.textContent = '生成肤况分析报告';
     } else if (demoMode){
       runBtn.disabled = false;
       runBtn.classList.remove('is-blocked');
-      runBtn.textContent = '✦ 立即生成 AI 五区光学分析报告';
+      runBtn.textContent = '生成肤况分析报告';
     } else {
       runBtn.disabled = true;
       runBtn.classList.add('is-blocked');
@@ -1780,6 +1566,9 @@ main .band{
       dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
+  
+  const _utBtn = document.getElementById('uploadTriggerBtn');
+  if (_utBtn && fileInput){ _utBtn.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); }); }
   const _clrPhotoBtn = document.getElementById('clearPhotoBtn');
   if (_clrPhotoBtn) _clrPhotoBtn.addEventListener('click', clearAllPhotoState);
   window.deClearSkinPhoto = clearAllPhotoState;
@@ -1824,7 +1613,7 @@ main .band{
     ctx.fillRect(rx, ry, rw, rh);
   }
 
-  // v52 Dual-Stage Precision Real Human Face & Non-Cartoon Gate (100% local, zero upload)
+  // Dual-Stage Precision Real Human Face & Non-Cartoon Gate (100% local, zero upload)
   // Balances recall (real selfies in front of plain walls / soft light pass) and precision (anime/cartoon/pets/objects blocked)
   async function detectHumanFaceLocal(img){
     const maxDim = 256;
@@ -1860,10 +1649,10 @@ main .band{
     const lumGain = (meanLum > 18 && meanLum < 98) ? Math.min(1.60, 120 / meanLum) : 1.0;
 
     if (globalStd < 10){
-      return { ok: false, reason: '图像几乎为纯色或对比度过低，未检测到人脸五官层次。', detail: '纯色/低对比 (std=' + globalStd.toFixed(1) + ')', confidence: 0, method: '本地视觉风控 v52' };
+      return { ok: false, reason: '图像几乎为纯色或对比度过低，未检测到人脸五官层次。', detail: '纯色/低对比 (std=' + globalStd.toFixed(1) + ')', confidence: 0, method: '本地视觉风控' };
     }
     if (globalUniqueBins < 85){
-      return { ok: false, reason: '整张图片色彩数量极少，符合简笔画、图标或纯色卡通特征。', detail: '极端少色 (全局色数=' + globalUniqueBins + ')', confidence: 0, method: '本地非写实拦截 v52' };
+      return { ok: false, reason: '整张图片色彩数量极少，符合简笔画、图标或纯色卡通特征。', detail: '极端少色 (全局色数=' + globalUniqueBins + ')', confidence: 0, method: '本地非写实拦截' };
     }
 
     // 2) Human skin chrominance mask (YCbCr + HSV warmth across Fitzpatrick I-VI)
@@ -2005,7 +1794,7 @@ main .band{
       };
     }
 
-    // Multi-signal cartoon / illustration evaluator v52 applied to the FACE BOX ITSELF
+    // Multi-signal cartoon / illustration evaluator applied to the FACE BOX ITSELF
     // Catches digital cel-shaded anime AND photographed/printed ink-outline cartoons with camera grain!
     function evaluateCartoonRisk(bx, by, bw, bh){
       const m = analyzeRegionNonReal(bx, by, bx + bw, by + bh);
@@ -2036,7 +1825,7 @@ main .band{
     function checkFaceSanity(bx, by, bw, bh){
       const whole = regionStats(bx, by, bx + bw, by + bh);
       if (whole.std < 12){
-        return { ok: false, reason: '目标区域内部过于平坦均匀，缺乏眼睛/眉骨/唇部等五官明暗层次。', detail: '面部明暗方差过低 (std=' + whole.std.toFixed(1) + ')', method: '本地五官特征校验 v52' };
+        return { ok: false, reason: '目标区域内部过于平坦均匀，缺乏眼睛/眉骨/唇部等五官明暗层次。', detail: '面部明暗方差过低 (std=' + whole.std.toFixed(1) + ')', method: '本地图像校验' };
       }
       const eyeL = regionStats(bx + bw * 0.14, by + bh * 0.22, bx + bw * 0.40, by + bh * 0.44);
       const eyeR = regionStats(bx + bw * 0.60, by + bh * 0.22, bx + bw * 0.86, by + bh * 0.44);
@@ -2055,10 +1844,10 @@ main .band{
       const mouthPresence = (cheekMean - mouth.mean > 4) || (mouth.cr - cheekCr > 2.0) || (mouth.std > 11);
 
       if (cheekGrad > 19.5 && noseMid.darkFrac > 0.36){
-        return { ok: false, reason: '检测到高纹理毛发与深色中央鼻吻特征，疑似猫/狗等宠物照片。', detail: '疑似毛发/兽吻特征', method: '本地纹理防误判 v52' };
+        return { ok: false, reason: '检测到高纹理毛发与深色中央鼻吻特征，疑似猫/狗等宠物照片。', detail: '疑似毛发/兽吻特征', method: '本地图像校验' };
       }
       if (cheekGrad > 25){
-        return { ok: false, reason: '脸颊区域高频杂纹过强，不符合真实人类皮肤纹理特征，疑似毛发、织物或物体。', detail: '高频纹理过高 (grad=' + cheekGrad.toFixed(1) + ')', method: '本地纹理防误判 v52' };
+        return { ok: false, reason: '脸颊区域高频杂纹过强，不符合真实人类皮肤纹理特征，疑似毛发、织物或物体。', detail: '高频纹理过高 (grad=' + cheekGrad.toFixed(1) + ')', method: '本地图像校验' };
       }
       return { ok: true, eyeDarkDiff, eyeSymDiff, bridgeContrast, mouthPresence, cheekGrad };
     }
@@ -2088,10 +1877,10 @@ main .band{
         const cm = cart.metrics;
         return {
           ok: false,
-          reason: '虽检测到类似人脸轮廓，但面部区域存在明显卡通/动漫、3D 渲染或重度绘画特征（' + cart.flags.join(' + ') + '），已拦截非真人图片。',
+          reason: '检测到这张图片可能是卡通插画或非真人照片，请上传真实正脸素颜照。',
           detail: '面部非写实风险 ' + cart.risk + ' (色数=' + cm.uniqueBins + ', 平坦率=' + Math.round(cm.flatRatio*100) + '%, 描边=' + (cm.inkRatio*100).toFixed(1) + '%, 高饱和=' + Math.round(cm.highSatRatio*100) + '%, 肤纹=' + cm.skinMicroTex.toFixed(2) + ')',
           confidence: 0,
-          method: '原生 FaceDetector + 面部非写实精校 v52'
+          method: '本地图像校验'
         };
       }
       if (cart.metrics.skinRatio < 0.22){
@@ -2100,7 +1889,7 @@ main .band{
           reason: '定位区域内缺乏足够的人类自然肤色，疑似黑白插画、塑胶玩偶或雕塑。',
           detail: '面部自然肤色仅占 ' + Math.round(cart.metrics.skinRatio*100) + '%',
           confidence: 0,
-          method: '原生 FaceDetector + 肤色精校 v52'
+          method: '本地图像校验'
         };
       }
       const san = checkFaceSanity(bx, by, bw, bh);
@@ -2117,7 +1906,7 @@ main .band{
       const nh = (((bh + padY * 2) / ah) * dh) / canvas.height;
       return {
         ok: true,
-        method: '原生 FaceDetector + 肤区非写实精校 v52',
+        method: '本地图像校验',
         confidence: Math.min(98, Math.round(80 + cart.metrics.skinRatio * 18)),
         reason: '',
         detail: '肤色=' + Math.round(cart.metrics.skinRatio * 100) + '%, 肤纹=' + cart.metrics.skinMicroTex.toFixed(1) + ', 色数=' + cart.metrics.uniqueBins,
@@ -2133,7 +1922,7 @@ main .band{
     // 4) Fallback connected-component face finder (Safari / iPhone / iPad or slightly tilted real selfies)
     const overallSkinRatio = skinTotal / total;
     if (overallSkinRatio < 0.055){
-      return { ok: false, reason: '画面中未检测到足够的人类自然肤色区域，疑似宠物（猫/狗）、植物、食物或静态物品。', detail: '有效肤色占比过低 (' + Math.round(overallSkinRatio*100) + '%)', confidence: 0, method: '本地肤色与形态拦截 v52' };
+      return { ok: false, reason: '画面中未检测到足够的人类自然肤色区域，疑似宠物（猫/狗）、植物、食物或静态物品。', detail: '有效肤色占比过低 (' + Math.round(overallSkinRatio*100) + '%)', confidence: 0, method: '本地图像校验' };
     }
 
     const gw = 60, gh = Math.max(36, Math.round(60 * (ah / aw)));
@@ -2185,10 +1974,10 @@ main .band{
     const fillRatio = best.count / Math.max(1, (best.maxX - best.minX + 1) * (best.maxY - best.minY + 1));
 
     if (compRatio < 0.08){
-      return { ok: false, reason: '未找到足够大且连贯的人类面部皮肤区域，疑似远景、动物毛发或零散物体。', detail: '最大连通肤色区仅占 ' + Math.round(compRatio*100) + '%', confidence: 0, method: '本地面部几何校验 v52' };
+      return { ok: false, reason: '未找到足够大且连贯的人类面部皮肤区域，疑似远景、动物毛发或零散物体。', detail: '最大连通肤色区仅占 ' + Math.round(compRatio*100) + '%', confidence: 0, method: '本地图像校验' };
     }
     if (aspect < 0.48 || aspect > 1.52){
-      return { ok: false, reason: '肤色区域长宽比例不符合常规人类正脸轮廓，疑似手臂、家具或背景色块。', detail: '长宽比异常 (' + aspect.toFixed(2) + ')', confidence: 0, method: '本地面部几何校验 v52' };
+      return { ok: false, reason: '肤色区域长宽比例不符合常规人类正脸轮廓，疑似手臂、家具或背景色块。', detail: '长宽比异常 (' + aspect.toFixed(2) + ')', confidence: 0, method: '本地图像校验' };
     }
 
     // Apply ROI-local cartoon risk check on the discovered face cluster (NOT polluted by plain walls!)
@@ -2200,7 +1989,7 @@ main .band{
         reason: '检测到面部皮肤区域存在明显卡通动漫、插画、3D 渲染或重度绘画特征（' + cart.flags.join(' + ') + '），已拦截非真人图片。',
         detail: '面部非写实风险 ' + cart.risk + ' (色数=' + cm.uniqueBins + ', 平坦率=' + Math.round(cm.flatRatio*100) + '%, 描边=' + (cm.inkRatio*100).toFixed(1) + '%, 高饱和=' + Math.round(cm.highSatRatio*100) + '%, 肤纹=' + cm.skinMicroTex.toFixed(2) + ')',
         confidence: 0,
-        method: '本地面部非写实精校 v52'
+        method: '本地面部非写实精校'
       };
     }
 
@@ -2225,7 +2014,7 @@ main .band{
         reason: '未检测到对称的人类双眼、鼻梁与唇部五官结构，疑似猫狗宠物、玩偶、静态物品或严重遮挡/侧脸。若是真人自拍，请尝试面向自然光、摘掉眼镜或拉近镜头重拍。',
         detail: '五官置信分不足 (' + score + '/100, 色数=' + cart.metrics.uniqueBins + ', 肤纹=' + cart.metrics.skinMicroTex.toFixed(1) + ')',
         confidence: score,
-        method: '本地五官结构校验 v52'
+        method: '本地五官结构校验'
       };
     }
 
@@ -2238,7 +2027,7 @@ main .band{
     const nh = ((bh / ah) * dh) / canvas.height;
     return {
       ok: true,
-      method: '本地五官对称 + 面部非写实精校 v52',
+      method: '本地五官对称 + 面部非写实精校',
       confidence: Math.min(95, score),
       reason: '',
       detail: '置信=' + score + ', 肤纹=' + cart.metrics.skinMicroTex.toFixed(1) + ', 色数=' + cart.metrics.uniqueBins,
@@ -2655,7 +2444,7 @@ main .band{
             box.classList.remove('is-active');
             bar.style.width = '0%';
             runBtn.disabled = false;
-            runBtn.textContent = '✦ 立即生成 AI 五区光学分析报告';
+            runBtn.textContent = '生成肤况分析报告';
             scanBusy = false;
           }, 180);
         }
