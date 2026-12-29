@@ -871,3 +871,176 @@ table.ed-tbl td { border-left: 0 !important; border-right: 0 !important; border-
     padding: 0 14px !important;
   }
 }
+
+/* === v71: Minimal Single Nav, Discreet API Link & Swiss Horology Clocks === */
+
+/* 1) 单层高级主导航：隐藏冗余的深色双顶栏 .util-strip（汇率信息按需在品牌/比价页呈现） */
+.util-strip {
+  display: none !important;
+}
+
+/* 2) 收口零散备份条：统一使用隐私与数据控制页 privacy.html */
+#deGlobalBackupBar {
+  display: none !important;
+}
+
+/* 3) AI 对话框高级入口收敛：隐藏顶栏 API 按钮，仅保留低调底部二级链接 */
+#de-ai-drawer .ai-hd #deAiGear {
+  display: none !important;
+}
+#de-ai-drawer .de-ai-adv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px 7px;
+  background: #FFFFFF;
+  border-top: 1px solid #F2EEF7;
+  font-size: 11px;
+  color: #8A8194;
+}
+#de-ai-drawer .de-ai-adv-foot button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 11px;
+  color: #8A8194;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: #D6CBE0;
+}
+#de-ai-drawer .de-ai-adv-foot button:hover {
+  color: #57068C;
+  text-decoration-color: #57068C;
+}
+
+/* 4) 瑞士精密制表风页脚世界时钟（Horology Monoline Dials） */
+.de-ft-clocks {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  margin-top: 28px !important;
+  padding: 20px 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: transparent !important;
+}
+.de-ft-clocks .de-wc-item {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  row-gap: 1px !important;
+  padding: 4px 18px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.09) !important;
+  transition: background 150ms ease !important;
+}
+.de-ft-clocks .de-wc-item:first-child {
+  padding-left: 0 !important;
+  border-left: 0 !important;
+}
+.de-ft-clocks .de-wc-dial {
+  grid-column: 1 !important;
+  grid-row: 1 / 4 !important;
+  width: 42px !important;
+  height: 42px !important;
+  color: rgba(217, 198, 232, 0.78) !important;
+  display: block !important;
+}
+.de-ft-clocks .de-wc-item:first-child .de-wc-dial {
+  color: #D9C6E8 !important;
+}
+.de-ft-clocks .de-wc-landmark {
+  display: none !important;
+}
+.de-ft-clocks .de-wc-city {
+  grid-column: 2 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  color: #B8A8C8 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  line-height: 1.2 !important;
+}
+.de-ft-clocks .de-wc-time {
+  grid-column: 2 !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  color: #FFFFFF !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.25 !important;
+}
+.de-ft-clocks .de-wc-meta {
+  grid-column: 2 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.05em !important;
+  color: rgba(184, 168, 200, 0.58) !important;
+  line-height: 1.2 !important;
+}
+@media (max-width: 960px) {
+  .de-ft-clocks { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; row-gap: 16px !important; }
+  .de-ft-clocks .de-wc-item:nth-child(4) { padding-left: 0 !important; border-left: 0 !important; }
+}
+@media (max-width: 640px) {
+  .de-ft-clocks { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 14px !important; }
+  .de-ft-clocks .de-wc-item { padding: 4px 10px !important; column-gap: 10px !important; grid-template-columns: 36px minmax(0, 1fr) !important; }
+  .de-ft-clocks .de-wc-dial { width: 36px !important; height: 36px !important; }
+  .de-ft-clocks .de-wc-item:nth-child(odd) { padding-left: 0 !important; border-left: 0 !important; }
+  .de-ft-clocks .de-wc-item:nth-child(4) { padding-left: 10px !important; border-left: 1px solid rgba(255, 255, 255, 0.09) !important; }
+  .de-ft-clocks .de-wc-time { font-size: 15px !important; }
+}
+/* 统一收口引导条 */
+.de-consol-bar {
+  padding: 20px 0;
+  background: #F7F5FA;
+  border-top: 1px solid #E6E0EC;
+  border-bottom: 1px solid #E6E0EC;
+}
+.de-consol-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.de-consol-in h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #14101A;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.de-consol-in p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: #6D6D6D;
+}
+.de-consol-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background: #14101A;
+  color: #FFFFFF;
+  border: 1px solid #14101A;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.de-consol-btn:hover {
+  background: #57068C;
+  border-color: #57068C;
+  color: #FFFFFF;
+}

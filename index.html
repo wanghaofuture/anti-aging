@@ -2465,15 +2465,18 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     fetching = true;
     if (btn && showImmediately) btn.textContent = 'AI 生成中…';
     var c = getCounts();
-    var prompt = '请为抗衰老护肤循证网站首页生成 3 组不同的主标题和副标题文案。要求：超级亲和、新潮、大白话、接地气，可自然用点顺口网络热词（如"大冤种""省流""抄作业""别交智商税""稳得一批"），不要尬、不要医疗诊断腔、不要提任何大学名。数据可自然带上：26 大品牌、' + c.skus + ' 款真实单品、' + (/\d/.test(c.refs) ? (c.refs + ' 篇') : '持续更新的') + '临床文献。每组主标题 12–20 字，副标题 32–52 字。严格只返回 JSON 数组格式：[{"h":"...","p":"..."}]，不要加任何 markdown 标记或多余解释。';
-    var ctrl = new AbortController();
-    var tmr = setTimeout(function(){ ctrl.abort(); }, 10000);
-    fetch(PROXY, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify({ prompt: prompt, context: '首页动态滚动标语生成，要求简短抓人、接地气、只输出合法 JSON 数组。' }),
-      signal: ctrl.signal
-    }).then(function(r){ return r.json(); }).then(function(d){
+    var recentH = pool.slice(-6).map(function(x){ return x && x.h ? x.h : ''; }).filter(Boolean).join(' / ');
+    var seed = Date.now().toString(36) + '-' + Math.floor(Math.random() * 9999);
+    var prompt = '随机灵感种子：' + seed + '。请为抗衰老护肤循证网站首页全新创作 3 组彼此风格不同、且绝对不要与以下历史标题重复的主标题和副标题：[' + recentH + ']。要求：高级、有质感、像独立护肤杂志封面，又带点克制的大白话和亲和力；不要陈词滥调、不要医疗诊断腔、不要提任何大学名。可自然融入数据：26 大品牌、' + c.skus + ' 款真实单品、' + (/\d/.test(c.refs) ? (c.refs + ' 篇') : '持续更新的') + '有效临床文献。每组主标题 12–18 字，副标题 30–48 字。严格只返回 JSON 数组：[{"h":"...","p":"..."}]，不要 markdown 标记或多余说明。';
+    var reqFn = (window.deFetchGemini)
+      ? window.deFetchGemini({ prompt: prompt, context: '首页实时原创标题生成，严格只输出合法 JSON 数组，每次必须换全新角度和句式。', temperature: 0.95 }, { retries: 1, timeoutMs: 12000 })
+      : (function(){
+          var ctrl = new AbortController();
+          var tmr = setTimeout(function(){ ctrl.abort(); }, 12000);
+          return fetch(PROXY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ prompt: prompt, context: '首页实时原创标题生成，只输出 JSON 数组。', temperature: 0.95 }), signal: ctrl.signal }).then(function(r){ clearTimeout(tmr); return r.json(); });
+        })();
+    var tmr = null;
+    reqFn.then(function(d){
       clearTimeout(tmr);
       fetching = false;
       if (btn) btn.textContent = '↻ 换一句';

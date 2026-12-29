@@ -909,3 +909,105 @@
     if (e.target && e.target.closest && e.target.closest('#de-ai-fab')) setTimeout(enhanceAiChrome, 40);
   });
 })();
+
+/* === v71: Swiss Horology Dials & Discreet API Entry === */
+(function(){
+  function dialSvg(isHome){
+    var ticks = '';
+    for (var i = 0; i < 12; i++) {
+      var a = (i * 30) * Math.PI / 180;
+      var r1 = (i % 3 === 0) ? 14.5 : 16.2;
+      var r2 = 18.2;
+      var x1 = (22 + Math.sin(a) * r1).toFixed(2);
+      var y1 = (22 - Math.cos(a) * r1).toFixed(2);
+      var x2 = (22 + Math.sin(a) * r2).toFixed(2);
+      var y2 = (22 - Math.cos(a) * r2).toFixed(2);
+      var sw = (i % 3 === 0) ? '1.15' : '0.6';
+      var op = (i % 3 === 0) ? '0.9' : '0.38';
+      ticks += '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="currentColor" stroke-width="'+sw+'" opacity="'+op+'"/>';
+    }
+    var ringColor = isHome ? 'rgba(171,130,197,0.7)' : 'currentColor';
+    var ringOp = isHome ? '0.95' : '0.32';
+    return '<svg class="de-wc-dial" viewBox="0 0 44 44" fill="none" aria-hidden="true">'
+      + '<circle cx="22" cy="22" r="20" stroke="'+ringColor+'" stroke-width="0.9" opacity="'+ringOp+'"/>'
+      + '<circle cx="22" cy="22" r="18.2" stroke="currentColor" stroke-width="0.4" opacity="0.16"/>'
+      + ticks
+      + '<line class="de-hand-h" x1="22" y1="22" x2="22" y2="12" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="square"/>'
+      + '<line class="de-hand-m" x1="22" y1="22" x2="22" y2="8.5" stroke="#FFFFFF" stroke-width="0.95" stroke-linecap="square"/>'
+      + '<line class="de-hand-s" x1="22" y1="25" x2="22" y2="7" stroke="#AB82C5" stroke-width="0.6" stroke-linecap="square"/>'
+      + '<circle cx="22" cy="22" r="1.4" fill="#AB82C5"/>'
+      + '</svg>';
+  }
+
+  function partsForTz(tz, now){
+    try {
+      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      var ps = fmt.formatToParts(now);
+      var h = 0, m = 0, s = 0;
+      ps.forEach(function(p){
+        if (p.type === 'hour') h = parseInt(p.value, 10) % 24;
+        if (p.type === 'minute') m = parseInt(p.value, 10);
+        if (p.type === 'second') s = parseInt(p.value, 10);
+      });
+      return { h: h, m: m, s: s };
+    } catch(e){
+      return { h: now.getHours(), m: now.getMinutes(), s: now.getSeconds() };
+    }
+  }
+
+  function mountAndTickDials(){
+    var items = document.querySelectorAll('#deWorldClocks .de-wc-item[data-tz]');
+    if (!items.length) return;
+    items.forEach(function(el, i){
+      if (!el.querySelector('.de-wc-dial')) {
+        el.insertAdjacentHTML('afterbegin', dialSvg(i === 0));
+      }
+    });
+    function tick(){
+      var now = new Date();
+      items.forEach(function(el){
+        var tz = el.getAttribute('data-tz');
+        var p = partsForTz(tz, now);
+        var hDeg = ((p.h % 12) + p.m / 60) * 30;
+        var mDeg = (p.m + p.s / 60) * 6;
+        var sDeg = p.s * 6;
+        var hh = el.querySelector('.de-hand-h');
+        var hm = el.querySelector('.de-hand-m');
+        var hs = el.querySelector('.de-hand-s');
+        if (hh) hh.setAttribute('transform', 'rotate(' + hDeg.toFixed(1) + ' 22 22)');
+        if (hm) hm.setAttribute('transform', 'rotate(' + mDeg.toFixed(1) + ' 22 22)');
+        if (hs) hs.setAttribute('transform', 'rotate(' + sDeg.toFixed(1) + ' 22 22)');
+      });
+    }
+    tick();
+    if (!window._deHorologyTimer) window._deHorologyTimer = setInterval(tick, 1000);
+  }
+
+  function mountDiscreetApiLink(){
+    var drawer = document.getElementById('de-ai-drawer');
+    var form = document.getElementById('deAiForm');
+    var gear = document.getElementById('deAiGear');
+    if (!drawer || !form || !gear || document.getElementById('deAiAdvFoot')) return;
+    var foot = document.createElement('div');
+    foot.id = 'deAiAdvFoot';
+    foot.className = 'de-ai-adv-foot';
+    foot.innerHTML = '<span>由循证代理实时驱动</span><button type="button" id="deAiAdvBtn">高级接口（自带 Key）</button>';
+    form.parentNode.insertBefore(foot, form.nextSibling);
+    document.getElementById('deAiAdvBtn').addEventListener('click', function(){
+      gear.click();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){
+      setTimeout(mountAndTickDials, 150);
+      setTimeout(mountDiscreetApiLink, 180);
+    });
+  } else {
+    setTimeout(mountAndTickDials, 150);
+    setTimeout(mountDiscreetApiLink, 180);
+  }
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('#de-ai-fab')) setTimeout(mountDiscreetApiLink, 60);
+  });
+})();

@@ -865,216 +865,30 @@ table.ed-tbl tbody tr:hover{
   </div>
 </section>
 
-<section class="band band-alt">
-  <div class="container">
-    <div class="budget-box">
-      <h2>三、早晚全套月度预算模拟器</h2>
-      <p>拖动滑块设定你愿意每月花在抗老精华/面霜上的预算，系统立即从 137 款真实数据里组合一套「早间抗氧化 + 夜间维 A/修护」最优方案，并对比院线基准套组一年省下多少钱。</p>
-      <div class="budget-grid">
-        <div>
-          <label for="bRange" style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px;">
-            <span>目标月均抗老预算</span>
-            <span id="bVal" style="color:#AB82C5;font-size:18px;">¥400 / 月</span>
-          </label>
-          <input type="range" id="bRange" min="150" max="1500" step="50" value="400" style="width:100%;accent-color:#8900E1;">
-          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#B8B8B8;margin-top:4px;">
-            <span>¥150 入门</span><span>¥500 进阶</span><span>¥1000+ 院线</span><span>¥1500 顶配</span>
-          </div>
-          <div style="margin-top:18px;">
-            <label for="bGoal" style="display:block;font-size:12.5px;color:#D6D6D6;margin-bottom:6px;">主要抗老目标</label>
-            <select id="bGoal" style="width:100%;padding:10px 12px;font:inherit;font-size:14px;background:#FFFFFF;color:#141414;border:0;">
-              <option value="balance">均衡抗老（早维 C + 晚维 A）</option>
-              <option value="barrier">敏感修护（抗氧化 + 屏障脂质）</option>
-              <option value="firm">紧致细纹（胜肽 + 维 A 阶梯）</option>
-            </select>
-          </div>
-        </div>
-        <div class="budget-out" id="bOut"></div>
-      </div>
+<section class="de-consol-bar" id="budgetRedirect">
+  <div class="container de-consol-in">
+    <div>
+      <h3>早晚全套月度预算与方案配齐 <span class="de-ai-mark">已统一收口</span></h3>
+      <p>本页聚焦「大牌 → 省钱平替 → 一年省多少钱」；深度方案搭配与月度账单对比请前往「决策工具」。</p>
     </div>
+    <a class="de-consol-btn" href="./tools.html">前往决策工具 →</a>
   </div>
 </section>
 
 </main>
 
-<section class="band band-alt" id="dePkStudio" style="padding:32px 0;border-top:1px solid #D6D6D6;">
-  <div class="container">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
-      <div>
-        <h2 style="margin:0;font-size:20px;color:#141414;">双品 PK 雷达图 & 一键生成分享长图</h2>
-        <p style="margin:4px 0 0;font-size:13px;color:#6D6D6D;">任选两款站内单品横向对比（纯本地生成高清 PNG，发微信/收藏对比一眼看懂）。</p>
+<section class="band band-alt" id="dePkRedirect" style="padding:22px 0;border-top:1px solid #E6E0EC;border-bottom:1px solid #E6E0EC;background:#F7F5FA;">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div style="display:grid;gap:3px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:15px;font-weight:700;color:#14101A;">想深度对比某两款大牌与平替？</span>
+        <span class="de-ai-mark">AI 对比</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" id="dePkAiBtn" style="padding:9px 14px;background:#F7F5FA;color:#330662;border:1px solid #57068C;font-size:13px;font-weight:700;cursor:pointer;">✦ AI 按我肤质判谁更值</button><button type="button" id="dePkExportBtn" style="padding:9px 16px;background:#57068C;color:#FFFFFF;border:none;font-size:13px;font-weight:700;cursor:pointer;">下载高清对比海报 (PNG)</button></div>
+      <span style="font-size:12.5px;color:#6D6D6D;">新版双槽卡片 + 搜索弹窗雷达图已统一收口至「决策工具」，支持一键生成分享海报与库外产品评估。</span>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px;">
-      <select id="dePkSelA" aria-label="选择单品 A" style="padding:9px 12px;border:1px solid #B8B8B8;background:#FFFFFF;font-size:13px;color:#141414;"></select>
-      <select id="dePkSelB" aria-label="选择单品 B" style="padding:9px 12px;border:1px solid #B8B8B8;background:#FFFFFF;font-size:13px;color:#141414;"></select>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:center;background:#FFFFFF;border:1px solid #D6D6D6;border-top:3px solid #57068C;padding:18px;">
-      <div id="dePkSvgWrap" style="display:flex;justify-content:center;"></div>
-      <div style="display:grid;gap:10px;"><div id="dePkAiOut" style="display:none;padding:11px 13px;background:#F7F5FA;border:1px solid #EEE6F3;border-left:3px solid #8900E1;font-size:13px;line-height:1.6;color:#141414;white-space:pre-wrap;"></div><div id="dePkSummary" style="font-size:13.5px;color:#333333;line-height:1.65;"></div>
-    </div></div>
+    <a href="./tools.html#dePkStudio" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:#14101A;color:#FFFFFF;border:1px solid #14101A;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;">前往新版双品 PK →</a>
   </div>
 </section>
-<script id="de-pk-studio-js">
-(function(){
-  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function metricsOf(p){
-    var d = p && p.score_dims ? p.score_dims : null;
-    var sc = Number(p && p.score) || 7.5;
-    if (d && d.ev != null && d.syn != null && d.use != null && d.val != null){
-      return [
-        Math.round(Number(d.ev) * 10),
-        Math.round(Number(d.syn) * 10),
-        Math.round(Number(d.use) * 10),
-        Math.round(Number(d.val) * 10)
-      ];
-    }
-    var mc = Number(p && p.monthly_cost) || 350;
-    var val = Math.max(50, Math.min(95, Math.round(98 - mc / 25)));
-    var base = Math.max(55, Math.min(95, Math.round(sc * 10)));
-    return [base, base, base, val];
-  }
-  var AXES = ['临床循证 45%','配方协同 25%','场景依从 15%','性价比 15%'];
-
-  function render(){
-    var cat = window.FULL_CATALOG || [];
-    var sa = document.getElementById('dePkSelA');
-    var sb = document.getElementById('dePkSelB');
-    var sw = document.getElementById('dePkSvgWrap');
-    var sm = document.getElementById('dePkSummary');
-    if (!sa || !sb || !sw || !sm || !cat.length) return;
-    var a = cat[Number(sa.value) || 0] || cat[0];
-    var b = cat[Number(sb.value) || 1] || cat[1] || cat[0];
-    var ma = metricsOf(a), mb = metricsOf(b);
-
-    var cx = 130, cy = 125, R = 86;
-    function pt(idx, val){
-      var ang = -Math.PI/2 + idx * (2*Math.PI/AXES.length);
-      var r = R * (val / 100);
-      return [cx + r*Math.cos(ang), cy + r*Math.sin(ang)];
-    }
-    function poly(vals){ return vals.map(function(v,i){ var p=pt(i,v); return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' '); }
-    var grids = [0.33, 0.66, 1].map(function(f){
-      return '<polygon points="' + AXES.map(function(_,i){ var p=pt(i,f*100); return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="#EEE6F3" stroke-width="1"/>';
-    }).join('');
-    var labels = AXES.map(function(lbl,i){
-      var p = pt(i, 120);
-      return '<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="#404040">'+lbl+'</text>';
-    }).join('');
-    sw.innerHTML = '<svg viewBox="0 0 260 250" width="260" height="250" xmlns="http://www.w3.org/2000/svg">'
-      + grids
-      + '<polygon points="'+poly(ma)+'" fill="rgba(87,6,140,0.22)" stroke="#57068C" stroke-width="2"/>'
-      + '<polygon points="'+poly(mb)+'" fill="rgba(171,130,197,0.24)" stroke="#7B5AA6" stroke-width="2" stroke-dasharray="4 3"/>'
-      + labels + '</svg>';
-
-    var ca = Number(a.monthly_cost)||0, cb = Number(b.monthly_cost)||0;
-    var diffYear = Math.round(Math.abs(ca - cb) * 12);
-    var cheaper = ca <= cb ? a : b;
-    sm.innerHTML =
-      '<div style="display:flex;gap:12px;margin-bottom:8px;font-size:12px;">'
-        + '<span style="color:#57068C;font-weight:700;">■ '+esc(a.brand)+' '+esc(a.name)+'</span>'
-        + '<span style="color:#7B5AA6;font-weight:700;">┄ '+esc(b.brand)+' '+esc(b.name)+'</span>'
-      + '</div>'
-      + '<p style="margin:0 0 6px;"><strong>单价对比：</strong>'+esc(a.unit||'-')+'（约 ¥'+Math.round(ca)+'/月） vs '+esc(b.unit||'-')+'（约 ¥'+Math.round(cb)+'/月）</p>'
-      + '<p style="margin:0 0 6px;"><strong>综合评分：</strong>'+(a.score!=null?Number(a.score).toFixed(1):'-')+' / 10 vs '+(b.score!=null?Number(b.score).toFixed(1):'-')+' / 10</p>'
-      
-      + '<div style="display:grid;gap:5px;margin:8px 0 10px;padding:10px;background:#FFFFFF;border:1px solid #EEE6F3;font-size:12px;">'
-      + AXES.map(function(ax, i){
-          var va = (ma[i]/10).toFixed(1), vb = (mb[i]/10).toFixed(1);
-          var win = ma[i] > mb[i] ? '<span style="color:#57068C;font-weight:700;">A胜</span>' : (mb[i] > ma[i] ? '<span style="color:#7B5AA6;font-weight:700;">B胜</span>' : '<span style="color:#6D6D6D;">持平</span>');
-          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="color:#404040;">'+ax+'</span><span><strong>'+va+'</strong> vs <strong>'+vb+'</strong> · '+win+'</span></div>';
-        }).join('')
-      + '</div>'
-      + '<p style="margin:0 0 10px;"><strong>一年总账差：</strong>选 <strong>'+esc(cheaper.brand+' '+cheaper.name)+'</strong> 每年可少花约 <strong>¥'+diffYear.toLocaleString()+'</strong>。</p>'
-      + '<p style="margin:0;font-size:12px;color:#6D6D6D;">数据源：直连 data/catalog.json 统一四维评分体系（临床循证 45% / 配方协同 25% / 场景依从 15% / 单位性价比 15%）。</p>';
-  }
-
-  function exportPng(){
-    var cat = window.FULL_CATALOG || [];
-    var sa = document.getElementById('dePkSelA'), sb = document.getElementById('dePkSelB');
-    if (!sa || !sb || !cat.length) return;
-    var a = cat[Number(sa.value)||0] || cat[0];
-    var b = cat[Number(sb.value)||1] || cat[1] || cat[0];
-    var ca = Number(a.monthly_cost)||0, cb = Number(b.monthly_cost)||0;
-    var diff = Math.round(Math.abs(ca - cb) * 12);
-    var cheaper = ca <= cb ? a : b;
-
-    var cv = document.createElement('canvas');
-    cv.width = 1080; cv.height = 1350;
-    var ctx = cv.getContext('2d');
-    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0,0,1080,1350);
-    ctx.fillStyle = '#111114'; ctx.fillRect(0,0,1080,220);
-    ctx.fillStyle = '#57068C'; ctx.fillRect(0,0,1080,14);
-    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 46px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('循证肌研所 · 双品 PK 对比卡', 72, 118);
-    ctx.fillStyle = '#AB82C5'; ctx.font = '24px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('DERMA EVIDENCE LAB · 真实单价与一年总账', 72, 170);
-
-    function drawCard(x, p, color, tag){
-      ctx.fillStyle = '#F7F5FA'; ctx.fillRect(x, 280, 444, 520);
-      ctx.fillStyle = color; ctx.fillRect(x, 280, 444, 10);
-      ctx.fillStyle = color; ctx.font = 'bold 22px "PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.fillText(tag, x+32, 336);
-      ctx.fillStyle = '#141414'; ctx.font = 'bold 30px "PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.fillText(String(p.brand||'').slice(0,14), x+32, 392);
-      ctx.font = 'bold 26px "PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.fillText(String(p.name||'').slice(0,15), x+32, 438);
-      ctx.fillStyle = '#404040'; ctx.font = '24px "PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.fillText('单价：' + (p.unit||'-'), x+32, 510);
-      ctx.fillText('月均：¥' + Math.round(Number(p.monthly_cost)||0) + ' / 月', x+32, 560);
-      ctx.fillText('综合：' + (p.score!=null?Number(p.score).toFixed(1):'-') + ' / 10', x+32, 608);
-      if (p.score_dims){
-        var dRows = [['循证 45%', p.score_dims.ev], ['协同 25%', p.score_dims.syn], ['依从 15%', p.score_dims.use], ['性价比 15%', p.score_dims.val]];
-        dRows.forEach(function(dr, idx){
-          var ry = 648 + idx * 36;
-          var val = Number(dr[1]) || 0;
-          ctx.fillStyle = '#404040'; ctx.font = '18px "PingFang SC","Microsoft YaHei",sans-serif';
-          ctx.fillText(dr[0], x+32, ry);
-          ctx.fillStyle = color; ctx.font = 'bold 18px "PingFang SC","Microsoft YaHei",sans-serif';
-          ctx.fillText(val.toFixed(1), x+378, ry);
-          ctx.fillStyle = '#E6DCF0'; ctx.fillRect(x+132, ry-12, 232, 10);
-          ctx.fillStyle = color; ctx.fillRect(x+132, ry-12, Math.max(0, Math.min(232, Math.round(232 * val / 10))), 10);
-        });
-      }
-      ctx.fillStyle = '#6D6D6D'; ctx.font = '20px "PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.fillText('核心：' + String(p.actives||'').slice(0,17), x+32, 680);
-    }
-    drawCard(72, a, '#57068C', '单品 A');
-    drawCard(564, b, '#7B5AA6', '单品 B');
-
-    ctx.fillStyle = '#57068C'; ctx.fillRect(72, 860, 936, 170);
-    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 32px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('一年净省结论：选 ' + cheaper.brand + ' ' + String(cheaper.name||'').slice(0,12), 112, 932);
-    ctx.font = 'bold 46px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('每年可少花约 ¥' + diff.toLocaleString(), 112, 994);
-
-    ctx.fillStyle = '#6D6D6D'; ctx.font = '22px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('说明：价格与评分基于站内公开资料折算，仅供参考，不构成医疗诊断。', 72, 1260);
-    ctx.fillText('https://wanghaofuture.github.io/anti-aging/', 72, 1298);
-
-    var link = document.createElement('a');
-    link.download = 'derma-evidence-pk.png';
-    link.href = cv.toDataURL('image/png');
-    link.click();
-  }
-
-  function init(){
-    var cat = window.FULL_CATALOG || [];
-    var sa = document.getElementById('dePkSelA'), sb = document.getElementById('dePkSelB');
-    if (!sa || !sb || !cat.length) return;
-    var opts = cat.map(function(p, i){ return '<option value="'+i+'">'+esc(p.brand)+' · '+esc(p.name)+'（¥'+Math.round(Number(p.monthly_cost)||0)+'/月）</option>'; }).join('');
-    sa.innerHTML = opts; sb.innerHTML = opts;
-    if (cat.length > 1) sb.value = '1';
-    sa.onchange = render; sb.onchange = render;
-    var btn = document.getElementById('dePkExportBtn');
-    if (btn) btn.onclick = exportPng;
-    render();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
 
 <footer class="site-footer de-footer-v12">
   <div class="container">
