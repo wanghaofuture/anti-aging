@@ -282,3 +282,10 @@ body {
   .bd-nav-in { height: 54px; }
   .bd-hero { padding-top: 28px; }
 }
+
+/* v80 calm spacing */
+.bd-sec { padding: 32px 0; }
+#bdDupeSec .bd-dupe-grid { max-width: 100%; }
+#bdDupeSec .bd-dupe-card { padding: 16px 18px; gap: 8px; }
+.bd-peer { padding: 16px 18px; }
+.bd-hero-actions .bd-hbtn:not(.solid) { display: none; }

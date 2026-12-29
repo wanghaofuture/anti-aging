@@ -1895,3 +1895,104 @@ body[data-page="index"] .band {
   .de-bq-cell { border-left: 0; border-top: 1px solid #E6E0EC; padding: 14px 16px; }
   .de-bq-cell:first-child { border-top: 0; }
 }
+
+/* === v80: Base Fixed AI Copilot Rules (Fixes Unstyled Drawer Flow) === */
+#de-ai-fab {
+  position: fixed !important;
+  right: 22px !important;
+  bottom: 22px !important;
+  z-index: 9990 !important;
+  cursor: pointer !important;
+}
+#de-ai-drawer {
+  position: fixed !important;
+  right: 22px !important;
+  bottom: 74px !important;
+  z-index: 9991 !important;
+  display: none !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+#de-ai-drawer.is-open {
+  display: flex !important;
+}
+#de-ai-drawer .ai-hd {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-shrink: 0 !important;
+}
+#de-ai-drawer .ai-cfg {
+  display: none !important;
+  padding: 12px 14px !important;
+  background: #FAF8FC !important;
+  border-bottom: 1px solid #E6E0EC !important;
+  font-size: 12px !important;
+  color: #333333 !important;
+  flex-shrink: 0 !important;
+}
+#de-ai-drawer .ai-cfg.is-open {
+  display: block !important;
+}
+#de-ai-drawer .ai-cfg label {
+  display: block !important;
+  margin-top: 8px !important;
+  margin-bottom: 3px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #57068C !important;
+}
+#de-ai-drawer .ai-cfg select,
+#de-ai-drawer .ai-cfg input {
+  width: 100% !important;
+  padding: 6px 8px !important;
+  border: 1px solid #D6CBE0 !important;
+  background: #FFFFFF !important;
+  font-size: 12px !important;
+  color: #14101A !important;
+}
+#de-ai-drawer .ai-cfg-row {
+  display: flex !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+}
+#de-ai-drawer .ai-cfg-btn {
+  padding: 6px 12px !important;
+  background: #14101A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #14101A !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+#de-ai-drawer .ai-cfg-btn.ghost {
+  background: #FFFFFF !important;
+  color: #330662 !important;
+  border-color: #D6CBE0 !important;
+}
+#de-ai-drawer .ai-status-line {
+  margin-top: 8px !important;
+  font-size: 11px !important;
+  color: #6D6D6D !important;
+}
+#de-ai-drawer .ai-msgs {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#de-ai-drawer .ai-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  flex-shrink: 0 !important;
+}
+#de-ai-drawer .ai-form {
+  flex-shrink: 0 !important;
+}
+@media print {
+  #de-ai-fab, #de-ai-drawer { display: none !important; }
+}
+body.de-drawer-open #de-ai-fab {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
