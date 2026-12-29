@@ -1011,3 +1011,110 @@
     if (e.target && e.target.closest && e.target.closest('#de-ai-fab')) setTimeout(mountDiscreetApiLink, 60);
   });
 })();
+
+/* === v78: Brand Atlas Score Bars & 3-Second Brand Dossier === */
+(function(){
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function parseUnitNum(u){
+    var m = String(u||'').match(/([\d.]+)/);
+    return m ? parseFloat(m[1]) : Infinity;
+  }
+
+  // A) brands.html: add crisp hairline score progress bar to every brand card
+  function enhanceAtlas(){
+    var grid = document.getElementById('bGrid');
+    if (!grid) return;
+    grid.querySelectorAll('a.ed-card[data-avg]').forEach(function(card){
+      if (card.querySelector('.de-atlas-bar')) return;
+      var avg = parseFloat(card.getAttribute('data-avg') || '0');
+      if (!avg) return;
+      var pct = Math.max(12, Math.min(100, ((avg - 6.0) / 3.2) * 100));
+      var go = card.querySelector('.card-go');
+      var bar = document.createElement('div');
+      bar.className = 'de-atlas-bar';
+      bar.innerHTML = '<i style="width:' + pct.toFixed(1) + '%"></i>';
+      if (go) card.insertBefore(bar, go);
+      else card.appendChild(bar);
+    });
+  }
+
+  // B) All 26 brand_*.html pages: mount 3-second quick-scan decision bar + table score bars
+  function enhanceBrandDossier(){
+    if (!/brand_[^/]+\.html/i.test(location.pathname)) return;
+    var sec = document.querySelector('#main section.band .container');
+    var cat = window.FULL_CATALOG || [];
+    if (!sec || !cat.length || document.getElementById('deBrandQuick')) return;
+
+    // Match current brand products by checking H1 brand Chinese/English text against catalog
+    var h1 = document.querySelector('#main h1');
+    var h1Txt = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : '';
+    var items = [];
+    // Prefer exact brand key from #viewTbl product names for 100% precision
+    var tblNames = Array.prototype.map.call(document.querySelectorAll('#viewTbl tbody tr td strong:first-child'), function(el){
+      return el.textContent.trim();
+    });
+    if (tblNames.length) {
+      items = cat.filter(function(x){
+        return tblNames.some(function(n){ return n && x.name && (x.name.indexOf(n) === 0 || n.indexOf(x.name) === 0); });
+      });
+    }
+    if (!items.length && h1Txt) {
+      var token = h1Txt.split(' ')[0];
+      items = cat.filter(function(x){ return x.brand && x.brand.indexOf(token) !== -1; });
+    }
+    if (!items.length) return;
+
+    var scored = items.filter(function(x){ return typeof x.score === 'number'; }).sort(function(a, b){ return b.score - a.score; });
+    var best = scored[0] || items[0];
+    var cheapest = items.slice().sort(function(a, b){ return parseUnitNum(a.unit) - parseUnitNum(b.unit); })[0] || items[0];
+
+    // Extract top active keywords
+    var kwDefs = ['视黄醛','视黄醇','玻色因','维 C','烟酰胺','蓝铜','胜肽','神经酰胺','积雪草','二裂酵母','水杨酸','果酸','壬二酸','熊果苷','曲酸','防晒','角鲨烷','马齿苋','青刺果','灵芝'];
+    var hay = items.map(function(x){ return (x.actives||'') + ' ' + (x.use||''); }).join(' ');
+    var hits = kwDefs.filter(function(k){ return hay.toLowerCase().indexOf(k.toLowerCase().replace(' ', '')) !== -1 || hay.indexOf(k) !== -1; }).slice(0, 4);
+    if (!hits.length) hits = ['核心功效体系'];
+
+    var bar = document.createElement('div');
+    bar.id = 'deBrandQuick';
+    bar.className = 'de-br-quick';
+    bar.setAttribute('aria-label', '品牌 3 秒速读决策');
+    bar.innerHTML =
+      '<div class="de-bq-cell">' +
+        '<span class="de-bq-idx">01 · 循证最高分</span>' +
+        '<span class="de-bq-name" title="' + esc(best.name) + '">' + esc(best.name) + '</span>' +
+        '<span class="de-bq-meta"><strong>' + (best.score != null ? Number(best.score).toFixed(1) + ' / 10' : '—') + '</strong> · ' + esc(best.unit || '—') + '</span>' +
+      '</div>' +
+      '<div class="de-bq-cell">' +
+        '<span class="de-bq-idx">02 · 单价最亲民</span>' +
+        '<span class="de-bq-name" title="' + esc(cheapest.name) + '">' + esc(cheapest.name) + '</span>' +
+        '<span class="de-bq-meta"><strong>' + esc(cheapest.unit || '—') + '</strong> · ' + (cheapest.score != null ? Number(cheapest.score).toFixed(1) + ' / 10' : '—') + '</span>' +
+      '</div>' +
+      '<div class="de-bq-cell">' +
+        '<span class="de-bq-idx">03 · 核心成分路径</span>' +
+        '<div class="de-bq-tags">' + hits.map(function(t){ return '<span class="de-bq-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+        '<span class="de-bq-meta">点击下方任意单品可展开完整参数</span>' +
+      '</div>';
+    sec.insertBefore(bar, sec.firstChild);
+
+    // Add hairline visual score bars inside #viewTbl score cells
+    document.querySelectorAll('#viewTbl tbody tr').forEach(function(tr){
+      var td = tr.lastElementChild;
+      if (!td || td.querySelector('.de-tbl-sbar')) return;
+      var m = td.textContent.match(/([\d.]+)\s*\/\s*10/);
+      if (!m) return;
+      var val = parseFloat(m[1]);
+      var pct = Math.max(10, Math.min(100, (val / 10) * 100));
+      var sb = document.createElement('div');
+      sb.className = 'de-tbl-sbar';
+      sb.innerHTML = '<i style="width:' + pct.toFixed(1) + '%"></i>';
+      td.appendChild(sb);
+    });
+  }
+
+  function run(){
+    enhanceAtlas();
+    enhanceBrandDossier();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(run, 80); });
+  else setTimeout(run, 80);
+})();
