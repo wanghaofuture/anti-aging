@@ -1,7 +1,7 @@
-/* view-skin-ai.js — 浏览器本地五区光学肤况评估（原图零上传） */
+/* view-skin-ai.js — 浏览器本地五区光学肤况评估（原图零上传，修复预览重绘与格式报错） */
 import { SKIN_DISCLAIMER } from '../core/config.js';
 import { Actions, getState } from '../core/store.js';
-import { clamp, esc } from '../core/dom.js';
+import { clamp, esc, showToast } from '../core/dom.js';
 import { askGemini, buildUserContextText } from '../core/ai.js';
 import { icon } from '../components/icons.js';
 
@@ -64,12 +64,76 @@ function analyzeCanvas(canvas) {
   const dull = Math.round(clamp(bExcess * 2.8 + (100 - avgL) * 0.45, 8, 96));
   const itaLabel = itaDeg > 55 ? '极浅肤色' : itaDeg > 41 ? '浅肤色' : itaDeg > 28 ? '中等肤色' : itaDeg > 10 ? '偏深肤色' : '深肤色';
 
+  // Draw crisp violet hairline sampling overlays on the preview canvas
+  ctx.strokeStyle = 'rgba(137, 0, 225, 0.85)';
+  ctx.lineWidth = Math.max(1.5, w / 320);
+  [[0.32, 0.16, 0.36, 0.16], [0.40, 0.34, 0.20, 0.24], [0.18, 0.42, 0.20, 0.22], [0.62, 0.42, 0.20, 0.22]].forEach(([rx, ry, rw, rh]) => {
+    ctx.strokeRect(rx * w, ry * h, rw * w, rh * h);
+  });
+
   return { dt: new Date().toISOString().slice(0, 10), ita: Math.round(itaDeg), itaLabel, red, oil, tex, dull };
 }
 
 export function renderSkinAi(container) {
   let latest = getState().skinHistory?.slice(-1)[0] || null;
+  let previewDataUrl = '';
+  let statusMsg = '';
+  let statusErr = false;
   let aiInsight = '';
+
+  const processFile = (file) => {
+    if (!file) return;
+    if (/\.heic$|\.heif$/i.test(file.name || '') || /heic|heif/i.test(file.type || '')) {
+      statusMsg = '当前浏览器不支持直接解码 HEIC/HEIF 照片，请在手机相册转为 JPG/PNG 或直接截图后再上传。';
+      statusErr = true;
+      showToast('请将 HEIC 转为 JPG/PNG 后上传');
+      paint();
+      return;
+    }
+    statusMsg = '正在本地分析五区光学指标…';
+    statusErr = false;
+    paint();
+
+    const reader = new FileReader();
+    reader.onerror = () => {
+      statusMsg = '读取照片文件失败，请重新选择 JPG 或 PNG 图片。';
+      statusErr = true;
+      paint();
+    };
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      const img = new Image();
+      img.onerror = () => {
+        statusMsg = '图片解码失败（可能是不支持的格式或文件已损坏），请换用 JPG / PNG / WebP 照片重试。';
+        statusErr = true;
+        showToast('图片解码失败，请换 JPG/PNG');
+        paint();
+      };
+      img.onload = () => {
+        try {
+          const off = document.createElement('canvas');
+          const maxW = 640;
+          const scale = Math.min(1, maxW / (img.naturalWidth || img.width || 640));
+          off.width = Math.max(120, Math.round((img.naturalWidth || img.width || 480) * scale));
+          off.height = Math.max(90, Math.round((img.naturalHeight || img.height || 360) * scale));
+          off.getContext('2d').drawImage(img, 0, 0, off.width, off.height);
+          latest = analyzeCanvas(off);
+          previewDataUrl = off.toDataURL('image/jpeg', 0.88);
+          Actions.addSkinScan(latest);
+          statusMsg = `分析完成（已标注采样区，原图未上传任何服务器）：${file.name || '已选照片'}`;
+          statusErr = false;
+          showToast('测肤分析已完成');
+          paint();
+        } catch (err) {
+          statusMsg = `本地光学分析失败：${err.message || '浏览器限制了像素读取'}`;
+          statusErr = true;
+          paint();
+        }
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  };
 
   const paint = () => {
     const hist = getState().skinHistory || [];
@@ -87,20 +151,26 @@ export function renderSkinAi(container) {
           <div class="callout is-warn" style="margin-bottom:20px;font-size:12.5px;">${esc(SKIN_DISCLAIMER)}</div>
           <div class="skin-grid">
             <div>
-              <div class="skin-canvas-box" id="skin-preview-box">
-                <canvas id="skin-canvas" width="480" height="360" hidden></canvas>
-                <div id="skin-placeholder" style="color:#D6CBE0;font-size:13px;text-align:center;padding:20px;">
-                  请选择正面自然光素颜照片<br><span style="font-size:11px;color:#AB82C5;">原图仅存内存，刷新即销毁</span>
-                </div>
+              <div class="skin-canvas-box" id="skin-preview-box" role="button" tabindex="0" aria-label="点击上传正面自然光素颜照片" style="cursor:pointer;">
+                ${previewDataUrl
+                  ? `<img src="${previewDataUrl}" alt="本地测肤采样预览" />`
+                  : `<div style="color:#D6CBE0;font-size:13px;text-align:center;padding:24px;line-height:1.7;">
+                      ${icon('camera', 26)}
+                      <div style="margin-top:8px;font-weight:700;color:#FFFFFF;">点击此处上传或拖拽素颜照片</div>
+                      <div style="font-size:11px;color:#AB82C5;margin-top:4px;">支持 JPG / PNG / WebP · 原图仅存内存，刷新即销毁</div>
+                    </div>`
+                }
               </div>
               <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                <input type="file" id="skin-file" accept="image/*" style="flex:1;" />
-                <button type="button" class="btn btn-primary" id="skin-ai-btn"${latest ? '' : ' disabled'}>${icon('spark', 14)}<span>AI 趋势解读</span></button>
+                <input type="file" id="skin-file" accept="image/jpeg,image/png,image/webp,image/*" hidden />
+                <label for="skin-file" class="btn btn-primary" style="cursor:pointer;flex:1;">${icon('camera', 15)}<span>${previewDataUrl ? '重新选择照片' : '选择照片 / 拍照'}</span></label>
+                <button type="button" class="btn btn-dark" id="skin-ai-btn"${latest ? '' : ' disabled'}>${icon('spark', 14)}<span>AI 趋势解读</span></button>
               </div>
+              ${statusMsg ? `<div class="callout${statusErr ? ' is-warn' : ''}" style="margin-top:10px;font-size:12px;">${esc(statusMsg)}</div>` : ''}
             </div>
 
             <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                 <h3 style="font-size:17px;">最近一次光学趋势</h3>
                 ${latest ? `<span class="grade-badge grade-c num">ITA° ${esc(latest.ita)} · ${esc(latest.itaLabel || '')}</span>` : ''}
               </div>
@@ -115,7 +185,7 @@ export function renderSkinAi(container) {
                   `).join('')}
                 </div>
                 <div style="font-size:12px;color:#6D6D6D;">历史记录已自动联动「我的护肤柜」与「冲突检测」（泛红 ≥ 65 会自动加严刺激提醒）。</div>
-              ` : '<div class="empty-state" style="padding:24px;">尚未进行本地光学测肤。上传照片后即可生成趋势指标并记录历史变化。</div>'}
+              ` : '<div class="empty-state" style="padding:24px;">尚未进行本地光学测肤。点击左侧「选择照片 / 拍照」即可生成趋势指标。</div>'}
               ${aiInsight ? `<div class="callout" style="white-space:pre-wrap;font-size:12.5px;">${esc(aiInsight)}</div>` : ''}
             </div>
           </div>
@@ -139,27 +209,34 @@ export function renderSkinAi(container) {
       </section>
     `;
 
-    container.querySelector('#skin-file')?.addEventListener('change', (e) => {
+    const fileInp = container.querySelector('#skin-file');
+    const previewBox = container.querySelector('#skin-preview-box');
+
+    fileInp?.addEventListener('change', (e) => {
       const f = e.target.files?.[0];
-      if (!f) return;
-      const img = new Image();
-      const url = URL.createObjectURL(f);
-      img.onload = () => {
-        const c = container.querySelector('#skin-canvas');
-        const ph = container.querySelector('#skin-placeholder');
-        const maxW = 640;
-        const scale = Math.min(1, maxW / img.width);
-        c.width = Math.max(120, Math.round(img.width * scale));
-        c.height = Math.max(90, Math.round(img.height * scale));
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        c.hidden = false;
-        if (ph) ph.hidden = true;
-        URL.revokeObjectURL(url);
-        latest = analyzeCanvas(c);
-        Actions.addSkinScan(latest);
-        paint();
-      };
-      img.src = url;
+      e.target.value = ''; // allow selecting the same photo again
+      if (f) processFile(f);
+    });
+
+    previewBox?.addEventListener('click', () => fileInp?.click());
+    previewBox?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInp?.click();
+      }
+    });
+    previewBox?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      previewBox.style.borderColor = '#8900E1';
+    });
+    previewBox?.addEventListener('dragleave', () => {
+      previewBox.style.borderColor = '';
+    });
+    previewBox?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      previewBox.style.borderColor = '';
+      const f = e.dataTransfer?.files?.[0];
+      if (f) processFile(f);
     });
 
     container.querySelector('#skin-ai-btn')?.addEventListener('click', async () => {

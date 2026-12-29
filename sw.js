@@ -1,5 +1,5 @@
 /* sw.js — 循证肌研所 v3 离线与即时更新缓存策略 */
-const CACHE_NAME = 'de-lab-v3-0';
+const CACHE_NAME = 'de-lab-v3-1';
 const PRECACHE = [
   './',
   './index.html',
