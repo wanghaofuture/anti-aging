@@ -1033,7 +1033,15 @@ body { background: #FFFFFF; color: #141414; }
   </nav>
 
   <!-- 01 核心成分速查 -->
-  <section class="ing-band" id="actives">
+  <nav class="de-ws-bar" id="deIngTabBar" aria-label="配方百科工作台切换">
+  <div class="container de-ws-tabs" role="tablist">
+    <button type="button" class="de-ws-tab is-active" role="tab" data-ws-target="actives" aria-selected="true"><span class="de-ws-num">01</span>成分速查</button>
+    <button type="button" class="de-ws-tab" role="tab" data-ws-target="conflict" aria-selected="false"><span class="de-ws-num">02</span>冲突检测</button>
+    <button type="button" class="de-ws-tab" role="tab" data-ws-target="inciScanSec" aria-selected="false"><span class="de-ws-num">03</span>拍成分表 <span class="de-ai-mark">AI</span></button>
+    <button type="button" class="de-ws-tab" role="tab" data-ws-target="sun" aria-selected="false"><span class="de-ws-num">04</span>防晒计算</button>
+  </div>
+</nav>
+<section class="ing-band" id="actives">
     <div class="container">
       <div class="ing-sec-head">
         <h2>核心成分速查</h2>
@@ -1167,13 +1175,19 @@ body { background: #FFFFFF; color: #141414; }
   </section>
 
   <!-- 04 统一护肤柜体检与 7 天早晚排班 -->
-  <section class="de-consol-bar" id="multiSchedSec">
-  <div class="container de-consol-in">
-    <div>
-      <h3>护肤柜体检与 7 天早晚排班 <span class="de-ai-mark">已统一收口</span></h3>
-      <p>查看在用冲突、早晚排班表与维 A 耐受进阶日历，请直接前往「我的方案档案」统一管理。</p>
+  <section class="de-next-band" id="multiSchedSec" aria-label="延伸工具">
+  <div class="container">
+    <div class="de-next-kicker">ROUTINE ARCHIVE · 排班与体检</div>
+    <div class="de-next-grid de-next-grid--single">
+      <a class="de-next-card" href="./shelf.html">
+        <div class="de-next-top">
+          <div class="de-next-idx">05 · MY SHELF & CALENDAR</div>
+          <h3>我的护肤柜体检与 7 天早晚排班</h3>
+          <p>汇总所有在用单品的冲突风险，并自动生成早晚顺序与维 A 耐受进阶日历。</p>
+        </div>
+        <span class="de-next-cta">前往我的方案档案 →</span>
+      </a>
     </div>
-    <a class="de-consol-btn" href="./shelf.html">前往我的护肤柜 →</a>
   </div>
 </section>
 
@@ -2842,6 +2856,50 @@ body { background: #FFFFFF; color: #141414; }
   renderInciHist();
   renderScheduleSection();
   calcSun();
+})();
+</script>
+
+<script id="v72-ing-tabs-js">
+(function(){
+  var ids = ['actives', 'conflict', 'inciScanSec', 'sun'];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#deIngTabBar .de-ws-tab'));
+  if (!tabs.length) return;
+  function activate(targetId, doScroll){
+    if (ids.indexOf(targetId) === -1) targetId = 'actives';
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('de-ws-panel-hidden', id !== targetId);
+    });
+    tabs.forEach(function(btn){
+      var on = btn.getAttribute('data-ws-target') === targetId;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (doScroll) {
+      var bar = document.getElementById('deIngTabBar');
+      if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  window.deSwitchIngTab = activate;
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var tid = btn.getAttribute('data-ws-target');
+      activate(tid, false);
+      try { history.replaceState(null, '', '#' + tid); } catch(e){}
+    });
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var h = (a.getAttribute('href') || '').slice(1);
+    if (ids.indexOf(h) !== -1) activate(h, true);
+  });
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash || '').slice(1);
+    if (ids.indexOf(h) !== -1) activate(h, true);
+  });
+  var initHash = (location.hash || '').slice(1);
+  activate(ids.indexOf(initHash) !== -1 ? initHash : 'actives', false);
 })();
 </script>
 </body>

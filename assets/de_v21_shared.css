@@ -1044,3 +1044,192 @@ table.ed-tbl td { border-left: 0 !important; border-right: 0 !important; border-
   border-color: #57068C;
   color: #FFFFFF;
 }
+
+/* === v72: Editorial Next-Step Cards, Focused Workbench Tabs & Calm Polish === */
+
+/* 1) 对称杂志风「下一步 / 关联工具」卡片（取代双条堆叠灰横幅与「已统一收口」内部口吻） */
+.de-next-band {
+  padding: 40px 0 48px;
+  background: #F7F5FA;
+  border-top: 1px solid #E6E0EC;
+}
+.de-next-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #57068C;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.de-next-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid #E6E0EC;
+  background: #FFFFFF;
+}
+.de-next-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.de-next-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 26px 28px;
+  text-decoration: none;
+  color: inherit;
+  background: #FFFFFF;
+  border-left: 1px solid #E6E0EC;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+.de-next-card:first-child {
+  border-left: 0;
+}
+.de-next-card:hover {
+  background: #FAF8FC;
+  box-shadow: inset 0 2px 0 #57068C;
+}
+.de-next-top {
+  display: grid;
+  gap: 8px;
+}
+.de-next-idx {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8A8194;
+  font-variant-numeric: tabular-nums;
+}
+.de-next-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #14101A;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.de-next-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #6D6D6D;
+  line-height: 1.6;
+}
+.de-next-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #57068C;
+  letter-spacing: 0.02em;
+  transition: gap 160ms ease, color 160ms ease;
+}
+.de-next-card:hover .de-next-cta {
+  color: #330662;
+  gap: 10px;
+}
+@media (max-width: 720px) {
+  .de-next-band { padding: 28px 0 36px; }
+  .de-next-grid { grid-template-columns: minmax(0, 1fr); }
+  .de-next-card { border-left: 0; border-top: 1px solid #E6E0EC; padding: 20px; }
+  .de-next-card:first-child { border-top: 0; }
+}
+
+/* 2) 瑞士风极简分段 Tab 工作台导航（一次只专注一件事） */
+.de-ws-bar {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E6E0EC;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.de-ws-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.de-ws-tabs::-webkit-scrollbar { display: none; }
+.de-ws-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 18px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #6D6D6D;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+.de-ws-tab:hover {
+  color: #14101A;
+}
+.de-ws-tab.is-active {
+  color: #14101A;
+  font-weight: 700;
+  border-bottom-color: #57068C;
+}
+.de-ws-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8A8194;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.de-ws-tab.is-active .de-ws-num {
+  color: #57068C;
+}
+.de-ws-panel-hidden {
+  display: none !important;
+}
+@media (max-width: 640px) {
+  .de-ws-tab { padding: 13px 12px; font-size: 13px; gap: 6px; }
+}
+
+/* 3) 全站克制留白与杂志级呼吸感微调（不改变内容，只降低视觉噪音） */
+.page-hero, .ing-hero {
+  border-bottom: 1px solid rgba(171, 130, 197, 0.2);
+}
+/* 首页：安静克制的推荐芯片条 + 更舒展的留白 */
+body.page-index .band,
+body[data-page="index"] .band {
+  padding-top: 52px;
+  padding-bottom: 52px;
+}
+/* brands.html / skin_ai.html：统一极细边框与去浮夸阴影 */
+.brand-card, .skin-panel, .rp-card, .ag-cmd {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ha-chip {
+  background: transparent !important;
+  border: 1px solid #E6E0EC !important;
+  color: #330662 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 5px 11px !important;
+  border-radius: 0 !important;
+  transition: border-color 140ms ease, background 140ms ease !important;
+}
+.ha-chip:hover {
+  border-color: #57068C !important;
+  background: #F7F5FA !important;
+}
+.ag-cmd {
+  border: 1px solid #E6E0EC !important;
+  background: #FFFFFF !important;
+  padding: 14px 16px !important;
+}

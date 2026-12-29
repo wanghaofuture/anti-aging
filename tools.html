@@ -947,6 +947,14 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 </section>
 <div id="aiImportBanner" style="display:none;max-width:1240px;margin:20px auto 0;padding:14px 20px;background:#EEE6F3;border-left:4px solid #57068C;color:#330662;font-size:14px;font-weight:700;"></div>
 
+<nav class="de-ws-bar" id="deToolsTabBar" aria-label="决策工作台切换">
+  <div class="container de-ws-tabs" role="tablist">
+    <button type="button" class="de-ws-tab is-active" role="tab" data-ws-target="quiz" aria-selected="true"><span class="de-ws-num">01</span>早晚搭配</button>
+    <button type="button" class="de-ws-tab" role="tab" data-ws-target="catalog" aria-selected="false"><span class="de-ws-num">02</span>品库筛选</button>
+    <button type="button" class="de-ws-tab" role="tab" data-ws-target="dePkStudio" aria-selected="false"><span class="de-ws-num">03</span>双品 PK</button>
+    <button type="button" class="de-ws-tab" role="tab" data-ws-target="extCompareSec" aria-selected="false"><span class="de-ws-num">04</span>库外评估 <span class="de-ai-mark">AI</span></button>
+  </div>
+</nav>
 <section class="band" id="quiz">
   <div class="container">
     <div class="print-only print-doc-head"><div><div class="print-doc-brand">DE 循证肌研所 · DERMA EVIDENCE LAB</div><div class="print-doc-title">个人早晚护肤执行单 & 7 天维 A 打卡表</div></div><div class="print-doc-meta">打印时间：<span class="print-date"></span><br>建议张贴于洗漱台按表执行</div></div>
@@ -1081,13 +1089,19 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   </section>
 
 
-<section class="de-consol-bar" id="calendar">
-  <div class="container de-consol-in">
-    <div>
-      <h3>03 · 7 天早晚排班与维 A 耐受打卡 <span class="de-ai-mark">已统一收口</span></h3>
-      <p>为避免跨页重复，交互式 7 天排班表、耐受进阶日历与打卡记录已统一整合至「我的方案档案」。</p>
+<section class="de-next-band" id="calendar" aria-label="延伸工具">
+  <div class="container">
+    <div class="de-next-kicker">ROUTINE ARCHIVE · 排班与打卡</div>
+    <div class="de-next-grid de-next-grid--single">
+      <a class="de-next-card" href="./shelf.html">
+        <div class="de-next-top">
+          <div class="de-next-idx">05 · WEEKLY CHECK-IN</div>
+          <h3>7 天早晚排班与维 A 耐受打卡</h3>
+          <p>管理你正在使用的护肤品、查看每日早晚顺序与维 A 耐受进阶日历，记录全部保存在本机。</p>
+        </div>
+        <span class="de-next-cta">前往我的方案档案 →</span>
+      </a>
     </div>
-    <a class="de-consol-btn" href="./shelf.html">前往排班打卡表 →</a>
   </div>
 </section>
 
@@ -2997,7 +3011,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     bar.innerHTML = '<button type="button" class="ec-btn is-primary is-sm" id="catGoExtAiBtn">库里暂无「' + esc(q) + '」？让 AI 查成分并与库内单品对比 →</button>';
     $('catGoExtAiBtn').addEventListener('click', function(){
       $('ecNameIn').value = q;
-      $('extCompareSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.deSwitchToolsTab) window.deSwitchToolsTab('extCompareSec', true); else $('extCompareSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
       runExternalCompare();
     });
   }
@@ -3273,6 +3287,52 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   selB.addEventListener('change', refreshSlots);
   setTimeout(function(){ mountHotCombos(); refreshSlots(); }, 180);
   setTimeout(refreshSlots, 600);
+})();
+</script>
+
+<script id="v72-tools-tabs-js">
+(function(){
+  var ids = ['quiz', 'catalog', 'dePkStudio', 'extCompareSec'];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#deToolsTabBar .de-ws-tab'));
+  if (!tabs.length) return;
+  function activate(targetId, doScroll){
+    if (ids.indexOf(targetId) === -1) targetId = 'quiz';
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('de-ws-panel-hidden', id !== targetId);
+    });
+    tabs.forEach(function(btn){
+      var on = btn.getAttribute('data-ws-target') === targetId;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (doScroll) {
+      var bar = document.getElementById('deToolsTabBar');
+      if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    try { if (targetId === 'dePkStudio') window.dispatchEvent(new Event('resize')); } catch(e){}
+  }
+  window.deSwitchToolsTab = activate;
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var tid = btn.getAttribute('data-ws-target');
+      activate(tid, false);
+      try { history.replaceState(null, '', '#' + tid); } catch(e){}
+    });
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var h = (a.getAttribute('href') || '').slice(1);
+    if (ids.indexOf(h) !== -1) activate(h, true);
+  });
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash || '').slice(1);
+    if (ids.indexOf(h) !== -1) activate(h, true);
+  });
+  // Initial tab from URL hash (defaults to #quiz)
+  var initHash = (location.hash || '').slice(1);
+  activate(ids.indexOf(initHash) !== -1 ? initHash : 'quiz', false);
 })();
 </script>
 </body>
