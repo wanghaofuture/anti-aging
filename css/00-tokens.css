@@ -1,0 +1,95 @@
+/* 00-tokens.css — 循证肌研所 v3 统一设计令牌 */
+:root {
+  /* Violet Ramp (Editorial Academic Palette) */
+  --v-primary:        #57068C;
+  --v-deep:           #330662;
+  --v-ultra:          #8900E1;
+  --v-mid-strong:     #702B9D;
+  --v-mid:            #7B5AA6;
+  --v-mid-soft:       #AB82C5;
+  --v-tint-300:       #D6CBE0;
+  --v-tint-200:       #EEE6F3;
+  --v-tint-100:       #F7F5FA;
+  --v-tint-50:        #FAF8FC;
+
+  /* Swiss Editorial Neutrals */
+  --n-black:          #111114;
+  --n-obsidian:       #14101A;
+  --n-ink:            #333333;
+  --n-muted:          #6D6D6D;
+  --n-subtle:         #8A8194;
+  --n-rule-strong:    #D6D6D6;
+  --n-rule:           #E6E0EC;
+  --n-white:          #FFFFFF;
+
+  /* Semantic Mapping (Strictly Violet + Neutral, zero green/teal) */
+  --ev-a-bg:          #57068C;
+  --ev-a-fg:          #FFFFFF;
+  --ev-b-bg:          #702B9D;
+  --ev-b-fg:          #FFFFFF;
+  --ev-c-bg:          #EEE6F3;
+  --ev-c-fg:          #330662;
+  --ev-d-bg:          #F7F5FA;
+  --ev-d-fg:          #6D6D6D;
+  --risk-block-bg:    #14101A;
+  --risk-block-fg:    #FFFFFF;
+  --risk-high-bg:     #330662;
+  --risk-high-fg:     #FFFFFF;
+  --risk-caution-bg:  #EEE6F3;
+  --risk-caution-fg:  #330662;
+
+  /* Typography — Strictly Sans-Serif, >= 11px Floor */
+  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+               'Noto Sans CJK SC', system-ui, -apple-system, sans-serif;
+  --text-xs:          0.6875rem; /* 11px hard floor */
+  --text-sm:          0.75rem;   /* 12px */
+  --text-base:        0.875rem;  /* 14px */
+  --text-md:          0.9375rem; /* 15px */
+  --text-input:       1rem;      /* 16px prevents iOS zoom */
+  --text-lg:          1.125rem;  /* 18px */
+  --text-xl:          1.5rem;    /* 24px */
+  --text-2xl:         2rem;      /* 32px */
+  --text-3xl:         2.5rem;    /* 40px */
+  --leading-tight:    1.18;
+  --leading-snug:     1.38;
+  --leading-body:     1.65;
+  --tracking-micro:   0.08em;
+  --tracking-tight:   -0.02em;
+
+  /* Spacing & Layout */
+  --space-1:          4px;
+  --space-2:          8px;
+  --space-3:          12px;
+  --space-4:          16px;
+  --space-5:          20px;
+  --space-6:          24px;
+  --space-8:          32px;
+  --space-10:         40px;
+  --space-12:         48px;
+  --space-16:         64px;
+
+  --container-max:    1280px;
+  --header-h-desk:    60px;
+  --header-h-tab:     56px;
+  --header-h-mob:     52px;
+  --bottom-nav-h:     58px;
+  --tap-min:          44px;
+  --drawer-w-desk:    480px;
+  --scrim:            rgba(20, 16, 26, 0.48);
+
+  /* Z-index */
+  --z-sticky:         20;
+  --z-header:         40;
+  --z-bottom-nav:     45;
+  --z-fab:            46;
+  --z-scrim:          60;
+  --z-drawer:         70;
+  --z-palette-scrim:  80;
+  --z-palette:        85;
+  --z-toast:          95;
+
+  /* Motion */
+  --ease-swiss:       cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast:         140ms;
+  --dur-mid:          220ms;
+}

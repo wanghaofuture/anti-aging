@@ -1,40 +1,48 @@
-/* sw.js — 循证肌研所轻量 PWA 离线缓存 */
-const CACHE_NAME = 'de-lab-v81';
+/* sw.js — 循证肌研所 v3 离线与即时更新缓存策略 */
+const CACHE_NAME = 'de-lab-v3-0';
 const PRECACHE = [
   './',
   './index.html',
-  './shelf.html',
-  './skin_ai.html',
-  './tools.html',
-  './dupes.html',
-  './brands.html',
-  './brand_avene.html',
-  './brand_yuesai.html',
-  './brand_cpb.html',
-  './ingredients.html',
-  './evidence.html',
-  './evidence_excluded.html',
-  './privacy.html',
+  './404.html',
   './manifest.json',
+  './css/00-tokens.css',
+  './css/01-reset.css',
+  './css/02-layout.css',
+  './css/03-components.css',
+  './css/04-views.css',
+  './js/app.js',
+  './js/core/config.js',
+  './js/core/dom.js',
+  './js/core/store.js',
+  './js/core/router.js',
+  './js/core/data.js',
+  './js/core/fx.js',
+  './js/core/ai.js',
+  './js/core/search.js',
+  './js/components/icons.js',
+  './js/components/shell.js',
+  './js/components/drawer.js',
+  './js/components/palette.js',
+  './js/components/ai-drawer.js',
+  './js/components/sku-drawer.js',
   './data/catalog.js',
-  './assets/de_v21_shared.css',
   './assets/de_interaction_engine.js',
-  './assets/de_v21_shared.js',
-  './assets/de_refs_filter.js',
-  './assets/de_ai_copilot.js',
-  './assets/de_brand_dossier.css',
-  './assets/de_brand_dossier.js'
+  './assets/de_refs_filter.js'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE).catch(() => {})).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(PRECACHE.map((url) => cache.add(url))))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -44,19 +52,26 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // HTML 页面与实时数据优先走网络（确保发布新版后刷新即可看到最新修复，离线时回退缓存）
-  if (req.mode === 'navigate' || /\.(html|css|js)$/i.test(url.pathname) || url.pathname.endsWith('/') || /\/data\/(refs|live_feed|prices)\.json/.test(url.pathname)) {
+  // Network-First for HTML, CSS, JS, and live JSON (with strict res.ok guard)
+  if (
+    req.mode === 'navigate' ||
+    /\.(html|css|js|mjs)$/i.test(url.pathname) ||
+    url.pathname.endsWith('/') ||
+    /\/data\/(refs|live_feed|prices|catalog|brands)\.json$/i.test(url.pathname)
+  ) {
     event.respondWith(
       fetch(req).then((res) => {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+        }
         return res;
       }).catch(() => caches.match(req))
     );
     return;
   }
 
-  // 页面与共享资源：Stale-While-Revalidate
+  // Stale-While-Revalidate for static icons/images
   event.respondWith(
     caches.match(req).then((cached) => {
       const fetched = fetch(req).then((res) => {
