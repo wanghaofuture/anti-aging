@@ -2677,10 +2677,15 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   document.getElementById('pkMGoExt').addEventListener('click', function(){
     var q = searchEl.value.trim();
     closeModal();
+    if (window.deSwitchToolsTab) {
+      window.deSwitchToolsTab('extCompareSec', true);
+    }
+    try { history.replaceState(null, '', '#extCompareSec'); } catch(e){}
     var sec = document.getElementById('extCompareSec');
     var inp = document.getElementById('ecNameIn');
     if (inp && q) inp.value = q;
-    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (sec && !window.deSwitchToolsTab) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function(){ if (inp) { try { inp.focus({ preventScroll: true }); } catch(e){ inp.focus(); } } }, 180);
   });
 
   selA.addEventListener('change', refreshSlots);
