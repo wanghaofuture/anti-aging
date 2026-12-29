@@ -1,5 +1,5 @@
 /* sw.js — 循证肌研所轻量 PWA 离线缓存 */
-const CACHE_NAME = 'de-lab-v75';
+const CACHE_NAME = 'de-lab-v76';
 const PRECACHE = [
   './',
   './index.html',
@@ -20,7 +20,8 @@ const PRECACHE = [
   './assets/de_v21_shared.css',
   './assets/de_interaction_engine.js',
   './assets/de_v21_shared.js',
-  './assets/de_refs_filter.js'
+  './assets/de_refs_filter.js',
+  './assets/de_ai_copilot.js'
 ];
 
 self.addEventListener('install', (event) => {
