@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://wanghaofuture.github.io/anti-aging/sitemap.xml
