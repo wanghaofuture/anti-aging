@@ -3,65 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>循证肌研所 · DERMA EVIDENCE LAB</title>
-  <meta name="description" content="独立抗衰老护肤循证决策实验室：26 个品牌 137 款单品统一单价与 4 维评分、成分冲突与早晚排班、同机制平替测算、本地五区光学肤质评估与 AI 循证问答。" />
+  <title>循证肌研所 · DERMA ATELIER</title>
+  <meta name="description" content="AI 原生抗衰老护肤循证工作空间：自然语言提问即生成可交互决策画布、26 品牌 137 款单品档案、实时冲突排班、同机制平替与浏览器本地光学测肤。" />
   <meta name="theme-color" content="#57068C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-
-  <!-- Swiss editorial sans-serif CSS architecture (single source of truth) -->
-  <link rel="stylesheet" href="./css/00-tokens.css?v=3.1" />
-  <link rel="stylesheet" href="./css/01-reset.css?v=3.1" />
-  <link rel="stylesheet" href="./css/02-layout.css?v=3.1" />
-  <link rel="stylesheet" href="./css/03-components.css?v=3.1" />
-  <link rel="stylesheet" href="./css/04-views.css?v=3.1" />
-
-  <!-- Synchronous domain engines (zero-build, preserved 100% logic) -->
-  <script src="./data/catalog.js?v=3.1"></script>
-  <script src="./assets/de_interaction_engine.js?v=3.1"></script>
-  <script src="./assets/de_refs_filter.js?v=3.1"></script>
+  <link rel="stylesheet" href="./styles/atelier.css?v=4.0" />
+  <script src="./data/catalog.js?v=4.0"></script>
+  <script src="./assets/de_interaction_engine.js?v=4.0"></script>
+  <script src="./assets/de_refs_filter.js?v=4.0"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-view">跳至正文</a>
-
-  <!-- Persistent Shell Header (Desktop >=1200 & iPad 768-1199 & Mobile minimal <=767) -->
-  <header id="app-header" class="app-header" role="banner"></header>
-
-  <!-- Main SPA View Outlet -->
-  <main id="main-view" class="main-view" tabindex="-1" role="main">
-    <div class="boot-screen">
-      <div class="boot-mark">DE</div>
-      <div class="boot-label">循证肌研所 · 正在载入数据</div>
+  <div id="app" class="shell">
+    <aside id="rail" class="rail" aria-label="工作空间导航"></aside>
+    <div class="workspace">
+      <header id="topbar" class="topbar" role="banner"></header>
+      <main id="stage" class="stage" role="main" tabindex="-1"></main>
     </div>
-  </main>
+  </div>
+  <nav id="dock" class="dock" aria-label="移动端主导航"></nav>
 
-  <!-- Persistent Editorial Footer -->
-  <footer id="app-footer" class="app-footer" role="contentinfo"></footer>
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="详情面板" hidden></aside>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
 
-  <!-- Mobile Fixed 5-Tab Bottom Bar (<=767px) -->
-  <nav id="app-bottom-nav" class="app-bottom-nav" aria-label="主导航"></nav>
-
-  <!-- Adaptive Drawer Host (Slide-over right 480px on Desktop, Bottom Sheet on Mobile) -->
-  <div id="drawer-scrim" class="scrim" hidden></div>
-  <aside id="drawer-host" class="drawer-host" role="dialog" aria-modal="true" aria-label="详情面板" hidden></aside>
-
-  <!-- Unified Cmd/Ctrl+K Command Palette -->
-  <div id="palette-scrim" class="scrim scrim-palette" hidden></div>
-  <div id="palette-host" class="palette-host" role="dialog" aria-modal="true" aria-label="全局快速检索" hidden></div>
-
-  <!-- Global AI Floating Trigger & Toast Stack -->
-  <button id="ai-fab" class="ai-fab" type="button" aria-label="打开 AI 抗老助手">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-      <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/>
-    </svg>
-    <span>AI 助手</span>
-  </button>
-  <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="true"></div>
-
-  <script type="module" src="./js/app.js?v=3.1"></script>
+  <script type="module" src="./ui/app.js?v=4.0"></script>
 </body>
 </html>

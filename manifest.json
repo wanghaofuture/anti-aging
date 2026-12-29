@@ -1,15 +1,13 @@
 {
-  "name": "循证肌研所 · DERMA EVIDENCE LAB",
+  "name": "循证肌研所 · DERMA ATELIER",
   "short_name": "循证肌研所",
-  "description": "独立抗衰老护肤循证决策实验室：品牌单品库、冲突排班、同机制平替、本地五区光学肤质评估与 AI 问答",
   "start_url": "./#/",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FAF8FC",
+  "background_color": "#FAF9FC",
   "theme_color": "#57068C",
   "icons": [
     { "src": "./favicon.svg", "type": "image/svg+xml", "sizes": "any" },
-    { "src": "./favicon-192.png", "type": "image/png", "sizes": "192x192" },
     { "src": "./apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
   ]
 }
