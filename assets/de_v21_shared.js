@@ -97,25 +97,27 @@
     fileInput.type = 'file'; fileInput.accept = 'image/*'; fileInput.style.display = 'none'; fileInput.id = 'deMmFile';
     var btn = document.createElement('button');
     btn.type = 'button'; btn.id = 'deMmBtn'; btn.className = 'de-mm-btn';
-    btn.title = '拍成分表/瓶身，让 AI 扒成分看值不值'; btn.setAttribute('aria-label', '上传成分表或瓶身图片'); btn.textContent = '📷';
+    var CAM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20v11H4V8z"/><circle cx="12" cy="13.2" r="3.4"/><line x1="17.4" y1="10.4" x2="17.4" y2="10.4" stroke-width="2"/></svg>';
+    var WAIT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke-dasharray="14 30"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.9s" repeatCount="indefinite"/></circle></svg>';
+    btn.title = '拍成分表/瓶身，让 AI 扒成分看值不值'; btn.setAttribute('aria-label', '上传成分表或瓶身图片'); btn.innerHTML = CAM_SVG;
     var bar = document.createElement('div');
     bar.className = 'de-mm-bar'; bar.id = 'deMmBar'; bar.style.display = 'none';
     form.parentNode.insertBefore(bar, form);
     form.insertBefore(btn, inp);
     form.appendChild(fileInput);
     var pending = null;
-    function clearPending(){ pending = null; bar.style.display = 'none'; bar.innerHTML = ''; fileInput.value = ''; }
+    function clearPending(){ pending = null; bar.style.display = 'none'; bar.innerHTML = ''; fileInput.value = ''; btn.classList.remove('has-img'); btn.innerHTML = CAM_SVG; }
     btn.addEventListener('click', function(){ fileInput.click(); });
     fileInput.addEventListener('change', function(){
       var f = fileInput.files && fileInput.files[0];
       if (!f) return;
-      btn.textContent = '…';
+      btn.innerHTML = WAIT_SVG;
       compressImage(f, 1280, 0.82).then(function(res){
-        pending = res; btn.textContent = '📷'; bar.style.display = 'flex';
-        bar.innerHTML = '<img class="de-mm-thumb" src="' + res.dataUrl + '" alt="已选图片"><span>已加载图片，直接点发送即可扒成分/看冲突</span><button type="button" id="deMmCancel">取消</button>';
+        pending = res; btn.innerHTML = CAM_SVG; btn.classList.add('has-img'); bar.style.display = 'flex';
+        bar.innerHTML = '<img class="de-mm-thumb" src="' + res.dataUrl + '" alt="已选图片"><span>已加载图片，点发送即可启动 AI 识图分析</span><button type="button" id="deMmCancel">取消</button>';
         var cb = document.getElementById('deMmCancel'); if (cb) cb.onclick = clearPending;
         inp.focus();
-      }).catch(function(){ btn.textContent = '📷'; clearPending(); });
+      }).catch(function(){ btn.innerHTML = CAM_SVG; clearPending(); });
     });
     form.addEventListener('submit', function(e){
       if (!pending) return;
@@ -863,4 +865,47 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addFooterSyncLink);
   else addFooterSyncLink();
+})();
+
+/* === v69: Unified AI Sparkle & Editorial Drawer Enhancer === */
+(function(){
+  var SPARK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z"/></svg>';
+  var CAM_LINE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20v11H4V8z"/><circle cx="12" cy="13.2" r="3.4"/><line x1="17.4" y1="10.4" x2="17.4" y2="10.4" stroke-width="2"/></svg>';
+  window.DE_AI_SPARK_SVG = SPARK_SVG;
+  window.DE_CAM_LINE_SVG = CAM_LINE_SVG;
+
+  function enhanceAiChrome(){
+    var fab = document.getElementById('de-ai-fab');
+    if (fab && !fab.querySelector('.de-fab-spark')) {
+      var sp = document.createElement('span');
+      sp.className = 'de-fab-spark';
+      sp.innerHTML = SPARK_SVG;
+      fab.insertBefore(sp, fab.firstChild);
+    }
+    var hdTitle = document.querySelector('#de-ai-drawer .ai-hd strong');
+    if (hdTitle && !hdTitle.querySelector('.de-ai-mark')) {
+      hdTitle.innerHTML = '循证抗老助手 <span class="de-ai-mark de-ai-mark--dark">AI</span>';
+    }
+    var sub = document.getElementById('deAiSub');
+    if (sub && sub.textContent && sub.textContent.indexOf('·') === -1) {
+      sub.textContent = sub.textContent.trim();
+    }
+    var gear = document.getElementById('deAiGear');
+    if (gear && gear.textContent && gear.textContent.indexOf('⚙') !== -1) {
+      gear.textContent = 'API';
+      gear.title = '配置自定义大模型接口';
+    }
+    var submitBtn = document.querySelector('#de-ai-drawer .ai-form button[type="submit"]');
+    if (submitBtn && submitBtn.textContent.trim() === '分析') {
+      submitBtn.textContent = '发送';
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(enhanceAiChrome, 120); });
+  } else {
+    setTimeout(enhanceAiChrome, 120);
+  }
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('#de-ai-fab')) setTimeout(enhanceAiChrome, 40);
+  });
 })();

@@ -485,3 +485,389 @@ table.ed-tbl td { border-left: 0 !important; border-right: 0 !important; border-
     font-size:11px !important;
   }
 }
+
+/* === v69: Editorial Swiss AI Dialog, Hairline Camera Icon & Unified AI Badges === */
+
+/* 1) 全站统一高级 AI 标识（锋利 0px 瑞士美学，紫灰单色系） */
+.de-ai-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: #330662;
+  background: #EEE6F3;
+  border: 1px solid #D6CBE0;
+  vertical-align: middle;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-transform: none;
+}
+.de-ai-mark::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.de-ai-mark--dark {
+  color: #F2EEF7;
+  background: rgba(137, 0, 225, 0.22);
+  border-color: rgba(171, 130, 197, 0.45);
+}
+.de-ai-mark--solid {
+  color: #FFFFFF;
+  background: #57068C;
+  border-color: #57068C;
+}
+
+/* 同步升级全站已有 .ai-net-badge（GEMINI LIVE / AUTO LIVE / AI 实时解读） */
+.ai-net-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin-left: 0 !important;
+  margin-bottom: 6px !important;
+  padding: 2px 7px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.2 !important;
+  color: #330662 !important;
+  background: #EEE6F3 !important;
+  border: 1px solid #D6CBE0 !important;
+  border-radius: 0 !important;
+  vertical-align: middle !important;
+}
+.ai-net-badge::before {
+  content: "" !important;
+  width: 9px !important;
+  height: 9px !important;
+  flex-shrink: 0 !important;
+  background: #57068C !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z'/%3E%3C/svg%3E") center/contain no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z'/%3E%3C/svg%3E") center/contain no-repeat !important;
+}
+
+/* 2) 全局右下角悬浮 AI 触发按钮（黑曜石 + 精细星芒 SVG + 极细紫线） */
+#de-ai-fab {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 11px 16px !important;
+  background: #14101A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #330662 !important;
+  border-top: 2px solid #8900E1 !important;
+  border-radius: 0 !important;
+  font: 700 13px/1 "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif !important;
+  letter-spacing: 0.03em !important;
+  box-shadow: 0 2px 0 rgba(20, 16, 26, 0.14) !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease !important;
+  transform: none !important;
+}
+#de-ai-fab:hover {
+  background: #330662 !important;
+  border-color: #8900E1 !important;
+  transform: none !important;
+}
+#de-ai-fab .de-fab-spark {
+  display: inline-flex !important;
+  width: 14px !important;
+  height: 14px !important;
+  color: #D9C6E8 !important;
+  flex-shrink: 0 !important;
+}
+#de-ai-fab:hover .de-fab-spark { color: #FFFFFF !important; }
+#de-ai-fab .de-fab-spark svg { width: 100%; height: 100%; display: block; }
+#de-ai-fab .ai-dot { display: none !important; }
+
+/* 3) 高级重构全局 AI 对话抽屉 #de-ai-drawer */
+#de-ai-drawer {
+  width: min(440px, calc(100vw - 32px)) !important;
+  height: min(620px, calc(100dvh - 108px)) !important;
+  right: 22px !important;
+  bottom: 74px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #14101A !important;
+  border-top: 2px solid #8900E1 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 6px 24px rgba(20, 16, 26, 0.12) !important;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif !important;
+}
+
+/* 顶栏：深黑曜石 editorial bar */
+#de-ai-drawer .ai-hd {
+  background: #14101A !important;
+  color: #FFFFFF !important;
+  padding: 13px 16px !important;
+  border-bottom: 1px solid rgba(171, 130, 197, 0.24) !important;
+  gap: 10px !important;
+}
+#de-ai-drawer .ai-hd > div:first-child {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+}
+#de-ai-drawer .ai-hd strong {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  color: #FFFFFF !important;
+}
+#de-ai-drawer .ai-hd span#deAiSub {
+  font-size: 11px !important;
+  color: #B8A8C8 !important;
+  letter-spacing: 0.02em !important;
+}
+#de-ai-drawer .ai-hd-actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+#de-ai-drawer .ai-gear {
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: transparent !important;
+  color: #EEE6F3 !important;
+  padding: 4px 9px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+  transition: background 140ms ease, border-color 140ms ease !important;
+}
+#de-ai-drawer .ai-gear:hover {
+  background: #57068C !important;
+  border-color: #AB82C5 !important;
+  color: #FFFFFF !important;
+}
+#de-ai-drawer .ai-close {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: transparent !important;
+  color: #D9C6E8 !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  border-radius: 0 !important;
+  transition: background 140ms ease, color 140ms ease !important;
+}
+#de-ai-drawer .ai-close:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+}
+
+/* 消息流：呼吸感纸张感阅读区 */
+#de-ai-drawer .ai-msgs {
+  padding: 16px 14px !important;
+  background: #F7F5FA !important;
+  gap: 12px !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+#de-ai-drawer .ai-msg {
+  padding: 11px 13px !important;
+  border-radius: 0 !important;
+  max-width: 92% !important;
+  line-height: 1.65 !important;
+  font-size: 13px !important;
+  word-break: break-word !important;
+}
+#de-ai-drawer .ai-msg.bot {
+  background: #FFFFFF !important;
+  color: #141414 !important;
+  border: 1px solid #E6E0EC !important;
+  border-left: 2px solid #57068C !important;
+  align-self: flex-start !important;
+}
+#de-ai-drawer .ai-msg.usr,
+#de-ai-drawer .ai-msg.user {
+  background: #14101A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #14101A !important;
+  align-self: flex-end !important;
+}
+#de-ai-drawer .de-proactive-nudge {
+  background: #EEE6F3 !important;
+  border: 1px solid #D6CBE0 !important;
+  border-left: 2px solid #8900E1 !important;
+  padding: 9px 12px !important;
+  font-size: 12px !important;
+  color: #330662 !important;
+  line-height: 1.55 !important;
+}
+
+/* 推荐提问 Chips */
+#de-ai-drawer .ai-chips {
+  padding: 9px 12px !important;
+  background: #FFFFFF !important;
+  border-top: 1px solid #E6E0EC !important;
+  gap: 6px !important;
+}
+#de-ai-drawer .ai-chip {
+  background: #FFFFFF !important;
+  color: #330662 !important;
+  border: 1px solid #D6CBE0 !important;
+  border-radius: 0 !important;
+  padding: 5px 10px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+#de-ai-drawer .ai-chip:hover {
+  background: #EEE6F3 !important;
+  border-color: #57068C !important;
+  color: #14101A !important;
+}
+
+/* 图片预览条 */
+#de-ai-drawer .de-mm-bar {
+  background: #EEE6F3 !important;
+  border-top: 1px solid #D6CBE0 !important;
+  padding: 8px 12px !important;
+  gap: 10px !important;
+  font-size: 11.5px !important;
+  color: #330662 !important;
+}
+#de-ai-drawer .de-mm-thumb {
+  width: 34px !important;
+  height: 34px !important;
+  object-fit: cover !important;
+  border: 1px solid #57068C !important;
+  border-radius: 0 !important;
+}
+#de-ai-drawer .de-mm-bar button {
+  background: #FFFFFF !important;
+  border: 1px solid #D6CBE0 !important;
+  color: #330662 !important;
+  padding: 3px 9px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 0 !important;
+}
+#de-ai-drawer .de-mm-bar button:hover {
+  border-color: #57068C !important;
+  background: #F7F5FA !important;
+}
+
+/* 输入栏：瑞士级 hairline composer（彻底修复 #deMmBtn 被 .ai-form button 染成实心紫块） */
+#de-ai-drawer .ai-form {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  background: #FFFFFF !important;
+  border-top: 1px solid #E6E0EC !important;
+}
+#de-ai-drawer .ai-form button#deMmBtn.de-mm-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  flex: 0 0 38px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #F7F5FA !important;
+  color: #57068C !important;
+  border: 1px solid #D6CBE0 !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+#de-ai-drawer .ai-form button#deMmBtn.de-mm-btn:hover {
+  background: #EEE6F3 !important;
+  border-color: #57068C !important;
+  color: #330662 !important;
+}
+#de-ai-drawer .ai-form button#deMmBtn.de-mm-btn.has-img {
+  background: #57068C !important;
+  border-color: #57068C !important;
+  color: #FFFFFF !important;
+}
+#de-ai-drawer .ai-form button#deMmBtn.de-mm-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+#de-ai-drawer .ai-form input#deAiInput {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 38px !important;
+  padding: 0 12px !important;
+  background: #F7F5FA !important;
+  border: 1px solid #E6E0EC !important;
+  border-radius: 0 !important;
+  font-size: 13px !important;
+  color: #141414 !important;
+  outline: none !important;
+  transition: border-color 140ms ease, background 140ms ease !important;
+}
+#de-ai-drawer .ai-form input#deAiInput::placeholder {
+  color: #8A8194 !important;
+}
+#de-ai-drawer .ai-form input#deAiInput:focus {
+  background: #FFFFFF !important;
+  border-color: #57068C !important;
+}
+#de-ai-drawer .ai-form button[type="submit"] {
+  height: 38px !important;
+  flex: 0 0 auto !important;
+  padding: 0 16px !important;
+  background: #14101A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #14101A !important;
+  border-radius: 0 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  cursor: pointer !important;
+  transition: background 140ms ease, border-color 140ms ease !important;
+}
+#de-ai-drawer .ai-form button[type="submit"]:hover {
+  background: #57068C !important;
+  border-color: #57068C !important;
+}
+
+@media (max-width: 640px) {
+  #de-ai-drawer {
+    width: calc(100vw - 16px) !important;
+    right: 8px !important;
+    bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+    height: min(600px, calc(100dvh - 88px)) !important;
+  }
+  #de-ai-drawer .ai-form button#deMmBtn.de-mm-btn {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    flex: 0 0 40px !important;
+  }
+  #de-ai-drawer .ai-form input#deAiInput {
+    height: 40px !important;
+    font-size: 16px !important;
+  }
+  #de-ai-drawer .ai-form button[type="submit"] {
+    height: 40px !important;
+    padding: 0 14px !important;
+  }
+}

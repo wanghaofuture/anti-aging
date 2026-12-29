@@ -795,6 +795,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <link rel="stylesheet" href="./assets/de_v21_shared.css">
+<script src="./assets/de_refs_filter.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -914,7 +915,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         </div>
         <div class="ag-cmd">
           <div class="ag-cmd-lbl" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <span>点击直接唤起 AI 助手深度问答：</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="de-ai-mark">AI</span>点击直接唤起助手深度问答：</span>
             <button type="button" id="haRefreshBtn" class="ha-refresh-btn" aria-label="换一批推荐问题">↻ 换一批</button>
           </div>
           <div class="ha-chips" id="haChipsDynamic">
@@ -1002,7 +1003,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     <div class="grid-4">
       <a class="ed-card reveal" href="./skin_ai.html">
         <span class="eyebrow">01 · 隐私本地分析</span>
-        <h3>AI 测肤与肤况初筛</h3>
+        <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">AI 测肤与肤况初筛 <span class="de-ai-mark">AI 本地算力</span></h3>
         <p>上传素颜照（仅在浏览器本地运算，不上传服务器），快速定位泛红、色沉与细纹风险。</p>
       </a>
       <a class="ed-card reveal" href="./dupes.html">
@@ -2368,14 +2369,18 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     if (elC) elC.textContent = scoredCnt;
     if (elCL) elCL.textContent = Object.keys(scoredBrands).length + ' 个品牌实测 4 维评分';
   }
-  // Live-sync total literature count from ./data/refs.json (matches evidence.html live count!)
+  // Live-sync skincare-relevant (non-excluded) literature count from ./data/refs.json (single source of truth with evidence.html)
   var dayKey = new Date().toISOString().slice(0, 10);
   fetch('./data/refs.json?d=' + dayKey, { cache: 'no-store' })
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(list){
-      if (Array.isArray(list) && list.length){
+      var arr = Array.isArray(list) ? list : ((list && (list.refs || list.items)) || []);
+      if (arr.length){
         var elR = document.getElementById('stRefs');
-        if (elR) elR.textContent = list.length;
+        var cnt = (window.DERefsFilter && window.DERefsFilter.partitionRefs)
+          ? window.DERefsFilter.partitionRefs(arr).relevant.length
+          : arr.length;
+        if (elR) elR.textContent = cnt;
       }
     })
     .catch(function(){});

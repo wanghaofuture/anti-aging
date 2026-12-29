@@ -2090,6 +2090,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 })();
 </script>
 
+<script src="./assets/de_refs_filter.js"></script>
 <script id="v63-evidence-app-js">
 (function(){
   'use strict';
@@ -2099,7 +2100,6 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   var allRefs = [];
   var rawRefs = [];
   var excludedCount = 0;
-  var showExcluded = false;
   var curFunc = '全部';
   var curPage = 1;
 
@@ -2144,23 +2144,9 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   }
 
   
-  // 动态识别与日常抗老护肤无关的边缘生物医学/兽医/抗菌/肿瘤/银屑病小鼠论文（自动剔除，但保留透明切换）
-  var OFF_TOPIC_RE = /kills?\s+bacteria|virulence|qsec|limosilactobacillus|antibacterial|antimicrobial|psoriasiform|psoriasis|langerhans|chitosan-coated|il-10-loaded|plga\s+nanoparticles|gut\s+microbial|jak2\/stat3|th17\b|vet\s+res|veterinary|carcinoma|melanoma|glioma|hepatocyte|arthritis|diabetic\s+wound|tumor\b|cancer\b|mouse\s+model|murine\b|zebrafish|in\s+vitro\s+evaluation.*apoptosis/i;
-  var CORE_SKIN_RE = /skin|derm|photoaging|wrinkle|collagen|retino|tretinoin|retinal|adapalene|bakuchiol|ascorbic|vitamin\s*c|ferulic|niacinamide|sunscreen|spf\b|uva\b|uvb\b|visible\s*light|pigment|melasma|tranexamic|arbutin|kojic|azelaic|ceramide|barrier|tewl|panthenol|centella|madecassoside|peptide|pro-xylane|glycolic|salicylic|lactic|mandelic|aha\b|bha\b|pha\b|exfoliat|acne|rosacea|护肤|抗老|光老化|防晒|视黄|a醇|a醛|维\s*c|烟酰胺|玻色因|胜肽|蓝铜|神经酰胺|屏障|色沉|淡斑|果酸|水杨酸/i;
-
-  function isSkincareRelevant(r){
-    // 核心精选库（非自动抓取）始终保留
-    if (!r._auto) return true;
-    var hay = [r.title||'', r.summary||'', r.journal||'', r.pathway||''].join(' ');
-    if (OFF_TOPIC_RE.test(hay)) return false;
-    if (!CORE_SKIN_RE.test(hay)) return false;
-    return true;
-  }
-
   function rebuildActiveRefs(){
-    allRefs = rawRefs.filter(function(r){
-      return showExcluded ? true : r._relevant;
-    });
+    // 严格隔离：主证据库只展示与护肤相关的有效文献，已剔除文献单独在 evidence_excluded.html 展示
+    allRefs = rawRefs.filter(function(r){ return r._relevant; });
     excludedCount = rawRefs.filter(function(r){ return !r._relevant; }).length;
     updateKpis();
     renderTabs();
@@ -2169,25 +2155,15 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     if (note){
       if (excludedCount > 0){
         note.style.display = 'flex';
-        note.innerHTML = '<span>已自动剔除 <strong>' + excludedCount + '</strong> 篇与日常护肤无关的扩展抓取文献（上方所有分类与总数均已动态重算）。</span>' +
-          '<button type="button" class="ev-pg-btn" id="evToggleExclBtn" style="min-height:28px;padding:3px 10px;font-size:11.5px;">' + (showExcluded ? '重新隐藏无关文献' : '查看已剔除文献') + '</button>';
-        $('evToggleExclBtn').addEventListener('click', function(){
-          showExcluded = !showExcluded;
-          curPage = 1;
-          rebuildActiveRefs();
-        });
+        note.innerHTML = '<span>已自动剔除 <strong>' + excludedCount + '</strong> 篇与日常护肤无关的扩展抓取文献（上方所有分类与总数均只统计有效护肤文献）。</span>' +
+          '<a class="ev-pg-btn" href="./evidence_excluded.html" style="min-height:28px;padding:3px 10px;font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;">单独查看已剔除文献 →</a>';
       } else {
         note.style.display = 'none';
       }
     }
   }
 
-  function isAutoItem(r){
-    var s = (r.cat || '') + ' ' + (r.summary || '') + ' ' + (r.grade || '');
-    return /自动|机器人|PubMed 实时|新收录/.test(s) || /^AUTO|^R\d{2,}/i.test(String(r.id || ''));
-  }
-
-  function cleanSummary(r){
+    function cleanSummary(r){
     var s = String(r.summary || '').trim();
     if (!s || /已由后台机器人|PubMed 实时抓取|未人工改写临床结论/.test(s)){
       return r.pmid ? '点击右侧「大白话解读」或打开 PubMed 原文查看核心研究结论。' : '基础参考资料与公开规格索引。';
@@ -2371,13 +2347,15 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   fetch('./data/refs.json?d=' + new Date().toISOString().slice(0, 10), { cache: 'no-store' })
     .then(function(r){ return r.json(); })
     .then(function(data){
-      var arr = Array.isArray(data) ? data : (data.refs || data.items || []);
-      rawRefs = arr.map(function(it){
-        var o = Object.assign({}, it);
-        o._auto = isAutoItem(o);
-        o._func = classifyRef(o);
-        o._relevant = isSkincareRelevant(o);
-        return o;
+      var part = (window.DERefsFilter && window.DERefsFilter.partitionRefs)
+        ? window.DERefsFilter.partitionRefs(data)
+        : (function(d){
+            var a = Array.isArray(d) ? d : ((d && (d.refs || d.items)) || []);
+            return { relevant: a.map(function(it){ var o = Object.assign({}, it); o._auto = false; o._relevant = true; return o; }), excluded: [], totalRaw: a.length };
+          })(data);
+      rawRefs = part.relevant.concat(part.excluded).map(function(it){
+        it._func = classifyRef(it);
+        return it;
       });
       rebuildActiveRefs();
     })
