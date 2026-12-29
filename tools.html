@@ -774,6 +774,66 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 <link rel="stylesheet" href="./assets/de_v21_shared.css">
 
 <style id="de-print-clean">@media print{ #dePkSelA,#dePkSelB,#dePkExportBtn,#dePkAiBtn{display:none!important;} }</style>
+<style id="v62-ext-cmp-css">
+.ec-band { padding: 38px 0; background: #FFFFFF; border-top: 1px solid #D6D6D6; border-bottom: 1px solid #D6D6D6; }
+.ec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #D6D6D6; }
+.ec-head h2 { font-size: 21px; font-weight: 800; color: #111114; margin: 0; letter-spacing: -0.01em; }
+.ec-head .ec-sub { font-size: 13px; color: #6D6D6D; }
+.ec-panel { background: #F7F5FA; border: 1px solid #D6D6D6; border-left: 4px solid #57068C; padding: 20px; }
+.ec-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; margin-bottom: 12px; }
+.ec-label { display: block; font-size: 11px; font-weight: 700; color: #57068C; margin-bottom: 4px; letter-spacing: .02em; }
+.ec-inp, .ec-ta {
+  width: 100%; border: 1px solid #B8B8B8; border-radius: 0; background: #FFFFFF; color: #141414;
+  font-size: 13.5px; padding: 9px 11px; font-family: inherit; box-sizing: border-box;
+}
+.ec-inp { min-height: 42px; }
+.ec-ta { min-height: 76px; resize: vertical; line-height: 1.5; }
+.ec-inp:focus, .ec-ta:focus { border-color: #57068C; outline: none; }
+.ec-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.ec-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 18px; border: 1px solid #B8B8B8; background: #FFFFFF; color: #141414;
+  font-size: 13px; font-weight: 700; cursor: pointer; border-radius: 0; font-family: inherit; text-decoration: none;
+}
+.ec-btn:hover { border-color: #57068C; color: #57068C; }
+.ec-btn.is-primary { background: #57068C; border-color: #57068C; color: #FFFFFF; }
+.ec-btn.is-primary:hover { background: #330662; border-color: #330662; color: #FFFFFF; }
+.ec-btn.is-sm { min-height: 34px; padding: 5px 11px; font-size: 12px; font-weight: 600; }
+.ec-btn:disabled { opacity: .55; cursor: not-allowed; }
+.ec-demos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: #6D6D6D; }
+.ec-status { display: none; align-items: center; gap: 8px; margin-top: 14px; font-size: 12.5px; font-weight: 600; color: #330662; }
+.ec-status.is-show { display: flex; }
+.ec-sq { width: 6px; height: 6px; background: #8900E1; display: inline-block; }
+.ec-peers { display: none; margin-top: 14px; padding: 12px 14px; background: #FFFFFF; border: 1px solid #E6E0EC; }
+.ec-peers.is-show { display: block; }
+.ec-peer-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ec-peer-chip { padding: 5px 10px; font-size: 12px; background: #F7F5FA; border: 1px solid #D6CBE0; color: #141414; font-variant-numeric: tabular-nums; }
+.ec-peer-chip strong { color: #57068C; }
+.ec-skel { display: none; margin-top: 14px; padding: 16px; background: #FFFFFF; border: 1px solid #E6E0EC; }
+.ec-skel.is-show { display: block; }
+.ec-skel-bar { height: 10px; background: #EEE6F3; margin-bottom: 10px; }
+.ec-skel-bar:last-child { width: 58%; margin-bottom: 0; }
+.ec-out { display: none; margin-top: 16px; background: #FFFFFF; border: 1px solid #D6D6D6; border-left: 4px solid #57068C; padding: 18px 20px; font-size: 13.5px; line-height: 1.72; color: #222222; }
+.ec-out.is-show { display: block; }
+.ec-out h3, .ec-out h4 { font-size: 15px; font-weight: 800; color: #111114; margin: 16px 0 8px; padding-bottom: 5px; border-bottom: 1px solid #E6E0EC; }
+.ec-out h3:first-child, .ec-out h4:first-child { margin-top: 0; }
+.ec-out p { margin: 0 0 10px; }
+.ec-out ul { margin: 0 0 10px; padding-left: 18px; }
+.ec-out li { margin-bottom: 4px; }
+.ec-tbl-wrap { overflow-x: auto; border-top: 2px solid #14101A; border-bottom: 1px solid #D6D6D6; margin: 10px 0 14px; }
+.ec-out table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ec-out th, .ec-out td { border-left: 0; border-right: 0; border-top: 0; border-bottom: 1px solid #E6E0EC; padding: 9px 10px; text-align: left; vertical-align: top; }
+.ec-out thead th { font-size: 11px; font-weight: 700; color: #6D6D6D; background: #F7F5FA; }
+.ec-out-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid #E6E0EC; }
+.ec-hist { margin-top: 14px; padding-top: 12px; border-top: 1px solid #E6E0EC; display: none; }
+.ec-hist.is-show { display: block; }
+.ec-hist-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cat-empty-ai-bar { margin-top: 12px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 720px) {
+  .ec-grid { grid-template-columns: 1fr; }
+  .ec-inp, .ec-ta { font-size: 16px; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -887,6 +947,61 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     <div class="cat-pager" id="catPager"></div>
   </div>
 </section>
+
+  <!-- 库外产品 AI 深度评估与站内单品对比 (v62) -->
+  <section class="ec-band" id="extCompareSec">
+    <div class="container">
+      <div class="ec-head">
+        <h2>库外产品 AI 深度评估与对比</h2>
+        <span class="ec-sub">输入站内没有的品牌或产品名，查清成分有效性并与库内同级款逐项对比</span>
+      </div>
+      <div class="ec-panel">
+        <div class="ec-grid">
+          <div>
+            <label class="ec-label" for="ecNameIn">品牌或产品名称（必填）</label>
+            <input class="ec-inp" id="ecNameIn" type="text" placeholder="例如：珀莱雅红宝石精华 3.0 / OLAY 超红瓶 / 娇韵诗双萃精华" />
+          </div>
+          <div>
+            <label class="ec-label" for="ecPriceIn">参考价格与规格（选填，填了算账更准）</label>
+            <input class="ec-inp" id="ecPriceIn" type="text" placeholder="例如：¥320 / 30ml 或 ¥590 / 50g" />
+          </div>
+        </div>
+        <div>
+          <label class="ec-label" for="ecInciIn">成分表或已知主力成分（选填，直接粘贴瓶身或详情页更精准）</label>
+          <textarea class="ec-ta" id="ecInciIn" placeholder="不填也可以先分析公开资料；粘贴完整成分表能帮你核查香精、酒精、致敏风险和排位情况…"></textarea>
+        </div>
+        <div class="ec-actions">
+          <button type="button" class="ec-btn is-primary" id="ecRunBtn">AI 查成分并与库内单品对比</button>
+          <button type="button" class="ec-btn" id="ecClearBtn">清空</button>
+          <span style="font-size:12px;color:#6D6D6D;">提示：严禁虚构未核实的百分比浓度与官价</span>
+        </div>
+        <div class="ec-demos">
+          <span>试试热门库外单品：</span>
+          <button type="button" class="ec-btn is-sm" data-ec-demo="珀莱雅红宝石精华 3.0|¥299 / 30ml|胜肽 + 缓释视黄醇复配">珀莱雅红宝石精华</button>
+          <button type="button" class="ec-btn is-sm" data-ec-demo="OLAY 超红瓶信号霜|¥369 / 50g|棕榈酰五肽 + 烟酰胺">OLAY 超红瓶</button>
+          <button type="button" class="ec-btn is-sm" data-ec-demo="娇韵诗黄金双萃精华|¥760 / 50ml|水油双相植萃抗老">娇韵诗双萃精华</button>
+        </div>
+
+        <div class="ec-peers" id="ecPeers">
+          <div style="font-size:11px;font-weight:700;color:#6D6D6D;">已自动匹配站内最接近的对比参照品：</div>
+          <div class="ec-peer-list" id="ecPeerList"></div>
+        </div>
+        <div class="ec-status" id="ecStatus"><span class="ec-sq"></span><span id="ecStatusTxt">准备就绪</span></div>
+        <div class="ec-skel" id="ecSkel">
+          <div class="ec-skel-bar" style="width:40%;"></div>
+          <div class="ec-skel-bar" style="width:94%;"></div>
+          <div class="ec-skel-bar" style="width:86%;"></div>
+          <div class="ec-skel-bar"></div>
+        </div>
+        <div class="ec-out" id="ecOut"></div>
+        <div class="ec-hist" id="ecHist">
+          <div style="font-size:11px;font-weight:700;color:#6D6D6D;">最近库外对比记录（本地保存最多 5 条，点击回看）</div>
+          <div class="ec-hist-list" id="ecHistList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
 <section class="band" id="calendar">
   <div class="container">
@@ -1268,6 +1383,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 </script>
 <script src="./data/catalog.js"></script>
+<script src="./assets/de_interaction_engine.js"></script>
 <script>
 (function(){
   // 01 Quiz
@@ -2455,5 +2571,376 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 })();
 </script>
 
+<script id="v62-ext-compare-js">
+(function(){
+  'use strict';
+  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+  var HIST_KEY = 'de_ext_cmp_hist_v1';
+  var curReqId = 0;
+  var curCtrl = null;
+  var isManualCancel = false;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function detectForm(text){
+    var t = String(text || '').toLowerCase();
+    if (/防晒|spf|pa\+|sunscreen/.test(t)) return 'spf';
+    if (/眼霜|眼部|eye/.test(t)) return 'eye';
+    if (/面霜|乳霜|晚霜|日霜|绷带|cream|balm/.test(t)) return 'cream';
+    if (/精华水|爽肤水|精萃水|toner|lotion|essence water/.test(t)) return 'toner';
+    if (/精华|安瓶|serum|ampoule/.test(t)) return 'serum';
+    return '';
+  }
+
+  function pickCompetitors(name, inciText, priceText){
+    var cat = window.FULL_CATALOG || [];
+    if (!cat.length) return [];
+    var query = [name || '', inciText || ''].join(' ');
+    var form = detectForm(query);
+    var qMechs = (window.DEInteraction && typeof window.DEInteraction.extractMechanisms === 'function')
+      ? window.DEInteraction.extractMechanisms({ name: name, actives: inciText || name }).mechanisms
+      : [];
+    // Parse approximate numeric budget from priceText (e.g. ¥320)
+    var pm = String(priceText || '').match(/(\d{2,5})/);
+    var priceVal = pm ? parseFloat(pm[1]) : 0;
+
+    var scored = cat.map(function(p){
+      var s = 0;
+      var pText = [p.brand || '', p.name || '', p.actives || '', p.use || ''].join(' ');
+      var pMechs = (window.DEInteraction && typeof window.DEInteraction.extractMechanisms === 'function')
+        ? window.DEInteraction.extractMechanisms(p).mechanisms
+        : [];
+      // 1. Mechanism overlap (strongest signal)
+      var overlap = 0;
+      qMechs.forEach(function(m){ if (pMechs.indexOf(m) >= 0) overlap++; });
+      s += overlap * 32;
+      // 2. Product form match
+      if (form && detectForm(pText) === form) s += 16;
+      // 3. Direct keyword bonus
+      ['玻色因','a醇','视黄醇','视黄醛','维c','左旋','胜肽','蓝铜','烟酰胺','水杨酸','果酸','双萃','植萃','红宝石','修护','神经酰胺','防晒'].forEach(function(kw){
+        if (query.toLowerCase().indexOf(kw) >= 0 && pText.toLowerCase().indexOf(kw) >= 0) s += 12;
+      });
+      // 4. Evidence & quality tie-breaker
+      s += (Number(p.score) || 7) * 1.4;
+      // 5. Rough price proximity bonus when user gave price
+      if (priceVal > 0 && p.monthly_cost > 0){
+        var estMon = priceVal * 0.65;
+        var ratio = Math.min(estMon, p.monthly_cost) / Math.max(estMon, p.monthly_cost);
+        s += ratio * 8;
+      }
+      return { p: p, s: s, overlap: overlap };
+    });
+
+    scored.sort(function(a, b){ return b.s - a.s; });
+    // Pick up to 3 diverse brands
+    var picked = [], seenBrand = {};
+    for (var i = 0; i < scored.length && picked.length < 3; i++){
+      var item = scored[i].p;
+      if (seenBrand[item.brand] && scored.length > 5) continue;
+      seenBrand[item.brand] = true;
+      picked.push(item);
+    }
+    return picked;
+  }
+
+  function renderMiniMd(md){
+    var lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+    var out = [], inUl = false, inTbl = false, tblRows = [];
+
+    function flushUl(){ if (inUl){ out.push('</ul>'); inUl = false; } }
+    function flushTbl(){
+      if (!inTbl) return;
+      inTbl = false;
+      var html = '<div class="ec-tbl-wrap"><table>';
+      tblRows.forEach(function(r, idx){
+        if (idx === 1 && /^[\s|:\-]+$/.test(r.join(''))) return;
+        var tag = idx === 0 ? 'th' : 'td';
+        if (idx === 0) html += '<thead>';
+        if (idx === 1 || (idx === 2 && /^[\s|:\-]+$/.test(tblRows[1].join('')))) html += '<tbody>';
+        html += '<tr>' + r.map(function(c){ return '<' + tag + '>' + inlineFmt(c.trim()) + '</' + tag + '>'; }).join('') + '</tr>';
+        if (idx === 0) html += '</thead>';
+      });
+      html += '</tbody></table></div>';
+      out.push(html);
+      tblRows = [];
+    }
+    function inlineFmt(s){
+      return esc(s)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    lines.forEach(function(raw){
+      var ln = raw.trim();
+      if (!ln){ flushUl(); flushTbl(); return; }
+      if (ln.indexOf('|') === 0 || (ln.match(/\|/g) || []).length >= 2){
+        flushUl();
+        var cells = ln.replace(/^\|/, '').replace(/\|$/, '').split('|');
+        inTbl = true;
+        tblRows.push(cells);
+        return;
+      }
+      flushTbl();
+      if (/^#{1,4}\s+/.test(ln)){
+        flushUl();
+        out.push('<h4>' + inlineFmt(ln.replace(/^#{1,4}\s+/, '')) + '</h4>');
+      } else if (/^[-*•]\s+/.test(ln) || /^\d+[.、]\s+/.test(ln)){
+        if (!inUl){ out.push('<ul>'); inUl = true; }
+        out.push('<li>' + inlineFmt(ln.replace(/^(?:[-*•]|\d+[.、])\s+/, '')) + '</li>');
+      } else {
+        flushUl();
+        out.push('<p>' + inlineFmt(ln) + '</p>');
+      }
+    });
+    flushUl();
+    flushTbl();
+    return out.join('');
+  }
+
+  function getUserCtxText(){
+    try {
+      var p = JSON.parse(localStorage.getItem('de_user_profile_v1') || '{}') || {};
+      var bits = [];
+      if (p.skinType) bits.push('肤质：' + p.skinType);
+      if (p.tolerance) bits.push('耐受：' + p.tolerance);
+      if (Array.isArray(p.redFlags) && p.redFlags.length) bits.push('安全红线：' + p.redFlags.join('/'));
+      var h = JSON.parse(localStorage.getItem('de_skin_history_v1') || '[]') || [];
+      if (h.length) bits.push('最近测肤红度：' + (h[0].red != null ? h[0].red : (h[0].redScore != null ? h[0].redScore : '未知')));
+      return bits.join('；') || '通用健康成人肤质';
+    } catch(e){ return '通用健康成人肤质'; }
+  }
+
+  function getHist(){
+    try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]') || []; } catch(e){ return []; }
+  }
+  function saveHist(entry){
+    try {
+      var list = getHist().filter(function(x){ return x.name !== entry.name; });
+      list.unshift(entry);
+      localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, 5)));
+      renderHist();
+    } catch(e){}
+  }
+  function renderHist(){
+    var wrap = $('ecHist'), box = $('ecHistList');
+    if (!wrap || !box) return;
+    var list = getHist();
+    if (!list.length){ wrap.classList.remove('is-show'); return; }
+    wrap.classList.add('is-show');
+    box.innerHTML = list.map(function(it, i){
+      return '<button type="button" class="ec-btn is-sm" data-hidx="' + i + '">' + esc(it.name) + '</button>';
+    }).join('');
+    box.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var it = list[Number(btn.getAttribute('data-hidx'))];
+        if (!it) return;
+        $('ecNameIn').value = it.name;
+        $('ecPriceIn').value = it.price || '';
+        $('ecInciIn').value = it.inci || '';
+        renderPeers(it.peers || []);
+        renderOut(it.name, it.reply, it.peers || []);
+      });
+    });
+  }
+
+  function renderPeers(peers){
+    var wrap = $('ecPeers'), list = $('ecPeerList');
+    if (!wrap || !list) return;
+    if (!peers || !peers.length){ wrap.classList.remove('is-show'); return; }
+    wrap.classList.add('is-show');
+    list.innerHTML = peers.map(function(p){
+      return '<span class="ec-peer-chip"><strong>' + esc(p.brand) + '</strong> ' + esc(p.name) + ' · ' + esc(p.score || '—') + '分 · ' + esc(p.unit || '') + '</span>';
+    }).join('');
+  }
+
+  function setStatus(txt, show){
+    $('ecStatusTxt').textContent = txt;
+    $('ecStatus').classList.toggle('is-show', !!show);
+  }
+
+  function renderOut(name, reply, peers){
+    var out = $('ecOut');
+    out.classList.add('is-show');
+    out.innerHTML = renderMiniMd(reply) +
+      '<div class="ec-out-foot">' +
+        '<button type="button" class="ec-btn is-sm is-primary" id="ecSaveShelfBtn">+ 将「' + esc(name) + '」记入我的护肤柜</button>' +
+        '<a class="ec-btn is-sm" href="./dupes.html?q=' + encodeURIComponent(name.split(/\s+/)[0]) + '">去省钱平替看看 →</a>' +
+        '<a class="ec-btn is-sm" href="./ingredients.html">去冲突检测核对 →</a>' +
+        '<span id="ecSaveMsg" style="font-size:12px;color:#57068C;font-weight:600;"></span>' +
+      '</div>';
+    $('ecSaveShelfBtn').addEventListener('click', function(){
+      try {
+        var shelf = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]') || [];
+        var dup = shelf.some(function(x){ return x && String(x.name||'').trim() === name; });
+        if (dup){ $('ecSaveMsg').textContent = '护肤柜里已经有这款了'; return; }
+        shelf.unshift({
+          id: 'ext_' + Date.now(),
+          brand: '库外单品',
+          name: name,
+          actives: $('ecInciIn').value.trim().slice(0, 80) || '待补充成分',
+          slot: 'both',
+          status: 'wishlist',
+          monthly_cost: 0,
+          added_at: new Date().toISOString().slice(0, 10),
+          custom: true
+        });
+        localStorage.setItem('de_my_shelf_v1', JSON.stringify(shelf));
+        $('ecSaveMsg').textContent = '✓ 已加入待购清单';
+      } catch(e){ $('ecSaveMsg').textContent = '保存失败'; }
+    });
+  }
+
+  async function runExternalCompare(){
+    var name = $('ecNameIn').value.trim();
+    if (!name){ setStatus('请先输入要评估的品牌或产品名称', true); $('ecNameIn').focus(); return; }
+    var price = $('ecPriceIn').value.trim();
+    var inci = $('ecInciIn').value.trim();
+
+    if (curCtrl){ isManualCancel = true; try { curCtrl.abort(); } catch(e){} }
+    isManualCancel = false;
+    var reqId = ++curReqId;
+    curCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+
+    var peers = pickCompetitors(name, inci, price);
+    renderPeers(peers);
+
+    var peerCtx = peers.map(function(p, i){
+      return (i + 1) + '. ' + p.brand + ' ' + p.name +
+        '｜核心成分：' + (p.actives || '—') +
+        '｜用途：' + (p.use || '—') +
+        '｜单价：' + (p.unit || '—') +
+        '｜月耗约：¥' + (p.monthly_cost || '—') + (p.is_estimate ? '（参考估算）' : '（官价核验）') +
+        '｜站内证据分：' + (p.score || '—') + '（' + (p.ev || '—') + '）';
+    }).join('\n');
+
+    var prompt =
+      '你是「循证肌研所」的严谨选品顾问。用户想了解一款【站内库里没有的产品】，请你查清其公开配方信息、评估成分是否真的有效，并与下方【站内最接近的 3 款已有单品】做深度客观对比，直接帮用户判断买哪款更好。\n\n' +
+      '【事实红线（必须严格遵守）】\n' +
+      '1. 严禁虚构具体百分比浓度、官价或 PubMed 论文编号；若版本迭代多、公开资料不全或用户未贴成分表，请明确说出「不确定/需核对瓶身背面」，绝不脑补。\n' +
+      '2. 清晰区分「主力起效成分」与「辅助保湿/香精/酒精/概念性微量添加」。\n' +
+      '3. 仅作护肤消费决策参考，不构成医疗诊断。\n\n' +
+      '【待评估的库外产品】\n' +
+      '- 产品名：' + name + '\n' +
+      '- 用户填写价格/规格：' + (price || '未填写（请勿编造精确官价，如需对比可仅做定位说明）') + '\n' +
+      '- 用户粘贴的成分表/主力成分：' + (inci || '未提供（请基于你确认的该产品公开信息分析，并提醒不同版本差异）') + '\n\n' +
+      '【用户肤况与红线】\n' + getUserCtxText() + '\n\n' +
+      '【站内最接近的已有单品（数据来自站内真实库）】\n' + (peerCtx || '暂无匹配') + '\n\n' +
+      '【请严格按以下 4 部分用清晰 Markdown 输出】\n' +
+      '### 1. 库外产品拆解：到底有没有用？\n' +
+      '（说明品牌定位、主力起效成分及作用机制、是否有香精/酒精/致敏或孕期/敏肌提醒，客观评价性价比与配方诚意）\n\n' +
+      '### 2. 核心维度对比表\n' +
+      '（用 Markdown 表格对比库外产品 vs 站内 2–3 款已有单品：核心机制｜证据强弱｜温和度/适用肤质｜单价或定位｜主要短板）\n\n' +
+      '### 3. 直接结论：买库外这款，还是选库内已有款？\n' +
+      '（直接给出明确倾向，并说清什么肤质/预算下应该选库外这款，什么情况下选库内某款更划算或更稳）\n\n' +
+      '### 4. 下单前最后核对 2 件事\n' +
+      '（例如版本/浓度/替换装/是否与在用维 A 或酸类冲突）';
+
+    $('ecRunBtn').disabled = true;
+    $('ecOut').classList.remove('is-show');
+    $('ecSkel').classList.add('is-show');
+    setStatus('正在分析「' + name + '」并与站内同级单品对比…', true);
+
+    try {
+      var data;
+      if (typeof window.deFetchGemini === 'function'){
+        data = await window.deFetchGemini(
+          { prompt: prompt, context: peerCtx },
+          {
+            url: PROXY,
+            retries: 2,
+            timeoutMs: 25000,
+            signal: curCtrl ? curCtrl.signal : undefined,
+            onRetry: function(n, total){
+              if (reqId === curReqId) setStatus('连接波动，正在自动重连 (' + n + '/' + total + ')…', true);
+            }
+          }
+        );
+      } else {
+        var r = await fetch(PROXY, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: prompt, context: peerCtx }),
+          signal: curCtrl ? curCtrl.signal : undefined
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        data = await r.json();
+      }
+      if (reqId !== curReqId) return;
+      var reply = (data && (data.reply || data.text)) || '';
+      if (!reply) throw new Error('返回为空');
+      $('ecSkel').classList.remove('is-show');
+      setStatus('对比完成' + (data.truncated ? '（内容较长，建议补充具体版本再问细节）' : ''), true);
+      renderOut(name, reply, peers);
+      saveHist({ name: name, price: price, inci: inci, peers: peers, reply: reply });
+    } catch (err) {
+      if (reqId !== curReqId || isManualCancel) return;
+      $('ecSkel').classList.remove('is-show');
+      setStatus('当前 AI 连接繁忙，请稍后再点一次「AI 查成分并与库内单品对比」', true);
+    } finally {
+      if (reqId === curReqId) $('ecRunBtn').disabled = false;
+    }
+  }
+
+  $('ecRunBtn').addEventListener('click', runExternalCompare);
+  $('ecClearBtn').addEventListener('click', function(){
+    isManualCancel = true; curReqId++;
+    if (curCtrl){ try { curCtrl.abort(); } catch(e){} }
+    $('ecNameIn').value = '';
+    $('ecPriceIn').value = '';
+    $('ecInciIn').value = '';
+    $('ecPeers').classList.remove('is-show');
+    $('ecSkel').classList.remove('is-show');
+    $('ecOut').classList.remove('is-show');
+    setStatus('', false);
+    $('ecRunBtn').disabled = false;
+  });
+
+  document.querySelectorAll('[data-ec-demo]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var parts = btn.getAttribute('data-ec-demo').split('|');
+      $('ecNameIn').value = parts[0] || '';
+      $('ecPriceIn').value = parts[1] || '';
+      $('ecInciIn').value = parts[2] || '';
+      runExternalCompare();
+    });
+  });
+
+  // Seamless bridge from #catalog search #catEmpty -> #extCompareSec
+  function enhanceCatEmpty(){
+    var emptyEl = $('catEmpty');
+    var qEl = $('fQ');
+    if (!emptyEl || !qEl) return;
+    var bar = $('catEmptyAiBar');
+    if (!bar){
+      bar = document.createElement('div');
+      bar.id = 'catEmptyAiBar';
+      bar.className = 'cat-empty-ai-bar';
+      emptyEl.appendChild(bar);
+    }
+    var q = (qEl.value || '').trim();
+    if (!q){ bar.innerHTML = ''; return; }
+    bar.innerHTML = '<button type="button" class="ec-btn is-primary is-sm" id="catGoExtAiBtn">库里暂无「' + esc(q) + '」？让 AI 查成分并与库内单品对比 →</button>';
+    $('catGoExtAiBtn').addEventListener('click', function(){
+      $('ecNameIn').value = q;
+      $('extCompareSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      runExternalCompare();
+    });
+  }
+
+  var qInput = $('fQ');
+  if (qInput){
+    qInput.addEventListener('input', function(){ setTimeout(enhanceCatEmpty, 60); });
+    qInput.addEventListener('change', function(){ setTimeout(enhanceCatEmpty, 60); });
+  }
+  if ($('catEmpty') && 'MutationObserver' in window){
+    new MutationObserver(enhanceCatEmpty).observe($('catEmpty'), { attributes: true, attributeFilter: ['style'] });
+  }
+
+  renderHist();
+})();
+</script>
 </body>
 </html>
