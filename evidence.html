@@ -708,7 +708,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 <link rel="stylesheet" href="./assets/de_v21_shared.css">
 <style id="v63-evidence-swiss-css">
-.ev-hero { background: #F7F5FA; border-bottom: 1px solid #D6D6D6; padding: 34px 0 24px; }
+.ev-hero { background: #F7F5FA; border-bottom: 1px solid #D6D6D6; padding: 28px 0 24px; }
 .ev-hero .crumb { font-size: 12px; color: #6D6D6D; margin-bottom: 8px; }
 .ev-hero .crumb a { color: #57068C; text-decoration: none; }
 .ev-hero h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; color: #111114; margin: 0 0 8px; letter-spacing: -0.02em; }
@@ -737,7 +737,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .ev-sel { min-height: 40px; padding: 7px 10px; font-size: 13px; border: 1px solid #B8B8B8; border-radius: 0; background: #FFFFFF; color: #141414; font-family: inherit; }
 
 .ev-tbl-wrap { overflow-x: auto; border-top: 2px solid #14101A; border-bottom: 1px solid #D6D6D6; background: #FFFFFF; }
-.ev-tbl { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ev-tbl { width: 100%; min-width: 640px; table-layout: fixed; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .ev-tbl th, .ev-tbl td {
   border-left: 0 !important; border-right: 0 !important; border-top: 0 !important;
   border-bottom: 1px solid #E6E0EC !important; padding: 13px 12px; text-align: left; vertical-align: top; line-height: 1.55;
@@ -746,11 +746,11 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 .ev-fn-tag { display: inline-block; padding: 2px 7px; font-size: 11px; font-weight: 700; background: #EEE6F3; color: #330662; white-space: nowrap; }
 .ev-gr-tag { display: inline-block; padding: 2px 6px; font-size: 11px; font-weight: 700; background: #F2F2F2; color: #333333; white-space: nowrap; margin-top: 4px; }
 .ev-gr-tag.is-a { background: #57068C; color: #FFFFFF; }
-.ev-title { font-size: 13.5px; font-weight: 700; color: #111114; margin: 0 0 4px; line-height: 1.4; }
+.ev-title { font-size: 13.5px; font-weight: 700; color: #111114; margin: 0 0 4px; line-height: 1.4; overflow-wrap: anywhere; }
 .ev-sum { font-size: 12.5px; color: #404040; margin: 0; line-height: 1.55; }
 .ev-ai-box { margin-top: 8px; padding: 9px 12px; background: #F7F5FA; border-left: 3px solid #57068C; font-size: 12.5px; color: #222222; line-height: 1.6; white-space: pre-wrap; display: none; }
 .ev-ai-box.is-show { display: block; }
-.ev-act-btn {
+.ev-act-btn { width: 100%; justify-content: center; box-sizing: border-box;
   display: inline-flex; align-items: center; padding: 5px 10px; min-height: 30px; font-size: 12px; font-weight: 600;
   border: 1px solid #D6CBE0; background: #FFFFFF; color: #57068C; text-decoration: none; cursor: pointer;
   border-radius: 0; font-family: inherit; white-space: nowrap; margin: 0 0 6px;
@@ -850,16 +850,17 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         <table class="ev-tbl">
           <thead>
             <tr>
-              <th style="width:128px;">功能分类 / 等级</th>
+              <th style="width:116px;">功能分类 / 等级</th>
               <th>文献标题与核心要点</th>
-              <th style="width:140px;">期刊 / 年份</th>
-              <th style="width:118px;">操作</th>
+              <th style="width:132px;">期刊 / 年份</th>
+              <th style="width:108px;">操作</th>
             </tr>
           </thead>
           <tbody id="evTbody"><tr><td colspan="4" style="text-align:center;padding:30px;color:#6D6D6D;">正在加载文献库…</td></tr></tbody>
         </table>
       </div>
 
+      <div id="evExcludedNote" style="display:none;margin-top:12px;padding:9px 12px;background:#F7F5FA;border:1px solid #E6E0EC;font-size:12px;color:#6D6D6D;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"></div>
       <div class="ev-pager">
         <div id="evPagerInfo">—</div>
         <div class="ev-pager-btns">
@@ -2096,6 +2097,9 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   var CACHE_KEY = 'de_ev_ai_cache_v1';
   var FUNC_ORDER = ['全部', '抗纹紧致', '抗氧化光老', '美白淡斑', '屏障修护', '刷酸焕肤', '透皮与综述', '扩展追踪'];
   var allRefs = [];
+  var rawRefs = [];
+  var excludedCount = 0;
+  var showExcluded = false;
   var curFunc = '全部';
   var curPage = 1;
 
@@ -2139,6 +2143,45 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     return 1;
   }
 
+  
+  // 动态识别与日常抗老护肤无关的边缘生物医学/兽医/抗菌/肿瘤/银屑病小鼠论文（自动剔除，但保留透明切换）
+  var OFF_TOPIC_RE = /kills?\s+bacteria|virulence|qsec|limosilactobacillus|antibacterial|antimicrobial|psoriasiform|psoriasis|langerhans|chitosan-coated|il-10-loaded|plga\s+nanoparticles|gut\s+microbial|jak2\/stat3|th17\b|vet\s+res|veterinary|carcinoma|melanoma|glioma|hepatocyte|arthritis|diabetic\s+wound|tumor\b|cancer\b|mouse\s+model|murine\b|zebrafish|in\s+vitro\s+evaluation.*apoptosis/i;
+  var CORE_SKIN_RE = /skin|derm|photoaging|wrinkle|collagen|retino|tretinoin|retinal|adapalene|bakuchiol|ascorbic|vitamin\s*c|ferulic|niacinamide|sunscreen|spf\b|uva\b|uvb\b|visible\s*light|pigment|melasma|tranexamic|arbutin|kojic|azelaic|ceramide|barrier|tewl|panthenol|centella|madecassoside|peptide|pro-xylane|glycolic|salicylic|lactic|mandelic|aha\b|bha\b|pha\b|exfoliat|acne|rosacea|护肤|抗老|光老化|防晒|视黄|a醇|a醛|维\s*c|烟酰胺|玻色因|胜肽|蓝铜|神经酰胺|屏障|色沉|淡斑|果酸|水杨酸/i;
+
+  function isSkincareRelevant(r){
+    // 核心精选库（非自动抓取）始终保留
+    if (!r._auto) return true;
+    var hay = [r.title||'', r.summary||'', r.journal||'', r.pathway||''].join(' ');
+    if (OFF_TOPIC_RE.test(hay)) return false;
+    if (!CORE_SKIN_RE.test(hay)) return false;
+    return true;
+  }
+
+  function rebuildActiveRefs(){
+    allRefs = rawRefs.filter(function(r){
+      return showExcluded ? true : r._relevant;
+    });
+    excludedCount = rawRefs.filter(function(r){ return !r._relevant; }).length;
+    updateKpis();
+    renderTabs();
+    renderTable();
+    var note = $('evExcludedNote');
+    if (note){
+      if (excludedCount > 0){
+        note.style.display = 'flex';
+        note.innerHTML = '<span>已自动剔除 <strong>' + excludedCount + '</strong> 篇与日常护肤无关的扩展抓取文献（上方所有分类与总数均已动态重算）。</span>' +
+          '<button type="button" class="ev-pg-btn" id="evToggleExclBtn" style="min-height:28px;padding:3px 10px;font-size:11.5px;">' + (showExcluded ? '重新隐藏无关文献' : '查看已剔除文献') + '</button>';
+        $('evToggleExclBtn').addEventListener('click', function(){
+          showExcluded = !showExcluded;
+          curPage = 1;
+          rebuildActiveRefs();
+        });
+      } else {
+        note.style.display = 'none';
+      }
+    }
+  }
+
   function isAutoItem(r){
     var s = (r.cat || '') + ' ' + (r.summary || '') + ' ' + (r.grade || '');
     return /自动|机器人|PubMed 实时|新收录/.test(s) || /^AUTO|^R\d{2,}/i.test(String(r.id || ''));
@@ -2171,6 +2214,8 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         var dg = gradeScore(b) - gradeScore(a);
         if (dg !== 0) return dg;
       }
+      var ae = (a._func === '扩展追踪') ? 1 : 0, be = (b._func === '扩展追踪') ? 1 : 0;
+      if (ae !== be) return ae - be;
       return (Number(b.year) || 0) - (Number(a.year) || 0);
     });
     return list;
@@ -2225,7 +2270,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         '<td><span class="ev-fn-tag">' + esc(r._func) + '</span><br><span class="ev-gr-tag' + gCls + '">' + esc(gTxt.slice(0, 12)) + '</span></td>' +
         '<td><div class="ev-title">' + esc(r.title || '未命名文献') + '</div>' +
           '<p class="ev-sum">' + esc(cleanSummary(r)) + '</p>' +
-          '<div class="ev-ai-box' + (cached ? ' is-show' : '') + '" id="evAi_' + idx + '">' +
+          '<div class="ev-ai-box" id="evAi_' + idx + '">' +
             '<div class="ev-ai-head">' +
               '<span class="ev-ai-badge" id="evAiBadge_' + idx + '">✦ AI 真实解读</span>' +
               '<button type="button" class="ev-ai-refresh" data-ai-refresh="1" data-ai-key="' + esc(key) + '" data-ai-idx="' + idx + '">↻ 刷新解读</button>' +
@@ -2236,7 +2281,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         '<td><div style="font-weight:600;color:#141414;">' + esc(r.year || '—') + '</div><div class="ev-meta-line">' + esc(r.journal || r.cat || '公开资料') + '</div>' + (r.pmid ? '<div class="ev-meta-line">PMID ' + esc(r.pmid) + '</div>' : '') + '</td>' +
         '<td>' +
           (url ? '<a class="ev-act-btn" href="' + esc(url) + '" target="_blank" rel="noopener">看原文 ↗</a><br>' : '') +
-          '<button type="button" class="ev-act-btn" data-ai-key="' + esc(key) + '" data-ai-idx="' + idx + '">' + (cached ? '收起/重看解读' : '大白话解读') + '</button>' +
+          '<button type="button" class="ev-act-btn" data-ai-key="' + esc(key) + '" data-ai-idx="' + idx + '">' + (cached ? '查看解读' : 'AI 解读') + '</button>' +
         '</td>' +
       '</tr>';
     }).join('');
@@ -2253,7 +2298,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       if (cached){
         txtEl.textContent = cached;
         if (badgeEl){ badgeEl.className = 'ev-ai-badge'; badgeEl.textContent = '✦ AI 真实解读 · 已缓存'; }
-        box.classList.toggle('is-show');
+        var nowOpen = box.classList.toggle('is-show'); if (toggleBtn) toggleBtn.textContent = nowOpen ? '收起解读' : '查看解读';
         return;
       }
 
@@ -2281,7 +2326,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
           badgeEl.className = 'ev-ai-badge';
           badgeEl.textContent = '✦ AI 真实解读' + (data.truncated ? ' · 可点刷新补全' : '');
         }
-        if (toggleBtn) toggleBtn.textContent = '收起/重看解读';
+        if (toggleBtn) toggleBtn.textContent = '收起解读';
       } catch(e){
         txtEl.textContent = '暂时无法连接 AI 解读，你可以点击右上角「↻ 刷新解读」重试，或点击「看原文」阅读。';
         if (badgeEl){ badgeEl.className = 'ev-ai-badge is-err'; badgeEl.textContent = 'AI 暂未连上'; }
@@ -2327,15 +2372,14 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     .then(function(r){ return r.json(); })
     .then(function(data){
       var arr = Array.isArray(data) ? data : (data.refs || data.items || []);
-      allRefs = arr.map(function(it){
+      rawRefs = arr.map(function(it){
         var o = Object.assign({}, it);
-        o._func = classifyRef(o);
         o._auto = isAutoItem(o);
+        o._func = classifyRef(o);
+        o._relevant = isSkincareRelevant(o);
         return o;
       });
-      updateKpis();
-      renderTabs();
-      renderTable();
+      rebuildActiveRefs();
     })
     .catch(function(){
       $('evTbody').innerHTML = '<tr><td colspan="4" style="text-align:center;padding:30px;color:#6D6D6D;">暂时无法加载 data/refs.json，请刷新页面重试。</td></tr>';

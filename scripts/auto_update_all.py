@@ -42,7 +42,7 @@ SKIN_WHITELIST_RE = re.compile(
     re.I
 )
 NOISE_BLACKLIST_RE = re.compile(
-    r"(?:virulence|pathogen|biofilm|gut\s*microbi|intestinal|colitis|tumor|tumour|carcinoma|melanoma\s*cell|antibiotic)",
+    r"(?:virulence|pathogen|biofilm|gut\s*microbi|intestinal|colitis|tumor|tumour|carcinoma|melanoma\s*cell|antibiotic)|kills?\s+bacteria|virulence|qsec|limosilactobacillus|antimicrobial|antibacterial|psoriasiform|psoriasis|langerhans|chitosan-coated|il-10-loaded|plga\s+nanoparticles|gut\s+microbial|jak2/stat3|th17|vet\s+res|veterinary|in\s+vitro\s+evaluation.*apoptosis|carcinoma|melanoma|glioma|hepatocyte|arthritis|diabetic\s+wound",
     re.I
 )
 def is_skincare_relevant(title):
