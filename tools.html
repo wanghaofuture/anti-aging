@@ -834,6 +834,84 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   .ec-inp, .ec-ta { font-size: 16px; }
 }
 </style>
+<style id="v63-pk-picker-css">
+/* v63 Option C: Swiss 0px Slot Cards + Searchable Modal / Mobile Bottom Sheet */
+#dePkSelA, #dePkSelB { display: none !important; }
+.pk-hot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 12px; color: #6D6D6D; }
+.pk-hot-btn {
+  padding: 5px 11px; min-height: 32px; border: 1px solid #D6D6D6; background: #FFFFFF; color: #333333;
+  font-size: 12px; font-weight: 600; cursor: pointer; border-radius: 0; font-family: inherit;
+}
+.pk-hot-btn:hover { border-color: #57068C; color: #57068C; }
+.pk-slots-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; margin-bottom: 16px; }
+.pk-slot {
+  background: #FFFFFF; border: 1px solid #D6D6D6; border-left: 4px solid #57068C;
+  padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  cursor: pointer; transition: border-color .15s; text-align: left; width: 100%; font-family: inherit; border-radius: 0;
+}
+.pk-slot.is-b { border-left-color: #7B5AA6; }
+.pk-slot:hover { border-color: #57068C; }
+.pk-slot-tag { font-size: 11px; font-weight: 700; color: #57068C; margin-bottom: 3px; letter-spacing: .02em; }
+.pk-slot.is-b .pk-slot-tag { color: #7B5AA6; }
+.pk-slot-name { font-size: 14.5px; font-weight: 800; color: #111114; line-height: 1.3; }
+.pk-slot-meta { font-size: 12px; color: #6D6D6D; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.pk-slot-cta {
+  flex-shrink: 0; padding: 6px 11px; font-size: 12px; font-weight: 700; color: #57068C;
+  border: 1px solid #D6CBE0; background: #F7F5FA; white-space: nowrap;
+}
+.pk-swap-btn {
+  width: 44px; min-height: 44px; border: 1px solid #B8B8B8; background: #FFFFFF; color: #141414;
+  font-size: 18px; font-weight: 700; cursor: pointer; border-radius: 0; align-self: center;
+}
+.pk-swap-btn:hover { border-color: #57068C; color: #57068C; }
+
+/* Picker Modal / Bottom Sheet */
+#dePkBackdrop {
+  position: fixed; inset: 0; background: rgba(20,16,26,.6); z-index: 99992;
+  display: none; align-items: center; justify-content: center; padding: 18px;
+}
+#dePkBackdrop.is-open { display: flex; }
+#dePkModal {
+  width: 100%; max-width: 780px; max-height: 86vh; background: #FFFFFF;
+  border: 1px solid #14101A; border-top: 4px solid #57068C; display: flex; flex-direction: column;
+}
+.pk-m-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid #E6E0EC; }
+.pk-m-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: #111114; }
+.pk-m-close { background: none; border: 0; font-size: 24px; line-height: 1; color: #6D6D6D; cursor: pointer; padding: 0 6px; }
+.pk-m-tools { padding: 12px 18px; border-bottom: 1px solid #D6D6D6; background: #F7F5FA; }
+.pk-m-search {
+  width: 100%; min-height: 42px; padding: 8px 12px; font-size: 14px; border: 1px solid #B8B8B8;
+  border-radius: 0; background: #FFFFFF; color: #141414; font-family: inherit; box-sizing: border-box;
+}
+.pk-m-search:focus { border-color: #57068C; outline: none; }
+.pk-m-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pk-m-pill {
+  padding: 5px 10px; min-height: 32px; font-size: 12px; font-weight: 600; color: #404040;
+  background: #FFFFFF; border: 1px solid #D6D6D6; border-radius: 0; cursor: pointer; font-family: inherit;
+}
+.pk-m-pill.is-active { background: #57068C; border-color: #57068C; color: #FFFFFF; }
+.pk-m-list { overflow-y: auto; flex: 1; }
+.pk-m-tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pk-m-tbl th, .pk-m-tbl td {
+  border-left: 0; border-right: 0; border-top: 0; border-bottom: 1px solid #E6E0EC;
+  padding: 10px 14px; text-align: left; vertical-align: middle;
+}
+.pk-m-tbl thead th { font-size: 11px; font-weight: 700; color: #6D6D6D; background: #FFFFFF; position: sticky; top: 0; border-bottom: 1px solid #D6D6D6; }
+.pk-m-row { cursor: pointer; transition: background .1s; }
+.pk-m-row:hover { background: #F7F5FA; }
+.pk-m-row.is-cur { background: #EEE6F3; }
+.pk-m-rec { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; background: #57068C; color: #FFFFFF; margin-left: 6px; }
+.pk-m-foot { padding: 10px 18px; border-top: 1px solid #D6D6D6; font-size: 12px; color: #6D6D6D; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .pk-slots-grid { grid-template-columns: 1fr; }
+  .pk-swap-btn { width: 100%; min-height: 36px; font-size: 14px; }
+  #dePkBackdrop { align-items: flex-end; padding: 0; }
+  #dePkModal { max-height: 88vh; border-left: 0; border-right: 0; border-bottom: 0; }
+  .pk-m-search { font-size: 16px; }
+  .pk-m-hide-sm { display: none; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -2940,6 +3018,267 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   }
 
   renderHist();
+})();
+</script>
+<script id="v63-pk-picker-js">
+(function(){
+  'use strict';
+  var selA = document.getElementById('dePkSelA');
+  var selB = document.getElementById('dePkSelB');
+  if (!selA || !selB) return;
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function getCat(){ return window.FULL_CATALOG || []; }
+
+  // Locate item corresponding to a <select> option value
+  function findItemByVal(val){
+    var cat = getCat();
+    if (!val) return cat[0] || null;
+    for (var i = 0; i < cat.length; i++){
+      if (String(cat[i].id) === String(val) || String(i) === String(val)) return cat[i];
+    }
+    var n = Number(val);
+    if (!isNaN(n) && cat[n]) return cat[n];
+    return cat[0] || null;
+  }
+
+  function setSelectByItem(sel, item){
+    if (!sel || !item) return;
+    var cat = getCat();
+    var idx = cat.indexOf(item);
+    var opts = sel.options;
+    for (var i = 0; i < opts.length; i++){
+      if (String(opts[i].value) === String(item.id) || (idx >= 0 && String(opts[i].value) === String(idx)) || opts[i].text.indexOf(item.name) >= 0){
+        sel.selectedIndex = i;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
+    }
+  }
+
+  // Mount clean Swiss UI right before #dePkSelA's wrapper
+  var wrap = selA.parentNode;
+  var ui = document.createElement('div');
+  ui.innerHTML =
+    '<div class="pk-hot-row" id="pkHotRow"><span>热门 PK 一键看：</span></div>' +
+    '<div class="pk-slots-grid">' +
+      '<button type="button" class="pk-slot" id="pkSlotA"><div><div class="pk-slot-tag">产品 A</div><div class="pk-slot-name" id="pkNameA">—</div><div class="pk-slot-meta" id="pkMetaA">—</div></div><span class="pk-slot-cta">更换单品</span></button>' +
+      '<button type="button" class="pk-swap-btn" id="pkSwapBtn" title="互换 A / B">⇄</button>' +
+      '<button type="button" class="pk-slot is-b" id="pkSlotB"><div><div class="pk-slot-tag">产品 B</div><div class="pk-slot-name" id="pkNameB">—</div><div class="pk-slot-meta" id="pkMetaB">—</div></div><span class="pk-slot-cta">更换单品</span></button>' +
+    '</div>';
+  wrap.parentNode.insertBefore(ui, wrap);
+  wrap.style.display = 'none';
+
+  function refreshSlots(){
+    var a = findItemByVal(selA.value);
+    var b = findItemByVal(selB.value);
+    if (a){
+      document.getElementById('pkNameA').textContent = (a.brand || '') + ' · ' + (a.name || '');
+      document.getElementById('pkMetaA').textContent = (a.score || '—') + ' 分 · ¥' + (a.monthly_cost || '—') + '/月 · ' + (a.actives || '').slice(0, 26);
+    }
+    if (b){
+      document.getElementById('pkNameB').textContent = (b.brand || '') + ' · ' + (b.name || '');
+      document.getElementById('pkMetaB').textContent = (b.score || '—') + ' 分 · ¥' + (b.monthly_cost || '—') + '/月 · ' + (b.actives || '').slice(0, 26);
+    }
+  }
+
+  // Hot PK quick combos dynamically matched against real catalog
+  function findByKw(kw){
+    var cat = getCat();
+    for (var i = 0; i < cat.length; i++){
+      var hay = (cat[i].brand + ' ' + cat[i].name).toLowerCase();
+      if (hay.indexOf(kw.toLowerCase()) >= 0) return cat[i];
+    }
+    return null;
+  }
+  function mountHotCombos(){
+    var hotRow = document.getElementById('pkHotRow');
+    var pairs = [
+      ['黑绷带', '复颜专研玻色因', '黑绷带 vs 复颜玻色因'],
+      ['C E Ferulic', 'C-Tetra', 'CEF vs C-Tetra'],
+      ['Crystal Retinal', '适乐肤 修护净颜视黄醇', 'A 醛 vs 适乐肤 A 醇']
+    ];
+    pairs.forEach(function(pr){
+      var a = findByKw(pr[0]), b = findByKw(pr[1]);
+      if (!a || !b) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pk-hot-btn';
+      btn.textContent = pr[2];
+      btn.addEventListener('click', function(){
+        setSelectByItem(selA, a);
+        setSelectByItem(selB, b);
+        refreshSlots();
+      });
+      hotRow.appendChild(btn);
+    });
+  }
+
+  // Build Picker Modal / Bottom Sheet
+  var bd = document.createElement('div');
+  bd.id = 'dePkBackdrop';
+  bd.setAttribute('role', 'dialog');
+  bd.setAttribute('aria-modal', 'true');
+  bd.setAttribute('aria-label', '选择对比单品');
+  bd.innerHTML =
+    '<div id="dePkModal">' +
+      '<div class="pk-m-head"><h3 id="pkMTitle">选择对比单品</h3><button type="button" class="pk-m-close" id="pkMClose" aria-label="关闭">×</button></div>' +
+      '<div class="pk-m-tools">' +
+        '<input type="search" id="pkMSearch" class="pk-m-search" placeholder="搜品牌、产品名、别称或成分（如 黑绷带 / A醇 / 玻色因 / CEF）…" />' +
+        '<div class="pk-m-pills" id="pkMPills">' +
+          '<button type="button" class="pk-m-pill" data-f="rec">推荐对手</button>' +
+          '<button type="button" class="pk-m-pill is-active" data-f="all">全部单品</button>' +
+          '<button type="button" class="pk-m-pill" data-f="shelf">我的护肤柜</button>' +
+          '<button type="button" class="pk-m-pill" data-f="维 A">维 A</button>' +
+          '<button type="button" class="pk-m-pill" data-f="维 C">维 C</button>' +
+          '<button type="button" class="pk-m-pill" data-f="玻色因">玻色因</button>' +
+          '<button type="button" class="pk-m-pill" data-f="胜肽">胜肽</button>' +
+          '<button type="button" class="pk-m-pill" data-f="修护">修护</button>' +
+          '<button type="button" class="pk-m-pill" data-f="防晒">防晒</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pk-m-list" id="pkMList"></div>' +
+      '<div class="pk-m-foot"><span id="pkMCount">共 0 款</span><button type="button" class="pk-hot-btn" id="pkMGoExt">库里没找到？去让 AI 评估库外产品 →</button></div>' +
+    '</div>';
+  document.body.appendChild(bd);
+
+  var activeSlot = 'A';
+  var activeFilter = 'all';
+  var searchEl = document.getElementById('pkMSearch');
+
+  function getPeerScores(refItem){
+    var map = {};
+    if (!refItem || !window.DEInteraction || !DEInteraction.extractMechanisms) return map;
+    var rm = DEInteraction.extractMechanisms(refItem).mechanisms;
+    getCat().forEach(function(p){
+      if (p === refItem) return;
+      var pm = DEInteraction.extractMechanisms(p).mechanisms;
+      var ov = 0;
+      rm.forEach(function(m){ if (pm.indexOf(m) >= 0) ov++; });
+      var diffBrand = p.brand !== refItem.brand ? 1 : 0;
+      map[p.id] = ov * 30 + diffBrand * 12 + (Number(p.score) || 7);
+    });
+    return map;
+  }
+
+  function renderList(){
+    var cat = getCat();
+    var q = (searchEl.value || '').trim().toLowerCase();
+    var curItem = findItemByVal(activeSlot === 'A' ? selA.value : selB.value);
+    var otherItem = findItemByVal(activeSlot === 'A' ? selB.value : selA.value);
+    var peerScores = getPeerScores(otherItem);
+
+    var shelfNames = [];
+    if (activeFilter === 'shelf'){
+      try {
+        var sh = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]') || [];
+        shelfNames = sh.map(function(x){ return String(x.name || '').toLowerCase(); });
+      } catch(e){}
+    }
+
+    var filtered = cat.filter(function(p){
+      var hay = [p.brand, p.name, p.actives, p.use, (p.tags || []).join(' ')].join(' ').toLowerCase();
+      if (q && hay.indexOf(q) < 0) return false;
+      if (activeFilter === 'shelf'){
+        return shelfNames.some(function(sn){ return sn && p.name.toLowerCase().indexOf(sn) >= 0; });
+      }
+      if (activeFilter !== 'all' && activeFilter !== 'rec'){
+        return hay.indexOf(activeFilter.toLowerCase()) >= 0;
+      }
+      return true;
+    });
+
+    if (activeFilter === 'rec' && otherItem){
+      filtered = filtered.filter(function(p){ return p.id !== otherItem.id; });
+      filtered.sort(function(a, b){ return (peerScores[b.id] || 0) - (peerScores[a.id] || 0); });
+    } else {
+      filtered.sort(function(a, b){ return (Number(b.score) || 0) - (Number(a.score) || 0); });
+    }
+
+    var show = filtered.slice(0, 60);
+    document.getElementById('pkMCount').textContent = '匹配 ' + filtered.length + ' 款' + (filtered.length > 60 ? '（展示前 60 款，可输入关键词精准筛选）' : '');
+    if (!show.length){
+      document.getElementById('pkMList').innerHTML = '<div style="padding:30px 18px;text-align:center;color:#6D6D6D;font-size:13px;">站内没有找到匹配单品，可点击下方按钮让 AI 深度评估并对比。</div>';
+      return;
+    }
+
+    var rows = show.map(function(p, idx){
+      var isCur = curItem && curItem.id === p.id;
+      var recBadge = (activeFilter === 'rec' && idx < 3) ? '<span class="pk-m-rec">同机制对手</span>' : '';
+      return '<tr class="pk-m-row' + (isCur ? ' is-cur' : '') + '" data-pid="' + esc(p.id) + '">' +
+        '<td><strong>' + esc(p.brand) + '</strong> · ' + esc(p.name) + recBadge + '<div style="font-size:11.5px;color:#6D6D6D;margin-top:2px;">' + esc((p.actives || '').slice(0, 36)) + '</div></td>' +
+        '<td class="pk-m-hide-sm" style="white-space:nowrap;color:#57068C;font-weight:700;">' + esc(p.score || '—') + '</td>' +
+        '<td style="white-space:nowrap;text-align:right;">¥' + esc(p.monthly_cost || '—') + '/月</td>' +
+      '</tr>';
+    }).join('');
+    document.getElementById('pkMList').innerHTML = '<table class="pk-m-tbl"><thead><tr><th>品牌与单品</th><th class="pk-m-hide-sm" style="width:68px;">评分</th><th style="width:92px;text-align:right;">月耗参考</th></tr></thead><tbody>' + rows + '</tbody></table>';
+
+    document.getElementById('pkMList').querySelectorAll('tr.pk-m-row').forEach(function(tr){
+      tr.addEventListener('click', function(){
+        var pid = tr.getAttribute('data-pid');
+        var item = cat.find(function(x){ return String(x.id) === pid; });
+        if (item){
+          setSelectByItem(activeSlot === 'A' ? selA : selB, item);
+          refreshSlots();
+        }
+        closeModal();
+      });
+    });
+  }
+
+  function openModal(slot){
+    activeSlot = slot;
+    activeFilter = (slot === 'B') ? 'rec' : 'all';
+    document.getElementById('pkMTitle').textContent = '选择产品 ' + slot;
+    document.querySelectorAll('.pk-m-pill').forEach(function(pl){
+      pl.classList.toggle('is-active', pl.getAttribute('data-f') === activeFilter);
+    });
+    searchEl.value = '';
+    bd.classList.add('is-open');
+    document.body.classList.add('de-drawer-open');
+    renderList();
+    setTimeout(function(){ searchEl.focus(); }, 60);
+  }
+  function closeModal(){
+    bd.classList.remove('is-open');
+    document.body.classList.remove('de-drawer-open');
+  }
+
+  document.getElementById('pkSlotA').addEventListener('click', function(){ openModal('A'); });
+  document.getElementById('pkSlotB').addEventListener('click', function(){ openModal('B'); });
+  document.getElementById('pkSwapBtn').addEventListener('click', function(){
+    var tmp = selA.selectedIndex;
+    selA.selectedIndex = selB.selectedIndex;
+    selB.selectedIndex = tmp;
+    selA.dispatchEvent(new Event('change', { bubbles: true }));
+    selB.dispatchEvent(new Event('change', { bubbles: true }));
+    refreshSlots();
+  });
+  document.getElementById('pkMClose').addEventListener('click', closeModal);
+  bd.addEventListener('click', function(e){ if (e.target === bd) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bd.classList.contains('is-open')) closeModal(); });
+  searchEl.addEventListener('input', renderList);
+  document.querySelectorAll('.pk-m-pill').forEach(function(pl){
+    pl.addEventListener('click', function(){
+      document.querySelectorAll('.pk-m-pill').forEach(function(x){ x.classList.remove('is-active'); });
+      pl.classList.add('is-active');
+      activeFilter = pl.getAttribute('data-f') || 'all';
+      renderList();
+    });
+  });
+  document.getElementById('pkMGoExt').addEventListener('click', function(){
+    var q = searchEl.value.trim();
+    closeModal();
+    var sec = document.getElementById('extCompareSec');
+    var inp = document.getElementById('ecNameIn');
+    if (inp && q) inp.value = q;
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  selA.addEventListener('change', refreshSlots);
+  selB.addEventListener('change', refreshSlots);
+  setTimeout(function(){ mountHotCombos(); refreshSlots(); }, 180);
+  setTimeout(refreshSlots, 600);
 })();
 </script>
 </body>

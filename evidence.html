@@ -707,6 +707,67 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
 
 <link rel="stylesheet" href="./assets/de_v21_shared.css">
+<style id="v63-evidence-swiss-css">
+.ev-hero { background: #F7F5FA; border-bottom: 1px solid #D6D6D6; padding: 34px 0 24px; }
+.ev-hero .crumb { font-size: 12px; color: #6D6D6D; margin-bottom: 8px; }
+.ev-hero .crumb a { color: #57068C; text-decoration: none; }
+.ev-hero h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; color: #111114; margin: 0 0 8px; letter-spacing: -0.02em; }
+.ev-hero p { font-size: 14.5px; color: #404040; margin: 0; max-width: 720px; line-height: 1.6; }
+.ev-kpi-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #D6D6D6; background: #FFFFFF; margin-top: 20px; font-variant-numeric: tabular-nums; }
+.ev-kpi { padding: 12px 16px; border-right: 1px solid #E6E0EC; }
+.ev-kpi:last-child { border-right: 0; }
+.ev-kpi .l { font-size: 11px; font-weight: 600; color: #6D6D6D; }
+.ev-kpi .v { font-size: 20px; font-weight: 800; color: #111114; margin-top: 2px; }
+.ev-kpi .v.is-p { color: #57068C; }
+
+.ev-band { padding: 28px 0 42px; background: #FFFFFF; }
+.ev-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.ev-tab {
+  padding: 7px 13px; min-height: 36px; font-size: 12.5px; font-weight: 600; color: #404040;
+  background: #FFFFFF; border: 1px solid #D6D6D6; border-radius: 0; cursor: pointer; font-family: inherit;
+}
+.ev-tab:hover { border-color: #57068C; color: #57068C; }
+.ev-tab.is-active { background: #57068C; border-color: #57068C; color: #FFFFFF; }
+.ev-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.ev-search {
+  flex: 1 1 260px; max-width: 380px; min-height: 40px; padding: 8px 12px; font-size: 13.5px;
+  border: 1px solid #B8B8B8; border-radius: 0; background: #FFFFFF; color: #141414; font-family: inherit;
+}
+.ev-search:focus { border-color: #57068C; outline: none; }
+.ev-sel { min-height: 40px; padding: 7px 10px; font-size: 13px; border: 1px solid #B8B8B8; border-radius: 0; background: #FFFFFF; color: #141414; font-family: inherit; }
+
+.ev-tbl-wrap { overflow-x: auto; border-top: 2px solid #14101A; border-bottom: 1px solid #D6D6D6; background: #FFFFFF; }
+.ev-tbl { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ev-tbl th, .ev-tbl td {
+  border-left: 0 !important; border-right: 0 !important; border-top: 0 !important;
+  border-bottom: 1px solid #E6E0EC !important; padding: 13px 12px; text-align: left; vertical-align: top; line-height: 1.55;
+}
+.ev-tbl thead th { font-size: 11px; font-weight: 700; color: #6D6D6D; background: #F7F5FA; border-bottom: 1px solid #D6D6D6 !important; }
+.ev-fn-tag { display: inline-block; padding: 2px 7px; font-size: 11px; font-weight: 700; background: #EEE6F3; color: #330662; white-space: nowrap; }
+.ev-gr-tag { display: inline-block; padding: 2px 6px; font-size: 11px; font-weight: 700; background: #F2F2F2; color: #333333; white-space: nowrap; margin-top: 4px; }
+.ev-gr-tag.is-a { background: #57068C; color: #FFFFFF; }
+.ev-title { font-size: 13.5px; font-weight: 700; color: #111114; margin: 0 0 4px; line-height: 1.4; }
+.ev-sum { font-size: 12.5px; color: #404040; margin: 0; line-height: 1.55; }
+.ev-ai-box { margin-top: 8px; padding: 9px 12px; background: #F7F5FA; border-left: 3px solid #57068C; font-size: 12.5px; color: #222222; line-height: 1.6; white-space: pre-wrap; display: none; }
+.ev-ai-box.is-show { display: block; }
+.ev-act-btn {
+  display: inline-flex; align-items: center; padding: 5px 10px; min-height: 30px; font-size: 12px; font-weight: 600;
+  border: 1px solid #D6CBE0; background: #FFFFFF; color: #57068C; text-decoration: none; cursor: pointer;
+  border-radius: 0; font-family: inherit; white-space: nowrap; margin: 0 0 6px;
+}
+.ev-act-btn:hover { background: #EEE6F3; border-color: #57068C; }
+.ev-pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; padding-top: 12px; font-size: 12.5px; color: #6D6D6D; font-variant-numeric: tabular-nums; }
+.ev-pager-btns { display: flex; align-items: center; gap: 6px; }
+.ev-pg-btn { min-height: 36px; padding: 6px 12px; border: 1px solid #B8B8B8; background: #FFFFFF; color: #141414; font-size: 12.5px; font-weight: 600; cursor: pointer; border-radius: 0; font-family: inherit; }
+.ev-pg-btn:hover:not(:disabled) { border-color: #57068C; color: #57068C; }
+.ev-pg-btn:disabled { opacity: .45; cursor: not-allowed; }
+.ev-meta-line { font-size: 11.5px; color: #6D6D6D; margin-top: 3px; }
+@media (max-width: 720px) {
+  .ev-kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-kpi { border-bottom: 1px solid #E6E0EC; }
+  .ev-search { max-width: 100%; font-size: 16px; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -732,388 +793,67 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   </div>
 </header>
 <main id="main">
-
-<section class="page-hero">
-  <div class="container">
-    <div class="crumb"><a href="./index.html">首页</a> / 证据库</div>
-    <h1>循证文献库</h1>
-    <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <button type="button" id="evGeminiBtn" style="border:0;background:#57068C;color:#FFF;padding:10px 18px;font:700 13px/1 inherit;cursor:pointer;">✦ 让 Gemini 实时总结最新抗衰临床共识</button>
+  <section class="ev-hero">
+    <div class="container">
+      <div class="crumb"><a href="./index.html">首页</a> / 循证文献库</div>
+      <h1>循证文献库</h1>
+      <p>按抗老与修护<strong>实际功能</strong>重新归类，支持分页、搜索与等级筛选。点击任意文献可看 PubMed 原文或用大白话快速解读核心结论。</p>
+      <div class="ev-kpi-bar" id="evKpiBar">
+        <div class="ev-kpi"><div class="l">文献总量</div><div class="v is-p" id="evKpiTotal">—</div></div>
+        <div class="ev-kpi"><div class="l">核心护肤证据</div><div class="v" id="evKpiCore">—</div></div>
+        <div class="ev-kpi"><div class="l">高等级（A / Meta / RCT）</div><div class="v" id="evKpiTop">—</div></div>
+        <div class="ev-kpi"><div class="l">扩展追踪</div><div class="v" id="evKpiExt">—</div></div>
+      </div>
     </div>
-    <div id="evConsensusPanel" style="display:none;margin-top:14px;background:#FFFFFF;border:1px solid #AB82C5;border-left:4px solid #57068C;padding:16px 18px;color:#141414;font-size:13.5px;line-height:1.75;max-width:860px;box-shadow:0 8px 24px rgba(51,6,98,.08);">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #EEE6F3;">
-        <strong style="color:#330662;font-size:13px;">✦ 最新抗衰临床共识 · 省流大白话版</strong>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" id="evConRefresh" style="appearance:none;border:1px solid #D6D6D6;background:#F7F5FA;color:#57068C;font:inherit;font-size:11.5px;font-weight:700;padding:3px 9px;cursor:pointer;">↻ 重新生成</button>
-          <button type="button" id="evConClose" style="appearance:none;border:0;background:transparent;color:#6D6D6D;font-size:18px;line-height:1;cursor:pointer;" aria-label="收起">×</button>
+  </section>
+
+  <section class="ev-band">
+    <div class="container">
+      <div class="ev-tabs" id="evFuncTabs" role="tablist" aria-label="按功能筛选文献"></div>
+      <div class="ev-tools">
+        <input id="evSearchIn" class="ev-search" type="search" placeholder="搜索关键词、成分、期刊或 PMID（如 视黄醛 / 防晒 / Meta）…" aria-label="搜索文献" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="evSourceSel" class="ev-sel" aria-label="来源筛选">
+            <option value="all">全部来源</option>
+            <option value="core">核心精选</option>
+            <option value="auto">自动新增</option>
+          </select>
+          <select id="evSortSel" class="ev-sel" aria-label="排序方式">
+            <option value="year_desc">最新发表优先</option>
+            <option value="grade_desc">证据等级优先</option>
+          </select>
+          <select id="evSizeSel" class="ev-sel" aria-label="每页数量">
+            <option value="12" selected>12 条/页</option>
+            <option value="24">24 条/页</option>
+            <option value="48">48 条/页</option>
+          </select>
         </div>
       </div>
-      <div id="evConsensusBody" style="white-space:pre-wrap;color:#222222;"></div>
-    </div>
-    <p>持续同步 PubMed 同行评议皮肤抗衰临床研究与经典文献，按证据等级自动归档。告别枯燥的原始编号罗列，点开就能看大白话总结。</p>
-  </div>
-</section>
 
-<section class="band">
-  <div class="container">
-    <div class="sec-head"><h2>证据分级金字塔与评分口径</h2><span class="sec-sub">EVIDENCE PYRAMID</span></div>
-    <div class="ev-pyramid">
-      <div class="ev-tier"><div class="tk">GRADE A · 最高优先</div><h4>Meta 分析 / 系统综述</h4><p>如网络 Meta 分析与系统综述，直接支撑「维 A + 维 C + 防晒」为抗老第一梯队。</p></div>
-      <div class="ev-tier t2"><div class="tk">GRADE B · 人体对照</div><h4>RCT / 双盲 / 照射试验</h4><p>验证特定配方在细纹、TEWL、色沉或耐受度上的真实临床终点改善。</p></div>
-      <div class="ev-tier t3"><div class="tk">机制与综述</div><h4>透皮 / 结构 / 剂型研究</h4><p>解释为什么蓝铜胜肽怕酸、烟酰胺能改善干燥角蛋白间距而不刺激剥脱。</p></div>
-      <div class="ev-tier t4"><div class="tk">基础档案（30 条）</div><h4>经典文献与公开定价</h4><p>原有 30 条文献与品牌官网基准价完整保留，与新增研究互补校验。</p></div>
-    </div>
+      <div class="ev-tbl-wrap">
+        <table class="ev-tbl">
+          <thead>
+            <tr>
+              <th style="width:128px;">功能分类 / 等级</th>
+              <th>文献标题与核心要点</th>
+              <th style="width:140px;">期刊 / 年份</th>
+              <th style="width:118px;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="evTbody"><tr><td colspan="4" style="text-align:center;padding:30px;color:#6D6D6D;">正在加载文献库…</td></tr></tbody>
+        </table>
+      </div>
 
-    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px;">
-      <div class="pill-row" style="margin:0;" id="evTabs">
-        <button type="button" class="pill is-active" data-filter="all">全部（38）</button>
-        <button type="button" class="pill" data-filter="new">2024–2025 新增（8）</button>
-        <button type="button" class="pill" data-filter="维 A 衍生物">维 A 衍生物</button>
-        <button type="button" class="pill" data-filter="抗氧化与防晒">抗氧化与防晒</button>
-        <button type="button" class="pill" data-filter="胜肽与屏障">胜肽与屏障</button>
-        <button type="button" class="pill" data-filter="base">原有基础库（30）</button>
+      <div class="ev-pager">
+        <div id="evPagerInfo">—</div>
+        <div class="ev-pager-btns">
+          <button type="button" class="ev-pg-btn" id="evPrevBtn">← 上一页</button>
+          <span id="evPageNum" style="padding:0 8px;font-weight:700;color:#111114;">1 / 1</span>
+          <button type="button" class="ev-pg-btn" id="evNextBtn">下一页 →</button>
+        </div>
       </div>
-      <input type="search" id="evSearch" class="ev-search" placeholder="搜索关键词（如：视黄醛 / Meta / 可见光 / PMID）…">
     </div>
-    <p id="evCount" style="font-size:13px;color:#6D6D6D;margin:0 0 14px;">当前显示 38 条文献记录</p>
-    <div class="grid-2" id="evGrid">
-      <article class="ev-card is-new" data-cat="new" data-path="光老化综合" data-q="Comparative efficacy of topical interventions for facial photoaging: a network meta-analysis 网络 Meta 分析横向比较多种外用抗光老化干预的疗效与安全性，为不同活性物优先级排序提供高等级循证依据。 光老化综合 Sci Rep · 2025 Jul 40707570">
-      <div class="ev-meta">
-        <span class="ev-grade ">A 级（Meta 分析）</span>
-        <span style="color:#57068C;">Sci Rep · 2025 Jul</span>
-        <span style="color:#6D6D6D;">· 光老化综合</span>
-      </div>
-      <h3>Comparative efficacy of topical interventions for facial photoaging: a network meta-analysis</h3>
-      <p class="ev-sum">网络 Meta 分析横向比较多种外用抗光老化干预的疗效与安全性，为不同活性物优先级排序提供高等级循证依据。</p>
-      <p class="ev-lim"><strong>研究边界：</strong>汇总不同试验周期与评估量表，仍需结合个人耐受与浓度制剂判断。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/40707570/" target="_blank" rel="noopener noreferrer">查看 PubMed 原文（PMID 40707570） →</a>
-    </article><article class="ev-card is-new" data-cat="new" data-path="光老化综合" data-q="Cosmeceuticals for antiaging: a systematic review of safety and efficacy 系统综述评估各类功效抗衰成分的安全性与临床证据等级：视黄醇（维 A 醇）与维生素 C 获得 Grade A 推荐，补骨脂酚、生长因子等列为次级推荐。 光老化综合 Arch Dermatol Res · 2024 May 38758222">
-      <div class="ev-meta">
-        <span class="ev-grade ">A 级（系统综述）</span>
-        <span style="color:#57068C;">Arch Dermatol Res · 2024 May</span>
-        <span style="color:#6D6D6D;">· 光老化综合</span>
-      </div>
-      <h3>Cosmeceuticals for antiaging: a systematic review of safety and efficacy</h3>
-      <p class="ev-sum">系统综述评估各类功效抗衰成分的安全性与临床证据等级：视黄醇（维 A 醇）与维生素 C 获得 Grade A 推荐，补骨脂酚、生长因子等列为次级推荐。</p>
-      <p class="ev-lim"><strong>研究边界：</strong>多数功效护肤品缺少大样本长期头对头随访试验。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/38758222/" target="_blank" rel="noopener noreferrer">查看 PubMed 原文（PMID 38758222） →</a>
-    </article><article class="ev-card is-new" data-cat="new" data-path="维 A 衍生物" data-q="Cosmetic retinoid use in photoaged skin: A review of the compounds, their use and mechanisms of action 系统梳理化妆品用维 A 衍生物（视黄醇、视黄醛、酯类）在光老化皮肤中的作用机制、稳定性痛点与渐进耐受策略。 维 A 衍生物 Int J Cosmet Sci · 2025 Feb 39128883">
-      <div class="ev-meta">
-        <span class="ev-grade g-rev">综述（机制与阶梯）</span>
-        <span style="color:#57068C;">Int J Cosmet Sci · 2025 Feb</span>
-        <span style="color:#6D6D6D;">· 维 A 衍生物</span>
-      </div>
-      <h3>Cosmetic retinoid use in photoaged skin: A review of the compounds, their use and mechanisms of action</h3>
-      <p class="ev-sum">系统梳理化妆品用维 A 衍生物（视黄醇、视黄醛、酯类）在光老化皮肤中的作用机制、稳定性痛点与渐进耐受策略。</p>
-      <p class="ev-lim"><strong>研究边界：</strong>综述类文献，不直接对比某一商业配方成品的渗透率。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/39128883/" target="_blank" rel="noopener noreferrer">查看 PubMed 原文（PMID 39128883） →</a>
-    </article><article class="ev-card is-new" data-cat="new" data-path="维 A 衍生物" data-q="The Clinical Efficacy and Tolerability of a Novel Retinaldehyde Serum with Firming Peptides 临床试验验证含紧致胜肽与神经酰胺的视黄醛精华在改善细纹、色沉、肤质与毛孔方面的有效性，斑贴测试未见致敏刺激。 维 A 衍生物 J Drugs Dermatol · 2024 Nov 39496127">
-      <div class="ev-meta">
-        <span class="ev-grade g-b">B 级（临床试验）</span>
-        <span style="color:#57068C;">J Drugs Dermatol · 2024 Nov</span>
-        <span style="color:#6D6D6D;">· 维 A 衍生物</span>
-      </div>
-      <h3>The Clinical Efficacy and Tolerability of a Novel Retinaldehyde Serum with Firming Peptides</h3>
-      <p class="ev-sum">临床试验验证含紧致胜肽与神经酰胺的视黄醛精华在改善细纹、色沉、肤质与毛孔方面的有效性，斑贴测试未见致敏刺激。</p>
-      <p class="ev-lim"><strong>研究边界：</strong>联合配方试验，难以单独拆分视黄醛与胜肽各自贡献比例。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/39496127/" target="_blank" rel="noopener noreferrer">查看 PubMed 原文（PMID 39496127） →</a>
-    </article><article class="ev-card is-new" data-cat="new" data-path="维 A 衍生物" data-q="Silybum marianum Extract: A Highly Effective Natural Alternative to Retinoids Without Side Effects 57 人 56 天对照试验比较水飞蓟提取物、补骨脂酚与视黄醇：水飞蓟组额纹数量下降 21%、周长减少 17%，且 0% 报告不适（视黄醇组 43%）。 维 A 衍生物 J Cosmet Dermatol · 2025 Jan 39692756">
-      <div class="ev-meta">
-        <span class="ev-grade g-b">B 级（对照试验）</span>
-        <span style="color:#57068C;">J Cosmet Dermatol · 2025 Jan</span>
-        <span style="color:#6D6D6D;">· 维 A 衍生物</span>
-      </div>
-      <h3>Silybum marianum Extract: A Highly Effective Natural Alternative to Retinoids Without Side Effects</h3>
-      <p class="ev-sum">57 人 56 天对照试验比较水飞蓟提取物、补骨脂酚与视黄醇：水飞蓟组额纹数量下降 21%、周长减少 17%，且 0% 报告不适（视黄醇组 43%）。</p>
-      <p class="ev-lim"><strong>研究边界：</strong>样本量偏小且周期为 56 天，仍需更长周期的独立重复验证。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/39692756/" target="_blank" rel="noopener noreferrer">查看 PubMed 原文（PMID 39692756） →</a>
-    </article><article class="ev-card is-new" data-cat="new" data-path="抗氧化与防晒" data-q="Evaluation of the protection of sunscreen products against long wavelength UVA1 and visible light 12 名受试者照射对照显示，含氧化铁与抗氧化剂的润色防晒对长波 UVA1+可见光诱导的红斑与色沉防护明显优于非润色防晒。 抗氧化与防晒 Photodermatol Photoimmunol Photomed · 2024 Jan 38069506">
-      <div class="ev-meta">
-        <span class="ev-grade g-b">B 级（人体对照）</span>
-        <span style="color:#57068C;">Photodermatol Photoimmunol Photomed · 2024 Jan</span>
-        <span style="color:#6D6D6D;">· 抗氧化与防晒</span>
-      </div>
-      <h3>Evaluation of the protection of sunscreen products against long wavelength UVA1 and visible light</h3>
-      <p class="ev-sum">12 名受试者照射对照显示，含氧化铁与抗氧化剂的润色防晒对长波 UVA1+可见光诱导的红斑与色沉防护明显优于非润色防晒。</p>
-      <p class="ev-lim"><strong>研究边界：</strong>受试者人数有限，氧化铁浓度与防护强度间的线性关系仍待进一步确认。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/38069506/" target="_blank" rel="noopener noreferrer">查看 PubMed 原文（PMID 38069506） →</a>
-    </article><article class="ev-card is-new" data-cat="new" data-path="胜肽与屏障" data-q="Niacinamide and its impact on stratum corneum hydration and structure 从 X 射线衍射与水分吸附角度证实烟酰胺会与角蛋白发生独特相互作用、在干燥环境下扩张角蛋白间距以提升角质水合，而非传统剥脱。 胜肽与屏障 Sci Rep · 2025 Feb 39929949">
-      <div class="ev-meta">
-        <span class="ev-grade g-rev">机制研究</span>
-        <span style="color:#57068C;">Sci Rep · 2025 Feb</span>
-        <span style="color:#6D6D6D;">· 胜肽与屏障</span>
-      </div>
-      <h3>Niacinamide and its impact on stratum corneum hydration and structure</h3>
-      <p class="ev-sum">从 X 射线衍射与水分吸附角度证实烟酰胺会与角蛋白发生独特相互作用、在干燥环境下扩张角蛋白间距以提升角质水合，而非传统剥脱。</p>
-      <p class="ev-lim"><strong>研究边界：</strong>属角质层物理化学结构研究，临床抗皱效果仍依赖人体长期对照。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/39929949/" target="_blank" rel="noopener noreferrer">查看 PubMed 原文（PMID 39929949） →</a>
-    </article><article class="ev-card is-new" data-cat="new" data-path="胜肽与屏障" data-q="Topically applied GHK as an anti-wrinkle peptide: Advantages, problems and prospective 全面评估外用 GHK-Cu（蓝铜胜肽）与棕榈酰 GHK 的抗皱优势、稳定性挑战及促渗技术对实际生物利用度的提升路径。 胜肽与屏障 Bioimpacts · 2024/2025 39963574">
-      <div class="ev-meta">
-        <span class="ev-grade g-rev">综述（透皮评估）</span>
-        <span style="color:#57068C;">Bioimpacts · 2024/2025</span>
-        <span style="color:#6D6D6D;">· 胜肽与屏障</span>
-      </div>
-      <h3>Topically applied GHK as an anti-wrinkle peptide: Advantages, problems and prospective</h3>
-      <p class="ev-sum">全面评估外用 GHK-Cu（蓝铜胜肽）与棕榈酰 GHK 的抗皱优势、稳定性挑战及促渗技术对实际生物利用度的提升路径。</p>
-      <p class="ev-lim"><strong>研究边界：</strong>外用大分子胜肽跨角质层吸收受剂型与 pH 限制显著，切勿与强酸/高浓度维 C 同层叠涂。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/39963574/" target="_blank" rel="noopener noreferrer">查看 PubMed 原文（PMID 39963574） →</a>
-    </article><article class="ev-card" data-cat="base" data-path="学术文献" data-q="PMC3790843 学术文献 https://pmc.ncbi.nlm.nih.gov/articles/PMC3790843/">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">学术文献</span>
-        <span style="color:#6D6D6D;">基础库 #01</span>
-      </div>
-      <h3>PMC3790843</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3790843/" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="学术文献" data-q="PMID 24101874 学术文献 https://pubmed.ncbi.nlm.nih.gov/24101874/">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">学术文献</span>
-        <span style="color:#6D6D6D;">基础库 #02</span>
-      </div>
-      <h3>PMID 24101874</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/24101874/" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="学术文献" data-q="pmc.ncbi.nlm.nih.gov/articles/PMC6047276/ 学术文献 https://pmc.ncbi.nlm.nih.gov/articles/PMC6047276/">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">学术文献</span>
-        <span style="color:#6D6D6D;">基础库 #03</span>
-      </div>
-      <h3>pmc.ncbi.nlm.nih.gov/articles/PMC6047276/</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6047276/" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="学术文献" data-q="pubmed.ncbi.nlm.nih.gov/28762645/ 学术文献 https://pubmed.ncbi.nlm.nih.gov/28762645/">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">学术文献</span>
-        <span style="color:#6D6D6D;">基础库 #04</span>
-      </div>
-      <h3>pubmed.ncbi.nlm.nih.gov/28762645/</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/28762645/" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="学术文献" data-q="PMID 1220811 学术文献 https://pubmed.ncbi.nlm.nih.gov/1220811/">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">学术文献</span>
-        <span style="color:#6D6D6D;">基础库 #05</span>
-      </div>
-      <h3>PMID 1220811</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/1220811/" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="学术文献" data-q="PMID 3120067 学术文献 https://pubmed.ncbi.nlm.nih.gov/3120067/">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">学术文献</span>
-        <span style="color:#6D6D6D;">基础库 #06</span>
-      </div>
-      <h3>PMID 3120067</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/3120067/" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="学术文献" data-q="PMID 16185284 学术文献 https://pubmed.ncbi.nlm.nih.gov/16185284/">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">学术文献</span>
-        <span style="color:#6D6D6D;">基础库 #07</span>
-      </div>
-      <h3>PMID 16185284</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://pubmed.ncbi.nlm.nih.gov/16185284/" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="skinceuticals.com · C E Ferulic® (15% VC / 1% VE / 0.5% FA) 官方定价 / 资料 https://www.skinceuticals.com/skincare/vitamin-c-serums/c-e-ferulic-with-15-l-ascorbic-acid/S17.html">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #08</span>
-      </div>
-      <h3>skinceuticals.com · C E Ferulic® (15% VC / 1% VE / 0.5% FA)</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.skinceuticals.com/skincare/vitamin-c-serums/c-e-ferulic-with-15-l-ascorbic-acid/S17.html" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="medik8.com/pages/new-strength-formula-crystal-retinal-24 官方定价 / 资料 https://www.medik8.com/pages/new-strength-formula-crystal-retinal-24">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #09</span>
-      </div>
-      <h3>medik8.com/pages/new-strength-formula-crystal-retinal-24</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.medik8.com/pages/new-strength-formula-crystal-retinal-24" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="laclinic.ch · Re-Plasty 官方定价 / 资料 https://www.laclinic.ch/en/beaute-cosmetiques/helena-rubinstein/cosmetics-re-plasty/">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #10</span>
-      </div>
-      <h3>laclinic.ch · Re-Plasty</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.laclinic.ch/en/beaute-cosmetiques/helena-rubinstein/cosmetics-re-plasty/" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="cremedelamer.com · Rejuvenating Night 官方定价 / 资料 https://www.cremedelamer.com/product/5834/130879/face/moisturizers/the-new-rejuvenating-night-cream">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #11</span>
-      </div>
-      <h3>cremedelamer.com · Rejuvenating Night</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.cremedelamer.com/product/5834/130879/face/moisturizers/the-new-rejuvenating-night-cream" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="esteelauder.com · Skin Longevity & SIRTIVITY-LP™ 官方定价 / 资料 https://www.esteelauder.com/blog-article-skin-longevity-what-is-sirtivity-lp">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #12</span>
-      </div>
-      <h3>esteelauder.com · Skin Longevity & SIRTIVITY-LP™</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.esteelauder.com/blog-article-skin-longevity-what-is-sirtivity-lp" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="综合参考" data-q="laprairie.com · Platinum Rare 综合参考 https://www.laprairie.com/en-int/products/haute-rejuvenation-cream-95790-01318-28">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">综合参考</span>
-        <span style="color:#6D6D6D;">基础库 #13</span>
-      </div>
-      <h3>laprairie.com · Platinum Rare</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.laprairie.com/en-int/products/haute-rejuvenation-cream-95790-01318-28" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="pola.co.jp/ec/products/g-1239 官方定价 / 资料 https://www.pola.co.jp/ec/products/g-1239/">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #14</span>
-      </div>
-      <h3>pola.co.jp/ec/products/g-1239</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.pola.co.jp/ec/products/g-1239/" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="2:4:2 官方定价 / 资料 https://www.skinceuticals.com/skincare/anti-aging-creams/triple-lipid-restore-2-4-2/S09.html">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #15</span>
-      </div>
-      <h3>2:4:2</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.skinceuticals.com/skincare/anti-aging-creams/triple-lipid-restore-2-4-2/S09.html" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="A.G.E. Advanced 官方定价 / 资料 https://www.skinceuticals.com/skincare/anti-aging-creams/a.g.e.-interrupter-advanced/S117.html">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #16</span>
-      </div>
-      <h3>A.G.E. Advanced</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.skinceuticals.com/skincare/anti-aging-creams/a.g.e.-interrupter-advanced/S117.html" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="skinwellness.com/product-brand/skinbetter 官方定价 / 资料 https://skinwellness.com/product-brand/skinbetter/">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #17</span>
-      </div>
-      <h3>skinwellness.com/product-brand/skinbetter</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://skinwellness.com/product-brand/skinbetter/" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="CR10 官方定价 / 资料 https://www.skinstation.co.uk/products/medik8-crystal-retinal-10-30ml">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #18</span>
-      </div>
-      <h3>CR10</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.skinstation.co.uk/products/medik8-crystal-retinal-10-30ml" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="CR24 官方定价 / 资料 https://shop.cosmeticalondon.co.uk/products/medik8-crystal-retinal-24-30ml">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #19</span>
-      </div>
-      <h3>CR24</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://shop.cosmeticalondon.co.uk/products/medik8-crystal-retinal-24-30ml" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="alastin.com 官方定价 / 资料 https://alastin.com/products/restorative-skin-complex-with-trihex-plus">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #20</span>
-      </div>
-      <h3>alastin.com</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://alastin.com/products/restorative-skin-complex-with-trihex-plus" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="platedskinscience.com 官方定价 / 资料 https://platedskinscience.com/products/intense-serum">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #21</span>
-      </div>
-      <h3>platedskinscience.com</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://platedskinscience.com/products/intense-serum" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="eu.cellcosmet.com 官方定价 / 资料 https://eu.cellcosmet.com/en/products/en-celllift-cream">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #22</span>
-      </div>
-      <h3>eu.cellcosmet.com</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://eu.cellcosmet.com/en/products/en-celllift-cream" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="综合参考" data-q="CPB 综合参考 https://www.cledepeaubeaute.com/la-cr%C3%A8me/9990000000300.html">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">综合参考</span>
-        <span style="color:#6D6D6D;">基础库 #23</span>
-      </div>
-      <h3>CPB</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.cledepeaubeaute.com/la-cr%C3%A8me/9990000000300.html" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="综合参考" data-q="La Prairie 综合参考 https://www.harrods.com/en-us/p/la-prairie-platinum-rare-haute-rejuvenation-cream-50ml-000000000006742152">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">综合参考</span>
-        <span style="color:#6D6D6D;">基础库 #24</span>
-      </div>
-      <h3>La Prairie</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.harrods.com/en-us/p/la-prairie-platinum-rare-haute-rejuvenation-cream-50ml-000000000006742152" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="黑神话 官方定价 / 资料 https://www.esteelauder.com/product/677/122945/product-catalog/re-nutriv/re-nutriv-moisturizer/re-nutriv/ultimate-diamond-transformative-brilliance-skin-longevity-moisturizer">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #25</span>
-      </div>
-      <h3>黑神话</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.esteelauder.com/product/677/122945/product-catalog/re-nutriv/re-nutriv-moisturizer/re-nutriv/ultimate-diamond-transformative-brilliance-skin-longevity-moisturizer" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="珀莱雅 3.0 官方定价 / 资料 https://www.proya-group.com/local_upload/20250428/1916677184807374848.pdf">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #26</span>
-      </div>
-      <h3>珀莱雅 3.0</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.proya-group.com/local_upload/20250428/1916677184807374848.pdf" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="HR 黑绷带 官方定价 / 资料 https://www.helenarubinstein.com.tw/en/products/62eb749f04043f001f165d2a">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #27</span>
-      </div>
-      <h3>HR 黑绷带</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.helenarubinstein.com.tw/en/products/62eb749f04043f001f165d2a" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="AB 丰盈霜 官方定价 / 资料 https://augustinusbader.com/en-uk/products/the-rich-cream">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #28</span>
-      </div>
-      <h3>AB 丰盈霜</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://augustinusbader.com/en-uk/products/the-rich-cream" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="官方定价 / 资料" data-q="TNS+ 官方定价 / 资料 https://www.skinmedica.com/us/skin-concern/fine-line-and-wrinkles/20086513.html">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">官方定价 / 资料</span>
-        <span style="color:#6D6D6D;">基础库 #29</span>
-      </div>
-      <h3>TNS+</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://www.skinmedica.com/us/skin-concern/fine-line-and-wrinkles/20086513.html" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article><article class="ev-card" data-cat="base" data-path="综合参考" data-q="Ultra A 综合参考 https://ultraceuticals.com/products/ultra-a-perfecting-serum">
-      <div class="ev-meta">
-        <span class="ev-grade g-base">综合参考</span>
-        <span style="color:#6D6D6D;">基础库 #30</span>
-      </div>
-      <h3>Ultra A</h3>
-      <p class="ev-sum">来自核心基础证据档案（保留原始可验证外链，用于支撑单品浓度核验、官方定价与经典路径结论）。</p>
-      <a class="ev-link" href="https://ultraceuticals.com/products/ultra-a-perfecting-serum" target="_blank" rel="noopener noreferrer">访问原始链接 →</a>
-    </article>
-    </div>
-  </div>
-</section>
-
-<section class="band band-wash">
-  <div class="container">
-    <div class="sec-head"><h2>单品 4 维综合评分公式（统一透明）</h2><span class="sec-sub">SCORING FORMULA</span></div>
-    <div class="grid-4">
-      <div class="ed-card"><span class="eyebrow">权重 45%</span><h3>临床循证强度</h3><p>核心活性通路的人体临床证据层级（如维 A 醛/酯化 A、左旋 C+阿魏酸、光防护 SPF、水杨酸等）。</p></div>
-      <div class="ed-card"><span class="eyebrow">权重 25%</span><h3>配方协同与耐受</h3><p>复配增效、微囊缓释工艺、无香精与敏感肌耐受度（决定真实可坚持性）。</p></div>
-      <div class="ed-card"><span class="eyebrow">权重 15%</span><h3>场景清晰与依从</h3><p>早晚槽位明确度、肤感叠加友好性与长期规律使用便利度。</p></div>
-      <div class="ed-card"><span class="eyebrow">权重 15%</span><h3>单位性价比</h3><p>基于统一折算月均开销（monthly_cost）客观衡量长期抗老投入产出比。</p></div>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
 <footer class="site-footer de-footer-v12">
   <div class="container">
@@ -2333,5 +2073,220 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 })();
 </script>
 
+<script id="v63-evidence-app-js">
+(function(){
+  'use strict';
+  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+  var CACHE_KEY = 'de_ev_ai_cache_v1';
+  var FUNC_ORDER = ['全部', '抗纹紧致', '抗氧化光老', '美白淡斑', '屏障修护', '刷酸焕肤', '透皮与综述', '扩展追踪'];
+  var allRefs = [];
+  var curFunc = '全部';
+  var curPage = 1;
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(id){ return document.getElementById(id); }
+
+  // 按实际护肤功能智能归类（把非核心/边缘生物医学论文隔离到「扩展追踪」）
+  function classifyRef(r){
+    var hay = [r.title||'', r.summary||'', r.pathway||'', r.cat||'', r.journal||''].join(' ').toLowerCase();
+    // 明显非外用护肤核心（如抗菌肽、银屑病小鼠免疫纳米粒等）归入扩展追踪
+    if (/psoriasis|psoriasiform|langerhans|kills bacteria|virulence|qsec|limosilactobacillus|carcinoma|melanoma|wound healing mouse/.test(hay)){
+      return '扩展追踪';
+    }
+    if (/retino|tretinoin|adapalene|retinal|bakuchiol|视黄|a醇|a醛|collagen|firming|wrinkle|fine line|紧致|抗纹|抗皱|pro-xylane|玻色因|matrixyl|argireline|peptide|胜肽|多肽/.test(hay)){
+      if (/blue copper|ghk-cu|蓝铜/.test(hay) && /barrier|repair|修护/.test(hay)) return '屏障修护';
+      return '抗纹紧致';
+    }
+    if (/sunscreen|photoaging|uv[ab]?|visible light|spf|antioxidant|ascorbic|vitamin c|ferulic|光老化|防晒|可见光|维\s*c|左旋|阿魏酸|抗氧/.test(hay)){
+      return '抗氧化光老';
+    }
+    if (/pigment|melasma|hyperpigment|brighten|niacinamide|tranexamic|arbutin|kojic|azelaic|色沉|黄褐斑|美白|淡斑|烟酰胺|传明酸|熊果苷|曲酸|壬二酸/.test(hay)){
+      return '美白淡斑';
+    }
+    if (/barrier|ceramide|tewl|transepidermal|panthenol|madecassoside|centella|sensitiv|erythema|rosacea|屏障|神经酰胺|脂质|泛醇|积雪草|敏红|修护/.test(hay)){
+      return '屏障修护';
+    }
+    if (/glycolic|salicylic|lactic|mandelic|pha|aha|bha|exfoliat|peel|果酸|水杨酸|焕肤|去角质/.test(hay)){
+      return '刷酸焕肤';
+    }
+    if (/meta-analysis|systematic review|delivery|percutan|penetration|liposom|microencaps|vehicle|formulation|ph\b|透皮|微囊|剂型|综述|meta/.test(hay)){
+      return '透皮与综述';
+    }
+    return '扩展追踪';
+  }
+
+  function gradeScore(r){
+    var g = String(r.grade || '');
+    if (/^A|Meta|网络 Meta|系统综述/i.test(g)) return 4;
+    if (/^B|RCT|双盲|对照/i.test(g)) return 3;
+    if (/机制|透皮|队列|C/i.test(g)) return 2;
+    return 1;
+  }
+
+  function isAutoItem(r){
+    var s = (r.cat || '') + ' ' + (r.summary || '') + ' ' + (r.grade || '');
+    return /自动|机器人|PubMed 实时|新收录/.test(s) || /^AUTO|^R\d{2,}/i.test(String(r.id || ''));
+  }
+
+  function cleanSummary(r){
+    var s = String(r.summary || '').trim();
+    if (!s || /已由后台机器人从 PubMed 实时抓取/.test(s)){
+      return r.pmid ? '点击右侧「大白话解读」或打开 PubMed 原文查看核心研究结论。' : '基础参考资料与公开规格索引。';
+    }
+    return s;
+  }
+
+  function getFiltered(){
+    var q = ($('evSearchIn').value || '').trim().toLowerCase();
+    var src = $('evSourceSel').value;
+    var sort = $('evSortSel').value;
+    var list = allRefs.filter(function(r){
+      if (curFunc !== '全部' && r._func !== curFunc) return false;
+      if (src === 'auto' && !r._auto) return false;
+      if (src === 'core' && r._auto) return false;
+      if (q){
+        var hay = [r.title, r.summary, r.journal, r.pmid, r.pathway, r._func].join(' ').toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    list.sort(function(a, b){
+      if (sort === 'grade_desc'){
+        var dg = gradeScore(b) - gradeScore(a);
+        if (dg !== 0) return dg;
+      }
+      return (Number(b.year) || 0) - (Number(a.year) || 0);
+    });
+    return list;
+  }
+
+  function renderTabs(){
+    var counts = { '全部': allRefs.length };
+    allRefs.forEach(function(r){ counts[r._func] = (counts[r._func] || 0) + 1; });
+    $('evFuncTabs').innerHTML = FUNC_ORDER.filter(function(f){ return f === '全部' || counts[f] > 0; }).map(function(f){
+      var cls = (f === curFunc) ? ' is-active' : '';
+      return '<button type="button" class="ev-tab' + cls + '" data-func="' + esc(f) + '">' + esc(f) + ' (' + (counts[f] || 0) + ')</button>';
+    }).join('');
+    $('evFuncTabs').querySelectorAll('.ev-tab').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        curFunc = btn.getAttribute('data-func');
+        curPage = 1;
+        renderTabs();
+        renderTable();
+      });
+    });
+  }
+
+  function getAiCache(){ try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; } catch(e){ return {}; } }
+  function setAiCache(k, v){ try { var c = getAiCache(); c[k] = v; localStorage.setItem(CACHE_KEY, JSON.stringify(c)); } catch(e){} }
+
+  function renderTable(){
+    var list = getFiltered();
+    var size = parseInt($('evSizeSel').value, 10) || 12;
+    var pages = Math.max(1, Math.ceil(list.length / size));
+    if (curPage > pages) curPage = pages;
+    var start = (curPage - 1) * size;
+    var slice = list.slice(start, start + size);
+
+    $('evPagerInfo').textContent = '共 ' + list.length + ' 条匹配 · 当前显示 ' + (list.length ? (start + 1) : 0) + '–' + (start + slice.length) + ' 条';
+    $('evPageNum').textContent = curPage + ' / ' + pages;
+    $('evPrevBtn').disabled = curPage <= 1;
+    $('evNextBtn').disabled = curPage >= pages;
+
+    if (!slice.length){
+      $('evTbody').innerHTML = '<tr><td colspan="4" style="text-align:center;padding:30px;color:#6D6D6D;">没有找到匹配的文献，试试切换分类或放宽关键词。</td></tr>';
+      return;
+    }
+
+    var cache = getAiCache();
+    $('evTbody').innerHTML = slice.map(function(r, idx){
+      var key = String(r.pmid || r.id || (r.title || '').slice(0, 24));
+      var gCls = gradeScore(r) >= 3 ? ' is-a' : '';
+      var gTxt = r.grade ? String(r.grade).replace(/\s*（[^）]*自动初评[^）]*）|\(自动初评\)/g, '') : (r._auto ? '追踪初评' : '公开参考');
+      var cached = cache[key] || '';
+      var url = r.url || (r.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + r.pmid + '/' : '');
+      return '<tr>' +
+        '<td><span class="ev-fn-tag">' + esc(r._func) + '</span><br><span class="ev-gr-tag' + gCls + '">' + esc(gTxt.slice(0, 12)) + '</span></td>' +
+        '<td><div class="ev-title">' + esc(r.title || '未命名文献') + '</div>' +
+          '<p class="ev-sum">' + esc(cleanSummary(r)) + '</p>' +
+          '<div class="ev-ai-box' + (cached ? ' is-show' : '') + '" id="evAi_' + idx + '">' + esc(cached) + '</div>' +
+        '</td>' +
+        '<td><div style="font-weight:600;color:#141414;">' + esc(r.year || '—') + '</div><div class="ev-meta-line">' + esc(r.journal || r.cat || '公开资料') + '</div>' + (r.pmid ? '<div class="ev-meta-line">PMID ' + esc(r.pmid) + '</div>' : '') + '</td>' +
+        '<td>' +
+          (url ? '<a class="ev-act-btn" href="' + esc(url) + '" target="_blank" rel="noopener">看原文 ↗</a><br>' : '') +
+          '<button type="button" class="ev-act-btn" data-ai-key="' + esc(key) + '" data-ai-idx="' + idx + '">' + (cached ? '收起/重看解读' : '大白话解读') + '</button>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+
+    $('evTbody').querySelectorAll('button[data-ai-key]').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        var idx = Number(btn.getAttribute('data-ai-idx'));
+        var key = btn.getAttribute('data-ai-key');
+        var r = slice[idx];
+        var box = $('evAi_' + idx);
+        if (!r || !box) return;
+        var cached = getAiCache()[key];
+        if (cached){ box.classList.toggle('is-show'); return; }
+        btn.disabled = true;
+        btn.textContent = '解读中…';
+        box.classList.add('is-show');
+        box.textContent = '正在为你提炼核心结论…';
+        var prompt = '请用普通人听得懂的简洁大白话（3 行以内，严禁编造数据），总结这篇文献对日常抗老护肤的实际意义与局限：\n标题：' + (r.title||'') + '\n摘要：' + (r.summary||'无摘要，仅根据标题做保守说明');
+        try {
+          var data = (typeof window.deFetchGemini === 'function')
+            ? await window.deFetchGemini({ prompt: prompt }, { url: PROXY, retries: 2, timeoutMs: 22000 })
+            : await fetch(PROXY, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({prompt:prompt}) }).then(function(x){ return x.json(); });
+          var reply = (data && (data.reply || data.text)) || '';
+          if (!reply) throw new Error('empty');
+          setAiCache(key, reply.trim());
+          box.textContent = reply.trim();
+          btn.textContent = '收起/重看解读';
+        } catch(e){
+          box.textContent = '暂时无法连接 AI 解读，可先点击「看原文」阅读。';
+          btn.textContent = '重试解读';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  }
+
+  function updateKpis(){
+    $('evKpiTotal').textContent = allRefs.length;
+    var coreN = allRefs.filter(function(r){ return r._func !== '扩展追踪'; }).length;
+    var topN = allRefs.filter(function(r){ return gradeScore(r) >= 3; }).length;
+    var extN = allRefs.length - coreN;
+    $('evKpiCore').textContent = coreN;
+    $('evKpiTop').textContent = topN;
+    $('evKpiExt').textContent = extN;
+  }
+
+  $('evSearchIn').addEventListener('input', function(){ curPage = 1; renderTable(); });
+  $('evSourceSel').addEventListener('change', function(){ curPage = 1; renderTable(); });
+  $('evSortSel').addEventListener('change', function(){ curPage = 1; renderTable(); });
+  $('evSizeSel').addEventListener('change', function(){ curPage = 1; renderTable(); });
+  $('evPrevBtn').addEventListener('click', function(){ if (curPage > 1){ curPage--; renderTable(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+  $('evNextBtn').addEventListener('click', function(){ curPage++; renderTable(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  fetch('./data/refs.json?d=' + new Date().toISOString().slice(0, 10), { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var arr = Array.isArray(data) ? data : (data.refs || data.items || []);
+      allRefs = arr.map(function(it){
+        var o = Object.assign({}, it);
+        o._func = classifyRef(o);
+        o._auto = isAutoItem(o);
+        return o;
+      });
+      updateKpis();
+      renderTabs();
+      renderTable();
+    })
+    .catch(function(){
+      $('evTbody').innerHTML = '<tr><td colspan="4" style="text-align:center;padding:30px;color:#6D6D6D;">暂时无法加载 data/refs.json，请刷新页面重试。</td></tr>';
+    });
+})();
+</script>
 </body>
 </html>
