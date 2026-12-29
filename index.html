@@ -3,33 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>循证肌研所 · DERMA ATELIER</title>
-  <meta name="description" content="AI 原生抗衰老护肤循证工作空间：自然语言提问即生成可交互决策画布、26 品牌 137 款单品档案、实时冲突排班、同机制平替与浏览器本地光学测肤。" />
-  <meta name="theme-color" content="#57068C" />
+  <title>曜肌档案 · KLINIK V</title>
+  <meta name="description" content="活体循证抗衰老策展索引：自然语言配方智脑、26 品牌 137 款单品档案、实时冲突排班、同机制平替与浏览器本地光学测肤。" />
+  <meta name="theme-color" content="#0B0711" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="stylesheet" href="./styles/atelier.css?v=4.0" />
-  <script src="./data/catalog.js?v=4.0"></script>
-  <script src="./assets/de_interaction_engine.js?v=4.0"></script>
-  <script src="./assets/de_refs_filter.js?v=4.0"></script>
+  <link rel="stylesheet" href="./styles/atelier.css?v=5.0" />
+  <script src="./data/catalog.js?v=5.0"></script>
+  <script src="./assets/de_interaction_engine.js?v=5.0"></script>
+  <script src="./assets/de_refs_filter.js?v=5.0"></script>
 </head>
 <body>
-  <div id="app" class="shell">
-    <aside id="rail" class="rail" aria-label="工作空间导航"></aside>
-    <div class="workspace">
-      <header id="topbar" class="topbar" role="banner"></header>
-      <main id="stage" class="stage" role="main" tabindex="-1"></main>
-    </div>
-  </div>
-  <nav id="dock" class="dock" aria-label="移动端主导航"></nav>
+  <header id="mast" class="mast" role="banner"></header>
+  <main id="stage" class="stage" role="main"></main>
+  <nav id="pill-dock" class="pill-dock" aria-label="章节导航"></nav>
 
   <div id="scrim" class="scrim" hidden></div>
-  <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="详情面板" hidden></aside>
+  <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="档案面板" hidden></aside>
+  <div id="cmd-scrim" class="scrim" hidden></div>
+  <div id="cmd-modal" class="cmd-modal" role="dialog" aria-modal="true" aria-label="AI 智脑指令台" hidden></div>
   <div id="toasts" class="toasts" aria-live="polite"></div>
 
-  <script type="module" src="./ui/app.js?v=4.0"></script>
+  <script type="module" src="./ui/app.js?v=5.0"></script>
 </body>
 </html>

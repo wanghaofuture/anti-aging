@@ -1,13 +1,12 @@
 {
-  "name": "循证肌研所 · DERMA ATELIER",
-  "short_name": "循证肌研所",
-  "start_url": "./#/",
-  "scope": "./",
+  "name": "曜肌档案 · KLINIK V",
+  "short_name": "KLINIK V",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FAF9FC",
-  "theme_color": "#57068C",
+  "background_color": "#0B0711",
+  "theme_color": "#0B0711",
   "icons": [
-    { "src": "./favicon.svg", "type": "image/svg+xml", "sizes": "any" },
-    { "src": "./apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
   ]
 }
