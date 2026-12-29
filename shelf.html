@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的护肤档案 · 循证肌研所</title>
+<meta name="description" content="本地保存的个人在用护肤品清单、开封时间与月均成本追踪。">
+<meta property="og:title" content="我的护肤档案 · 循证肌研所">
+<meta property="og:description" content="本地保存的个人在用护肤品清单、开封时间与月均成本追踪。">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEt0lEQVR4nMWXW4hWVRTHf2vts7/LjDpkqWiljYTzUuAURAlFUjkgFD1o1osvdqEeZfAhq6HCHmKooKKgB5EgksmXQrGLQQRGZCVRdjExL81okzl++s3M+c45e/VwvvlmxvnGC4z1fzpn77X3+q/LXmtvAeihR5/n+fBw65YFUmvZKMgDmaQdgDAzMGfRr4Z9aIXhV96vbj45plPGPtYVX16lwb/jxC/OSAhkM6Q7h+JweDJLjgZNHtseb/qkhx4VgHXF3nu8lT/LFScZoCAzZX0dZkBQvHN4Ehm5d3vcvUfWsmWeFkr7HW5hRhJA3MwqnkIkc3jNyAZCbXS5qi90e4qL/hvlAOIykuApLlJf6FaQtRmJ2Yy7fHoYIhmJgayNEGkPZMjMZfxFIaCBDETatZ4c/xPMIqazXED1vCnL6VoTzqIybRAtNF8DSDQdt5AaI1lt0pgiOBRfihAghPFN49GEjNB0Ly8R3ivNKEwhIAJZFpg1t8zNnYsbVmdpIK4mDJ2o8texMxhGuVQgmBGywI23LmT21aXcQ2PEDBAYOHiaUwNncaqcz2IqARVqccqSm6/h2Y8fmsK4OhRz8Ot++l7Yy497jzK7tcTZuMb63pXcdPf1TT2wdePn7Hh1L3NaWgnpZC9dMAQh5OYP/D7E38crzF/SxsIbr2J5Vzs3rVzMS/fvYP+nh3EoteGEEIy4mvDH/r8ImWEWEFVOHhoiUtc0D6YlMJ6Ews7X9vHB23u5ujyHFWs6ePTN+yjPLvDEW110d26lUhlpyJ8eOMemu7YRk6DkcZ9NiXKxiGWXQ2ACfCmirAWcUz56dx/Lbl/Eqic7WbC0jY4V1/Hl7p9w9RNTai1wx+oO0jhDnGABDu07wci5Gurk4jnQDGZ5OESh7Ar8+lU/XU91YgbzlswhYIjLCcy9dhZP71wzaf2mW7Zx8PsTlCI/JQyXRAABEUFVMTOigo4NjydVfd/RasKhfSdyd0t+IoYrce6hJufwkgiEzEgtY/hMTGqB2x5chgVDVDj+8ykcSqjH93T/OZ67+z1iUhyCAUX1RNHlJiHj1avU4mlra2HRDXNZ9fhyblm9FFHhwBfH+O2bfsoUCMEwM9Qp8xa3kYymSN3q2khKPJogTYrutASk7naAR168kzXP3EFpVqEx/+cvp3hjw66GW51XRIT57W28dmAD1IuXi5Rdr3/L1qf3MKelhexS6oAAaRKoDsWYGc7lsR88UmHwyBl++OwIu9/8jso/I5RbCyRpynCllsuHsRy5tOYq6wq9UwJjQBQppVk+/6+X17SWMXy2Ro2EsisSeW30g1Krx3ltyE9EEmfURtOmlC7ogcrfI5PHVSgUI0rOEzKb1IyGK7XpOh6iMrWzXogA5DkQeUejo9SDbWZk6VRFLhJAJ8jT+Das6REcIzBxxSSMW3TxO0su2kz+gmvtCly/LwciitlhxZkxzW3iCsAgKM5y3Vifw4v8h3dDwczhBaxPQ1LrTYj7HV7BZvY91hT5wyQh7g9JrVf72DyI2HrFi+JdTuJKeMMMLFO8U7wgtr6PzYPaQ49uj7v3JFLtwuyop+yUaMYTU4nEU3aYHU2k2rU97t7TeJz+n8/zfwGPUU0oTCG62AAAAABJRU5ErkJggg==">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<style id="de-design-css">
+/* design.css — 循证肌研所 · DERMA EVIDENCE 全新统一设计系统 */
+:root {
+  --v-primary: #57068C;      /* 品牌主紫 | 白底 11.60:1 AAA */
+  --v-deep: #330662;         /* 深紫 | 白底 15.63:1 AAA */
+  --v-ultra: #8900E1;        /* 电光紫点缀 | 白底 6.66:1 AA（克制用于线条/焦点/路径） */
+  --v-mid1: #702B9D;         /* 中深紫 | 白底 8.33:1 AAA */
+  --v-mid2: #7B5AA6;         /* 中紫 | 白底 5.45:1 AA */
+  --v-tint1: #AB82C5;        /* 淡紫装饰 */
+  --v-tint2: #EEE6F3;        /* 浅紫洗底 */
+  --v-wash: #F7F5FA;         /* 极淡紫灰底 */
+
+  --ink-black: #000000;      /* 21.00:1 */
+  --ink-dark: #141414;       /* 工具栏/深色带 */
+  --ink-body: #333333;       /* 数字正文 12.63:1 */
+  --ink-soft: #404040;       /* 次正文 10.37:1 */
+  --ink-muted: #6D6D6D;      /* 辅助说明 5.17:1 */
+
+  --surface: #FFFFFF;
+  --surface-alt: #F2F2F2;
+  --line: #D6D6D6;
+  --line-strong: #B8B8B8;
+
+  --font-sans: "Inter", "Montserrat", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-norm: 240ms;
+  --max-w: 1240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  background: var(--surface);
+  color: var(--ink-body);
+  font-size: 15.5px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--v-primary); text-decoration: none; transition: color var(--t-fast) var(--ease); }
+a:hover { color: var(--v-ultra); }
+img, svg { max-width: 100%; display: block; }
+button, input, select, textarea { font-family: inherit; }
+
+/* 无障碍跳至正文 + WCAG 2.1 AA 焦点环 */
+.skip-link {
+  position: fixed; top: 12px; left: 16px; z-index: 9999;
+  background: var(--v-primary); color: #FFFFFF; padding: 8px 14px;
+  font-size: 13px; font-weight: 700; border: 2px solid #FFFFFF;
+  transform: translateY(-160%); transition: transform var(--t-fast) var(--ease);
+}
+.skip-link:focus { transform: translateY(0); color: #FFFFFF; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--v-ultra);
+  outline-offset: 2px;
+}
+
+/* 顶部 2px 阅读进度导轨 */
+#scrollProgress {
+  position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+  background: var(--v-ultra); transform-origin: left center; transform: scaleX(0);
+  z-index: 950; pointer-events: none; will-change: transform;
+}
+
+/* === 双层机构级页头（Audience Utility Bar + 5-Item Topic Nav） === */
+.util-strip {
+  background: var(--ink-dark);
+  color: #D6D6D6;
+  font-size: 12px;
+}
+.util-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 7px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.util-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.util-links span.lbl { color: #B8B8B8; font-weight: 600; }
+.util-links a { color: #FFFFFF; font-weight: 500; transition: opacity var(--t-fast) var(--ease); }
+.util-links a:hover { color: #EEE6F3; text-decoration: underline; }
+.fx-pill {
+  font-size: 11.5px;
+  color: #EEE6F3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 120;
+}
+.mast-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-black);
+  flex-shrink: 0;
+}
+.brand-mark:hover { color: var(--v-primary); }
+.brand-sq {
+  width: 34px; height: 34px;
+  background: var(--v-primary);
+  color: #FFFFFF;
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.brand-mark:hover .brand-sq { background: var(--v-ultra); }
+.brand-txt strong { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+.brand-txt span { display: block; font-size: 11px; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.primary-nav::-webkit-scrollbar { display: none; }
+.primary-nav a {
+  position: relative;
+  padding: 20px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease);
+}
+.primary-nav a::after {
+  content: "";
+  position: absolute;
+  left: 14px; right: 14px; bottom: 0; height: 3px;
+  background: var(--v-ultra);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-norm) var(--ease);
+}
+.primary-nav a:hover, .primary-nav a.is-cur { color: var(--v-primary); }
+.primary-nav a:hover::after, .primary-nav a.is-cur::after { transform: scaleX(1); }
+
+/* === 全幅版带与容器 === */
+.band { padding: 64px 0; }
+.band-sm { padding: 40px 0; }
+.band-alt { background: var(--surface-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.band-wash { background: var(--v-wash); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.band-dark { background: var(--ink-black); color: #FFFFFF; }
+.band-violet { background: var(--v-primary); color: #FFFFFF; }
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+/* === 分裂式非对称 Hero（全新杂志化开场） === */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 420px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: clip;
+}
+.hero-left {
+  position: relative;
+  background: var(--v-primary);
+  color: #FFFFFF;
+  padding: 56px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-left svg.city-path {
+  position: absolute;
+  right: -20px; bottom: -20px;
+  width: 340px; height: 340px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+.hero-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #EEE6F3;
+  margin-bottom: 14px;
+  padding-left: 12px;
+  border-left: 2px solid #FFFFFF;
+}
+.hero-left h1 {
+  margin: 0 0 18px;
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+.hero-left p {
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #EEE6F3;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+}
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; }
+
+.hero-right {
+  background: var(--surface-alt);
+  background-image: linear-gradient(rgba(87,6,140,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(87,6,140,0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.brief-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--v-ultra);
+  padding: 20px 22px;
+  transition: transform var(--t-norm) var(--ease), border-color var(--t-norm) var(--ease), box-shadow var(--t-norm) var(--ease);
+}
+.brief-box:hover { transform: translateX(4px); border-color: var(--v-primary); box-shadow: 0 6px 18px rgba(87,6,140,0.08); }
+.brief-box .b-idx { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--v-primary); text-transform: uppercase; }
+.brief-box h2 { margin: 4px 0 4px; font-size: 17px; font-weight: 800; color: var(--ink-black); line-height: 1.3; }
+.brief-box p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+
+/* === 按钮体系（锋利编辑直角 + 箭头滑动微交互） === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.btn:active { transform: scale(0.985); }
+.btn-primary { background: var(--v-primary); color: #FFFFFF; border-color: var(--v-primary); }
+.btn-primary:hover { background: var(--v-deep); border-color: var(--v-deep); color: #FFFFFF; transform: translateY(-1px); }
+.btn-light { background: #FFFFFF; color: var(--v-primary); border-color: #FFFFFF; }
+.btn-light:hover { background: var(--v-tint2); color: var(--v-deep); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--v-primary); border-color: var(--v-primary); }
+.btn-outline:hover { background: var(--v-primary); color: #FFFFFF; }
+.btn-outline-w { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.75); }
+.btn-outline-w:hover { background: #FFFFFF; color: var(--v-primary); border-color: #FFFFFF; }
+.btn .arr { display: inline-block; transition: transform var(--t-fast) var(--ease); }
+.btn:hover .arr { transform: translateX(3px); }
+
+/* === 章节标题与编号 === */
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--ink-black);
+  padding-bottom: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.sec-head h2 { margin: 0; font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; color: var(--ink-black); letter-spacing: -0.015em; line-height: 1.2; }
+.sec-head .sec-sub { font-size: 13px; color: var(--ink-muted); font-weight: 600; letter-spacing: 0.04em; }
+
+/* === 网格与卡片体系（开放式 L 型边框微交互 + 鼠标柔光） === */
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+.ed-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink-body);
+  overflow: hidden;
+  transition: border-color var(--t-norm) var(--ease), transform var(--t-norm) var(--ease), box-shadow var(--t-norm) var(--ease);
+}
+.ed-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--v-ultra);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-norm) var(--ease);
+}
+.ed-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(137,0,225,0.06), transparent 70%);
+  transition: opacity var(--t-norm) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ed-card:hover {
+    border-color: var(--v-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(87,6,140,0.09);
+  }
+  .ed-card:hover::before { transform: scaleX(1); }
+  .ed-card:hover::after { opacity: 1; }
+  .ed-card:hover .card-go { color: var(--v-ultra); }
+  .ed-card:hover .card-go .arr { transform: translateX(4px); }
+}
+.ed-card .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--v-primary); text-transform: uppercase; }
+.ed-card h3 { margin: 0; font-size: 19px; font-weight: 800; color: var(--ink-black); line-height: 1.3; }
+.ed-card p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+.card-go { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--v-primary); display: inline-flex; align-items: center; gap: 6px; }
+.card-go .arr { display: inline-block; transition: transform var(--t-fast) var(--ease); }
+
+/* 4-Stat Proof Strip */
+.stat-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.stat-strip-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stat-cell {
+  padding: 28px 24px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+.stat-cell:last-child { border-right: 0; }
+.stat-num { font-size: clamp(30px, 3.6vw, 42px); font-weight: 800; color: var(--v-primary); line-height: 1.05; letter-spacing: -0.02em; }
+.stat-lbl { margin-top: 6px; font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+
+/* 标签 / 筛选胶囊 / 徽章 */
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+.pill {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--line-strong);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.pill:hover { border-color: var(--v-primary); color: var(--v-primary); }
+.pill.is-active { background: var(--v-primary); color: #FFFFFF; border-color: var(--v-primary); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--v-tint2);
+  color: var(--v-deep);
+}
+.badge-solid { background: var(--v-primary); color: #FFFFFF; }
+.badge-gray { background: var(--surface-alt); color: var(--ink-soft); border: 1px solid var(--line); }
+
+/* 表单输入框 */
+.inp, .sel {
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--ink-black);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.inp:focus, .sel:focus { border-color: var(--v-primary); }
+
+/* 表格与横向滚动 */
+.tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); background: var(--surface); }
+table.ed-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+table.ed-tbl th {
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-bottom: 2px solid var(--ink-black);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-black);
+  white-space: nowrap;
+}
+table.ed-tbl td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-body);
+  vertical-align: top;
+}
+table.ed-tbl tbody tr { transition: background-color var(--t-fast) var(--ease); }
+table.ed-tbl tbody tr:hover { background: var(--v-wash); }
+
+/* 评分条 */
+.score-bar { width: 100%; height: 6px; background: var(--surface-alt); overflow: hidden; margin-top: 6px; }
+.score-fill { height: 100%; background: var(--v-primary); }
+
+/* 内页 Page Hero（非主页统一简洁标题带） */
+.page-hero {
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--line);
+  padding: 44px 0 36px;
+}
+.page-hero .crumb { font-size: 12px; color: var(--ink-muted); margin-bottom: 10px; }
+.page-hero .crumb a { color: var(--v-primary); font-weight: 600; }
+.page-hero h1 { margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; color: var(--ink-black); letter-spacing: -0.02em; line-height: 1.18; }
+.page-hero p { margin: 0; font-size: 15.5px; color: var(--ink-soft); max-width: 760px; line-height: 1.65; }
+
+/* 页脚（极简清爽 + 无浮标遮挡） */
+.site-footer {
+  background: var(--ink-dark);
+  color: #D6D6D6;
+  padding: 44px 0 32px;
+  font-size: 13px;
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #333333;
+}
+.site-footer h4 { margin: 0 0 12px; color: #FFFFFF; font-size: 13.5px; font-weight: 700; letter-spacing: 0.04em; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+.site-footer a { color: #D6D6D6; }
+.site-footer a:hover { color: #FFFFFF; text-decoration: underline; }
+.foot-bottom {
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #B8B8B8;
+}
+
+/* 滚动入场微动画 */
+.reveal { opacity: 1; transform: none; transition: opacity 320ms var(--ease), transform 320ms var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* 响应式断点 */
+@media (max-width: 980px) {
+  .hero-split { grid-template-columns: 1fr; }
+  .hero-left { padding: 44px 24px; }
+  .hero-right { padding: 32px 24px; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-strip-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-cell:nth-child(2) { border-right: 0; }
+  .stat-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .foot-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 640px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .mast-in { height: auto; padding: 10px 16px; flex-wrap: wrap; gap: 6px; }
+  .primary-nav { width: 100%; }
+  .primary-nav a { padding: 10px 12px; font-size: 13.5px; }
+  .band { padding: 42px 0; }
+  .util-in, .container { padding-left: 16px; padding-right: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  #scrollProgress { display: none; }
+}
+
+@media print {
+  .util-strip, .masthead, .site-footer, #scrollProgress, .skip-link, .no-print { display: none !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; font-size: 11pt; }
+  .ed-card, .tbl-wrap { break-inside: avoid; border: 1px solid #B8B8B8 !important; }
+}
+
+
+/* === DE AI COPILOT === */
+#de-ai-fab {
+  position: fixed; right: 22px; bottom: 22px; z-index: 9990;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #57068C; color: #FFFFFF; border: 1px solid #330662;
+  padding: 12px 18px; font: 700 13.5px/1 "Inter","PingFang SC","Microsoft YaHei",sans-serif;
+  cursor: pointer; box-shadow: 0 10px 26px rgba(51,6,98,0.28);
+  transition: transform 160ms cubic-bezier(0.22,1,0.36,1), background-color 160ms ease;
+}
+#de-ai-fab:hover { background: #330662; transform: translateY(-2px); }
+#de-ai-fab .ai-dot { width: 8px; height: 8px; border-radius: 50%; background: #AB82C5; }
+#de-ai-drawer {
+  position: fixed; right: 22px; bottom: 78px; z-index: 9991;
+  width: min(400px, calc(100vw - 28px)); height: min(560px, calc(100vh - 110px));
+  background: #FFFFFF; border: 1px solid #B8B8B8; border-top: 4px solid #57068C;
+  box-shadow: 0 18px 46px rgba(20,20,20,0.24);
+  display: none; flex-direction: column; overflow: hidden;
+  font-family: "Inter","PingFang SC","Microsoft YaHei",sans-serif;
+}
+#de-ai-drawer.is-open { display: flex; }
+.ai-hd {
+  background: #141414; color: #FFFFFF; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ai-hd strong { font-size: 14px; display: block; }
+.ai-hd span { font-size: 11px; color: #AB82C5; }
+.ai-close {
+  background: transparent; border: 0; color: #D6D6D6; font-size: 20px;
+  line-height: 1; cursor: pointer; padding: 2px 6px;
+}
+.ai-close:hover { color: #FFFFFF; }
+.ai-msgs {
+  flex: 1; overflow-y: auto; padding: 14px; background: #F7F5FA;
+  display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.55;
+}
+.ai-msg { padding: 10px 12px; max-width: 92%; border: 1px solid #EEE6F3; }
+.ai-msg.bot { background: #FFFFFF; color: #141414; align-self: flex-start; border-left: 3px solid #57068C; }
+.ai-msg.usr { background: #57068C; color: #FFFFFF; align-self: flex-end; border-color: #57068C; }
+.ai-msg a { color: #57068C; font-weight: 700; text-decoration: underline; }
+.ai-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #FFFFFF; border-top: 1px solid #EEE6F3; }
+.ai-chip {
+  border: 1px solid #B8B8B8; background: #FFFFFF; color: #330662;
+  font-size: 11.5px; font-weight: 600; padding: 4px 9px; cursor: pointer;
+}
+.ai-chip:hover { border-color: #57068C; background: #EEE6F3; }
+.ai-form { display: flex; border-top: 1px solid #D6D6D6; background: #FFFFFF; }
+.ai-form input {
+  flex: 1; border: 0; padding: 12px 14px; font: inherit; font-size: 13.5px; color: #141414; outline: none;
+}
+.ai-form button {
+  border: 0; background: #57068C; color: #FFFFFF; padding: 0 18px;
+  font: 700 13px/1 inherit; cursor: pointer;
+}
+.ai-form button:hover { background: #330662; }
+.ai-mini-card {
+  margin-top: 6px; padding: 7px 9px; background: #F7F5FA; border: 1px solid #D6D6D6; font-size: 12px;
+}
+@media print { #de-ai-fab, #de-ai-drawer { display: none !important; } }
+
+
+/* === LIVE AI SETTINGS PANEL === */
+.ai-hd-actions { display:flex; align-items:center; gap:6px; }
+.ai-gear {
+  background: transparent; border: 1px solid #404040; color: #D6D6D6;
+  font-size: 11px; font-weight: 700; padding: 4px 8px; cursor: pointer;
+}
+.ai-gear:hover { border-color: #AB82C5; color: #FFFFFF; }
+.ai-cfg {
+  display: none; background: #F7F5FA; border-bottom: 1px solid #D6D6D6;
+  padding: 12px 14px; font-size: 12px; color: #333;
+}
+.ai-cfg.is-open { display: block; }
+.ai-cfg label { display: block; font-weight: 700; margin: 6px 0 3px; color: #330662; }
+.ai-cfg input, .ai-cfg select {
+  width: 100%; padding: 6px 8px; border: 1px solid #B8B8B8; font: inherit; font-size: 12px; background: #FFFFFF;
+}
+.ai-cfg-row { display: flex; gap: 6px; margin-top: 8px; }
+.ai-cfg-btn {
+  flex: 1; border: 1px solid #57068C; background: #57068C; color: #FFFFFF;
+  padding: 6px; font: 700 12px/1 inherit; cursor: pointer;
+}
+.ai-cfg-btn.ghost { background: #FFFFFF; color: #57068C; }
+.ai-status-line { font-size: 11px; color: #6D6D6D; margin-top: 6px; line-height: 1.4; }
+.ai-net-badge {
+  display:inline-block; font-size:11px; font-weight:800; padding:1px 6px;
+  background:#EEE6F3; color:#330662; margin-left:4px;
+}
+
+
+/* ===== A4 PROFESSIONAL PRINT / PDF DESIGN ===== */
+.print-only { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 14mm 14mm 16mm 14mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body { background: #FFFFFF !important; color: #141414 !important; font-size: 9.5pt !important; line-height: 1.5 !important; margin: 0 !important; padding: 0 !important; }
+  .print-only { display: block !important; }
+  .no-print, .util-strip, .masthead, .site-footer, #scrollProgress, .skip-link,
+  #de-ai-fab, #de-ai-drawer, .de-ai-fab, .de-ai-panel, .ai-fab, .ai-panel,
+  button, .btn, .pill, .pill-row, .crumb { display: none !important; }
+  .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .band, .band-alt, .page-hero { background: #FFFFFF !important; padding: 0 !important; margin: 0 0 12pt 0 !important; border: none !important; }
+  .print-doc-head {
+    display: flex !important; justify-content: space-between; align-items: flex-end;
+    border-bottom: 2.5pt solid #57068C; padding-bottom: 8pt; margin-bottom: 14pt;
+  }
+  .print-doc-brand { font-size: 8.5pt; font-weight: 800; color: #57068C; letter-spacing: 0.08em; }
+  .print-doc-title { font-size: 16pt; font-weight: 800; color: #000000; margin: 2pt 0 0; }
+  .print-doc-meta { text-align: right; font-size: 8pt; color: #404040; line-height: 1.5; }
+  .print-doc-foot {
+    margin-top: 16pt; padding-top: 6pt; border-top: 0.75pt solid #D6D6D6;
+    font-size: 7.5pt; color: #6D6D6D; display: flex !important; justify-content: space-between; gap: 12pt;
+  }
+  .print-kpi-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin-bottom: 12pt; break-inside: avoid; }
+  .print-kpi { border: 0.75pt solid #D6D6D6; border-top: 2.5pt solid #57068C; background: #F7F5FA; padding: 8pt 10pt; }
+  .print-kpi-lbl { font-size: 7.5pt; color: #404040; font-weight: 700; }
+  .print-kpi-val { font-size: 13pt; font-weight: 800; color: #330662; margin-top: 2pt; }
+  table.print-tbl { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 6pt; }
+  table.print-tbl th { background: #EEE6F3; color: #330662; font-weight: 800; text-align: left; padding: 6pt 7pt; border: 0.75pt solid #AB82C5; }
+  table.print-tbl td { padding: 6pt 7pt; border: 0.75pt solid #D6D6D6; vertical-align: top; color: #141414; }
+  table.print-tbl tr { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+}
+
+@media print {
+  #shelfSummary, #shelfTabs, #shelfList, #shelfAiOut { display: none !important; }
+  .print-shelf-ai { border: 0.75pt solid #AB82C5; border-left: 3pt solid #57068C; background: #F7F5FA; padding: 9pt 11pt; margin-top: 12pt; font-size: 8.5pt; line-height: 1.6; white-space: pre-wrap; break-inside: avoid; }
+}
+
+</style>
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#57068C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="循证肌研所">
+
+<style id="v12-footer-css">
+/* Architectural dark footer — balanced 4-col grid, safe clearance for floating AI button */
+.site-footer.de-footer-v12{background:#111114;color:#F2F2F2;border-top:3px solid #57068C;padding:48px 0 26px;margin-top:52px;font-family:"PingFang SC","Inter","Microsoft YaHei",system-ui,sans-serif;}
+.de-ft-grid{display:grid;grid-template-columns:1.45fr 0.9fr 0.9fr 1.25fr;gap:34px;align-items:start;}
+@media (max-width:1024px){.de-ft-grid{grid-template-columns:1fr 1fr;gap:28px;}}
+@media (max-width:600px){.de-ft-grid{grid-template-columns:1fr;gap:24px;}}
+.de-ft-brand-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.de-ft-logo{width:38px;height:38px;background:#57068C;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;letter-spacing:.04em;flex-shrink:0;}
+.de-ft-brand-name{font-size:15.5px;font-weight:800;color:#FFFFFF;letter-spacing:.02em;line-height:1.25;}
+.de-ft-brand-sub{font-size:11px;color:#AB82C5;letter-spacing:.12em;text-transform:uppercase;margin-top:2px;font-weight:700;}
+.de-ft-desc{font-size:12.5px;line-height:1.75;color:#B8B8B8;margin:0 0 14px 0;max-width:340px;}
+.de-ft-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.de-ft-pill{font-size:11px;font-weight:600;color:#EEE6F3;background:rgba(123,90,166,.22);border:1px solid rgba(171,130,197,.35);padding:3px 9px;}
+.de-ft-h{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#AB82C5;margin:0 0 14px 0;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.10);}
+.de-ft-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+.de-ft-list a,.de-ft-linkbtn{appearance:none;background:none;border:0;padding:0;font:inherit;color:#D6D6D6;text-decoration:none;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .15s ease,transform .15s ease;}
+.de-ft-list a:hover,.de-ft-linkbtn:hover{color:#FFFFFF;transform:translateX(2px);}
+.de-ft-privacy-card{background:#191920;border:1px solid rgba(255,255,255,.10);border-left:3px solid #7B5AA6;padding:14px 16px;}
+.de-ft-privacy-card ul{margin:0 0 11px 0;padding-left:15px;font-size:12px;line-height:1.68;color:#D6D6D6;}
+.de-ft-privacy-card li{margin-bottom:3px;}
+.de-ft-privacy-card strong{color:#FFFFFF;font-weight:700;}
+.de-ft-privacy-btn{appearance:none;border:1px solid #AB82C5;background:transparent;color:#EEE6F3;font:inherit;font-size:11.5px;font-weight:700;padding:6px 11px;cursor:pointer;letter-spacing:.02em;transition:all .15s ease;}
+.de-ft-privacy-btn:hover{background:#57068C;border-color:#57068C;color:#FFFFFF;}
+.de-ft-bottom{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#6D6D6D;padding-right:165px;}
+.de-ft-bottom-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.de-ft-bottom-links button,.de-ft-bottom-links a{appearance:none;background:none;border:0;padding:0;font:inherit;font-size:12px;color:#B8B8B8;text-decoration:none;cursor:pointer;transition:color .15s ease;}
+.de-ft-bottom-links button:hover,.de-ft-bottom-links a:hover{color:#FFFFFF;}
+@media (max-width:768px){.de-ft-bottom{padding-right:0;padding-bottom:64px;}}
+
+/* Editorial Privacy Statement Modal */
+#dePrivacyBackdrop{position:fixed;inset:0;z-index:9996;background:rgba(17,17,20,.68);display:none;align-items:center;justify-content:center;padding:18px;}
+#dePrivacyBackdrop.is-open{display:flex;}
+#dePrivacyModal{width:620px;max-width:100%;max-height:86vh;background:#FFFFFF;border:1px solid #141414;border-top:4px solid #57068C;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35);}
+.pv-head{background:#141414;color:#FFFFFF;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.pv-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:.02em;}
+.pv-close{appearance:none;border:1px solid rgba(255,255,255,.32);background:transparent;color:#FFFFFF;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer;}
+.pv-close:hover{background:#57068C;border-color:#57068C;}
+.pv-body{padding:20px 22px;overflow-y:auto;color:#222222;font-size:13.5px;line-height:1.75;}
+.pv-body h4{margin:16px 0 6px;font-size:13.5px;font-weight:800;color:#330662;border-left:3px solid #57068C;padding-left:9px;}
+.pv-body h4:first-child{margin-top:0;}
+.pv-body p,.pv-body ul{margin:0 0 8px 0;}
+.pv-body ul{padding-left:20px;}
+.pv-foot{padding:12px 22px;background:#F7F5FA;border-top:1px solid #D6D6D6;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#6D6D6D;}
+.pv-ok{appearance:none;border:0;background:#57068C;color:#FFFFFF;font:inherit;font-size:12.5px;font-weight:700;padding:8px 16px;cursor:pointer;}
+.pv-ok:hover{background:#330662;}
+@media print{.site-footer.de-footer-v12,#dePrivacyBackdrop{display:none!important;}}
+</style>
+
+<style id="v13-world-clocks-css">
+.de-ft-clocks{margin-top:30px;padding:16px 0;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;}
+.de-wc-item{padding:4px 16px;border-left:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;gap:3px;}
+.de-wc-item:first-child{padding-left:0;border-left:0;}
+.de-wc-city{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#AB82C5;}
+.de-wc-dot{width:5px;height:5px;background:#8900E1;display:inline-block;flex-shrink:0;animation:deWcPulse 2.4s ease-in-out infinite;}
+@keyframes deWcPulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.de-wc-time{font-family:"SFMono-Regular","Consolas","Menlo","Inter",monospace;font-size:18px;font-weight:700;color:#FFFFFF;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.2;}
+.de-wc-meta{font-size:11px;color:#6D6D6D;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+@media (max-width:1024px){
+  .de-ft-clocks{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 0;}
+  .de-wc-item:nth-child(4){padding-left:0;border-left:0;}
+}
+@media (max-width:600px){
+  .de-ft-clocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0;}
+  .de-wc-item:nth-child(odd){padding-left:0;border-left:0;}
+  .de-wc-item:nth-child(4){padding-left:16px;border-left:1px solid rgba(255,255,255,.10);}
+  .de-wc-time{font-size:16px;}
+}
+/* Adjust bottom border since clocks bar provides the divider right above it */
+.site-footer.de-footer-v12 .de-ft-bottom{margin-top:18px;padding-top:0;border-top:0;}
+@media print{.de-ft-clocks{display:none!important;}}
+</style>
+
+<style id="v16-shelf-audit-css">
+#shelfAuditBox{margin:14px 0 18px;border:1px solid #AB82C5;border-left:4px solid #57068C;background:#F7F5FA;padding:14px 16px;font-size:13px;line-height:1.68;color:#141414;}
+.sa-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.sa-head strong{color:#330662;font-size:13.5px;}
+.sa-list{margin:0;padding-left:18px;}
+.sa-list li{margin-bottom:4px;}
+.sa-ok{color:#330662;font-weight:700;}
+.sa-warn{color:#702B9D;font-weight:700;}
+@media print{#shelfAuditBox{background:#FFFFFF!important;border-left:3px solid #57068C!important;break-inside:avoid;}}
+</style>
+
+
+<link rel="stylesheet" href="./assets/de_v21_shared.css?v=80">
+<style id="de-shelf-v25-css">
+.de-bill-row{display:grid;grid-template-columns:92px 1fr 118px;align-items:center;gap:10px;font-size:12.5px;}
+.de-bill-track{height:12px;background:#EEE6F3;overflow:hidden;}
+.de-bill-amt{text-align:right;color:#333333;font-variant-numeric:tabular-nums;}
+.de-shelf-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;}
+.de-shelf-nav a{padding:5px 12px;font-size:12px;font-weight:700;color:#330662;background:#F7F5FA;border:1px solid #EEE6F3;text-decoration:none;}
+.de-shelf-nav a:hover{border-color:#57068C;background:#EEE6F3;}
+@media (max-width:600px){
+  .de-bill-row{grid-template-columns:1fr auto;gap:4px 8px;}
+  .de-bill-track{grid-column:1 / -1;order:3;height:10px;}
+}
+</style>
+
+<style id="de-print-clean">@media print{ #deCycleAiBtn,#deCycleMode,.de-cyc-chk,.de-cyc-fb,.de-shelf-nav{display:none!important;} }</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+
+<header class="masthead">
+  <div class="mast-in">
+    <a class="brand-mark" href="./index.html">
+      <div class="brand-sq" aria-hidden="true">DE</div>
+      <div class="brand-txt"><strong>循证肌研所</strong><span>Derma Evidence Lab</span></div>
+    </a>
+    <nav class="primary-nav" aria-label="主导航"><a href="./index.html" class="is-cur">首页</a><a href="./brands.html">品牌图鉴</a><a href="./ingredients.html">配方百科</a><a href="./tools.html">决策工具</a><a href="./dupes.html">省钱平替</a><a href="./evidence.html">证据库</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="./index.html">首页</a> / 我的档案</div>
+    <h1>个人护肤档案</h1>
+<nav class="de-shelf-nav" aria-label="档案页快捷跳转"><a href="#shelfWrap">我的产品</a><a href="#shelfAuditBox">冲突体检</a><a href="#deShelfAnalytics">7天排班打卡</a><a href="#deBillBars">月度账单</a></nav>
+    <p>数据仅保存在你本机浏览器中（零上传）。新加入的产品默认为<strong>「待购 / 未开封」</strong>，不会虚构开封日期；等你实际开封后再填入日期即可自动计算保鲜期与在用月账单。</p>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+      <a class="btn btn-primary" href="./tools.html#catalog">去 <span data-de-stat="skus">137</span> 品库添加产品 <span class="arr">→</span></a>
+      <button type="button" class="btn btn-outline" id="shelfAiBtn">✦ 让 Gemini 分析我的护肤柜</button>
+      <button type="button" class="btn btn-outline" onclick="window.print()">打印我的档案</button>
+      <button type="button" class="btn btn-outline" id="expShelfBtn">导出备份 JSON</button>
+      <label class="btn btn-outline" style="cursor:pointer;margin:0;">导入恢复<input type="file" id="impShelfIn" accept=".json,application/json" hidden></label>
+      <button type="button" class="btn btn-outline" id="clrShelf">清空档案</button>
+    </div>
+  </div>
+</section>
+<div style="background:#FAF8FC;border-bottom:1px solid #E6E0EC;" id="deShelfKpiStrip" aria-label="护肤柜实时概览">
+  <div class="container">
+    <div class="de-shelf-kpis" style="border-bottom:0;">
+      <div class="de-skpi"><span class="de-skpi-val" id="skCnt">0</span><span class="de-skpi-lbl">在用单品</span></div>
+      <div class="de-skpi"><span class="de-skpi-val" id="skCost">¥0</span><span class="de-skpi-lbl">预估月均花费</span></div>
+      <div class="de-skpi"><span class="de-skpi-val" id="skWish">0</span><span class="de-skpi-lbl">待购 / 未开封</span></div>
+    </div>
+  </div>
+</div>
+<nav class="de-ws-bar" id="deShelfTabs" aria-label="方案档案视图切换">
+  <div class="container de-ws-tabs" role="tablist">
+    <button type="button" class="de-ws-tab is-active" role="tab" data-sh-tab="all" aria-selected="true"><span class="de-ws-num">01</span>全部视图</button>
+    <button type="button" class="de-ws-tab" role="tab" data-sh-tab="shelf" aria-selected="false"><span class="de-ws-num">02</span>在用护肤柜</button>
+    <button type="button" class="de-ws-tab" role="tab" data-sh-tab="analytics" aria-selected="false"><span class="de-ws-num">03</span>排班与月账单</button>
+  </div>
+</nav>
+<section class="band">
+  <div class="container">
+    <div id="shelfSummary" style="background:#57068C;color:#FFFFFF;padding:22px 26px;margin-bottom:16px;font-size:14.5px;line-height:1.7;"></div>
+    <div id="shelfAuditBox" style="display:none;"></div>
+    <div id="shelfAiOut" style="display:none;background:#F7F5FA;border:1px solid #D6D6D6;border-left:4px solid #57068C;padding:16px 20px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <strong style="color:#330662;font-size:14px;">✦ Gemini AI 护肤柜诊断</strong>
+        <span id="shelfAiTag" style="background:#57068C;color:#FFFFFF;font-size:11px;font-weight:800;padding:2px 8px;">GEMINI LIVE</span>
+      </div>
+      <div id="shelfAiBody" style="font-size:13.5px;color:#141414;line-height:1.7;white-space:pre-wrap;"></div>
+    </div>
+    <div class="pill-row no-print" id="shelfTabs" style="margin-bottom:16px;">
+      <button type="button" class="pill is-active" data-st="all">全部</button>
+      <button type="button" class="pill" data-st="active">在用中</button>
+      <button type="button" class="pill" data-st="wishlist">待购 / 未开封</button>
+      <button type="button" class="pill" data-st="finished">已空瓶 / 停用</button>
+    </div>
+    <div id="shelfList" class="grid-3"></div>
+    <div class="print-only" id="printShelfView"></div>
+  </div>
+</section>
+
+</main>
+
+<section class="band" id="deShelfAnalytics" style="padding:28px 0;border-top:1px solid #D6D6D6;">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+      <div>
+        <h2 style="margin:0;font-size:20px;color:#141414;">早晚护肤排班打卡表 & 维 A 耐受日历</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:#6D6D6D;">自动读取你的「在用中」护肤柜生成 7 天皮肤周期表，点勾打卡记录连续天数与耐受反馈。</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <select id="deCycleMode" aria-label="选择耐受节奏" style="padding:6px 10px;border:1px solid #B8B8B8;background:#FFFFFF;font-size:12.5px;color:#141414;">
+          <option value="beginner">新手保守（每周 2 晚维 A）</option>
+          <option value="balanced" selected>均衡进阶（刷酸 + 维 A + 修护循环）</option>
+          <option value="advanced">耐受进阶（隔晚维 A）</option>
+        </select>
+        <button type="button" id="deCycleAiBtn" style="padding:5px 11px;border:1px solid #57068C;background:#F7F5FA;color:#330662;font-size:12px;font-weight:700;cursor:pointer;">✦ AI 按我肤况调排班</button>
+        <span id="deStreakBadge" style="padding:5px 11px;background:#57068C;color:#FFFFFF;font-size:12px;font-weight:700;">已连续打卡 0 天</span>
+      </div>
+    </div>
+    <div id="deCycleAiOut" style="display:none;margin-bottom:12px;padding:12px 15px;background:#F7F5FA;border:1px solid #EEE6F3;border-left:4px solid #57068C;font-size:13px;line-height:1.65;color:#141414;white-space:pre-wrap;"></div>
+    <div id="deCycleGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;"></div>
+    <div style="margin-top:28px;padding-top:22px;border-top:1px solid #EEE6F3;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:20px;color:#141414;">护肤月账单与成本复盘</h2>
+        <span id="deBillTotal" style="font-size:13px;color:#57068C;font-weight:700;"></span>
+      </div>
+      <div id="deBillBars" style="display:grid;gap:10px;"></div>
+      <div id="deBillInsights" style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;"></div>
+    </div>
+  </div>
+</section>
+<script id="de-shelf-v21-js">
+(function(){
+  var SHELF_KEY = 'de_my_shelf_v1';
+  var LOG_KEY = 'de_cycle_log_v1';
+  var DAYS = ['周一','周二','周三','周四','周五','周六','周日'];
+
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function getActive(){
+    try { return JSON.parse(localStorage.getItem(SHELF_KEY)||'[]').filter(function(x){ return x.status === 'active'; }); }
+    catch(e){ return []; }
+  }
+  function isoWeekKey(){
+    var d = new Date();
+    var tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var dayNum = tmp.getUTCDay() || 7;
+    tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+    var yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+    var weekNo = Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+    return tmp.getUTCFullYear() + '-W' + String(weekNo).padStart(2, '0');
+  }
+  function getAllLogs(){
+    try {
+      var raw = JSON.parse(localStorage.getItem(LOG_KEY)||'{}') || {};
+      // 兼容旧版平铺键名：迁移至当前自然周
+      var wk = isoWeekKey();
+      if (!raw._version && (raw['周一'] || raw['周二'] || raw['周三'] || raw['周四'] || raw['周五'] || raw['周六'] || raw['周日'])) {
+        var migrated = { _version: 2 };
+        migrated[wk] = raw;
+        localStorage.setItem(LOG_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+      if (!raw._version) raw._version = 2;
+      return raw;
+    } catch(e){ return { _version: 2 }; }
+  }
+  function getLog(){
+    var all = getAllLogs();
+    var wk = isoWeekKey();
+    return all[wk] || {};
+  }
+  function saveLog(weekObj){
+    var all = getAllLogs();
+    all[isoWeekKey()] = weekObj;
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(all)); } catch(e){}
+  }
+
+  function catOf(x){
+    var h = ((x.slot||'') + ' ' + (x.name||'') + ' ' + (x.actives||'')).toLowerCase();
+    if (/spf|防晒|sun/.test(h)) return '防晒防护';
+    if (/retinol|retinal|维\s*a|a醇|a醛|补骨脂/.test(h)) return '维A抗老';
+    if (/ascorbic|维\s*c|抗氧|麦角硫因|阿魏|早c/.test(h)) return '抗氧维C';
+    if (/果酸|水杨酸|aha|bha|乙醇酸|杏仁酸/.test(h)) return '酸类角质';
+    if (/修护|屏障|积雪草|神经酰胺|b5|泛红|玻色因|保湿|面霜/.test(h)) return '修护保湿';
+    return '其他';
+  }
+  function costOf(x){
+    if (x.monthly_cost && x.monthly_cost > 0) return Number(x.monthly_cost);
+    var cat = window.FULL_CATALOG || [];
+    for (var i=0;i<cat.length;i++) if (cat[i].id === x.id && cat[i].monthly_cost) return Number(cat[i].monthly_cost);
+    return 0;
+  }
+
+  function renderCycle(){
+    var grid = document.getElementById('deCycleGrid');
+    var badge = document.getElementById('deStreakBadge');
+    var modeEl = document.getElementById('deCycleMode');
+    if (!grid || !modeEl) return;
+    var mode = modeEl.value || 'balanced';
+    var active = getActive();
+    var byCat = { '防晒防护':[], '抗氧维C':[], '维A抗老':[], '酸类角质':[], '修护保湿':[], '其他':[] };
+    active.forEach(function(x){ byCat[catOf(x)].push(x.name || x.brand || '单品'); });
+
+    var plan = mode === 'beginner'
+      ? ['修护夜','维A夜','修护夜','修护夜','维A夜','修护夜','修护夜']
+      : (mode === 'advanced'
+        ? ['维A夜','修护夜','维A夜','修护夜','维A夜','酸类/维A','修护夜']
+        : ['刷酸夜','维A夜','修护夜','修护夜','维A夜','修护夜','修护夜']);
+
+    var amLine = (byCat['抗氧维C'][0] ? byCat['抗氧维C'][0] + ' → ' : '温和洁面 → ') + (byCat['防晒防护'][0] || '足量防晒 SPF30+');
+    var log = getLog();
+    var todayIdx = (new Date().getDay() + 6) % 7;
+
+    // v50: Closed-loop adaptive downgrade from real tolerance feedback (微刺痛 / 泛红脱皮)
+    var adaptedNote = [];
+    for (var di = 0; di < DAYS.length; di++){
+      var fbDay = (log[DAYS[di]] && log[DAYS[di]].fb) || '';
+      if (fbDay === '微刺痛' || fbDay === '泛红脱皮'){
+        for (var k = 1; k <= (fbDay === '泛红脱皮' ? 2 : 1); k++){
+          if (di + k < DAYS.length && plan[di + k] !== '修护夜'){
+            plan[di + k] = '修护缓冲夜';
+            adaptedNote.push(DAYS[di] + fbDay + '→' + DAYS[di+k] + '降频');
+          }
+        }
+      }
+    }
+
+    var streak = 0;
+    Object.keys(log).forEach(function(k){ if (log[k] && log[k].done) streak++; });
+    if (badge){
+      badge.textContent = isoWeekKey() + ' · 本周已打卡 ' + streak + ' / 7 天' + (adaptedNote.length ? ' · 已自动降频: ' + adaptedNote.join(' / ') : '');
+    }
+
+    grid.innerHTML = DAYS.map(function(day, i){
+      var night = plan[i];
+      var rec = log[day] || {};
+      var isToday = i === todayIdx;
+      var pmProd = night.indexOf('维A') >= 0 ? (byCat['维A抗老'][0] || '维A精华（低频）')
+        : (night.indexOf('刷酸') >= 0 ? (byCat['酸类角质'][0] || '温和酸类 / 跳过改为修护') : (byCat['修护保湿'][0] || '屏障修护面霜'));
+      var bg = rec.done ? '#F7F5FA' : '#FFFFFF';
+      var bd = isToday ? '#57068C' : (rec.done ? '#AB82C5' : '#D6D6D6');
+      var fb = rec.fb || '稳妥';
+      return '<div style="background:'+bg+';border:1px solid '+bd+';border-top:3px solid '+(night==='修护夜'?'#7B5AA6':'#57068C')+';padding:11px;display:flex;flex-direction:column;gap:6px;font-size:12px;">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#141414;">'+day+(isToday?' · 今天':'')+'</strong><span style="font-size:11px;color:#57068C;font-weight:700;">'+night+'</span></div>'
+        + '<div style="color:#6D6D6D;line-height:1.4;">☀ '+esc(amLine.slice(0,22))+'</div>'
+        + '<div style="color:#333333;line-height:1.4;">🌙 '+esc(pmProd.slice(0,22))+'</div>'
+        + '<div style="margin-top:auto;display:flex;gap:4px;align-items:center;">'
+          + '<button type="button" data-day="'+day+'" class="de-cyc-chk" style="flex:1;padding:4px 6px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #57068C;background:'+(rec.done?'#57068C':'#FFFFFF')+';color:'+(rec.done?'#FFFFFF':'#330662')+';">'+(rec.done?'✓ 已打卡':'打卡')+'</button>'
+          + '<select data-day="'+day+'" class="de-cyc-fb" aria-label="耐受反馈" style="padding:3px 2px;font-size:11px;border:1px solid #D6D6D6;background:#FFFFFF;color:#333333;">'
+            + '<option'+(fb==='稳妥'?' selected':'')+'>稳妥</option>'
+            + '<option'+(fb==='微刺痛'?' selected':'')+'>微刺痛</option>'
+            + '<option'+(fb==='泛红脱皮'?' selected':'')+'>泛红脱皮</option>'
+          + '</select>'
+        + '</div></div>';
+    }).join('');
+
+    grid.querySelectorAll('.de-cyc-chk').forEach(function(btn){
+      btn.onclick = function(){
+        var d = btn.getAttribute('data-day');
+        var l = getLog();
+        l[d] = l[d] || { fb: '稳妥' };
+        l[d].done = !l[d].done;
+        saveLog(l);
+        renderCycle();
+      };
+    });
+    grid.querySelectorAll('.de-cyc-fb').forEach(function(sel){
+      sel.onchange = function(){
+        var d = sel.getAttribute('data-day');
+        var l = getLog();
+        l[d] = l[d] || { done: false };
+        l[d].fb = sel.value;
+        saveLog(l);
+      };
+    });
+  }
+
+  function renderBill(){
+    var bars = document.getElementById('deBillBars');
+    var totEl = document.getElementById('deBillTotal');
+    var ins = document.getElementById('deBillInsights');
+    if (!bars || !totEl || !ins) return;
+    var active = getActive();
+    if (!active.length){
+      totEl.textContent = '暂无在用产品';
+      bars.innerHTML = '<div style="padding:14px;background:#F7F5FA;border:1px solid #EEE6F3;font-size:13px;color:#6D6D6D;">先去品牌页或 AI 抽屉把在用产品加入护肤柜，这里会自动算出月度/年度投入分布与重复功能提醒。</div>';
+      ins.innerHTML = '';
+      return;
+    }
+    var groups = {};
+    var counts = {};
+    var total = 0;
+    var bestVal = null;
+    active.forEach(function(x){
+      var c = catOf(x);
+      var m = costOf(x);
+      groups[c] = (groups[c] || 0) + m;
+      counts[c] = (counts[c] || 0) + 1;
+      total += m;
+      if (m > 0 && (!bestVal || m < bestVal.cost)) bestVal = { name: x.name || x.brand, cost: m, cat: c };
+    });
+    totEl.textContent = '月均约 ¥' + Math.round(total).toLocaleString() + ' · 折合年账约 ¥' + Math.round(total * 12).toLocaleString();
+    var keys = Object.keys(groups).sort(function(a,b){ return groups[b] - groups[a]; });
+    var shades = ['#57068C','#702B9D','#7B5AA6','#8900E1','#AB82C5','#6D6D6D'];
+    bars.innerHTML = keys.map(function(k, idx){
+      var val = Math.round(groups[k]);
+      var pct = total > 0 ? Math.round(groups[k] / total * 100) : 0;
+      return '<div class="de-bill-row">'
+        + '<strong style="color:#141414;">'+k+' ('+counts[k]+')</strong>'
+        + '<div class="de-bill-track"><div style="height:100%;width:'+pct+'%;background:'+shades[idx % shades.length]+';"></div></div>'
+        + '<span class="de-bill-amt">¥'+val+'/月 · '+pct+'%</span>'
+      + '</div>';
+    }).join('');
+
+    var cards = [];
+    if (bestVal) {
+      cards.push('<div style="padding:12px 14px;background:#F7F5FA;border:1px solid #EEE6F3;border-left:3px solid #57068C;font-size:12.5px;line-height:1.55;"><strong>省钱担当 · </strong>'+esc(bestVal.name)+'（'+bestVal.cat+'）月均仅 <strong>¥'+Math.round(bestVal.cost)+'</strong>，是当前在用里最扛打的性价比单品。</div>');
+    }
+    var dupCats = Object.keys(counts).filter(function(k){ return k !== '其他' && k !== '修护保湿' && counts[k] >= 2; });
+    if (dupCats.length) {
+      cards.push('<div style="padding:12px 14px;background:#F7F5FA;border:1px solid #D6D6D6;border-left:3px solid #8900E1;font-size:12.5px;line-height:1.55;"><strong>重复功能提醒 · </strong>你在用的 <strong>'+dupCats.join('、')+'</strong> 都有 2 件及以上！可以错开早晚或空瓶后再补，能省下一笔冤枉钱。</div>');
+    } else {
+      cards.push('<div style="padding:12px 14px;background:#FFFFFF;border:1px solid #D6D6D6;font-size:12.5px;line-height:1.55;color:#404040;"><strong>结构评价 · </strong>当前在用功效分布很精简，没有明显同功能堆砌，继续保持。</div>');
+    }
+    ins.innerHTML = cards.join('');
+  }
+
+  function init(){
+    var m = document.getElementById('deCycleMode');
+    if (m) m.onchange = renderCycle;
+    renderCycle();
+    renderBill();
+    window.addEventListener('storage', function(){ renderCycle(); renderBill(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<footer class="site-footer de-footer-v12">
+  <div class="container">
+    <div class="de-ft-grid">
+      <div>
+        <div class="de-ft-brand-head">
+          <span class="de-ft-logo" aria-hidden="true">DE</span>
+          <div>
+            <div class="de-ft-brand-name">循证肌研所</div>
+            <div class="de-ft-brand-sub">DERMA EVIDENCE LAB</div>
+          </div>
+        </div>
+        <p class="de-ft-desc">独立抗衰老护肤循证决策站。基于公开活性剂量、同行评议文献与统一单价（/10mL 或 /10g）整理，价格区分为「官价核验」与「参考估算」。</p>
+        <div class="de-ft-pills">
+          <span class="de-ft-pill">无品牌赞助</span>
+          <span class="de-ft-pill">静态零构建</span>
+          <span class="de-ft-pill">实时汇率同步</span>
+        </div>
+      </div>
+      <div>
+        <h4 class="de-ft-h">核心栏目</h4>
+        <ul class="de-ft-list">
+          <li><a href="./brands.html">品牌图鉴</a></li>
+          <li><a href="./ingredients.html">配方百科与冲突检测</a></li>
+          <li><a href="./dupes.html">智能省钱平替引擎</a></li>
+          <li><a href="./evidence.html">循证文献库</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="de-ft-h">工具与档案</h4>
+        <ul class="de-ft-list">
+          <li><a href="./skin_ai.html">本地 AI 肤况初筛</a></li>
+          <li><a href="./tools.html">决策工作台与比价</a></li>
+          <li><a href="./shelf.html">我的方案档案</a></li>
+          <li><button type="button" class="de-ft-linkbtn" data-open-privacy="1">隐私声明</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="de-ft-h">隐私与数据声明</h4>
+        <div class="de-ft-privacy-card">
+          <ul>
+            <li><strong>人脸零上传：</strong>肤况初筛照片仅在浏览器本地运算与拦截校验，绝不上传或留存原图。</li>
+            <li><strong>档案本地存：</strong>护肤柜、肤质与历史分数仅存本机浏览器，支持随时导出备份或清空。</li>
+            <li><strong>AI 按需联网：</strong>仅在你主动点击问答或拍摄成分表时，发送必要脱敏内容进行解析。</li>
+          </ul>
+          <button type="button" class="de-ft-privacy-btn" data-open-privacy="1">查看完整隐私声明 →</button>
+        </div>
+      </div>
+    </div>
+    <div class="de-ft-clocks" id="deWorldClocks" aria-label="全球主要城市实时时间">
+      <div class="de-wc-item" data-tz="Asia/Shanghai"><span class="de-wc-city"><i class="de-wc-dot" aria-hidden="true"></i>上海 · SHA</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">UTC+8</span></div>
+      <div class="de-wc-item" data-tz="Asia/Tokyo"><span class="de-wc-city">东京 · TYO</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">UTC+9</span></div>
+      <div class="de-wc-item" data-tz="Europe/Paris"><span class="de-wc-city">巴黎 · PAR</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">CET/CEST</span></div>
+      <div class="de-wc-item" data-tz="Europe/London"><span class="de-wc-city">伦敦 · LON</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">GMT/BST</span></div>
+      <div class="de-wc-item" data-tz="America/New_York"><span class="de-wc-city">纽约 · NYC</span><span class="de-wc-time">--:--:--</span><span class="de-wc-meta">EST/EDT</span></div>
+    </div>
+    <div class="de-ft-bottom">
+      <span>© <span class="de-auto-year">2026</span> 循证肌研所 · 内容仅作护肤研究与消费决策参考，不构成医疗诊断。</span>
+      <div class="de-ft-bottom-links">
+        <button type="button" data-open-privacy="1">隐私声明</button>
+        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+/* fx.js — 实时汇率同步（4s 超时熔断 + 6h 缓存 + data/prices.json 离线兜底） */
+(function () {
+  var KEY = "de_fx_cache_v1";
+  var TTL = 6 * 60 * 60 * 1000;
+  var BASE = { CNY: 1, USD: 6.71, GBP: 8.56, CHF: 7.70, JPY: 0.0415, EUR: 7.35 };
+
+  function norm(r) {
+    var o = Object.assign({}, BASE, r || {});
+    if (!o.JPY && o.JPY_100) o.JPY = +(Number(o.JPY_100) / 100).toFixed(6);
+    o.CNY = 1;
+    return o;
+  }
+  function paint(rates, dateStr, isLive, cached) {
+    window.DE_FX = { rates: norm(rates), date: dateStr, isLive: !!isLive, fromCache: !!cached };
+    var lbl = isLive ? "汇率实时同步 · " + dateStr : (cached ? "缓存汇率 · " + dateStr : "基准汇率 · " + dateStr);
+    document.querySelectorAll("[data-fx-status]").forEach(function (el) { el.textContent = lbl; });
+    try { document.dispatchEvent(new CustomEvent("de:fx-ready", { detail: window.DE_FX })); } catch (e) {}
+  }
+  function fetchT(url, ms) {
+    if (typeof AbortController !== "function") return fetch(url);
+    var c = new AbortController();
+    var t = setTimeout(function () { c.abort(); }, ms);
+    return fetch(url, { signal: c.signal }).then(function (r) { clearTimeout(t); return r; }, function (e) { clearTimeout(t); throw e; });
+  }
+  function fallback() {
+    if (typeof fetch !== "function" || location.protocol === "file:") { paint(BASE, "本地基准", false, false); return; }
+    fetchT("./data/prices.json", 3500)
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { paint(d.fx_rates || BASE, d.updated_at || "本地基准", false, false); })
+      .catch(function () { paint(BASE, "本地基准", false, false); });
+  }
+  function init() {
+    try {
+      var c = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (c && c.ts && (Date.now() - c.ts < TTL) && c.rates) { paint(c.rates, c.date, false, true); return; }
+    } catch (e) {}
+    if (typeof fetch !== "function" || location.protocol === "file:") { fallback(); return; }
+    fetchT("https://open.er-api.com/v6/latest/CNY", 4000)
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        if (!d || d.result !== "success" || !d.rates) throw 0;
+        var r = d.rates;
+        var fx = {
+          CNY: 1,
+          USD: r.USD ? +(1 / r.USD).toFixed(4) : BASE.USD,
+          GBP: r.GBP ? +(1 / r.GBP).toFixed(4) : BASE.GBP,
+          CHF: r.CHF ? +(1 / r.CHF).toFixed(4) : BASE.CHF,
+          JPY: r.JPY ? +(1 / r.JPY).toFixed(6) : BASE.JPY,
+          EUR: r.EUR ? +(1 / r.EUR).toFixed(4) : BASE.EUR
+        };
+        var ds = new Date().toISOString().slice(0, 10);
+        try { localStorage.setItem(KEY, JSON.stringify({ ts: Date.now(), rates: fx, date: ds })); } catch (e) {}
+        paint(fx, ds, true, false);
+      })
+      .catch(fallback);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+</script>
+<script>
+/* motion.js — 循证肌研所统一微交互引擎（GPU 优先 / 无障碍降级） */
+(function () {
+  var reduced = false;
+  try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+  // Scroll progress hairline
+  var bar = document.getElementById("scrollProgress");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "scrollProgress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+  }
+  var ticking = false;
+  function updateBar() {
+    var d = document.documentElement;
+    var max = d.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
+  }, { passive: true });
+  updateBar();
+
+  // Desktop-only subtle cursor spotlight on .ed-card
+  var hasHover = false;
+  try { hasHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches; } catch (e) {}
+  if (hasHover && !reduced) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".ed-card") : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px");
+      card.style.setProperty("--my", Math.round(e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  // Gentle scroll reveal with immediate fallback
+  var rev = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    for (var i = 0; i < rev.length; i++) rev[i].classList.add("is-in");
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (ent) {
+        if (ent.isIntersecting) { ent.target.classList.add("is-in"); io.unobserve(ent.target); }
+      });
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 });
+    for (var j = 0; j < rev.length; j++) io.observe(rev[j]);
+  }
+})();
+
+</script>
+<script>
+(function(){
+  var KEY='de_my_shelf_v1';
+  var curFilter='all';
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function guessPao(item){
+    if (item.pao_months) return parseInt(item.pao_months,10) || 12;
+    var txt = ((item.name||'') + ' ' + (item.brand||'')).toLowerCase();
+    if (/左旋|维 ?c|ce ?ferulic|pcf|scf|serum 10/.test(txt)) return 3;
+    if (/视黄|retinal|retinol|alpharet|维 ?a/.test(txt)) return 6;
+    return 12;
+  }
+  function normItem(it){
+    var o = Object.assign({}, it);
+    if (!o.status) o.status = o.opened ? 'active' : 'wishlist';
+    if (!o.pao_months) o.pao_months = guessPao(o);
+    if (typeof o.opened !== 'string') o.opened = '';
+    if (typeof o.note !== 'string') o.note = '';
+    return o;
+  }
+  function load(){
+    try{
+      var cur = JSON.parse(localStorage.getItem(KEY)||'[]');
+      var old = JSON.parse(localStorage.getItem('de_shelf_items')||'[]');
+      if (old && old.length) {
+        old.forEach(function(it){
+          if (it && it.id && !cur.some(function(x){return x.id===it.id;})) {
+            if (!it.status) it.status = it.opened ? 'active' : 'wishlist';
+            if (!it.added_at) it.added_at = new Date().toISOString().slice(0,10);
+            cur.push(it);
+          }
+        });
+        localStorage.setItem(KEY, JSON.stringify(cur));
+        localStorage.removeItem('de_shelf_items');
+      }
+      return cur.map(normItem);
+    }catch(e){return [];}
+  }
+  function save(a){ try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){} }
+  function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function calcFreshness(opened, pao){
+    if (!opened) return { label: '未填写开封日期', detail: '开封后再填写实际日期即可自动倒计时', warn: false, level: 'none' };
+    var d0 = new Date(opened + 'T00:00:00');
+    if (isNaN(d0.getTime())) return { label: '日期格式有误', detail: '请重新选择开封日期', warn: false, level: 'none' };
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var elapsed = Math.floor((today - d0) / 86400000);
+    if (elapsed < 0) return { label: '计划开封日 ' + opened, detail: '距离开封还有 ' + Math.abs(elapsed) + ' 天', warn: false, level: 'future' };
+    var exp = new Date(d0.getTime());
+    exp.setMonth(exp.getMonth() + (parseInt(pao,10)||12));
+    var left = Math.floor((exp - today) / 86400000);
+    var expStr = exp.toISOString().slice(0,10);
+    if (left < 0) return { label: '已超期 ' + Math.abs(left) + ' 天', detail: '已开封 ' + elapsed + ' 天（原建议 ' + expStr + ' 前用完）', warn: true, level: 'expired' };
+    if (left <= 30) return { label: '临期提醒 · 剩 ' + left + ' 天', detail: '已开封 ' + elapsed + ' 天 · 建议 ' + expStr + ' 前用完', warn: true, level: 'soon' };
+    return { label: '保鲜期内 · 剩 ' + left + ' 天', detail: '已开封 ' + elapsed + ' 天 · 建议 ' + expStr + ' 前用完', warn: false, level: 'ok' };
+  }
+  function statusName(st){
+    if (st === 'active') return '在用中';
+    if (st === 'finished') return '已空瓶';
+    return '待购 / 未开封';
+  }
+  function lookupCost(item){
+    if (item.monthly_cost && item.monthly_cost > 0) return item.monthly_cost;
+    var cat = window.FULL_CATALOG || [];
+    for (var i=0;i<cat.length;i++){
+      if (cat[i].id === item.id && cat[i].monthly_cost) return cat[i].monthly_cost;
+    }
+    return 0;
+  }
+  function updateItem(id, patch){
+    var list = load().map(function(x){
+      if (x.id !== id) return x;
+      return Object.assign({}, x, patch);
+    });
+    save(list);
+    window.addEventListener('beforeprint', render);
+  render();
+  }
+  function render(){
+    var all = load();
+    var active = all.filter(function(x){ return x.status === 'active'; });
+    var wish = all.filter(function(x){ return x.status === 'wishlist'; });
+    var done = all.filter(function(x){ return x.status === 'finished'; });
+    var activeTot = active.reduce(function(s,x){ return s + lookupCost(x); }, 0);
+    var wishTot = wish.reduce(function(s,x){ return s + lookupCost(x); }, 0);
+    var warnCnt = active.filter(function(x){ return x.opened && calcFreshness(x.opened, x.pao_months).warn; }).length;
+
+    document.getElementById('shelfSummary').innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;">' +
+        '<div>在用中 <strong style="font-size:20px;">'+active.length+'</strong> 件 · 月均总投入 <strong style="font-size:20px;">¥'+Math.round(activeTot).toLocaleString()+'</strong>（折合年账约 ¥'+Math.round(activeTot*12).toLocaleString()+'）</div>' +
+        '<div style="font-size:13.5px;opacity:.92;">待购 / 未开封 <strong>'+wish.length+'</strong> 件（预估 ¥'+Math.round(wishTot).toLocaleString()+'/月） · 已空瓶 <strong>'+done.length+'</strong> 件' +
+        (warnCnt ? ' · <span style="background:#FFFFFF;color:#57068C;padding:2px 8px;font-weight:800;font-size:12px;">⚠ '+warnCnt+' 件临期/超期</span>' : '') + '</div>' +
+      '</div>';
+
+    document.querySelectorAll('#shelfTabs .pill').forEach(function(b){
+      var st = b.getAttribute('data-st');
+      var cnt = st==='all' ? all.length : (st==='active' ? active.length : (st==='wishlist' ? wish.length : done.length));
+      var base = st==='all' ? '全部' : (st==='active' ? '在用中' : (st==='wishlist' ? '待购 / 未开封' : '已空瓶 / 停用'));
+      b.textContent = base + ' (' + cnt + ')';
+      b.classList.toggle('is-active', st === curFilter);
+    });
+
+    var list = curFilter==='all' ? all : all.filter(function(x){ return x.status === curFilter; });
+    var h = document.getElementById('shelfList');
+    if (!all.length) {
+      h.innerHTML='<div class="ed-card"><h3>档案还是空的</h3><p>去「决策工具 → '+(window.FULL_CATALOG?window.FULL_CATALOG.length:137)+' 品库」、品牌页或 AI 肤况初筛点击「+ 档案」，新导入产品会默认放在「待购 / 未开封」，不虚构开封日期。</p><a class="card-go" href="./tools.html#catalog">立即添加 <span class="arr">→</span></a></div>';
+      return;
+    }
+    if (!list.length) {
+      h.innerHTML='<div class="ed-card"><h3>当前分类暂无产品</h3><p>切换上方筛选标签，或在「全部」里更新产品状态即可。</p></div>';
+      return;
+    }
+    h.innerHTML = list.map(function(x){
+      var mc = lookupCost(x);
+      var fr = x.status === 'active' ? calcFreshness(x.opened, x.pao_months) : null;
+      var badgeBg = x.status === 'active' ? (fr && fr.warn ? '#8900E1' : '#57068C') : (x.status === 'finished' ? '#6D6D6D' : '#EEE6F3');
+      var badgeColor = x.status === 'wishlist' ? '#330662' : '#FFFFFF';
+      var freshHtml = '';
+      if (x.status === 'active') {
+        freshHtml =
+          '<div style="background:#F7F5FA;border:1px solid #D6D6D6;padding:10px 12px;margin:8px 0;font-size:12.5px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+              '<label style="font-weight:700;color:#330662;">实际开封日</label>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<button type="button" class="today-btn" data-id="'+esc(x.id)+'" style="background:#FFFFFF;border:1px solid #57068C;color:#57068C;font-size:11px;font-weight:700;padding:2px 7px;cursor:pointer;">设为今天</button>' +
+                (x.opened ? '<button type="button" class="clr-dt-btn" data-id="'+esc(x.id)+'" style="background:#FFFFFF;border:1px solid #B8B8B8;color:#6D6D6D;font-size:11px;padding:2px 7px;cursor:pointer;">清除</button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+              '<input type="date" class="dt-in" data-id="'+esc(x.id)+'" value="'+esc(x.opened)+'" style="flex:1;min-width:130px;padding:5px 7px;border:1px solid #B8B8B8;font:inherit;font-size:12.5px;">' +
+              '<select class="pao-sel" data-id="'+esc(x.id)+'" aria-label="保鲜月数" style="padding:5px 6px;border:1px solid #B8B8B8;font:inherit;font-size:12px;">' +
+                [3,6,9,12].map(function(m){ return '<option value="'+m+'"'+((parseInt(x.pao_months,10)||12)===m?' selected':'')+'>保鲜 '+m+' 个月</option>'; }).join('') +
+              '</select>' +
+            '</div>' +
+            '<div style="margin-top:6px;font-weight:700;color:'+(fr.warn?'#8900E1':'#330662')+';">'+esc(fr.label)+'</div>' +
+            '<div style="font-size:11.5px;color:#6D6D6D;margin-top:2px;">'+esc(fr.detail)+'</div>' +
+          '</div>';
+      } else if (x.status === 'wishlist') {
+        freshHtml = '<div style="background:#F7F5FA;padding:8px 10px;margin:8px 0;font-size:12px;color:#404040;">尚未开封，暂不计入在用月账单。' + (x.added_at ? '（加入于 '+esc(x.added_at)+'）' : '') + '</div>';
+      } else {
+        freshHtml = '<div style="background:#F2F2F2;padding:8px 10px;margin:8px 0;font-size:12px;color:#6D6D6D;">已归档为空瓶/停用，不计入在用月账单。' + (x.opened ? '（曾开封于 '+esc(x.opened)+'）' : '') + '</div>';
+      }
+      return '<div class="ed-card" style="display:flex;flex-direction:column;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">' +
+          '<span style="display:inline-block;background:'+badgeBg+';color:'+badgeColor+';font-size:11px;font-weight:800;padding:3px 8px;">'+statusName(x.status)+'</span>' +
+          '<select class="st-sel no-print" data-id="'+esc(x.id)+'" aria-label="切换状态" style="padding:3px 6px;border:1px solid #AB82C5;font:inherit;font-size:12px;color:#330662;font-weight:700;">' +
+            '<option value="wishlist"'+(x.status==='wishlist'?' selected':'')+'>待购 / 未开封</option>' +
+            '<option value="active"'+(x.status==='active'?' selected':'')+'>在用中</option>' +
+            '<option value="finished"'+(x.status==='finished'?' selected':'')+'>已空瓶 / 停用</option>' +
+          '</select>' +
+        '</div>' +
+        '<h3 style="margin:0 0 4px;">'+esc(x.name)+'</h3>' +
+        '<p style="margin:0 0 4px;font-size:13px;color:#404040;">'+esc(x.brand)+' · '+(mc ? '约 ¥'+mc+'/月' : (x.unit||'待核验单价'))+'</p>' +
+        freshHtml +
+        '<input type="text" class="note-in no-print" data-id="'+esc(x.id)+'" value="'+esc(x.note)+'" placeholder="备注（如：每周 2 晚 / 敏肌期暂停）" style="width:100%;padding:6px 8px;border:1px solid #D6D6D6;font:inherit;font-size:12px;margin:4px 0 10px;">' +
+        '<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;" class="no-print">' +
+          (x.status==='wishlist' ? '<button type="button" class="pill open-now-btn" data-id="'+esc(x.id)+'" style="padding:4px 10px;font-size:12px;background:#57068C;color:#FFFFFF;border-color:#57068C;">开始使用</button>' : ((x.status==='finished' || (fr && fr.warn)) ? '<a href="./dupes.html?q='+encodeURIComponent(x.brand||x.name||'')+'" style="font-size:12px;font-weight:700;color:#57068C;">找接班平替 →</a>' : '<span></span>')) +
+          '<button type="button" class="pill rm-it" data-id="'+esc(x.id)+'" style="padding:4px 10px;font-size:12px;">移除</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    h.querySelectorAll('.st-sel').forEach(function(sel){ sel.onchange=function(){ updateItem(sel.getAttribute('data-id'), { status: sel.value }); }; });
+    h.querySelectorAll('.open-now-btn').forEach(function(b){ b.onclick=function(){ updateItem(b.getAttribute('data-id'), { status: 'active' }); }; });
+    h.querySelectorAll('.today-btn').forEach(function(b){ b.onclick=function(){ updateItem(b.getAttribute('data-id'), { status: 'active', opened: todayStr() }); }; });
+    h.querySelectorAll('.clr-dt-btn').forEach(function(b){ b.onclick=function(){ updateItem(b.getAttribute('data-id'), { opened: '' }); }; });
+    h.querySelectorAll('.dt-in').forEach(function(inp){ inp.onchange=function(){ updateItem(inp.getAttribute('data-id'), { opened: inp.value || '' }); }; });
+    h.querySelectorAll('.pao-sel').forEach(function(sel){ sel.onchange=function(){ updateItem(sel.getAttribute('data-id'), { pao_months: parseInt(sel.value,10)||12 }); }; });
+    h.querySelectorAll('.note-in').forEach(function(inp){ inp.onchange=function(){
+      var id = inp.getAttribute('data-id');
+      var list = load().map(function(x){ return x.id===id ? Object.assign({}, x, { note: inp.value }) : x; });
+      save(list);
+    }; });
+    h.querySelectorAll('.rm-it').forEach(function(b){ b.onclick=function(){ save(load().filter(function(i){return i.id!==b.getAttribute('data-id');})); render(); }; });
+    var pv = document.getElementById('printShelfView');
+    if (pv) {
+      var aiTxt = (document.getElementById('shelfAiBody') && document.getElementById('shelfAiOut').style.display !== 'none') ? document.getElementById('shelfAiBody').textContent : '';
+      var rowsHtml = all.map(function(x){
+        var mc = lookupCost(x);
+        var fr = x.status==='active' ? calcFreshness(x.opened, x.pao_months) : null;
+        var ftxt = x.status==='active' ? (x.opened ? fr.label + '<br><span style="color:#666;font-size:7.5pt;">' + esc(fr.detail) + '</span>' : '未填开封日') : (x.status==='wishlist' ? '未开封' : '已归档');
+        return '<tr><td><strong>'+esc(x.name)+'</strong><br><span style="color:#666;font-size:7.5pt;">'+esc(x.brand)+'</span></td>' +
+          '<td>'+statusName(x.status)+'</td><td>'+(x.opened?esc(x.opened):'—')+'</td><td>'+ftxt+'</td>' +
+          '<td>'+(mc?'¥'+mc+'/月':'—')+'</td><td>'+(x.note?esc(x.note):'—')+'</td></tr>';
+      }).join('');
+      pv.innerHTML = '<div class="print-doc-head"><div><div class="print-doc-brand">DE 循证肌研所 · DERMA EVIDENCE LAB</div><div class="print-doc-title">个人护肤档案清点与保鲜期报表</div></div><div class="print-doc-meta">打印时间：'+new Date().toLocaleString('zh-CN')+'<br>数据来源：本机浏览器私密档案</div></div>' +
+        '<div class="print-kpi-row"><div class="print-kpi"><div class="print-kpi-lbl">在用中 / 月均总投入</div><div class="print-kpi-val">'+active.length+' 件 · ¥'+Math.round(activeTot).toLocaleString()+'</div></div>' +
+        '<div class="print-kpi"><div class="print-kpi-lbl">折合年度总账（仅计在用）</div><div class="print-kpi-val">¥'+Math.round(activeTot*12).toLocaleString()+'</div></div>' +
+        '<div class="print-kpi"><div class="print-kpi-lbl">待购未开封 / 临期提醒</div><div class="print-kpi-val">'+wish.length+' 件 · '+warnCnt+' 项提醒</div></div></div>' +
+        '<table class="print-tbl"><thead><tr><th>产品 / 品牌</th><th>状态</th><th>实际开封日</th><th>保鲜期进度</th><th>预估月耗</th><th>备注</th></tr></thead><tbody>'+(rowsHtml||'<tr><td colspan="6">暂无档案记录</td></tr>')+'</tbody></table>' +
+        (aiTxt ? '<div class="print-shelf-ai"><strong>✦ Gemini AI 护肤柜诊断</strong>\n'+esc(aiTxt)+'</div>' : '') +
+        '<div class="print-doc-foot"><span>本报表仅作个人护肤开封追踪与预算管理，不构成医疗诊断。</span><span>wanghaofuture.github.io/anti-aging</span></div>';
+    }
+  }
+
+  document.querySelectorAll('#shelfTabs .pill').forEach(function(b){
+    b.onclick = function(){ curFilter = b.getAttribute('data-st'); render(); };
+  });
+  var aiBtn = document.getElementById('shelfAiBtn');
+  if (aiBtn) aiBtn.onclick = function(){
+    var all = load();
+    var box = document.getElementById('shelfAiOut');
+    var tag = document.getElementById('shelfAiTag');
+    var body = document.getElementById('shelfAiBody');
+    box.style.display = 'block';
+    if (!all.length) {
+      tag.textContent = '提示';
+      body.textContent = '你的档案目前还是空的，先去 ' + (window.FULL_CATALOG ? window.FULL_CATALOG.length : 137) + ' 品库或品牌页加入几款在用或想买的产品，再来让 Gemini 帮你诊断搭配冲突与精简省钱吧。';
+      return;
+    }
+    tag.textContent = 'GEMINI ANALYZING…';
+    body.textContent = '正在分析你在用与待购清单中的活性成分重叠、早晚冲突与预算分配…';
+    var active = all.filter(function(x){ return x.status === 'active'; });
+    var wish = all.filter(function(x){ return x.status === 'wishlist'; });
+    var lines = function(arr){ return arr.length ? arr.map(function(x){ return x.brand+' '+x.name+'（¥'+lookupCost(x)+'/月'+(x.opened?', 开封:'+x.opened:', 未开封')+(x.note?', 备注:'+x.note:'')+'）'; }).join('；') : '无'; };
+    var prompt = '请帮我诊断以下个人护肤档案（分「成分冲突/重复提醒」「早晚顺序建议」「精简省钱建议」3段，控制在220字内，简明直接）：\n在用中：' + lines(active) + '\n待购/未开封：' + lines(wish);
+    var ctrl = new AbortController();
+    var tmr = setTimeout(function(){ ctrl.abort(); }, 25000);
+    fetch('https://anti-aging-proxy.netlify.app/.netlify/functions/gemini', {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({
+        prompt: prompt,
+        context: (window.DEProfile && DEProfile.contextText ? DEProfile.contextText() : '')
+          + '\n【最近测肤】' + (function(){ try { var sh = JSON.parse(localStorage.getItem('de_skin_history_v1')||'[]'); return sh[0] ? ('红度'+sh[0].red+'/暗沉'+sh[0].dull+'/油光'+sh[0].oil+'/纹理'+sh[0].tex+' ('+sh[0].dt+')') : '暂无记录'; } catch(e){ return '暂无'; } })()
+      }), signal: ctrl.signal
+    }).then(function(r){ return r.json(); }).then(function(j){
+      clearTimeout(tmr);
+      if (j && j.reply) { tag.textContent = 'GEMINI LIVE'; body.textContent = j.reply.trim(); }
+      else { tag.textContent = 'PROXY ERROR'; body.textContent = '代理返回错误：' + (j && j.error ? j.error : '未知错误'); }
+    }).catch(function(err){
+      clearTimeout(tmr);
+      var isTo = err && err.name === 'AbortError';
+      tag.textContent = isTo ? 'TIMEOUT' : 'NETWORK ERROR';
+      body.textContent = isTo ? '连接 Gemini 代理超时（25 秒）。若处于国内直连网络，代理网络可能临时波动，可稍后或切换网络重试。' : '无法连接 Gemini 代理（' + (err && err.message ? err.message : '网络或跨域拦截') + '）。请稍后重试或检查代理服务状态。';
+    });
+  };
+
+  var expB = document.getElementById('expShelfBtn');
+  if (expB) expB.onclick = function(){
+    var payload = {
+      exportedAt: new Date().toISOString(),
+      shelf: load(),
+      profile: window.DEProfile ? DEProfile.load() : {},
+      skinHistory: (function(){ try{ return JSON.parse(localStorage.getItem('de_skin_history_v1')||'[]'); }catch(e){ return []; } })()
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'derma-evidence-backup-' + new Date().toISOString().slice(0,10) + '.json';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  };
+  var impIn = document.getElementById('impShelfIn');
+  if (impIn) impIn.onchange = function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try {
+        var obj = JSON.parse(String(rd.result || '{}'));
+        if (Array.isArray(obj.shelf)) save(obj.shelf);
+        if (obj.profile && window.DEProfile) DEProfile.save(obj.profile);
+        if (Array.isArray(obj.skinHistory)) localStorage.setItem('de_skin_history_v1', JSON.stringify(obj.skinHistory));
+        window.deShelfToast('✓ 已成功恢复档案（' + (Array.isArray(obj.shelf) ? obj.shelf.length : 0) + ' 件产品）！');
+        render();
+      } catch(err) {
+        window.deShelfToast('备份文件格式有误，未能导入，请确认是本站导出的 JSON。');
+      }
+    };
+    rd.readAsText(f);
+    e.target.value = '';
+  };
+
+  document.getElementById('clrShelf').onclick=function(){
+    if (!load().length) return;
+    window.deShelfConfirmDialog('确定清空「我的档案」里的全部产品吗？此操作无法撤销。', function(){ save([]); render(); window.deShelfToast('已清空护肤柜'); });
+  };
+  render();
+})();
+</script>
+<script src="./data/catalog.js"></script>
+<script src="./assets/de_ai_copilot.js?v=80"></script>
+<script id="deProfileScript">
+/* DEProfile — 全站统一本地肤况记忆 + 搜索别名扩展（零上传，仅存本机浏览器） */
+(function(){
+  var PKEY = 'de_user_profile_v1';
+  var SKEY = 'de_my_shelf_v1';
+  var SKIN_MAP = { combo:'混合性', oily:'偏油易痘', dry:'偏干', sens:'敏感脆弱' };
+  var FLAG_MAP = { preg:'备孕/孕哺期', acute:'急性敏感泛红', proc:'近14天光电/刷酸', drug:'在用维A处方药' };
+  function load(){
+    try { return JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch(e){ return {}; }
+  }
+  function save(patch){
+    var cur = load();
+    var next = Object.assign({}, cur, patch || {}, { updatedAt: new Date().toISOString().slice(0,10) });
+    try { localStorage.setItem(PKEY, JSON.stringify(next)); } catch(e){}
+    return next;
+  }
+  function shelfItems(){
+    try { return JSON.parse(localStorage.getItem(SKEY) || '[]') || []; } catch(e){ return []; }
+  }
+  function activeShelf(){
+    return shelfItems().filter(function(x){ return (x.status || (x.opened ? 'active' : 'wishlist')) === 'active'; });
+  }
+  function summaryLabel(){
+    var p = load();
+    var act = activeShelf();
+    var parts = [];
+    if (p.skinType && SKIN_MAP[p.skinType]) parts.push(SKIN_MAP[p.skinType]);
+    if (p.budget) parts.push(p.budget >= 9000 ? '预算不限' : ('¥' + p.budget + '/月'));
+    if (p.redFlags && p.redFlags.length) parts.push('红线:' + p.redFlags.length);
+    if (act.length) parts.push('在用' + act.length + '件');
+    return parts.join(' · ');
+  }
+  function contextText(){
+    var p = load();
+    var lines = [];
+    if (p.skinType && SKIN_MAP[p.skinType]) lines.push('用户肤质：' + SKIN_MAP[p.skinType]);
+    if (p.budget) lines.push('每月预算上限：' + (p.budget >= 9000 ? '不限' : ('¥' + p.budget)));
+    if (p.tolerance) lines.push('维A耐受阶段：' + p.tolerance);
+    if (p.redFlags && p.redFlags.length) {
+      lines.push('安全红线：' + p.redFlags.map(function(k){ return FLAG_MAP[k] || k; }).join('、'));
+    }
+    var act = activeShelf();
+    if (act.length) {
+      lines.push('当前在用护肤品：' + act.slice(0, 8).map(function(x){ return (x.brand||'') + ' ' + (x.name||''); }).join('；'));
+    }
+    return lines.join('\n');
+  }
+  var ALIASES = {
+    'a醇':['视黄醇','retinol','维a'],
+    'va':['维 a','维a','视黄醇','视黄醛','retinol','retinal'],
+    'a醛':['视黄醛','retinal','cr'],
+    'vc':['维 c','维c','左旋 c','左旋c','vitamin c','cef','pcf'],
+    '早c':['维 c','维c','左旋 c','cef','pcf','scf'],
+    'vb3':['烟酰胺','niacinamide'],
+    'b3':['烟酰胺','niacinamide'],
+    'b5':['泛醇','积雪草','cicaplast'],
+    '黑绷带':['re-plasty','玻色因','赫莲娜'],
+    '白绷带':['re-plasty day','玻色因','赫莲娜'],
+    '小棕瓶':['anr','特润修护','雅诗兰黛'],
+    '红宝石':['珀莱雅','环肽'],
+    '双抗':['珀莱雅','麦角硫因'],
+    '色修':['phyto corrective','修丽可'],
+    'cef':['c e ferulic','修丽可','左旋 c'],
+    'pcf':['phloretin','修丽可'],
+    'scf':['silymarin','修丽可'],
+    '补骨脂酚':['bakuchiol'],
+    '蓝铜':['ghk','铜肽','胜肽'],
+    '玻色因':['pro-xylane','普拉西因']
+  };
+  function expandQuery(rawQ){
+    var q = String(rawQ || '').trim().toLowerCase();
+    if (!q) return [];
+    var out = [q];
+    Object.keys(ALIASES).forEach(function(k){
+      if (q === k || q.indexOf(k) >= 0) {
+        ALIASES[k].forEach(function(a){ if (out.indexOf(a) < 0) out.push(a); });
+      }
+    });
+    return out;
+  }
+  window.DEProfile = {
+    load: load, save: save, shelfItems: shelfItems, activeShelf: activeShelf,
+    summaryLabel: summaryLabel, contextText: contextText, expandQuery: expandQuery,
+    SKIN_MAP: SKIN_MAP, FLAG_MAP: FLAG_MAP
+  };
+})();
+</script>
+
+<script id="v12-privacy-modal-js">
+(function(){
+  if (document.getElementById('dePrivacyBackdrop')) return;
+  var bd = document.createElement('div');
+  bd.id = 'dePrivacyBackdrop';
+  bd.setAttribute('role', 'dialog');
+  bd.setAttribute('aria-modal', 'true');
+  bd.setAttribute('aria-label', '隐私声明与数据边界');
+  bd.innerHTML =
+    '<div id="dePrivacyModal">' +
+      '<div class="pv-head"><h3>隐私声明与数据边界</h3><button type="button" class="pv-close" id="pvCloseBtn" aria-label="关闭">×</button></div>' +
+      '<div class="pv-body">' +
+        '<h4>1. 人脸照片本地处理（零上传）</h4>' +
+        '<p>在「本地 AI 肤况初筛」页面上传的照片仅在你的浏览器内存中完成人脸校验与五区光学像素计算，<strong>不会上传至本站或任何第三方服务器</strong>，关闭页面后即刻释放。</p>' +
+        '<h4>2. 个人档案与护肤柜存储</h4>' +
+        '<p>你的肤质偏好、护肤柜清单、开封日期、备份笔记及历次纯数值光学评分，仅保存在当前设备的浏览器本地存储（localStorage）中。本站不设账户系统、不建后台数据库、不追踪跨站行为。</p>' +
+        '<ul><li>你可以在「我的方案档案」随时<strong>导出 JSON 备份</strong>或<strong>一键清空所有本地数据</strong>。</li></ul>' +
+        '<h4>3. 主动触发的联网与 AI 能力</h4>' +
+        '<p>仅当你主动发起 AI 助手问答、点击文献/肤况/护肤柜深度解读，或使用「拍瓶身 INCI 成分表」功能时，必要的文字问题、数值指标或经浏览器压缩后的成分表图片才会通过加密 HTTPS 请求转发至代理接口以获取实时分析结果。</p>' +
+        '<h4>4. 免责声明与内容边界</h4>' +
+        '<p>本站信息均基于公开产品成分资料、公开价格折算与同行评议文献整理，不接受品牌赞助。所有分析、评分与方案仅作日常护肤研究与消费决策参考，不构成医疗诊断或处方建议；如存在急性皮炎、严重敏红、孕哺期或处方用药情况，请优先咨询皮肤科医师。</p>' +
+      '</div>' +
+      '<div class="pv-foot"><span>更新日期：2026 年 12 月</span><button type="button" class="pv-ok" id="pvOkBtn">我已了解</button></div>' +
+    '</div>';
+  document.body.appendChild(bd);
+  function openPv(){ bd.classList.add('is-open'); document.body.classList.add('de-drawer-open'); }
+  function closePv(){ bd.classList.remove('is-open'); document.body.classList.remove('de-drawer-open'); }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-open-privacy]') : null;
+    if (t){ e.preventDefault(); openPv(); }
+  });
+  bd.addEventListener('click', function(e){ if (e.target === bd) closePv(); });
+  document.getElementById('pvCloseBtn').addEventListener('click', closePv);
+  document.getElementById('pvOkBtn').addEventListener('click', closePv);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bd.classList.contains('is-open')) closePv(); });
+})();
+</script>
+<script id="v12-auto-year">(function(){var y=new Date().getFullYear();document.querySelectorAll(".de-auto-year").forEach(function(el){el.textContent=y;});})();</script>
+
+<script id="v13-world-clocks-js">
+(function(){
+  var wrap = document.getElementById('deWorldClocks');
+  if (!wrap) return;
+  var items = wrap.querySelectorAll('.de-wc-item[data-tz]');
+  function tick(){
+    var now = new Date();
+    items.forEach(function(el){
+      var tz = el.getAttribute('data-tz');
+      try {
+        var tStr = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+        var dStr = new Intl.DateTimeFormat('zh-CN', { timeZone: tz, month: '2-digit', day: '2-digit', weekday: 'short' }).format(now);
+        var tEl = el.querySelector('.de-wc-time');
+        var mEl = el.querySelector('.de-wc-meta');
+        if (tEl) tEl.textContent = tStr;
+        if (mEl) mEl.textContent = dStr;
+      } catch(e){}
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+
+
+<script id="v16-shelf-audit-js">
+(function(){
+  function runShelfAudit(){
+    var box = document.getElementById('shelfAuditBox');
+    if (!box) return;
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]'); } catch(e){}
+    var active = list.filter(function(x){ return (x.status || 'active') === 'active'; });
+    if (!active.length){
+      box.style.display = 'none';
+      return;
+    }
+    var CAT = window.FULL_CATALOG || [];
+    var byId = {};
+    CAT.forEach(function(p){ byId[p.id] = p; });
+    var va = [], acids = [], vc = [], copper = [], spf = [], barrier = [];
+    active.forEach(function(it){
+      var p = byId[it.id] || {};
+      var tags = p.tags || [];
+      var txt = ((it.name||'') + ' ' + (p.actives||'')).toLowerCase();
+      if (tags.indexOf('维 A 衍生物') >= 0 || /视黄|a醇|a醛|retinol|retinal|alpharet/.test(txt)) va.push(it.name);
+      if (tags.indexOf('角质酸类') >= 0 || /果酸|水杨酸|杏仁酸|甘醇酸|aha|bha/.test(txt)) acids.push(it.name);
+      if (tags.indexOf('维 C 抗氧化') >= 0 || /左旋\s*c|原型\s*c|维\s*c|cef|pcf|ascorb/.test(txt)) vc.push(it.name);
+      if (/蓝铜|ghk-cu|铜胜肽/.test(txt)) copper.push(it.name);
+      if (tags.indexOf('广谱防晒') >= 0 || /防晒|spf|盾护/.test(txt)) spf.push(it.name);
+      if (tags.indexOf('屏障修护') >= 0 || /神经酰胺|b5|泛醇|积雪草|2:4:2|修护霜/.test(txt)) barrier.push(it.name);
+    });
+    var alerts = [];
+    if (va.length >= 2) alerts.push('<span class="sa-warn">⚠ 猛药叠用提醒：</span>当前在用 ' + va.length + ' 款维 A 类产品（' + va.slice(0,2).join('、') + '），建议隔晚轮换或留一支过渡，别同晚叠涂。');
+    if (va.length >= 1 && acids.length >= 1) alerts.push('<span class="sa-warn">⚠ 刺激冲突提醒：</span>同时在用维 A（' + va[0] + '）与酸类（' + acids[0] + '），切勿同晚叠加，建议错开日期。');
+    if (vc.length >= 1 && copper.length >= 1) alerts.push('<span class="sa-warn">⚠ pH 失活提醒：</span>同时在用维 C（' + vc[0] + '）与蓝铜胜肽（' + copper[0] + '），建议早 C 晚铜肽分时段使用。');
+    if (va.length >= 1 && !spf.length) alerts.push('<span class="sa-warn">⚠ 流程缺口：</span>你已经在用维 A，但在用清单里还没填「广谱防晒」。刷 A 不防晒极易反黑泛红，建议补录防晒单品！');
+    if (!barrier.length) alerts.push('💡 <strong>备件建议：</strong>在用清单里暂无明确「屏障修护」面霜，换季或刷 A 刺痛期建议备一支温和修护霜兜底。');
+
+    box.style.display = 'block';
+    if (!alerts.length){
+      box.innerHTML = '<div class="sa-head"><strong>✦ 护肤柜自动体检 · 在用 ' + active.length + ' 件</strong><span class="sa-ok">✓ 结构健康</span></div><div>当前在用清单未检测到明显成分冲突或防晒缺口，稳得一批！记得按开封日期留意 PAO 新鲜度。</div>';
+    } else {
+      box.innerHTML = '<div class="sa-head"><strong>✦ 护肤柜自动体检 · 发现 ' + alerts.length + ' 条提醒</strong><span style="font-size:11.5px;color:#6D6D6D;">仅扫描「在用中」单品</span></div><ul class="sa-list">' + alerts.map(function(a){ return '<li>' + a + '</li>'; }).join('') + '</ul>';
+    }
+  }
+  runShelfAudit();
+  // Re-run automatically when user updates shelf controls
+  document.addEventListener('change', function(){ setTimeout(runShelfAudit, 80); });
+  document.addEventListener('click', function(e){
+    if (e.target && (e.target.matches('button') || e.target.closest('button'))) setTimeout(runShelfAudit, 120);
+  });
+})();
+</script>
+
+
+<style>
+.de-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background:#141414;color:#FFFFFF;border-left:4px solid #8900E1;padding:11px 18px;font-size:13px;font-weight:600;z-index:10020;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:90vw;}
+.de-toast.is-show{opacity:1;transform:translateX(-50%) translateY(0);}
+.de-cmodal-mask{position:fixed;inset:0;background:rgba(17,17,20,.58);z-index:10010;display:none;align-items:center;justify-content:center;padding:16px;}
+.de-cmodal-mask.is-open{display:flex;}
+.de-cmodal-box{background:#FFFFFF;border-top:4px solid #57068C;max-width:400px;width:100%;padding:22px 24px;box-shadow:0 16px 40px rgba(0,0,0,.26);}
+.de-cmodal-box h3{margin:0 0 8px;font-size:16px;color:#141414;}
+.de-cmodal-box p{margin:0 0 18px;font-size:13.5px;color:#404040;line-height:1.6;}
+.de-cmodal-acts{display:flex;justify-content:flex-end;gap:10px;}
+.de-cmodal-acts button{padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid #D6D6D6;background:#FFFFFF;color:#333333;}
+.de-cmodal-acts button.danger{background:#57068C;border-color:#57068C;color:#FFFFFF;}
+</style>
+<div id="deShelfToast" class="de-toast" role="status" aria-live="polite"></div>
+<div id="deShelfConfirm" class="de-cmodal-mask" role="dialog" aria-modal="true" aria-labelledby="deShelfConfirmTitle">
+  <div class="de-cmodal-box">
+    <h3 id="deShelfConfirmTitle">确认操作</h3>
+    <p id="deShelfConfirmMsg"></p>
+    <div class="de-cmodal-acts">
+      <button type="button" id="deShelfConfirmCancel">取消</button>
+      <button type="button" id="deShelfConfirmOk" class="danger">确定清空</button>
+    </div>
+  </div>
+</div>
+<script>
+window.deShelfToast = function(msg){
+  var el = document.getElementById('deShelfToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('is-show');
+  clearTimeout(window._deToastT);
+  window._deToastT = setTimeout(function(){ el.classList.remove('is-show'); }, 2600);
+};
+window.deShelfConfirmDialog = function(msg, onOk){
+  var mask = document.getElementById('deShelfConfirm');
+  var msgEl = document.getElementById('deShelfConfirmMsg');
+  var okBtn = document.getElementById('deShelfConfirmOk');
+  var cancelBtn = document.getElementById('deShelfConfirmCancel');
+  if (!mask || !msgEl || !okBtn || !cancelBtn){ if(onOk) onOk(); return; }
+  msgEl.textContent = msg;
+  mask.classList.add('is-open');
+  var close = function(){ mask.classList.remove('is-open'); };
+  cancelBtn.onclick = close;
+  mask.onclick = function(e){ if (e.target === mask) close(); };
+  okBtn.onclick = function(){ close(); if (onOk) onOk(); };
+};
+</script>
+
+
+
+
+
+
+
+<script src="./assets/de_v21_shared.js?v=80" defer></script>
+
+<script id="de-cycle-ai-js">
+(function(){
+  var btn = document.getElementById('deCycleAiBtn');
+  var out = document.getElementById('deCycleAiOut');
+  if (!btn || !out) return;
+  var PROXY = 'https://anti-aging-proxy.netlify.app/.netlify/functions/gemini';
+  btn.onclick = function(){
+    var active = [];
+    try { active = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]').filter(function(x){ return x.status === 'active'; }); } catch(e){}
+    var skin = '暂无测肤记录';
+    try {
+      var sh = JSON.parse(localStorage.getItem('de_skin_history_v1') || '[]');
+      if (sh.length && sh[0]) {
+        var l = sh[0];
+        skin = '红度 ' + (l.red ?? l.redScore ?? '-') + '/100，暗沉 ' + (l.dull ?? l.dullScore ?? '-') + '/100，油光 ' + (l.oil ?? l.oilScore ?? '-') + '/100，纹理 ' + (l.tex ?? l.texScore ?? '-') + '/100';
+      }
+    } catch(e){}
+    var fbs = [];
+    try {
+      var logs = JSON.parse(localStorage.getItem('de_cycle_log_v1') || '{}');
+      Object.keys(logs).forEach(function(wk){
+        if (wk === '_version' || typeof logs[wk] !== 'object') return;
+        Object.keys(logs[wk]).forEach(function(day){
+          var fb = logs[wk][day] && logs[wk][day].fb;
+          if (fb && fb !== '稳妥') fbs.push(day + ':' + fb);
+        });
+      });
+    } catch(e){}
+    var mode = (document.getElementById('deCycleMode') || {}).value || 'balanced';
+    var listTxt = active.length ? active.map(function(x){ return (x.brand||'')+' '+(x.name||'')+'（'+(x.actives||x.slot||'')+'）'; }).join('；') : '尚未添加在用产品';
+    out.style.display = 'block';
+    out.textContent = '搭子 AI 正在结合你的护肤柜、测肤数值和耐受反馈调整本周排班…';
+    btn.disabled = true;
+    var ctrl = new AbortController();
+    var tmr = setTimeout(function(){ ctrl.abort(); }, 20000);
+    fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({
+        prompt: '请根据以下信息，用接地气的大白话给出本周 7 天（周一到周日）的精简早晚排班建议 + 1 句避雷提醒（控制在 220 字内，不构成医疗诊断）：\n当前选定模式：' + mode + '\n在用护肤柜：' + listTxt + '\n最近一次光学测肤：' + skin + '\n近期不耐受反馈：' + (fbs.length ? fbs.slice(-6).join('、') : '无（暂稳妥）'),
+        context: '你是循证肌研所的护肤搭子 AI，说话亲和接地气。如果有微刺痛/泛红脱皮或红度偏高，务必主动给维 A 和酸类降频、多排修护夜。'
+      }),
+      signal: ctrl.signal
+    }).then(function(r){ return r.json(); }).then(function(d){
+      clearTimeout(tmr); btn.disabled = false;
+      out.textContent = (d && d.reply) ? d.reply.trim() : 'AI 暂未返回内容，可以先按当前 7 天排班表稳步打卡。';
+    }).catch(function(){
+      clearTimeout(tmr); btn.disabled = false;
+      out.textContent = '暂时连不上 AI 代理，可以先按上方切换档位（新手保守 / 均衡进阶 / 耐受进阶）使用。';
+    });
+  };
+})();
+</script>
+
+
+<script id="v75-shelf-tabs-js">
+(function(){
+  var tabs = document.querySelectorAll('#deShelfTabs .de-ws-tab');
+  var sMain = document.querySelector('#main > section.band');
+  var sAna = document.getElementById('deShelfAnalytics');
+  if (!tabs.length || !sMain || !sAna) return;
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mode = btn.getAttribute('data-sh-tab');
+      tabs.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      sMain.classList.toggle('de-ws-panel-hidden', mode === 'analytics');
+      sAna.classList.toggle('de-ws-panel-hidden', mode === 'shelf');
+    });
+  });
+})();
+</script>
+
+<script id="v76-shelf-kpi-js">
+(function(){
+  function refreshShelfKpis(){
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem('de_my_shelf_v1') || '[]'); } catch(e){}
+    if (!Array.isArray(arr)) arr = [];
+    var active = arr.filter(function(x){ return x && x.status === 'active'; });
+    var wish = arr.filter(function(x){ return x && x.status !== 'active'; });
+    var cost = active.reduce(function(sum, x){ return sum + (Number(x.monthly_cost) || 0); }, 0);
+    var cEl = document.getElementById('skCnt');
+    var mEl = document.getElementById('skCost');
+    var wEl = document.getElementById('skWish');
+    if (cEl) cEl.textContent = String(active.length);
+    if (mEl) mEl.textContent = '¥' + Math.round(cost);
+    if (wEl) wEl.textContent = String(wish.length);
+  }
+  refreshShelfKpis();
+  window.addEventListener('storage', refreshShelfKpis);
+  document.addEventListener('click', function(){ setTimeout(refreshShelfKpis, 120); });
+})();
+</script>
+</body>
+</html>
