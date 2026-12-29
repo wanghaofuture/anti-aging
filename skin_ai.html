@@ -877,7 +877,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 </style>
 
 
-<link rel="stylesheet" href="./assets/de_v21_shared.css">
+<link rel="stylesheet" href="./assets/de_v21_shared.css?v=75">
 <style id="v52-swiss-arch-css">
 /* === v53 SITE-HARMONIOUS SWISS EDITORIAL REDESIGN FOR skin_ai.html === */
 :root{
@@ -1468,18 +1468,7 @@ main .band{
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
-<div class="util-strip">
-  <div class="util-in">
-    <div class="util-links">
-      <span class="lbl">按需求直达：</span>
-      <a href="./skin_ai.html">AI 测肤</a>
-      <a href="./tools.html#quiz">新手排方案</a>
-      <a href="./dupes.html">省钱平替</a>
-      <a href="./shelf.html">我的档案</a>
-    </div>
-    <span class="fx-pill" data-fx-status>汇率同步中…</span>
-  </div>
-</div>
+
 <header class="masthead">
   <div class="mast-in">
     <a class="brand-mark" href="./index.html">
@@ -1498,7 +1487,14 @@ main .band{
     </div>
   </section>
 
-  <section class="band">
+  <div class="de-step-bar" id="deSkinSteps" aria-label="测肤流程">
+  <div class="container de-step-in">
+    <div class="de-step is-on" data-step="1"><strong>01</strong><span>上传素颜照</span></div>
+    <div class="de-step" data-step="2"><strong>02</strong><span>肤况与安全偏好</span></div>
+    <div class="de-step" data-step="3"><strong>03</strong><span>五区光学报告</span></div>
+  </div>
+</div>
+<section class="band">
     <div class="container">
       <div class="ai-lab-grid">
         <div class="lab-card">
@@ -4327,6 +4323,23 @@ main .band{
 
 
 
-<script src="./assets/de_v21_shared.js" defer></script>
+<script src="./assets/de_v21_shared.js?v=75" defer></script>
+
+<script id="v75-skin-steps-js">
+(function(){
+  var steps = document.querySelectorAll('#deSkinSteps .de-step');
+  var rep = document.getElementById('reportWrap');
+  if (!steps.length || !rep) return;
+  function sync(){
+    var done = rep.classList.contains('is-show') || getComputedStyle(rep).display !== 'none';
+    steps.forEach(function(el, i){
+      el.classList.toggle('is-on', done ? i === 2 : i === 0);
+    });
+  }
+  sync();
+  var mo = new MutationObserver(sync);
+  mo.observe(rep, { attributes: true, attributeFilter: ['class', 'style'] });
+})();
+</script>
 </body>
 </html>

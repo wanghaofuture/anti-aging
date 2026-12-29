@@ -732,7 +732,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 </style>
 
 
-<link rel="stylesheet" href="./assets/de_v21_shared.css">
+<link rel="stylesheet" href="./assets/de_v21_shared.css?v=75">
 <style id="de-shelf-v25-css">
 .de-bill-row{display:grid;grid-template-columns:92px 1fr 118px;align-items:center;gap:10px;font-size:12.5px;}
 .de-bill-track{height:12px;background:#EEE6F3;overflow:hidden;}
@@ -750,18 +750,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
-<div class="util-strip">
-  <div class="util-in">
-    <div class="util-links">
-      <span class="lbl">按需求直达：</span>
-      <a href="./skin_ai.html">AI 测肤</a>
-      <a href="./tools.html#quiz">新手排方案</a>
-      <a href="./dupes.html">省钱平替</a>
-      <a href="./shelf.html">我的档案</a>
-    </div>
-    <span class="fx-pill" data-fx-status>汇率同步中…</span>
-  </div>
-</div>
+
 <header class="masthead">
   <div class="mast-in">
     <a class="brand-mark" href="./index.html">
@@ -789,6 +778,13 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
     </div>
   </div>
 </section>
+<nav class="de-ws-bar" id="deShelfTabs" aria-label="方案档案视图切换">
+  <div class="container de-ws-tabs" role="tablist">
+    <button type="button" class="de-ws-tab is-active" role="tab" data-sh-tab="all" aria-selected="true"><span class="de-ws-num">01</span>全部视图</button>
+    <button type="button" class="de-ws-tab" role="tab" data-sh-tab="shelf" aria-selected="false"><span class="de-ws-num">02</span>在用护肤柜</button>
+    <button type="button" class="de-ws-tab" role="tab" data-sh-tab="analytics" aria-selected="false"><span class="de-ws-num">03</span>排班与月账单</button>
+  </div>
+</nav>
 <section class="band">
   <div class="container">
     <div id="shelfSummary" style="background:#57068C;color:#FFFFFF;padding:22px 26px;margin-bottom:16px;font-size:14.5px;line-height:1.7;"></div>
@@ -2358,7 +2354,7 @@ window.deShelfConfirmDialog = function(msg, onOk){
 
 
 
-<script src="./assets/de_v21_shared.js" defer></script>
+<script src="./assets/de_v21_shared.js?v=75" defer></script>
 
 <script id="de-cycle-ai-js">
 (function(){
@@ -2414,5 +2410,26 @@ window.deShelfConfirmDialog = function(msg, onOk){
 })();
 </script>
 
+
+<script id="v75-shelf-tabs-js">
+(function(){
+  var tabs = document.querySelectorAll('#deShelfTabs .de-ws-tab');
+  var sMain = document.querySelector('#main > section.band');
+  var sAna = document.getElementById('deShelfAnalytics');
+  if (!tabs.length || !sMain || !sAna) return;
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mode = btn.getAttribute('data-sh-tab');
+      tabs.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      sMain.classList.toggle('de-ws-panel-hidden', mode === 'analytics');
+      sAna.classList.toggle('de-ws-panel-hidden', mode === 'shelf');
+    });
+  });
+})();
+</script>
 </body>
 </html>

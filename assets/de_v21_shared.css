@@ -1375,3 +1375,76 @@ body[data-page="index"] .band {
 @media (max-width: 520px) {
   .de-brand-mag { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* === v75: Site-Wide Polish — 3-Step Skin AI Bar, Brand Tables & Editorial 404 === */
+.de-step-bar {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E6E0EC;
+}
+.de-step-in {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+.de-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-left: 1px solid #E6E0EC;
+  font-size: 12.5px;
+  color: #6D6D6D;
+  font-weight: 600;
+}
+.de-step:first-child { border-left: 0; padding-left: 0; }
+.de-step strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: #F7F5FA;
+  border: 1px solid #D6CBE0;
+  color: #57068C;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.de-step.is-on { color: #14101A; font-weight: 700; }
+.de-step.is-on strong { background: #57068C; border-color: #57068C; color: #FFFFFF; }
+@media (max-width: 640px) {
+  .de-step { padding: 10px 8px; gap: 6px; font-size: 11.5px; }
+  .de-step:first-child { padding-left: 0; }
+}
+
+.de-br-tbl-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 14px;
+  border-top: 1px solid #14101A;
+}
+.de-br-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #FFFFFF;
+}
+.de-br-tbl th {
+  text-align: left;
+  padding: 11px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6D6D6D;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #E6E0EC;
+  white-space: nowrap;
+}
+.de-br-tbl td {
+  padding: 12px;
+  border-bottom: 1px solid #E6E0EC;
+  color: #141414;
+  vertical-align: top;
+  line-height: 1.45;
+}
+.de-br-tbl td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; color: #57068C; }
+.de-br-tbl tr:hover td { background: #FAF8FC; }
