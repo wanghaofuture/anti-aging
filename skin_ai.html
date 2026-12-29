@@ -2853,6 +2853,59 @@ main .band{
     // v50: Persist REAL pixel measurements into local trend history (never saves demo samples or photos)
     if (metrics && metrics.source && metrics.source.indexOf('实测') >= 0 && typeof saveAndRenderHistory === 'function'){
       saveAndRenderHistory(metrics);
+      try {
+      const sumStrip = document.getElementById('rpSummaryStrip');
+      if (sumStrip){
+        sumStrip.style.display = 'grid';
+        const scores = [
+          ['红敏', metrics.redScore],
+          ['暗沉', metrics.dullScore],
+          ['油光', metrics.oilScore],
+          ['纹理', metrics.texScore]
+        ].sort((a,b) => b[1]-a[1]);
+        const codeEl = document.getElementById('rpSumType');
+        const topEl = document.getElementById('rpSumTop');
+        const costEl = document.getElementById('rpSumCost');
+        const safeEl = document.getElementById('rpSumSafe');
+        if (codeEl){
+          const cO = metrics.oilScore >= 58 ? 'O' : 'D';
+          const cS = metrics.redScore >= 55 ? 'S' : 'R';
+          const cP = metrics.dullScore >= 52 ? 'P' : 'N';
+          const cW = metrics.texScore >= 52 ? 'W' : 'T';
+          const zh = (cO==='O'?'油':'干') + (cS==='S'?'敏':'耐') + (cP==='P'?'色':'非') + (cW==='W'?'纹':'紧');
+          codeEl.textContent = cO+cS+cP+cW + ' · ' + zh;
+        }
+        if (topEl) topEl.textContent = scores[0][0] + ' (' + scores[0][1] + ')';
+        if (costEl){
+          const mCost = lastPicked.reduce((s,p) => s + (p.monthly_cost || 0), 0);
+          costEl.textContent = mCost ? ('约 ¥' + mCost + '/月') : '—';
+        }
+        if (safeEl){
+          const anyFlag = ['flagPreg','flagAcute','flagProc','flagDrug','rfPreg','rfAcute','rfProc','rfDrug'].some(id => document.getElementById(id)?.checked) || (Array.isArray(window._activeRedFlags) && window._activeRedFlags.length > 0);
+          safeEl.textContent = anyFlag ? '温和修护模式' : '常规耐受模式';
+        }
+      }
+      let pqaNote = document.getElementById('rpPqaNote');
+      if (!pqaNote && sumStrip && sumStrip.parentNode){
+        pqaNote = document.createElement('div');
+        pqaNote.id = 'rpPqaNote';
+        pqaNote.style.cssText = 'font-size:12px;color:#404040;background:#FFFFFF;border:1px solid #D6D6D6;border-left:3px solid #AB82C5;padding:7px 12px;margin:-10px 0 16px;line-height:1.5;';
+        sumStrip.parentNode.insertBefore(pqaNote, sumStrip.nextSibling);
+      }
+      if (pqaNote){
+        if (metrics.pqa && metrics.pqa.warnings && metrics.pqa.warnings.length){
+          pqaNote.style.display = 'block';
+          pqaNote.textContent = '拍摄提醒：' + metrics.pqa.warnings.join('、') + '。受光线影响，部分分数波动可能偏大，建议在自然光下正脸重拍对比。';
+        } else if (metrics.pqa){
+          pqaNote.style.display = 'block';
+          pqaNote.textContent = '光线条件良好（' + (metrics.zones ? metrics.zones.itaGroup : '正常肤色基线') + '）· 以上结果为手机可见光初筛参考，非皮肤镜诊断。';
+        } else {
+          pqaNote.style.display = 'none';
+        }
+      }
+      const saveBtn = document.getElementById('rpSaveBtn');
+      if (saveBtn){ saveBtn.textContent = '一键存入「我的档案」'; saveBtn.disabled = false; }
+    } catch(_){}
       if (typeof window.deDrawSkinTrend === 'function') window.deDrawSkinTrend();
     }
     reportWrap.style.display = '';
@@ -3203,58 +3256,7 @@ main .band{
       try { localStorage.removeItem(HKEY); } catch(e){}
       saveAndRenderHistory(null);
       if (window.deDrawSkinTrend) window.deDrawSkinTrend();
-    try {
-      const sumStrip = document.getElementById('rpSummaryStrip');
-      if (sumStrip){
-        sumStrip.style.display = 'grid';
-        const scores = [
-          ['红敏', metrics.redScore],
-          ['暗沉', metrics.dullScore],
-          ['油光', metrics.oilScore],
-          ['纹理', metrics.texScore]
-        ].sort((a,b) => b[1]-a[1]);
-        const codeEl = document.getElementById('rpSumType');
-        const topEl = document.getElementById('rpSumTop');
-        const costEl = document.getElementById('rpSumCost');
-        const safeEl = document.getElementById('rpSumSafe');
-        if (codeEl){
-          const cO = metrics.oilScore >= 58 ? 'O' : 'D';
-          const cS = metrics.redScore >= 55 ? 'S' : 'R';
-          const cP = metrics.dullScore >= 52 ? 'P' : 'N';
-          const cW = metrics.texScore >= 52 ? 'W' : 'T';
-          codeEl.textContent = cO + ' ' + cS + ' ' + cP + ' ' + cW;
-        }
-        if (topEl) topEl.textContent = scores[0][0] + ' (' + scores[0][1] + ')';
-        if (costEl){
-          const mCost = lastPicked.reduce((s,p) => s + (p.monthly_cost || 0), 0);
-          costEl.textContent = mCost ? ('约 ¥' + mCost + '/月') : '—';
-        }
-        if (safeEl){
-          const anyFlag = ['flagPreg','flagAcute','flagProc','flagDrug'].some(id => document.getElementById(id)?.checked);
-          safeEl.textContent = anyFlag ? '温和修护模式' : '常规耐受模式';
-        }
-      }
-      let pqaNote = document.getElementById('rpPqaNote');
-      if (!pqaNote && sumStrip && sumStrip.parentNode){
-        pqaNote = document.createElement('div');
-        pqaNote.id = 'rpPqaNote';
-        pqaNote.style.cssText = 'font-size:12px;color:#404040;background:#FFFFFF;border:1px solid #D6D6D6;border-left:3px solid #AB82C5;padding:7px 12px;margin:-10px 0 16px;line-height:1.5;';
-        sumStrip.parentNode.insertBefore(pqaNote, sumStrip.nextSibling);
-      }
-      if (pqaNote){
-        if (metrics.pqa && metrics.pqa.warnings && metrics.pqa.warnings.length){
-          pqaNote.style.display = 'block';
-          pqaNote.textContent = '拍摄提醒：' + metrics.pqa.warnings.join('、') + '。受光线影响，部分分数波动可能偏大，建议在自然光下正脸重拍对比。';
-        } else if (metrics.pqa){
-          pqaNote.style.display = 'block';
-          pqaNote.textContent = '光线条件良好（' + (metrics.zones ? metrics.zones.itaGroup : '正常肤色基线') + '）· 以上结果为手机可见光初筛参考，非皮肤镜诊断。';
-        } else {
-          pqaNote.style.display = 'none';
-        }
-      }
-      const saveBtn = document.getElementById('rpSaveBtn');
-      if (saveBtn){ saveBtn.textContent = '一键存入「我的档案」'; saveBtn.disabled = false; }
-    } catch(_){}
+    
     });
   }
   saveAndRenderHistory(null);

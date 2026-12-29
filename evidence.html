@@ -767,6 +767,22 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
   .ev-kpi { border-bottom: 1px solid #E6E0EC; }
   .ev-search { max-width: 100%; font-size: 16px; }
 }
+
+/* v64: AI badge + Refresh button inside evidence explanation box */
+.ev-ai-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid #E6E0EC; }
+.ev-ai-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px;
+  font-size: 11px; font-weight: 700; background: #57068C; color: #FFFFFF; letter-spacing: .02em;
+}
+.ev-ai-badge.is-loading { background: #7B5AA6; }
+.ev-ai-badge.is-err { background: #14101A; }
+.ev-ai-refresh {
+  background: #FFFFFF; border: 1px solid #D6CBE0; color: #57068C; font-size: 11.5px; font-weight: 700;
+  padding: 2px 8px; min-height: 24px; cursor: pointer; border-radius: 0; font-family: inherit;
+}
+.ev-ai-refresh:hover:not(:disabled) { background: #EEE6F3; border-color: #57068C; }
+.ev-ai-refresh:disabled { opacity: .5; cursor: not-allowed; }
+.ev-ai-text { font-size: 12.5px; line-height: 1.65; color: #222222; white-space: pre-wrap; }
 </style>
 </head>
 <body>
@@ -2130,7 +2146,7 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
 
   function cleanSummary(r){
     var s = String(r.summary || '').trim();
-    if (!s || /已由后台机器人从 PubMed 实时抓取/.test(s)){
+    if (!s || /已由后台机器人|PubMed 实时抓取|未人工改写临床结论/.test(s)){
       return r.pmid ? '点击右侧「大白话解读」或打开 PubMed 原文查看核心研究结论。' : '基础参考资料与公开规格索引。';
     }
     return s;
@@ -2209,7 +2225,13 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
         '<td><span class="ev-fn-tag">' + esc(r._func) + '</span><br><span class="ev-gr-tag' + gCls + '">' + esc(gTxt.slice(0, 12)) + '</span></td>' +
         '<td><div class="ev-title">' + esc(r.title || '未命名文献') + '</div>' +
           '<p class="ev-sum">' + esc(cleanSummary(r)) + '</p>' +
-          '<div class="ev-ai-box' + (cached ? ' is-show' : '') + '" id="evAi_' + idx + '">' + esc(cached) + '</div>' +
+          '<div class="ev-ai-box' + (cached ? ' is-show' : '') + '" id="evAi_' + idx + '">' +
+            '<div class="ev-ai-head">' +
+              '<span class="ev-ai-badge" id="evAiBadge_' + idx + '">✦ AI 真实解读</span>' +
+              '<button type="button" class="ev-ai-refresh" data-ai-refresh="1" data-ai-key="' + esc(key) + '" data-ai-idx="' + idx + '">↻ 刷新解读</button>' +
+            '</div>' +
+            '<div class="ev-ai-text" id="evAiTxt_' + idx + '">' + esc(cached) + '</div>' +
+          '</div>' +
         '</td>' +
         '<td><div style="font-weight:600;color:#141414;">' + esc(r.year || '—') + '</div><div class="ev-meta-line">' + esc(r.journal || r.cat || '公开资料') + '</div>' + (r.pmid ? '<div class="ev-meta-line">PMID ' + esc(r.pmid) + '</div>' : '') + '</td>' +
         '<td>' +
@@ -2219,35 +2241,67 @@ table.ed-tbl tbody tr:hover { background: var(--v-wash); }
       '</tr>';
     }).join('');
 
-    $('evTbody').querySelectorAll('button[data-ai-key]').forEach(function(btn){
-      btn.addEventListener('click', async function(){
-        var idx = Number(btn.getAttribute('data-ai-idx'));
-        var key = btn.getAttribute('data-ai-key');
-        var r = slice[idx];
-        var box = $('evAi_' + idx);
-        if (!r || !box) return;
-        var cached = getAiCache()[key];
-        if (cached){ box.classList.toggle('is-show'); return; }
-        btn.disabled = true;
-        btn.textContent = '解读中…';
-        box.classList.add('is-show');
-        box.textContent = '正在为你提炼核心结论…';
-        var prompt = '请用普通人听得懂的简洁大白话（3 行以内，严禁编造数据），总结这篇文献对日常抗老护肤的实际意义与局限：\n标题：' + (r.title||'') + '\n摘要：' + (r.summary||'无摘要，仅根据标题做保守说明');
-        try {
-          var data = (typeof window.deFetchGemini === 'function')
-            ? await window.deFetchGemini({ prompt: prompt }, { url: PROXY, retries: 2, timeoutMs: 22000 })
-            : await fetch(PROXY, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({prompt:prompt}) }).then(function(x){ return x.json(); });
-          var reply = (data && (data.reply || data.text)) || '';
-          if (!reply) throw new Error('empty');
-          setAiCache(key, reply.trim());
-          box.textContent = reply.trim();
-          btn.textContent = '收起/重看解读';
-        } catch(e){
-          box.textContent = '暂时无法连接 AI 解读，可先点击「看原文」阅读。';
-          btn.textContent = '重试解读';
-        } finally {
-          btn.disabled = false;
+    async function fetchEvAi(idx, key, r, forceRefresh){
+      var box = $('evAi_' + idx);
+      var txtEl = $('evAiTxt_' + idx);
+      var badgeEl = $('evAiBadge_' + idx);
+      var toggleBtn = $('evTbody').querySelector('button[data-ai-key="' + key.replace(/"/g,'\\"') + '"]:not([data-ai-refresh])');
+      var refBtn = $('evTbody').querySelector('button[data-ai-refresh][data-ai-idx="' + idx + '"]');
+      if (!r || !box || !txtEl) return;
+
+      var cached = !forceRefresh ? getAiCache()[key] : '';
+      if (cached){
+        txtEl.textContent = cached;
+        if (badgeEl){ badgeEl.className = 'ev-ai-badge'; badgeEl.textContent = '✦ AI 真实解读 · 已缓存'; }
+        box.classList.toggle('is-show');
+        return;
+      }
+
+      if (toggleBtn){ toggleBtn.disabled = true; toggleBtn.textContent = '解读中…'; }
+      if (refBtn){ refBtn.disabled = true; refBtn.textContent = '刷新中…'; }
+      if (badgeEl){ badgeEl.className = 'ev-ai-badge is-loading'; badgeEl.textContent = '✦ AI 正在解读…'; }
+      box.classList.add('is-show');
+      txtEl.textContent = '正在实时连接 AI 提炼这篇文献的核心结论与局限…';
+
+      var prompt = '请用普通人听得懂的简洁大白话（3 行以内，严禁编造数据，务必完整收尾），总结这篇文献对日常抗老护肤的实际意义与局限：\n标题：' + (r.title||'') + '\n摘要：' + (r.summary||'无摘要，仅根据标题做保守说明');
+      try {
+        var data = (typeof window.deFetchGemini === 'function')
+          ? await window.deFetchGemini({ prompt: prompt }, {
+              url: PROXY, retries: 2, timeoutMs: 24000,
+              onRetry: function(n, total){
+                if (badgeEl) badgeEl.textContent = '✦ AI 重连中 (' + n + '/' + total + ')…';
+              }
+            })
+          : await fetch(PROXY, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({prompt:prompt}) }).then(function(x){ return x.json(); });
+        var reply = (data && (data.reply || data.text)) || '';
+        if (!reply) throw new Error('empty');
+        setAiCache(key, reply.trim());
+        txtEl.textContent = reply.trim();
+        if (badgeEl){
+          badgeEl.className = 'ev-ai-badge';
+          badgeEl.textContent = '✦ AI 真实解读' + (data.truncated ? ' · 可点刷新补全' : '');
         }
+        if (toggleBtn) toggleBtn.textContent = '收起/重看解读';
+      } catch(e){
+        txtEl.textContent = '暂时无法连接 AI 解读，你可以点击右上角「↻ 刷新解读」重试，或点击「看原文」阅读。';
+        if (badgeEl){ badgeEl.className = 'ev-ai-badge is-err'; badgeEl.textContent = 'AI 暂未连上'; }
+        if (toggleBtn) toggleBtn.textContent = '重试解读';
+      } finally {
+        if (toggleBtn) toggleBtn.disabled = false;
+        if (refBtn){ refBtn.disabled = false; refBtn.textContent = '↻ 刷新解读'; }
+      }
+    }
+
+    $('evTbody').querySelectorAll('button[data-ai-key]:not([data-ai-refresh])').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var idx = Number(btn.getAttribute('data-ai-idx'));
+        fetchEvAi(idx, btn.getAttribute('data-ai-key'), slice[idx], false);
+      });
+    });
+    $('evTbody').querySelectorAll('button[data-ai-refresh]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var idx = Number(btn.getAttribute('data-ai-idx'));
+        fetchEvAi(idx, btn.getAttribute('data-ai-key'), slice[idx], true);
       });
     });
   }
