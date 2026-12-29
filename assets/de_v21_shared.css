@@ -1233,3 +1233,145 @@ body[data-page="index"] .band {
   background: #FFFFFF !important;
   padding: 14px 16px !important;
 }
+
+/* === v73: Magazine-Cover Index Editorial Redesign === */
+.hero-split .hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.hero-split .hero-ctas {
+  gap: 12px !important;
+  margin-top: 8px !important;
+}
+.hero-split .hero-ai-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-top: 2px solid #8900E1 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.hero-split .ha-top {
+  background: #14101A !important;
+  border-bottom: 1px solid rgba(171, 130, 197, 0.2) !important;
+  padding: 12px 18px !important;
+}
+.hero-split .ha-body {
+  padding: 6px 18px 16px !important;
+  gap: 0 !important;
+}
+.de-mag-list {
+  display: flex;
+  flex-direction: column;
+}
+.de-mag-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #E6E0EC;
+  text-decoration: none;
+  color: #14101A;
+  transition: padding-left 150ms ease, color 150ms ease;
+}
+.de-mag-row:last-child {
+  border-bottom: 0;
+}
+.de-mag-row:hover {
+  padding-left: 5px;
+  color: #57068C;
+}
+.de-mag-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8A8194;
+  font-variant-numeric: tabular-nums;
+}
+.de-mag-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.de-mag-title strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.de-mag-title span {
+  font-size: 11.5px;
+  color: #6D6D6D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.de-mag-arr {
+  font-size: 13px;
+  color: #57068C;
+  font-weight: 700;
+}
+.hero-split .ag-cmd {
+  margin-top: 8px !important;
+  padding: 12px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #E6E0EC !important;
+  background: transparent !important;
+}
+.hero-split .ha-foot {
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid #F2EEF7 !important;
+  font-size: 11.5px !important;
+}
+
+/* 首页杂志级纯细线品牌网格 */
+.de-brand-mag {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #E6E0EC;
+  border-left: 1px solid #E6E0EC;
+  background: #FFFFFF;
+}
+.de-brand-mag a {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 20px 22px;
+  border-right: 1px solid #E6E0EC;
+  border-bottom: 1px solid #E6E0EC;
+  text-decoration: none;
+  color: #14101A;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+.de-brand-mag a:hover {
+  background: #FAF8FC;
+  box-shadow: inset 0 2px 0 #57068C;
+}
+.de-brand-mag .bm-eye {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #8A8194;
+}
+.de-brand-mag strong {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #14101A;
+}
+.de-brand-mag .bm-stat {
+  font-size: 12px;
+  color: #6D6D6D;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 820px) {
+  .de-brand-mag { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .de-brand-mag { grid-template-columns: minmax(0, 1fr); }
+}
